@@ -3,7 +3,7 @@ import '/style/game.css';
 // Importe ta logique JS (il faudra peut-être adapter les exports dans ces fichiers)
 import { initScene } from './scene.js'; 
 
-const Game = () => {
+const Experience = () => {
   const gameContainerRef = useRef(null);
 
   useEffect(() => {
@@ -32,4 +32,4 @@ const Game = () => {
   );
 };
 
-export default Game;
+export default Experience;
