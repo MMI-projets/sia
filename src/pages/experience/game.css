@@ -1,0 +1,27 @@
+.escape-game-wrapper {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 16px;
+	box-sizing: border-box;
+}
+
+#game-canvas-container {
+	width: min(100%, 1100px);
+	height: 70vh;
+	min-height: 420px;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+#game-canvas-container canvas {
+	display: block;
+}
+
+.ui-overlay {
+	width: min(100%, 1100px);
+	display: flex;
+	justify-content: flex-end;
+}
