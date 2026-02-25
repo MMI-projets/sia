@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import '/style/game.css'; 
+import './game.css'; // Assure-toi d'avoir un fichier CSS pour styliser ton jeu
 // Importe ta logique JS (il faudra peut-être adapter les exports dans ces fichiers)
-import { initScene } from './scene.js'; 
+import {  } from './scene.js'; 
 
 const Experience = () => {
   const gameContainerRef = useRef(null);
@@ -9,7 +9,7 @@ const Experience = () => {
   useEffect(() => {
     // Cette fonction s'exécute quand le composant est affiché
     // On initialise le jeu ici
-    initScene(gameContainerRef.current);
+    //initScene(gameContainerRef.current);
 
     return () => {
       // Optionnel : Nettoyage (couper le son, arrêter les animations) 

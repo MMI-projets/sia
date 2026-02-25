@@ -1,19 +1,14 @@
 import { Routes, Route } from "react-router";
-import MainLayout from "./layouts/MainLayout";
-import Home from "./pages/Home";
-import Experience from "./pages/Experience";
+import Home from "./pages/Home/App";
+import Experience from "./pages/experience/App";
+import NotFound from "./pages/NotFound/App";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
       <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<Home />} />
-          <Route path="experience" element={<Experience />} />
-        </Route>
-
+        <Route path="/" element={<Home />} />
+        <Route path="/experience" element={<Experience />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
