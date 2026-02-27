@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 
-export const transitionToRoom2 = (camera, room1) => {
+export const transitionToRoom2 = (camera, room1, onComplete) => {
     if (!room1) return;
 
     if (room1.leftDoor) {
@@ -21,9 +21,12 @@ export const transitionToRoom2 = (camera, room1) => {
 
     if (camera) {
         gsap.to(camera.position, {
-            z: -1,
-            duration: 1.4,
+            z: -10,
+            duration: 1.8,
             ease: 'power2.inOut',
+            onComplete,
         });
+    } else if (onComplete) {
+        onComplete();
     }
 };
