@@ -30,3 +30,29 @@ export const transitionToRoom2 = (camera, room1, onComplete) => {
         onComplete();
     }
 };
+
+export const transitionToRoom3 = (camera, onComplete) => {
+    if (camera) {
+        gsap.to(camera.position, {
+            z: -19,
+            duration: 1.6,
+            ease: 'power2.inOut',
+            onComplete,
+        });
+    } else if (onComplete) {
+        onComplete();
+    }
+};
+
+export const transitionToRoom4 = (camera, onComplete) => {
+    if (camera) {
+        gsap.to(camera.position, {
+            z: -30,
+            duration: 1.6,
+            ease: 'power2.inOut',
+            onComplete,
+        });
+    } else if (onComplete) {
+        onComplete();
+    }
+};

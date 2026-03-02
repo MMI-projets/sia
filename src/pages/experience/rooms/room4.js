@@ -1,0 +1,222 @@
+import * as THREE from 'three';
+import gsap from 'gsap';
+
+export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
+	const room4Group = new THREE.Group();
+	room4Group.position.set(0, 0, -34);
+	scene.add(room4Group);
+
+	const floor = new THREE.Mesh(
+		new THREE.PlaneGeometry(14, 11),
+		new THREE.MeshStandardMaterial({
+			color: 0x5f3a2f,
+			roughness: 0.94,
+			metalness: 0.03,
+		})
+	);
+	floor.rotation.x = -Math.PI / 2;
+	room4Group.add(floor);
+
+	const leftWall = new THREE.Mesh(
+		new THREE.PlaneGeometry(11, 6.2),
+		new THREE.MeshStandardMaterial({ color: 0x6a3a31, roughness: 0.9, metalness: 0.02 })
+	);
+	leftWall.rotation.y = Math.PI / 2;
+	leftWall.position.set(-5.5, 3.1, -2.2);
+	room4Group.add(leftWall);
+
+	const rightWall = leftWall.clone();
+	rightWall.rotation.y = -Math.PI / 2;
+	rightWall.position.x = 5.5;
+	room4Group.add(rightWall);
+
+	const backWall = new THREE.Mesh(
+		new THREE.PlaneGeometry(11, 6.2),
+		new THREE.MeshStandardMaterial({ color: 0x6a3a31, roughness: 0.9, metalness: 0.02 })
+	);
+	backWall.position.set(0, 3.1, -5.4);
+	room4Group.add(backWall);
+
+	const createBaseTexture = () => {
+		const canvas = document.createElement('canvas');
+		canvas.width = 1024;
+		canvas.height = 512;
+		const ctx = canvas.getContext('2d');
+
+		ctx.fillStyle = '#5f3a2f';
+		ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+		for (let i = 0; i < 140; i++) {
+			const alpha = 0.04 + Math.random() * 0.06;
+			ctx.fillStyle = `rgba(255, 230, 190, ${alpha})`;
+			ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 8 + Math.random() * 24, 2 + Math.random() * 10);
+		}
+
+		ctx.strokeStyle = 'rgba(35, 20, 16, 0.45)';
+		ctx.lineWidth = 3;
+		for (let i = 0; i < 18; i++) {
+			const y = 28 + i * 26;
+			ctx.beginPath();
+			ctx.moveTo(20, y);
+			ctx.lineTo(1000, y + (Math.random() * 8 - 4));
+			ctx.stroke();
+		}
+
+		return new THREE.CanvasTexture(canvas);
+	};
+
+	const createHiddenTexture = () => {
+		const canvas = document.createElement('canvas');
+		canvas.width = 1024;
+		canvas.height = 512;
+		const ctx = canvas.getContext('2d');
+
+		ctx.clearRect(0, 0, canvas.width, canvas.height);
+		ctx.fillStyle = 'rgba(170, 80, 255, 0.08)';
+		ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+		ctx.fillStyle = '#e8a8ff';
+		ctx.textAlign = 'center';
+		ctx.textBaseline = 'middle';
+		ctx.font = 'bold 86px Arial';
+		ctx.fillText('MERCI D\'AVOIR JOUÉ', canvas.width / 2, canvas.height / 2 - 38);
+
+		ctx.font = 'bold 58px Arial';
+		ctx.fillStyle = '#c67cff';
+		ctx.fillText('RENDEZ-VOUS À L\'EXPOSITION', canvas.width / 2, canvas.height / 2 + 52);
+
+		return new THREE.CanvasTexture(canvas);
+	};
+
+	const plaqueBase = new THREE.Mesh(
+		new THREE.PlaneGeometry(8.8, 3.7),
+		new THREE.MeshStandardMaterial({
+			map: createBaseTexture(),
+			roughness: 0.9,
+			metalness: 0.03,
+		})
+	);
+	plaqueBase.position.set(0, 2.8, -5.2);
+	room4Group.add(plaqueBase);
+
+	const plaqueHidden = new THREE.Mesh(
+		new THREE.PlaneGeometry(8.82, 3.72),
+		new THREE.MeshStandardMaterial({
+			map: createHiddenTexture(),
+			transparent: true,
+			opacity: 0,
+			emissive: 0x8a3cff,
+			emissiveIntensity: 0.45,
+			depthWrite: false,
+			blending: THREE.AdditiveBlending,
+		})
+	);
+	plaqueHidden.position.set(0, 2.8, -5.16);
+	room4Group.add(plaqueHidden);
+
+	const uvLight = new THREE.SpotLight(0xaa00ff, 0, 15, Math.PI / 7, 0.35, 1.2);
+	uvLight.position.copy(camera.position);
+	scene.add(uvLight);
+
+	const uvTarget = new THREE.Object3D();
+	scene.add(uvTarget);
+	uvLight.target = uvTarget;
+
+	const uvGlow = new THREE.Mesh(
+		new THREE.CircleGeometry(0.26, 24),
+		new THREE.MeshBasicMaterial({
+			color: 0xbb55ff,
+			transparent: true,
+			opacity: 0,
+			blending: THREE.AdditiveBlending,
+			depthWrite: false,
+		})
+	);
+	uvGlow.position.set(0, 2.8, -5.12);
+	room4Group.add(uvGlow);
+
+	let uvActive = false;
+	let revealProgress = 0;
+	let lastPercent = -1;
+	let solved = false;
+
+	const centerRaycaster = new THREE.Raycaster();
+	const centerNdc = new THREE.Vector2(0, 0);
+
+	const toggleUvLamp = () => {
+		uvActive = !uvActive;
+
+		gsap.to(uvLight, {
+			intensity: uvActive ? 5.5 : 0,
+			duration: 0.25,
+			ease: 'power2.out',
+		});
+
+		onProgress({
+			status: 'uv',
+			uvActive,
+			reveal: revealProgress,
+			message: uvActive ? 'Lampe UV activée. Balaye les murs pour révéler le message.' : 'Lampe UV désactivée.',
+		});
+	};
+
+	const update = (deltaSeconds) => {
+		const viewDir = new THREE.Vector3();
+		camera.getWorldDirection(viewDir);
+
+		uvLight.position.copy(camera.position);
+		uvTarget.position.copy(camera.position).add(viewDir.clone().multiplyScalar(8));
+
+		if (!uvActive || solved) {
+			uvGlow.material.opacity = 0;
+			plaqueHidden.material.opacity = Math.max(plaqueHidden.material.opacity - deltaSeconds * 0.6, revealProgress * 0.9);
+			return;
+		}
+
+		centerRaycaster.setFromCamera(centerNdc, camera);
+		const intersects = centerRaycaster.intersectObject(plaqueHidden);
+
+		if (intersects.length > 0) {
+			const hit = intersects[0].point;
+			uvGlow.position.copy(hit).add(new THREE.Vector3(0, 0, 0.03));
+			uvGlow.material.opacity = 0.55;
+
+			revealProgress = Math.min(1, revealProgress + deltaSeconds * 0.24);
+			plaqueHidden.material.opacity = Math.max(plaqueHidden.material.opacity, revealProgress);
+
+			const percent = Math.floor(revealProgress * 100);
+			if (percent !== lastPercent && percent % 5 === 0) {
+				lastPercent = percent;
+				onProgress({
+					status: 'progress',
+					reveal: revealProgress,
+					message: `Message révélé à ${percent}%`,
+				});
+			}
+
+			if (!solved && revealProgress >= 1) {
+				solved = true;
+
+				gsap.to(plaqueHidden.material, {
+					opacity: 1,
+					duration: 0.35,
+					ease: 'power2.out',
+				});
+
+				onProgress({
+					status: 'completed',
+					reveal: 1,
+					message: 'Message totalement révélé !',
+				});
+				onWin();
+			}
+			return;
+		}
+
+		uvGlow.material.opacity = Math.max(uvGlow.material.opacity - deltaSeconds * 1.2, 0);
+		plaqueHidden.material.opacity = Math.max(plaqueHidden.material.opacity - deltaSeconds * 0.25, revealProgress * 0.85);
+	};
+
+	return { toggleUvLamp, update };
+};
+

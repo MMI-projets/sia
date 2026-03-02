@@ -1,3 +1,8 @@
 export default function Home() {
-  return <h1>Accueil</h1>;
+  return (
+    <main>
+      <h1>Accueil</h1>
+      <a href="/experience">Lancer le jeu</a>
+    </main>
+  );
 }

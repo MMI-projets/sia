@@ -4,6 +4,7 @@ import gsap from 'gsap';
 export const createRoom2 = (scene, onWin) => {
     const rings = [];
     const ringCount = 3;
+    const ringMarkers = [];
 
     const createBandTexture = () => {
         const canvas = document.createElement('canvas');
@@ -153,6 +154,33 @@ export const createRoom2 = (scene, onWin) => {
     anchor.position.set(0, 2, -13);
     room2Group.add(anchor);
 
+    const targetLine = new THREE.Mesh(
+        new THREE.BoxGeometry(2.05, 0.035, 0.035),
+        new THREE.MeshStandardMaterial({
+            color: 0x4a6a90,
+            emissive: 0x2f4f76,
+            emissiveIntensity: 0.35,
+            roughness: 0.35,
+            metalness: 0.22,
+        })
+    );
+    targetLine.position.set(1.02, 2, -12.95);
+    room2Group.add(targetLine);
+
+    const targetTip = new THREE.Mesh(
+        new THREE.ConeGeometry(0.09, 0.22, 12),
+        new THREE.MeshStandardMaterial({
+            color: 0x5eb4c5,
+            emissive: 0x3f99ab,
+            emissiveIntensity: 0.75,
+            roughness: 0.3,
+            metalness: 0.2,
+        })
+    );
+    targetTip.rotation.z = -Math.PI / 2;
+    targetTip.position.set(2.08, 2, -12.95);
+    room2Group.add(targetTip);
+
     const glyphRidges = [];
 
     for (let i = 0; i < ringCount; i++) {
@@ -172,6 +200,30 @@ export const createRoom2 = (scene, onWin) => {
         );
         ring.add(glyph);
         glyphRidges.push(glyph);
+
+        const markerMaterial = new THREE.MeshStandardMaterial({
+            color: 0x5eb4c5,
+            emissive: 0x3f99ab,
+            emissiveIntensity: 0.8,
+            roughness: 0.35,
+            metalness: 0.2,
+        });
+
+        const markerCore = new THREE.Mesh(
+            new THREE.SphereGeometry(0.06 + i * 0.01, 14, 14),
+            markerMaterial
+        );
+        markerCore.position.set(radius, 0, 0.05);
+
+        const markerNeedle = new THREE.Mesh(
+            new THREE.BoxGeometry(0.2, 0.05, 0.04),
+            markerMaterial
+        );
+        markerNeedle.position.set(radius + 0.12, 0, 0.05);
+
+        ring.add(markerCore);
+        ring.add(markerNeedle);
+        ringMarkers.push({ markerCore, markerNeedle, markerMaterial });
 
         ring.rotation.z = Math.random() * Math.PI * 2;
         ring.position.set(0, 2, -13);
@@ -224,7 +276,27 @@ export const createRoom2 = (scene, onWin) => {
         });
     });
 
+    const updateRingVisualState = () => {
+        rings.forEach((ring, index) => {
+            const normalizedAngle = Math.abs(ring.rotation.z % (Math.PI * 2));
+            const isAligned = normalizedAngle < 0.2 || normalizedAngle > (Math.PI * 2 - 0.2);
+
+            ring.material.emissiveIntensity = isAligned ? 0.35 : 0.18;
+
+            const markerState = ringMarkers[index];
+            if (!markerState) return;
+
+            markerState.markerMaterial.color.set(isAligned ? 0x66d38b : 0x5eb4c5);
+            markerState.markerMaterial.emissive.set(isAligned ? 0x2d9f59 : 0x3f99ab);
+            markerState.markerMaterial.emissiveIntensity = isAligned ? 1.05 : 0.8;
+        });
+    };
+
+    updateRingVisualState();
+
     const checkAlignment = () => {
+        updateRingVisualState();
+
         const isAligned = rings.every(ring => {
             const angle = Math.abs(ring.rotation.z % (Math.PI * 2));
             return angle < 0.2 || angle > (Math.PI * 2 - 0.2);
