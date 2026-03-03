@@ -135,9 +135,19 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 	uvGlow.position.set(0, 2.8, -5.12);
 	room4Group.add(uvGlow);
 
+	const revealZones = [
+		{ x: -0.58, y: 0.24, radius: 0.56, progress: 0 },
+		{ x: 0, y: -0.16, radius: 0.62, progress: 0 },
+		{ x: 0.54, y: 0.28, radius: 0.56, progress: 0 },
+	];
+	const zoneCount = revealZones.length;
+	const zoneActivationThreshold = 0.72;
+	const announcedZones = new Set();
+
 	let uvActive = false;
 	let revealProgress = 0;
 	let lastPercent = -1;
+	let lastHeatHint = '';
 	let solved = false;
 
 	const centerRaycaster = new THREE.Raycaster();
@@ -181,7 +191,61 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 			uvGlow.position.copy(hit).add(new THREE.Vector3(0, 0, 0.03));
 			uvGlow.material.opacity = 0.55;
 
-			revealProgress = Math.min(1, revealProgress + deltaSeconds * 0.24);
+			const localHit = plaqueHidden.worldToLocal(hit.clone());
+			let nearestZone = null;
+			let nearestDistance = Number.POSITIVE_INFINITY;
+			let gainedInZone = false;
+			revealZones.forEach((zone, index) => {
+				const dx = localHit.x - zone.x;
+				const dy = localHit.y - zone.y;
+				const distance = Math.sqrt(dx * dx + dy * dy);
+				if (distance < nearestDistance) {
+					nearestDistance = distance;
+					nearestZone = zone;
+				}
+				if (distance <= zone.radius && zone.progress < 1) {
+					const gain = (1 - distance / zone.radius) * deltaSeconds * 0.65;
+					zone.progress = Math.min(1, zone.progress + gain);
+					gainedInZone = true;
+
+					if (zone.progress >= zoneActivationThreshold && !announcedZones.has(index)) {
+						announcedZones.add(index);
+						onProgress({
+							status: 'zone',
+							reveal: revealProgress,
+							message: `Trace UV ${announcedZones.size}/${zoneCount} révélée.`,
+						});
+					}
+				}
+			});
+
+			if (!gainedInZone && nearestZone && nearestZone.progress < 1) {
+				nearestZone.progress = Math.min(1, nearestZone.progress + deltaSeconds * 0.04);
+			}
+
+			const heatHint =
+				nearestZone && nearestDistance <= nearestZone.radius * 0.45
+					? 'hot'
+					: nearestZone && nearestDistance <= nearestZone.radius * 0.9
+						? 'warm'
+						: 'cold';
+
+			if (heatHint !== lastHeatHint) {
+				lastHeatHint = heatHint;
+				onProgress({
+					status: 'hint',
+					reveal: revealProgress,
+					message:
+						heatHint === 'hot'
+							? 'Indice UV: très proche d’une trace.'
+							: heatHint === 'warm'
+								? 'Indice UV: tu chauffes, continue.'
+								: 'Indice UV: zone froide, balaie ailleurs.',
+				});
+			}
+
+			const zoneTotal = revealZones.reduce((sum, zone) => sum + zone.progress, 0);
+			revealProgress = Math.min(1, zoneTotal / zoneCount);
 			plaqueHidden.material.opacity = Math.max(plaqueHidden.material.opacity, revealProgress);
 
 			const percent = Math.floor(revealProgress * 100);
@@ -190,7 +254,10 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 				onProgress({
 					status: 'progress',
 					reveal: revealProgress,
-					message: `Message révélé à ${percent}%`,
+					message:
+						announcedZones.size < zoneCount
+							? `Message révélé à ${percent}% • Cherche encore ${zoneCount - announcedZones.size} trace(s) UV.`
+							: `Message révélé à ${percent}%`,
 				});
 			}
 

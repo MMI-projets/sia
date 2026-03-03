@@ -73,8 +73,11 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
         right: false,
         turnLeft: false,
         turnRight: false,
+        lookUp: false,
+        lookDown: false,
     };
     let room3Yaw = 0;
+    let roomPitch = 0;
     const room3Bounds = {
         minX: -5.4,
         maxX: 5.4,
@@ -174,7 +177,7 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
                                 setUiState({
                                     title: 'Salle 4 : Chambre UV',
                                     objective: 'Révèle le message caché avec la lampe UV.',
-                                    controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, F pour activer la lampe UV.',
+                                    controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, flèches haut/bas pour lever/baisser la caméra, F pour activer la lampe UV.',
                                     progress: 'Progression : 0% message révélé',
                                     status: 'Active la lampe UV puis vise les murs.',
                                 });
@@ -310,6 +313,8 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
         if (key === 'd') room3Controls.right = true;
         if (key === 'e') room3Controls.turnRight = true;
         if (key === 'r') room3Controls.turnLeft = true;
+        if (event.key === 'ArrowUp') room3Controls.lookUp = true;
+        if (event.key === 'ArrowDown') room3Controls.lookDown = true;
 
         if (key === 'f' && currentRoom === 'room4' && room4 && !event.repeat) {
             room4.toggleUvLamp();
@@ -324,6 +329,8 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
         if (key === 'd') room3Controls.right = false;
         if (key === 'e') room3Controls.turnRight = false;
         if (key === 'r') room3Controls.turnLeft = false;
+        if (event.key === 'ArrowUp') room3Controls.lookUp = false;
+        if (event.key === 'ArrowDown') room3Controls.lookDown = false;
     });
 
     const clock = new THREE.Clock();
@@ -336,10 +343,15 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
 
         const moveSpeed = 3.4;
         const rotateSpeed = 1.7;
+        const lookSpeed = 1.35;
+        const maxPitch = Math.PI / 3.2;
         const distance = moveSpeed * deltaSeconds;
 
         if (room3Controls.turnLeft) room3Yaw += rotateSpeed * deltaSeconds;
         if (room3Controls.turnRight) room3Yaw -= rotateSpeed * deltaSeconds;
+        if (room3Controls.lookUp) roomPitch += lookSpeed * deltaSeconds;
+        if (room3Controls.lookDown) roomPitch -= lookSpeed * deltaSeconds;
+        roomPitch = Math.min(maxPitch, Math.max(-maxPitch, roomPitch));
 
         const forward = new THREE.Vector3(-Math.sin(room3Yaw), 0, -Math.cos(room3Yaw));
         const right = new THREE.Vector3(Math.cos(room3Yaw), 0, -Math.sin(room3Yaw));
@@ -354,10 +366,14 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
         camera.position.z = Math.min(bounds.maxZ, Math.max(bounds.minZ, camera.position.z));
         camera.position.y = 2;
 
+        const lookDistance = 1;
+        const horizontalLength = Math.cos(roomPitch) * lookDistance;
+        const lookTargetY = camera.position.y + Math.sin(roomPitch) * lookDistance;
+
         camera.lookAt(
-            camera.position.x - Math.sin(room3Yaw),
-            2,
-            camera.position.z - Math.cos(room3Yaw)
+            camera.position.x - Math.sin(room3Yaw) * horizontalLength,
+            lookTargetY,
+            camera.position.z - Math.cos(room3Yaw) * horizontalLength
         );
     };
 
