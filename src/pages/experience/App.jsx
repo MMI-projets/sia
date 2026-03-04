@@ -11,6 +11,8 @@ function App() {
         controls: 'Contrôle : clic gauche sur un symbole mural.',
         progress: 'Progression : 0/4',
         status: 'Explore la salle et commence la séquence.',
+        centerMessage: '',
+        keyboardHints: [],
     });
     const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -33,6 +35,10 @@ function App() {
     };
 
     const progressValue = parseProgress(uiState.progress);
+    const keyboardHints = uiState.keyboardHints ?? [];
+    const showMoveCross = keyboardHints.includes('MOVE');
+    const showLookCross = keyboardHints.includes('LOOK');
+    const actionHints = keyboardHints.filter((hint) => hint !== 'MOVE' && hint !== 'LOOK');
 
     useEffect(() => {
         if (canvasRef.current) {
@@ -50,6 +56,21 @@ function App() {
             document.removeEventListener('fullscreenchange', syncFullscreenState);
         };
     }, []);
+
+    useEffect(() => {
+        if (!uiState.centerMessage) return;
+
+        const timeoutId = window.setTimeout(() => {
+            setUiState((previous) => ({
+                ...previous,
+                centerMessage: '',
+            }));
+        }, 1800);
+
+        return () => {
+            window.clearTimeout(timeoutId);
+        };
+    }, [uiState.centerMessage]);
 
     const handleToggleFullscreen = async () => {
         const host = wrapperRef.current;
@@ -89,15 +110,15 @@ function App() {
 
                 <section className="game-help-panel" aria-live="polite">
                     <div className="game-help-grid">
-                        <p><strong>Objectif :</strong> {uiState.objective}</p>
-                        <p><strong>Contrôles :</strong> {uiState.controls}</p>
+                        <p className="help-item"><strong>Objectif :</strong> {uiState.objective}</p>
+                        <p className="help-item"><strong>Contrôles :</strong> {uiState.controls}</p>
                     </div>
 
                     <div className="progress-row">
                         <span>{uiState.progress}</span>
                         <span>{progressValue}%</span>
                     </div>
-                    <div className="progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressValue}>
+                    <div className="progress-track" role="progressbar" aria-label="Progression du jeu" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressValue}>
                         <div className="progress-fill" style={{ width: `${progressValue}%` }} />
                     </div>
 
@@ -106,6 +127,50 @@ function App() {
 
                 <div id="game-canvas-container">
                     <canvas ref={canvasRef} className="game-canvas" />
+                    {uiState.centerMessage ? <div className="center-message">{uiState.centerMessage}</div> : null}
+                    {keyboardHints.length ? (
+                        <div className="keyboard-hints" aria-label="Touches clavier utiles">
+                            {showMoveCross ? (
+                                <div className="key-cluster" aria-label="Déplacement">
+                                    <div className="key-cross">
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="keyboard-key key-top">Z / W</span>
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="keyboard-key key-left">Q / A</span>
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="keyboard-key key-right">D</span>
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="keyboard-key key-bottom">S</span>
+                                        <span className="key-spacer" aria-hidden="true" />
+                                    </div>
+                                </div>
+                            ) : null}
+
+                            {showLookCross ? (
+                                <div className="key-cluster" aria-label="Caméra verticale">
+                                    <div className="key-cross key-cross-look">
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="keyboard-key key-top">↑</span>
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="key-spacer" aria-hidden="true" />
+                                        <span className="keyboard-key key-bottom">↓</span>
+                                        <span className="key-spacer" aria-hidden="true" />
+                                    </div>
+                                </div>
+                            ) : null}
+
+                            {actionHints.length ? (
+                                <div className="key-actions" aria-label="Touches action">
+                                    {actionHints.map((hint) => (
+                                        <span key={hint} className="keyboard-key">{hint}</span>
+                                    ))}
+                                </div>
+                            ) : null}
+                        </div>
+                    ) : null}
                     <div className="hud-reticle" aria-hidden="true" />
                 </div>
             </div>

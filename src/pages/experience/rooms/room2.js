@@ -39,6 +39,8 @@ export const createRoom2 = (scene, onWin) => {
         return texture;
     };
 
+    
+
     const room2Group = new THREE.Group();
     room2Group.position.set(0, 0, 0);
     scene.add(room2Group);
@@ -181,6 +183,20 @@ export const createRoom2 = (scene, onWin) => {
     targetTip.position.set(2.08, 2, -12.95);
     room2Group.add(targetTip);
 
+    const mechanismLightTarget = new THREE.Object3D();
+    mechanismLightTarget.position.set(0, 1.9, -13);
+    room2Group.add(mechanismLightTarget);
+
+    const projectorLeft = new THREE.DirectionalLight(0xfff0cf, 0.95);
+    projectorLeft.position.set(-4.7, 4.8, -10.2);
+    projectorLeft.target = mechanismLightTarget;
+    room2Group.add(projectorLeft);
+
+    const projectorRight = new THREE.DirectionalLight(0xffe4bf, 0.88);
+    projectorRight.position.set(4.7, 4.6, -10.4);
+    projectorRight.target = mechanismLightTarget;
+    room2Group.add(projectorRight);
+
     const glyphRidges = [];
 
     for (let i = 0; i < ringCount; i++) {
@@ -274,6 +290,22 @@ export const createRoom2 = (scene, onWin) => {
             repeat: -1,
             ease: 'sine.inOut',
         });
+    });
+
+    gsap.to(projectorLeft, {
+        intensity: 1.08,
+        duration: 1.7,
+        yoyo: true,
+        repeat: -1,
+        ease: 'sine.inOut',
+    });
+
+    gsap.to(projectorRight, {
+        intensity: 1,
+        duration: 1.95,
+        yoyo: true,
+        repeat: -1,
+        ease: 'sine.inOut',
     });
 
     const updateRingVisualState = () => {

@@ -1,17 +1,23 @@
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { creatRoom1 } from './rooms/room1';
 import { createRoom2 } from './rooms/room2';
 import { createRoom3 } from './rooms/room3';
 import { createRoom4 } from './rooms/room4';
 import { transitionToRoom2, transitionToRoom3, transitionToRoom4 } from './controls';
 
-export const initGame = (canvas, onUiUpdate = () => {}) => {
+export const initGame = (canvas, onUiUpdate = () => { }) => {
     let uiState = {
         title: 'Salle 1 : les symboles',
         objective: 'Clique les 4 symboles dans cet ordre : 1, 3, 2, 4 (de gauche à droite).',
         controls: 'Contrôle : clic gauche sur un symbole mural.',
         progress: 'Progression : 0/4',
         status: 'Résous la première énigme pour ouvrir la porte.',
+        centerMessage: '',
+        keyboardHints: [],
     };
 
     const setUiState = (partialState) => {
@@ -22,8 +28,8 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
     setUiState(uiState);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x111111);
-    scene.fog = new THREE.FogExp2(0x080b14, 0.035);
+    scene.background = new THREE.Color(0x1f2430);
+    scene.fog = new THREE.FogExp2(0x1a2232, 0.022);
 
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.set(0, 2, 5);
@@ -31,13 +37,56 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.45;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const composer = new EffectComposer(renderer);
+    const renderPass = new RenderPass(scene, camera);
+    const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(window.innerWidth, window.innerHeight),
+        0.48,
+        0.75,
+        0.92
+    );
+    const vignettePass = new ShaderPass({
+        uniforms: {
+            tDiffuse: { value: null },
+            offset: { value: 1.18 },
+            darkness: { value: 1.06 },
+        },
+        vertexShader: `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `,
+        fragmentShader: `
+            uniform sampler2D tDiffuse;
+            uniform float offset;
+            uniform float darkness;
+            varying vec2 vUv;
+
+            void main() {
+                vec4 color = texture2D(tDiffuse, vUv);
+                vec2 uv = (vUv - vec2(0.5)) * vec2(offset);
+                float vig = smoothstep(0.95, 0.25, dot(uv, uv));
+                color.rgb *= mix(darkness, 1.0, vig);
+                gl_FragColor = color;
+            }
+        `,
+    });
+
+    composer.addPass(renderPass);
+    composer.addPass(bloomPass);
+    composer.addPass(vignettePass);
+
     const resizeRendererToCanvas = () => {
         const width = canvas.clientWidth || window.innerWidth;
         const height = canvas.clientHeight || window.innerHeight;
         renderer.setSize(width, height, false);
+        composer.setSize(width, height);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
     };
@@ -45,18 +94,44 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
     resizeRendererToCanvas();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.42);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.62);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xb8d6ff, 0x1d1310, 0.38);
+    const hemiLight = new THREE.HemisphereLight(0xc9deff, 0x3a2a24, 0.56);
     scene.add(hemiLight);
 
-    const pointLight = new THREE.PointLight(0xffaa66, 18, 26);
+    const rimLight = new THREE.DirectionalLight(0xa9cdff, 0.38);
+    rimLight.position.set(4, 6.5, 4.5);
+    scene.add(rimLight);
+
+    const pointLight = new THREE.PointLight(0xffbd7f, 24, 30);
     pointLight.position.set(0, 4, 2);
     pointLight.castShadow = true;
     pointLight.shadow.mapSize.set(1024, 1024);
     pointLight.shadow.bias = -0.0008;
     scene.add(pointLight);
+
+    const dustCount = 220;
+    const dustPositions = new Float32Array(dustCount * 3);
+    for (let index = 0; index < dustCount; index += 1) {
+        const offset = index * 3;
+        dustPositions[offset] = (Math.random() - 0.5) * 16;
+        dustPositions[offset + 1] = 0.4 + Math.random() * 5.2;
+        dustPositions[offset + 2] = -40 + Math.random() * 44;
+    }
+
+    const dustGeometry = new THREE.BufferGeometry();
+    dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+    const dustMaterial = new THREE.PointsMaterial({
+        color: 0xfff2d2,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.32,
+        depthWrite: false,
+        sizeAttenuation: true,
+    });
+    const dust = new THREE.Points(dustGeometry, dustMaterial);
+    scene.add(dust);
 
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
@@ -102,6 +177,7 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
             controls: 'Patiente pendant l’animation.',
             progress: 'Progression : salle 1 validée',
             status: 'La porte s’ouvre...',
+            keyboardHints: [],
         });
 
         transitionToRoom2(camera, room1, () => {
@@ -119,6 +195,7 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
                     controls: 'Patiente pendant le déplacement.',
                     progress: 'Progression : salle 2 validée',
                     status: 'Le mécanisme s’ouvre vers la salle 3...',
+                    keyboardHints: [],
                 });
 
                 transitionToRoom3(camera, () => {
@@ -140,6 +217,7 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
                                 controls: 'Patiente pendant le déplacement.',
                                 progress: 'Progression : salle 3 validée',
                                 status: 'Le sarcophage révèle la voie vers la chambre UV...',
+                                keyboardHints: [],
                             });
 
                             transitionToRoom4(camera, () => {
@@ -180,13 +258,24 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
                                     controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, flèches haut/bas pour lever/baisser la caméra, F pour activer la lampe UV.',
                                     progress: 'Progression : 0% message révélé',
                                     status: 'Active la lampe UV puis vise les murs.',
+                                    keyboardHints: ['MOVE', 'LOOK', 'R', 'E', 'F'],
                                 });
                             });
                         },
                         (event) => {
+                            if (event.status === 'fake') {
+                                setUiState({
+                                    progress: `Progression : ${event.found}/${event.total} leviers`,
+                                    status: event.message,
+                                    centerMessage: event.message,
+                                });
+                                return;
+                            }
+
                             setUiState({
                                 progress: `Progression : ${event.found}/${event.total} leviers`,
                                 status: event.message,
+                                centerMessage: '',
                             });
                         }
                     );
@@ -197,6 +286,7 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
                         controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, clic gauche pour activer un levier.',
                         progress: 'Progression : 0/3 leviers',
                         status: 'Certains leviers sont faux. Observe et teste.',
+                        keyboardHints: ['MOVE', 'R', 'E'],
                     });
                 });
             });
@@ -208,6 +298,7 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
                 controls: 'Contrôle : clique puis glisse gauche/droite pour tourner.',
                 progress: 'Progression : salle 2 en cours',
                 status: 'Un disque aligné devient vert.',
+                keyboardHints: [],
             });
         });
     });
@@ -380,9 +471,29 @@ export const initGame = (canvas, onUiUpdate = () => {}) => {
     const animate = () => {
         requestAnimationFrame(animate);
         const deltaSeconds = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.elapsedTime;
+
+        pointLight.intensity = 24 + Math.sin(elapsed * 2.3) * 1.1 + Math.sin(elapsed * 5.1) * 0.65;
+        pointLight.position.x = Math.sin(elapsed * 0.33) * 0.55;
+        pointLight.position.y = 3.9 + Math.sin(elapsed * 0.44) * 0.22;
+        hemiLight.intensity = 0.56 + Math.sin(elapsed * 0.21) * 0.03;
+        rimLight.intensity = 0.38 + Math.sin(elapsed * 0.6) * 0.04;
+
+        const positions = dustGeometry.attributes.position;
+        for (let index = 0; index < dustCount; index += 1) {
+            const offset = index * 3;
+            positions.array[offset + 1] += deltaSeconds * 0.08;
+            positions.array[offset] += Math.sin(elapsed + index * 0.21) * deltaSeconds * 0.008;
+
+            if (positions.array[offset + 1] > 6.2) {
+                positions.array[offset + 1] = 0.35;
+            }
+        }
+        positions.needsUpdate = true;
+
         updateRoom3Navigation(deltaSeconds);
         room4?.update(deltaSeconds);
-        renderer.render(scene, camera);
+        composer.render();
     };
     animate();
 };
