@@ -284,6 +284,6 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 		plaqueHidden.material.opacity = Math.max(plaqueHidden.material.opacity - deltaSeconds * 0.25, revealProgress * 0.85);
 	};
 
-	return { toggleUvLamp, update };
+	return { group: room4Group, toggleUvLamp, update };
 };
 

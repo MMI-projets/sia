@@ -39,6 +39,79 @@ export const createRoom2 = (scene, onWin) => {
         return texture;
     };
 
+    const createRingTextureSet = () => {
+        const colorCanvas = document.createElement('canvas');
+        colorCanvas.width = 1024;
+        colorCanvas.height = 128;
+        const colorCtx = colorCanvas.getContext('2d');
+
+        const gradient = colorCtx.createLinearGradient(0, 0, 0, 128);
+        gradient.addColorStop(0, '#e1c88f');
+        gradient.addColorStop(0.5, '#be944f');
+        gradient.addColorStop(1, '#8a5f2c');
+        colorCtx.fillStyle = gradient;
+        colorCtx.fillRect(0, 0, 1024, 128);
+
+        colorCtx.fillStyle = 'rgba(58, 39, 18, 0.25)';
+        for (let i = 0; i < 22; i++) {
+            const x = 10 + i * 46;
+            colorCtx.fillRect(x, 12, 18, 104);
+        }
+
+        colorCtx.strokeStyle = 'rgba(241, 213, 154, 0.45)';
+        colorCtx.lineWidth = 2;
+        for (let i = 0; i < 16; i++) {
+            const x = 26 + i * 64;
+            colorCtx.beginPath();
+            colorCtx.moveTo(x, 20);
+            colorCtx.lineTo(x + 26, 64);
+            colorCtx.lineTo(x, 108);
+            colorCtx.lineTo(x - 26, 64);
+            colorCtx.closePath();
+            colorCtx.stroke();
+        }
+
+        const colorMap = new THREE.CanvasTexture(colorCanvas);
+        colorMap.wrapS = THREE.RepeatWrapping;
+        colorMap.wrapT = THREE.RepeatWrapping;
+        colorMap.repeat.set(2.2, 1);
+        colorMap.colorSpace = THREE.SRGBColorSpace;
+
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = 1024;
+        bumpCanvas.height = 128;
+        const bumpCtx = bumpCanvas.getContext('2d');
+
+        bumpCtx.fillStyle = '#808080';
+        bumpCtx.fillRect(0, 0, 1024, 128);
+
+        bumpCtx.fillStyle = '#9b9b9b';
+        for (let i = 0; i < 22; i++) {
+            const x = 10 + i * 46;
+            bumpCtx.fillRect(x, 12, 18, 104);
+        }
+
+        bumpCtx.strokeStyle = '#b5b5b5';
+        bumpCtx.lineWidth = 2;
+        for (let i = 0; i < 16; i++) {
+            const x = 26 + i * 64;
+            bumpCtx.beginPath();
+            bumpCtx.moveTo(x, 20);
+            bumpCtx.lineTo(x + 26, 64);
+            bumpCtx.lineTo(x, 108);
+            bumpCtx.lineTo(x - 26, 64);
+            bumpCtx.closePath();
+            bumpCtx.stroke();
+        }
+
+        const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+        bumpMap.wrapS = THREE.RepeatWrapping;
+        bumpMap.wrapT = THREE.RepeatWrapping;
+        bumpMap.repeat.set(2.2, 1);
+
+        return { colorMap, bumpMap };
+    };
+
     
 
     const room2Group = new THREE.Group();
@@ -119,9 +192,14 @@ export const createRoom2 = (scene, onWin) => {
     pedestal.position.set(0, 0.55, -13);
     room2Group.add(pedestal);
 
+    const ringTextureSet = createRingTextureSet();
+
     const ringMaterials = [
         new THREE.MeshStandardMaterial({
             color: 0xd6c38f,
+            map: ringTextureSet.colorMap,
+            bumpMap: ringTextureSet.bumpMap,
+            bumpScale: 0.06,
             emissive: 0x8f5f2f,
             emissiveIntensity: 0.18,
             roughness: 0.55,
@@ -129,6 +207,9 @@ export const createRoom2 = (scene, onWin) => {
         }),
         new THREE.MeshStandardMaterial({
             color: 0xcda45b,
+            map: ringTextureSet.colorMap,
+            bumpMap: ringTextureSet.bumpMap,
+            bumpScale: 0.065,
             emissive: 0x6d4a1f,
             emissiveIntensity: 0.16,
             roughness: 0.5,
@@ -136,6 +217,9 @@ export const createRoom2 = (scene, onWin) => {
         }),
         new THREE.MeshStandardMaterial({
             color: 0xb78946,
+            map: ringTextureSet.colorMap,
+            bumpMap: ringTextureSet.bumpMap,
+            bumpScale: 0.07,
             emissive: 0x5a3c1a,
             emissiveIntensity: 0.14,
             roughness: 0.5,
@@ -225,21 +309,14 @@ export const createRoom2 = (scene, onWin) => {
             metalness: 0.2,
         });
 
-        const markerCore = new THREE.Mesh(
-            new THREE.SphereGeometry(0.06 + i * 0.01, 14, 14),
-            markerMaterial
-        );
-        markerCore.position.set(radius, 0, 0.05);
-
         const markerNeedle = new THREE.Mesh(
             new THREE.BoxGeometry(0.2, 0.05, 0.04),
             markerMaterial
         );
         markerNeedle.position.set(radius + 0.12, 0, 0.05);
 
-        ring.add(markerCore);
         ring.add(markerNeedle);
-        ringMarkers.push({ markerCore, markerNeedle, markerMaterial });
+        ringMarkers.push({ markerNeedle, markerMaterial });
 
         ring.rotation.z = Math.random() * Math.PI * 2;
         ring.position.set(0, 2, -13);
@@ -348,5 +425,5 @@ export const createRoom2 = (scene, onWin) => {
         }
     };
 
-    return { rings, checkAlignment };
+    return { group: room2Group, rings, checkAlignment };
 };

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 
-export const createRoom3 = (scene, onWin, onProgress = () => {}) => {
+export const createRoom3 = (scene, onWin, onProgress = () => { }) => {
 	const room3Group = new THREE.Group();
 	room3Group.position.set(0, 0, -22);
 	scene.add(room3Group);
@@ -180,10 +180,13 @@ export const createRoom3 = (scene, onWin, onProgress = () => {}) => {
 
 	const leverConfigs = [
 		{ x: -3.6, z: -1.9, isReal: true },
+		{ x: -2.9, z: -1.2, isReal: false },
 		{ x: -2.2, z: -0.8, isReal: false },
 		{ x: -0.9, z: -2.3, isReal: true },
+		{ x: -0.1, z: -1.5, isReal: false },
 		{ x: 0.8, z: -0.6, isReal: false },
 		{ x: 2.3, z: -2.1, isReal: true },
+		{ x: 3.0, z: -1.4, isReal: false },
 		{ x: 3.7, z: -1.0, isReal: false },
 	];
 
@@ -248,13 +251,13 @@ export const createRoom3 = (scene, onWin, onProgress = () => {}) => {
 	leverConfigs.forEach((config, index) => createLever(config, index));
 
 	const signalOrb = new THREE.Mesh(
-		new THREE.SphereGeometry(0.16, 16, 16),
+		new THREE.OctahedronGeometry(0.18, 0),
 		new THREE.MeshStandardMaterial({
-			color: 0x4a6a90,
-			emissive: 0x2f4f76,
+			color: 0xc79a45,
+			emissive: 0x8f5f2f,
 			emissiveIntensity: 0.35,
-			roughness: 0.4,
-			metalness: 0.2,
+			roughness: 0.36,
+			metalness: 0.34,
 		})
 	);
 	signalOrb.position.set(0, 2.35, -3.55);
@@ -382,5 +385,5 @@ export const createRoom3 = (scene, onWin, onProgress = () => {}) => {
 		ease: 'sine.inOut',
 	});
 
-	return { levers: leverHandles, pullLever };
+	return { group: room3Group, levers: leverHandles, pullLever };
 };

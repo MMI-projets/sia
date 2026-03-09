@@ -7,10 +7,16 @@ function App() {
     const wrapperRef = useRef(null);
     const [uiState, setUiState] = useState({
         title: 'Salle 1 : les symboles',
-        objective: 'Clique les 4 symboles dans cet ordre : 1, 3, 2, 4 (de gauche à droite).',
+        objective: 'Active les hieroglyphes dans ce cycle: Soleil, Pyramide, Sceptre, Temple.',
         controls: 'Contrôle : clic gauche sur un symbole mural.',
         progress: 'Progression : 0/4',
-        status: 'Explore la salle et commence la séquence.',
+        status: 'Observe les symboles et suis le cycle indique.',
+        timerLabel: '00:00',
+        stars: 0,
+        promoCode: '',
+        finalTimeLabel: '',
+        showEndOverlay: false,
+        ticketingUrl: '/billetterie',
         centerMessage: '',
         keyboardHints: [],
     });
@@ -39,10 +45,20 @@ function App() {
     const showMoveCross = keyboardHints.includes('MOVE');
     const showLookCross = keyboardHints.includes('LOOK');
     const actionHints = keyboardHints.filter((hint) => hint !== 'MOVE' && hint !== 'LOOK');
+    const showEndOverlay = uiState.showEndOverlay && uiState.title === 'Victoire';
 
     useEffect(() => {
         if (canvasRef.current) {
-            initGame(canvasRef.current, setUiState);
+            try {
+                initGame(canvasRef.current, setUiState);
+            } catch (error) {
+                console.error('Init game failed:', error);
+                setUiState((previous) => ({
+                    ...previous,
+                    status: 'Erreur de chargement du moteur 3D. Ouvre la console pour le detail.',
+                    centerMessage: 'Erreur 3D',
+                }));
+            }
         }
     }, []);
 
@@ -98,6 +114,10 @@ function App() {
                         <p className="game-kicker">Escape Experience</p>
                         <h1>{uiState.title}</h1>
                     </div>
+                    <div className="game-timer" aria-label="Chronometre de partie">
+                        <span className="timer-label">Chrono</span>
+                        <strong>{uiState.timerLabel}</strong>
+                    </div>
                     <div className="game-actions">
                         <button type="button" onClick={handleToggleFullscreen}>
                             {isFullscreen ? 'Quitter plein écran' : 'Plein écran'}
@@ -123,11 +143,36 @@ function App() {
                     </div>
 
                     <p className="game-status">{uiState.status}</p>
+
+                    {uiState.stars > 0 ? (
+                        <div className="result-row" aria-label="Resultat final">
+                            <p><strong>Temps final :</strong> {uiState.finalTimeLabel}</p>
+                            <p><strong>Etoiles :</strong> {'★'.repeat(uiState.stars)}{'☆'.repeat(3 - uiState.stars)}</p>
+                        </div>
+                    ) : null}
+
+                    {uiState.promoCode ? (
+                        <div className="promo-box" aria-label="Code promo exclusif">
+                            <span>Code promo exclusif joueur:</span>
+                            <strong>{uiState.promoCode}</strong>
+                        </div>
+                    ) : null}
                 </section>
 
                 <div id="game-canvas-container">
                     <canvas ref={canvasRef} className="game-canvas" />
                     {uiState.centerMessage ? <div className="center-message">{uiState.centerMessage}</div> : null}
+                    {showEndOverlay ? (
+                        <div className="end-overlay" role="dialog" aria-label="Resultat de fin de jeu">
+                            <div className="end-overlay-card">
+                                <h2>Victoire</h2>
+                                <p><strong>Temps final :</strong> {uiState.finalTimeLabel}</p>
+                                <p><strong>Etoiles :</strong> {'★'.repeat(uiState.stars)}{'☆'.repeat(3 - uiState.stars)}</p>
+                                <p><strong>Code promo :</strong> {uiState.promoCode}</p>
+                                <a className="ticketing-button" href={uiState.ticketingUrl}>Aller vers la billetterie</a>
+                            </div>
+                        </div>
+                    ) : null}
                     {keyboardHints.length ? (
                         <div className="keyboard-hints" aria-label="Touches clavier utiles">
                             {showMoveCross ? (

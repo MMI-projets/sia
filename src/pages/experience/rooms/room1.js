@@ -1,10 +1,24 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 
-export const creatRoom1 = (scene, onWin) => {
+export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
     const symbols = [];
-    const correctSequence = [0, 2, 1, 3];
+    const hieroglyphLogic = [
+        { id: 0, label: 'Soleil', order: 1 },
+        { id: 2, label: 'Pyramide', order: 2 },
+        { id: 1, label: 'Sceptre', order: 3 },
+        { id: 3, label: 'Temple', order: 4 },
+    ];
+    const correctSequence = hieroglyphLogic
+        .slice()
+        .sort((left, right) => left.order - right.order)
+        .map((entry) => entry.id);
+    const labelById = hieroglyphLogic.reduce((accumulator, entry) => {
+        accumulator[entry.id] = entry.label;
+        return accumulator;
+    }, {});
     let playerInput = [];
+    let isSolved = false;
 
     const createMotifTexture = (variant = 0) => {
         const canvas = document.createElement('canvas');
@@ -254,7 +268,7 @@ export const creatRoom1 = (scene, onWin) => {
 
         const symbol = new THREE.Mesh(geometry, material);
         symbol.position.set(i * 1.5 - 2.25, 1.6, -5.25);
-        symbol.userData = { id: i };
+        symbol.userData = { id: i, label: labelById[i] };
 
         symbols.push(symbol);
         scene.add(symbol);
@@ -301,6 +315,8 @@ export const creatRoom1 = (scene, onWin) => {
     scene.add(eyeGem);
 
     const checkSequence = (clickedObject) => {
+        if (isSolved) return;
+
         const id = clickedObject.userData.id;
         playerInput.push(id);
 
@@ -317,6 +333,12 @@ export const creatRoom1 = (scene, onWin) => {
         if (playerInput[currentIndex] !== correctSequence[currentIndex]) {
             playerInput = [];
             console.log("Les portes du tombeau risquent de se refermer, recommencez !");
+            onProgress({
+                type: 'error',
+                found: 0,
+                total: correctSequence.length,
+                message: 'Mauvais ordre. Observe la frise sacree et recommence depuis le debut.',
+            });
 
             symbols.forEach(s => {
                 gsap.to(s.material.color, {
@@ -332,13 +354,27 @@ export const creatRoom1 = (scene, onWin) => {
             return;
         }
 
+        onProgress({
+            type: 'progress',
+            found: playerInput.length,
+            total: correctSequence.length,
+            message: `${clickedObject.userData.label} valide (${playerInput.length}/${correctSequence.length}).`,
+        });
+
         if (playerInput.length === correctSequence.length) {
+            isSolved = true;
             console.log("Séquence correcte ! Foncez vers la prochaine salle pour survivre.");
             gsap.to(eyeGem.material, {
                 emissiveIntensity: 1.1,
                 duration: 0.35,
                 yoyo: true,
                 repeat: 1,
+            });
+            onProgress({
+                type: 'success',
+                found: correctSequence.length,
+                total: correctSequence.length,
+                message: 'Sequence dechiffree. La porte cede.',
             });
             onWin();
         }

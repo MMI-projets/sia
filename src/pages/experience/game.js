@@ -10,12 +10,35 @@ import { createRoom4 } from './rooms/room4';
 import { transitionToRoom2, transitionToRoom3, transitionToRoom4 } from './controls';
 
 export const initGame = (canvas, onUiUpdate = () => { }) => {
+    const gameStartTime = performance.now();
+    let gameFinished = false;
+    let lastDisplayedSecond = -1;
+    const promoCode = 'SIA-ESCAPE-2026';
+
+    const formatElapsedTime = (totalSeconds) => {
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    };
+
+    const getStarsFromTime = (totalSeconds) => {
+        if (totalSeconds <= 120) return 3;
+        if (totalSeconds <= 150) return 2;
+        return 1;
+    };
+
     let uiState = {
         title: 'Salle 1 : les symboles',
-        objective: 'Clique les 4 symboles dans cet ordre : 1, 3, 2, 4 (de gauche à droite).',
+        objective: 'Active les hieroglyphes dans ce cycle: Soleil, Pyramide, Sceptre, Temple.',
         controls: 'Contrôle : clic gauche sur un symbole mural.',
         progress: 'Progression : 0/4',
-        status: 'Résous la première énigme pour ouvrir la porte.',
+        status: 'Observe les symboles et suis le cycle indique.',
+        timerLabel: '00:00',
+        stars: 0,
+        promoCode: '',
+        finalTimeLabel: '',
+        showEndOverlay: false,
+        ticketingUrl: '/billetterie',
         centerMessage: '',
         keyboardHints: [],
     };
@@ -166,142 +189,189 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         maxZ: -31.2,
     };
 
-    const room1 = creatRoom1(scene, () => {
-        if (isTransitioning) return;
-        isTransitioning = true;
-        currentRoom = 'transition';
-        console.log("Victoire ! Transition en cours...");
-        setUiState({
-            title: 'Transition vers la salle 2',
-            objective: 'Prépare-toi pour les disques.',
-            controls: 'Patiente pendant l’animation.',
-            progress: 'Progression : salle 1 validée',
-            status: 'La porte s’ouvre...',
-            keyboardHints: [],
-        });
+    const room1Group = new THREE.Group();
+    scene.add(room1Group);
 
-        transitionToRoom2(camera, room1, () => {
-            currentRoom = 'room2';
-            canvas.style.cursor = 'grab';
-            room2 = createRoom2(scene, () => {
-                if (isTransitioning) return;
-                isTransitioning = true;
-                currentRoom = 'transition';
-                canvas.style.cursor = 'default';
+    const updateRoomVisibility = (activeRoom) => {
+        room1Group.visible = activeRoom === 'room1';
+        if (room2?.group) room2.group.visible = activeRoom === 'room2';
+        if (room3?.group) room3.group.visible = activeRoom === 'room3';
+        if (room4?.group) room4.group.visible = activeRoom === 'room4';
+    };
 
-                setUiState({
-                    title: 'Transition vers la salle 3',
-                    objective: 'Prochaine énigme : sarcophage mécanique.',
-                    controls: 'Patiente pendant le déplacement.',
-                    progress: 'Progression : salle 2 validée',
-                    status: 'Le mécanisme s’ouvre vers la salle 3...',
-                    keyboardHints: [],
-                });
+    const room1 = creatRoom1(
+        room1Group,
+        () => {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            currentRoom = 'transition';
+            console.log("Victoire ! Transition en cours...");
+            setUiState({
+                title: 'Transition vers la salle 2',
+                objective: 'Prépare-toi pour les disques.',
+                controls: 'Patiente pendant l’animation.',
+                progress: 'Progression : salle 1 validée',
+                status: 'La porte s’ouvre...',
+                centerMessage: '',
+                keyboardHints: [],
+            });
 
-                transitionToRoom3(camera, () => {
-                    currentRoom = 'room3';
-                    isTransitioning = false;
-                    canvas.style.cursor = 'pointer';
+            transitionToRoom2(camera, room1, () => {
+                currentRoom = 'room2';
+                canvas.style.cursor = 'grab';
+                room2 = createRoom2(scene, () => {
+                    if (isTransitioning) return;
+                    isTransitioning = true;
+                    currentRoom = 'transition';
+                    canvas.style.cursor = 'default';
 
-                    room3 = createRoom3(
-                        scene,
-                        () => {
-                            if (isTransitioning) return;
-                            isTransitioning = true;
-                            currentRoom = 'transition';
-                            canvas.style.cursor = 'default';
+                    setUiState({
+                        title: 'Transition vers la salle 3',
+                        objective: 'Prochaine énigme : sarcophage mécanique.',
+                        controls: 'Patiente pendant le déplacement.',
+                        progress: 'Progression : salle 2 validée',
+                        status: 'Le mécanisme s’ouvre vers la salle 3...',
+                        keyboardHints: [],
+                    });
 
-                            setUiState({
-                                title: 'Transition vers la salle 4',
-                                objective: 'Dernière épreuve: chambre UV.',
-                                controls: 'Patiente pendant le déplacement.',
-                                progress: 'Progression : salle 3 validée',
-                                status: 'Le sarcophage révèle la voie vers la chambre UV...',
-                                keyboardHints: [],
-                            });
+                    transitionToRoom3(camera, () => {
+                        currentRoom = 'room3';
+                        updateRoomVisibility('room3');
+                        isTransitioning = false;
+                        canvas.style.cursor = 'pointer';
 
-                            transitionToRoom4(camera, () => {
-                                currentRoom = 'room4';
-                                isTransitioning = false;
+                        room3 = createRoom3(
+                            scene,
+                            () => {
+                                if (isTransitioning) return;
+                                isTransitioning = true;
+                                currentRoom = 'transition';
                                 canvas.style.cursor = 'default';
 
-                                room4 = createRoom4(
-                                    scene,
-                                    camera,
-                                    () => {
-                                        setUiState({
-                                            title: 'Victoire',
-                                            objective: 'Les 4 salles sont terminées.',
-                                            controls: 'Aucune action requise.',
-                                            progress: 'Progression : 4/4 salles',
-                                            status: 'Bravo, tu as terminé le jeu ! Viens découvrir l’exposition.',
-                                        });
-                                    },
-                                    (event) => {
-                                        if (event.status === 'uv') {
+                                setUiState({
+                                    title: 'Transition vers la salle 4',
+                                    objective: 'Dernière épreuve: chambre UV.',
+                                    controls: 'Patiente pendant le déplacement.',
+                                    progress: 'Progression : salle 3 validée',
+                                    status: 'Le sarcophage révèle la voie vers la chambre UV...',
+                                    keyboardHints: [],
+                                });
+
+                                transitionToRoom4(camera, () => {
+                                    currentRoom = 'room4';
+                                    updateRoomVisibility('room4');
+                                    isTransitioning = false;
+                                    canvas.style.cursor = 'default';
+
+                                    room4 = createRoom4(
+                                        scene,
+                                        camera,
+                                        () => {
+                                            gameFinished = true;
+                                            const totalSeconds = Math.floor((performance.now() - gameStartTime) / 1000);
+                                            const stars = getStarsFromTime(totalSeconds);
+                                            const finalTimeLabel = formatElapsedTime(totalSeconds);
+
                                             setUiState({
+                                                title: 'Victoire',
+                                                objective: 'Les 4 salles sont terminées.',
+                                                controls: 'Aucune action requise.',
+                                                progress: 'Progression : 4/4 salles',
+                                                status: 'Bravo, tu as terminé le jeu ! Voici ton code promo exclusif.',
+                                                timerLabel: finalTimeLabel,
+                                                stars,
+                                                promoCode,
+                                                finalTimeLabel,
+                                                showEndOverlay: true,
+                                                ticketingUrl: '/billetterie',
+                                                centerMessage: '',
+                                            });
+                                        },
+                                        (event) => {
+                                            if (event.status === 'uv') {
+                                                setUiState({
+                                                    status: event.message,
+                                                });
+                                                return;
+                                            }
+
+                                            setUiState({
+                                                progress: `Progression : ${Math.floor(event.reveal * 100)}% message révélé`,
                                                 status: event.message,
                                             });
-                                            return;
                                         }
+                                    );
 
-                                        setUiState({
-                                            progress: `Progression : ${Math.floor(event.reveal * 100)}% message révélé`,
-                                            status: event.message,
-                                        });
-                                    }
-                                );
-
-                                setUiState({
-                                    title: 'Salle 4 : Chambre UV',
-                                    objective: 'Révèle le message caché avec la lampe UV.',
-                                    controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, flèches haut/bas pour lever/baisser la caméra, F pour activer la lampe UV.',
-                                    progress: 'Progression : 0% message révélé',
-                                    status: 'Active la lampe UV puis vise les murs.',
-                                    keyboardHints: ['MOVE', 'LOOK', 'R', 'E', 'F'],
+                                    setUiState({
+                                        title: 'Salle 4 : Chambre UV',
+                                        objective: 'Révèle le message caché avec la lampe UV.',
+                                        controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, flèches haut/bas pour lever/baisser la caméra, F pour activer la lampe UV.',
+                                        progress: 'Progression : 0% message révélé',
+                                        status: 'Active la lampe UV puis vise les murs.',
+                                        keyboardHints: ['MOVE', 'LOOK', 'R', 'E', 'F'],
+                                    });
                                 });
-                            });
-                        },
-                        (event) => {
-                            if (event.status === 'fake') {
+                            },
+                            (event) => {
+                                if (event.status === 'fake') {
+                                    setUiState({
+                                        progress: `Progression : ${event.found}/${event.total} leviers`,
+                                        status: event.message,
+                                        centerMessage: event.message,
+                                    });
+                                    return;
+                                }
+
                                 setUiState({
                                     progress: `Progression : ${event.found}/${event.total} leviers`,
                                     status: event.message,
-                                    centerMessage: event.message,
+                                    centerMessage: '',
                                 });
-                                return;
                             }
+                        );
 
-                            setUiState({
-                                progress: `Progression : ${event.found}/${event.total} leviers`,
-                                status: event.message,
-                                centerMessage: '',
-                            });
-                        }
-                    );
-
-                    setUiState({
-                        title: 'Salle 3 : Sarcophage mécanique',
-                        objective: 'Trouve les 3 vrais leviers cachés dans la pièce.',
-                        controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, clic gauche pour activer un levier.',
-                        progress: 'Progression : 0/3 leviers',
-                        status: 'Certains leviers sont faux. Observe et teste.',
-                        keyboardHints: ['MOVE', 'R', 'E'],
+                        setUiState({
+                            title: 'Salle 3 : Sarcophage mécanique',
+                            objective: 'Trouve les 3 vrais leviers cachés dans la pièce.',
+                            controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, clic gauche pour activer un levier.',
+                            progress: 'Progression : 0/3 leviers',
+                            status: 'Certains leviers sont faux. Observe et teste.',
+                            keyboardHints: ['MOVE', 'R', 'E'],
+                        });
                     });
                 });
-            });
 
-            isTransitioning = false;
-            setUiState({
-                title: 'Salle 2 : disques alignés',
-                objective: 'Aligne les repères des 3 disques vers la flèche.',
-                controls: 'Contrôle : clique puis glisse gauche/droite pour tourner.',
-                progress: 'Progression : salle 2 en cours',
-                status: 'Un disque aligné devient vert.',
-                keyboardHints: [],
+                isTransitioning = false;
+                updateRoomVisibility('room2');
+                setUiState({
+                    title: 'Salle 2 : disques alignés',
+                    objective: 'Aligne les repères des 3 disques vers la flèche.',
+                    controls: 'Contrôle : clique puis glisse gauche/droite pour tourner.',
+                    progress: 'Progression : salle 2 en cours',
+                    status: 'Un disque aligné devient vert.',
+                    keyboardHints: [],
+                });
             });
-        });
-    });
+        },
+        (event) => {
+            if (event.type === 'error') {
+                setUiState({
+                    progress: `Progression : ${event.found}/${event.total}`,
+                    status: event.message,
+                    centerMessage: 'Incorrect',
+                });
+                return;
+            }
+
+            setUiState({
+                progress: `Progression : ${event.found}/${event.total}`,
+                status: event.message,
+                centerMessage: '',
+            });
+        }
+    );
+
+    updateRoomVisibility('room1');
 
     let isDragging = false;
     let selectedRing = null;
@@ -472,6 +542,16 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         requestAnimationFrame(animate);
         const deltaSeconds = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.elapsedTime;
+
+        if (!gameFinished) {
+            const totalSeconds = Math.floor((performance.now() - gameStartTime) / 1000);
+            if (totalSeconds !== lastDisplayedSecond) {
+                lastDisplayedSecond = totalSeconds;
+                setUiState({
+                    timerLabel: formatElapsedTime(totalSeconds),
+                });
+            }
+        }
 
         pointLight.intensity = 24 + Math.sin(elapsed * 2.3) * 1.1 + Math.sin(elapsed * 5.1) * 0.65;
         pointLight.position.x = Math.sin(elapsed * 0.33) * 0.55;
