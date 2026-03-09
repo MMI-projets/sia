@@ -10,6 +10,15 @@ import { createRoom4 } from './rooms/room4';
 import { transitionToRoom2, transitionToRoom3, transitionToRoom4 } from './controls';
 
 export const initGame = (canvas, onUiUpdate = () => { }) => {
+    const ROOMS = {
+        ROOM1: 'room1',
+        ROOM2: 'room2',
+        ROOM3: 'room3',
+        ROOM4: 'room4',
+        TRANSITION: 'transition',
+    };
+
+    // Competition settings
     const gameStartTime = performance.now();
     let gameFinished = false;
     let lastDisplayedSecond = -1;
@@ -27,9 +36,10 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         return 1;
     };
 
+    // UI state
     let uiState = {
         title: 'Salle 1 : les symboles',
-        objective: 'Active les hieroglyphes dans ce cycle: Soleil, Pyramide, Sceptre, Temple.',
+        objective: 'Active les hieroglyphes dans un cycle précis.',
         controls: 'Contrôle : clic gauche sur un symbole mural.',
         progress: 'Progression : 0/4',
         status: 'Observe les symboles et suis le cycle indique.',
@@ -50,6 +60,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
 
     setUiState(uiState);
 
+    // Scene and renderer
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x1f2430);
     scene.fog = new THREE.FogExp2(0x1a2232, 0.022);
@@ -156,10 +167,11 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     const dust = new THREE.Points(dustGeometry, dustMaterial);
     scene.add(dust);
 
+    // Inputs and room runtime state
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
 
-    let currentRoom = 'room1';
+    let currentRoom = ROOMS.ROOM1;
     let isTransitioning = false;
     let room2 = null;
     let room3 = null;
@@ -189,22 +201,24 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         maxZ: -31.2,
     };
 
+    // Room visibility management
     const room1Group = new THREE.Group();
     scene.add(room1Group);
 
     const updateRoomVisibility = (activeRoom) => {
-        room1Group.visible = activeRoom === 'room1';
-        if (room2?.group) room2.group.visible = activeRoom === 'room2';
-        if (room3?.group) room3.group.visible = activeRoom === 'room3';
-        if (room4?.group) room4.group.visible = activeRoom === 'room4';
+        room1Group.visible = activeRoom === ROOMS.ROOM1;
+        if (room2?.group) room2.group.visible = activeRoom === ROOMS.ROOM2;
+        if (room3?.group) room3.group.visible = activeRoom === ROOMS.ROOM3;
+        if (room4?.group) room4.group.visible = activeRoom === ROOMS.ROOM4;
     };
 
+    // Room flow
     const room1 = creatRoom1(
         room1Group,
         () => {
             if (isTransitioning) return;
             isTransitioning = true;
-            currentRoom = 'transition';
+            currentRoom = ROOMS.TRANSITION;
             console.log("Victoire ! Transition en cours...");
             setUiState({
                 title: 'Transition vers la salle 2',
@@ -217,12 +231,12 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
             });
 
             transitionToRoom2(camera, room1, () => {
-                currentRoom = 'room2';
+                currentRoom = ROOMS.ROOM2;
                 canvas.style.cursor = 'grab';
                 room2 = createRoom2(scene, () => {
                     if (isTransitioning) return;
                     isTransitioning = true;
-                    currentRoom = 'transition';
+                    currentRoom = ROOMS.TRANSITION;
                     canvas.style.cursor = 'default';
 
                     setUiState({
@@ -235,8 +249,8 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
                     });
 
                     transitionToRoom3(camera, () => {
-                        currentRoom = 'room3';
-                        updateRoomVisibility('room3');
+                        currentRoom = ROOMS.ROOM3;
+                        updateRoomVisibility(ROOMS.ROOM3);
                         isTransitioning = false;
                         canvas.style.cursor = 'pointer';
 
@@ -245,7 +259,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
                             () => {
                                 if (isTransitioning) return;
                                 isTransitioning = true;
-                                currentRoom = 'transition';
+                                currentRoom = ROOMS.TRANSITION;
                                 canvas.style.cursor = 'default';
 
                                 setUiState({
@@ -258,8 +272,8 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
                                 });
 
                                 transitionToRoom4(camera, () => {
-                                    currentRoom = 'room4';
-                                    updateRoomVisibility('room4');
+                                    currentRoom = ROOMS.ROOM4;
+                                    updateRoomVisibility(ROOMS.ROOM4);
                                     isTransitioning = false;
                                     canvas.style.cursor = 'default';
 
@@ -305,7 +319,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
                                     setUiState({
                                         title: 'Salle 4 : Chambre UV',
                                         objective: 'Révèle le message caché avec la lampe UV.',
-                                        controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, flèches haut/bas pour lever/baisser la caméra, F pour activer la lampe UV.',
+                                        controls: 'ZQSD/WASD pour bouger, R/E pour pivoter, flèches haut/bas pour lever/baisser la caméra, F pour activer la lampe UV.',
                                         progress: 'Progression : 0% message révélé',
                                         status: 'Active la lampe UV puis vise les murs.',
                                         keyboardHints: ['MOVE', 'LOOK', 'R', 'E', 'F'],
@@ -342,7 +356,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
                 });
 
                 isTransitioning = false;
-                updateRoomVisibility('room2');
+                updateRoomVisibility(ROOMS.ROOM2);
                 setUiState({
                     title: 'Salle 2 : disques alignés',
                     objective: 'Aligne les repères des 3 disques vers la flèche.',
@@ -371,8 +385,9 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         }
     );
 
-    updateRoomVisibility('room1');
+    updateRoomVisibility(ROOMS.ROOM1);
 
+    // Pointer helpers and interactions
     let isDragging = false;
     let selectedRing = null;
     let selectedRingBaseEmissive = null;
@@ -403,7 +418,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
 
         raycaster.setFromCamera(mouse, camera);
 
-        if (currentRoom === 'room1') {
+        if (currentRoom === ROOMS.ROOM1) {
             const intersects = raycaster.intersectObjects(room1.symbols);
             if (intersects.length > 0) {
                 room1.checkSequence(intersects[0].object);
@@ -411,7 +426,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
             return;
         }
 
-        if (currentRoom === 'room3' && room3) {
+        if (currentRoom === ROOMS.ROOM3 && room3) {
             const intersects = raycaster.intersectObjects(room3.levers);
             if (intersects.length > 0) {
                 room3.pullLever(intersects[0].object);
@@ -420,7 +435,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     });
 
     canvas.addEventListener('mousedown', (event) => {
-        if (currentRoom !== 'room2' || !room2) return;
+        if (currentRoom !== ROOMS.ROOM2 || !room2) return;
 
         const pointer = getPointerFromEvent(event);
         if (!pointer) return;
@@ -453,7 +468,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         if (!isDragging || !room2) return;
 
         isDragging = false;
-        canvas.style.cursor = currentRoom === 'room2' ? 'grab' : 'default';
+        canvas.style.cursor = currentRoom === ROOMS.ROOM2 ? 'grab' : 'default';
         if (selectedRing && selectedRingBaseEmissive !== null) {
             selectedRing.material.emissiveIntensity = selectedRingBaseEmissive;
         }
@@ -477,7 +492,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         if (event.key === 'ArrowUp') room3Controls.lookUp = true;
         if (event.key === 'ArrowDown') room3Controls.lookDown = true;
 
-        if (key === 'f' && currentRoom === 'room4' && room4 && !event.repeat) {
+        if (key === 'f' && currentRoom === ROOMS.ROOM4 && room4 && !event.repeat) {
             room4.toggleUvLamp();
         }
     });
@@ -494,13 +509,14 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         if (event.key === 'ArrowDown') room3Controls.lookDown = false;
     });
 
+    // Frame updates
     const clock = new THREE.Clock();
 
     const updateRoom3Navigation = (deltaSeconds) => {
-        if (currentRoom !== 'room3' && currentRoom !== 'room4') return;
+        if (currentRoom !== ROOMS.ROOM3 && currentRoom !== ROOMS.ROOM4) return;
 
-        if (currentRoom === 'room3' && !room3) return;
-        if (currentRoom === 'room4' && !room4) return;
+        if (currentRoom === ROOMS.ROOM3 && !room3) return;
+        if (currentRoom === ROOMS.ROOM4 && !room4) return;
 
         const moveSpeed = 3.4;
         const rotateSpeed = 1.7;
@@ -522,7 +538,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         if (room3Controls.left) camera.position.addScaledVector(right, -distance);
         if (room3Controls.right) camera.position.addScaledVector(right, distance);
 
-        const bounds = currentRoom === 'room4' ? room4Bounds : room3Bounds;
+        const bounds = currentRoom === ROOMS.ROOM4 ? room4Bounds : room3Bounds;
         camera.position.x = Math.min(bounds.maxX, Math.max(bounds.minX, camera.position.x));
         camera.position.z = Math.min(bounds.maxZ, Math.max(bounds.minZ, camera.position.z));
         camera.position.y = 2;
