@@ -61,23 +61,33 @@ export default function Login() {
       }
 
       if (!res.ok) {
-        if (res.status === 404) {
-          throw new Error(`Route API introuvable (${LOGIN_ENDPOINT}). Definis VITE_API_BASE_URL et VITE_LOGIN_PATH dans .env`);
+        if (res.status === 401 || res.status === 403) {
+          setError("Echec de connexion. Verifiez vos identifiants.");
+          return;
         }
-        throw new Error(data?.message || `Erreur serveur (${res.status})`);
+
+        if (res.status >= 500) {
+          setError("Echec de connexion. Le serveur est temporairement indisponible.");
+          return;
+        }
+
+        setError("Echec de connexion. Veuillez reessayer.");
+        return;
       }
 
       if (!data?.token) {
-        throw new Error("Reponse serveur invalide: token manquant");
+        setError("Echec de connexion. Veuillez reessayer.");
+        return;
       }
 
       localStorage.setItem("token", data.token);
       navigate("/experience");
     } catch (err) {
+      console.error("Login request failed", err);
       if (err instanceof TypeError) {
-        setError("Impossible de joindre le serveur. Verifiez votre connexion ou la configuration de l'API.");
+        setError("Echec de connexion. Impossible de joindre le serveur.");
       } else {
-        setError(err.message);
+        setError("Echec de connexion. Veuillez reessayer.");
       }
     } finally {
       setLoading(false);
