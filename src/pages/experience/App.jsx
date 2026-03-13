@@ -7,7 +7,7 @@ function App() {
     const wrapperRef = useRef(null);
     const [uiState, setUiState] = useState({
         title: 'Salle 1 : les symboles',
-        objective: 'Active les hieroglyphes dans ce cycle: Soleil, Pyramide, Sceptre, Temple.',
+        objective: 'Active les hiéroglyphes dans un cycle précis pour ouvrir la porte.',
         controls: 'Contrôle : clic gauche sur un symbole mural.',
         progress: 'Progression : 0/4',
         status: 'Observe les symboles et suis le cycle indique.',
