@@ -46,6 +46,7 @@
   font-weight: 700;
   font-style: italic;
 }
+
 @font-face {
   font-family: 'Cinzel';
   src: url('../assets/fonts/Cinzel-variable.woff2') format('woff2');
@@ -56,23 +57,33 @@
 :root {
   --font-title: 'RousseauDeco', serif;
   --font-copy: 'ITC Benguiat Std', serif;
+  --color-bg: #ebebed;
+  --color-surface: #f7f8f9;
+  --color-surface-soft: #ededee;
+  --color-border: #d6d8dd;
+  --color-border-strong: #9aaeb4;
+  --color-text: #202127;
+  --color-text-soft: #5f6470;
+  --color-primary: #3d7e84;
+  --color-primary-deep: #2f6f77;
+  --color-primary-ink: #285e64;
+  --color-info: #2f76a3;
+  --btn-gold-gradient: linear-gradient(180deg, #e6d9a7 0%, #c6ab62 100%);
+  --btn-gold-text: #4b4021;
+  --step-active-gradient: radial-gradient(circle at 30% 30%, #2f92d0 0%, #0d3e6b 84%);
   --ticketing-title-fallback: #3d7e84;
-  --ticketing-title-gradient: linear-gradient(
-    90deg,
-    #2f6f77 0%,
-    #4e8798 34%,
-    #78a4be 50%,
-    #4e8798 66%,
-    #2f6f77 100%
-  );
+  --ticketing-title-gradient: linear-gradient(90deg,
+      #2f6f77 0%,
+      #4e8798 34%,
+      #78a4be 50%,
+      #4e8798 66%,
+      #2f6f77 100%);
 }
-
-
 
 .ticketing-page {
   min-height: 100vh;
-  background: #ebebed;
-  color: #202127;
+  background: var(--color-bg);
+  color: var(--color-text);
   padding: 44px 24px 56px;
   box-sizing: border-box;
   font-family: var(--font-title)
@@ -97,12 +108,12 @@
   font-family: var(--font-title);
 }
 
-.ticketing-hero > p {
+.ticketing-hero>p {
   margin: 26px 0 32px;
   max-width: 520px;
   font-size: clamp(1.05rem, 2.5vw, 1.85rem);
   line-height: 1.25;
-  color: #1f5d94;
+  color: var(--color-info);
   font-family: var(--font-copy);
 }
 
@@ -113,11 +124,11 @@
 }
 
 .offer-card {
-  background: #f8f8f9;
+  background: var(--color-surface);
   border-radius: 16px;
-  border: 1px solid #d6d6d9;
+  border: 1px solid var(--color-border);
   padding: 18px;
-  box-shadow: 0 10px 32px rgba(10, 45, 74, 0.08);
+  box-shadow: 0 10px 32px rgba(24, 56, 74, 0.08);
 }
 
 .offer-visual {
@@ -138,9 +149,10 @@
 }
 
 .offer-card h2 {
+  font-family: 'Cinzel', serif;
   margin: 0 0 10px;
   font-size: 1.7rem;
-  color: #2e6fa0;
+  color: var(--ticketing-title-gradient)
 
 }
 
@@ -173,7 +185,7 @@
   margin-top: 18px;
   border: none;
   border-radius: 999px;
-  background: #3D7E84;
+  background: var(--color-primary);
   color: #f8fbfe;
   padding: 12px 22px;
   text-transform: uppercase;
@@ -201,8 +213,8 @@
   min-width: 120px;
   min-height: 42px;
   border-radius: 999px;
-  border: 1px solid #67a7b0;
-  color: #3D7E84;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-primary);
   text-decoration: none;
   font-weight: 700;
   text-transform: uppercase;
@@ -217,16 +229,16 @@
   width: 38px;
   height: 38px;
   border-radius: 999px;
-  border: 1px solid #5a8f9a;
+  border: 1px solid var(--color-border-strong);
   display: grid;
   place-items: center;
-  color: #396f7d;
+  color: var(--color-primary-ink);
   background: transparent;
 }
 
 .step-badge.active {
-  border-color: #1a6da6;
-  background: radial-gradient(circle at 30% 30%, #2f92d0 0%, #0d3e6b 84%);
+  border-color: var(--color-info);
+  background: var(--step-active-gradient);
   color: #fff;
 }
 
@@ -251,7 +263,7 @@
 }
 
 .step-block {
-  border-top: 2px solid #696969;
+  border-top: 2px solid var(--color-border-strong);
   padding: 20px 0 26px;
 }
 
@@ -268,7 +280,7 @@
 
 .step-block-icon {
   font-size: 1.4rem;
-  color: #587881;
+  color: var(--color-primary);
   line-height: 1;
 }
 
@@ -284,8 +296,8 @@
   margin: 0 0 8px;
   font-size: clamp(1.75rem, 2.7vw, 3rem);
   font-weight: 500;
-  color: #252525;
-  font-family: 'Cizel', serif;
+  color: var(--color-text);
+  font-family: 'Cinzel', serif;
   letter-spacing: 0.01em;
 }
 
@@ -334,7 +346,7 @@
 }
 
 .calendar-cell.selected {
-  background: #2f8f97;
+  background: var(--color-primary);
   color: #fff;
 }
 
@@ -380,8 +392,8 @@
 }
 
 .slot-btn.active {
-  background: #2f8f97;
-  border-color: #2f8f97;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
   color: #fff;
 }
 
@@ -452,9 +464,9 @@
 }
 
 .basket-card {
-  border: 1px solid #cbcbcf;
+  border: 1px solid var(--color-border);
   border-radius: 18px;
-  background: #ededee;
+  background: var(--color-surface-soft);
   padding: 14px;
   display: grid;
   gap: 10px;
@@ -482,8 +494,8 @@
 .basket-card button {
   border: none;
   border-radius: 999px;
-  background: linear-gradient(180deg, #e6d9a7 0%, #c6ab62 100%);
-  color: #4b4021;
+  background: var(--btn-gold-gradient);
+  color: var(--btn-gold-text);
   text-transform: uppercase;
   font-weight: 700;
 }
@@ -536,9 +548,9 @@
   padding: 0;
 }
 
-.holder-popup > p {
+.holder-popup>p {
   margin: 0 0 18px;
-  color: #4f4f53;
+  color: var(--color-text-soft);
 }
 
 .holder-popup-list {
@@ -602,8 +614,8 @@
 }
 
 .holder-btn--primary {
-  background: linear-gradient(180deg, #e6d9a7 0%, #c6ab62 100%);
-  color: #4b4021;
+  background: var(--btn-gold-gradient);
+  color: var(--btn-gold-text);
 }
 
 .step-footer {
@@ -623,7 +635,7 @@
 .next-btn {
   border: none;
   border-radius: 999px;
-  background: #2f8f97;
+  background: var(--color-primary);
   color: #fff;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -678,7 +690,7 @@
 
 .premium-option-content h3 {
   margin: 0 0 10px;
-  color: #3f7787;
+  color: var(--color-primary);
   font-family: var(--font-title);
   font-size: clamp(1.5rem, 2.2vw, 2.15rem);
 }
@@ -696,8 +708,8 @@
 }
 
 .premium-box {
-  border: 2px solid #3f7787;
-  background: #ededee;
+  border: 2px solid var(--color-primary);
+  background: var(--color-surface-soft);
   width: min(420px, 100%);
   padding: 12px 14px;
   margin-bottom: 16px;
@@ -763,7 +775,7 @@
 }
 
 .basket-total {
-  color: #2f76a3;
+  color: var(--color-info);
 }
 
 /* ── Récapitulatif (étape 3) ── */
@@ -786,7 +798,7 @@
   margin: 0 0 20px;
   font-family: var(--font-title);
   font-size: clamp(1.2rem, 2vw, 1.75rem);
-  color: #3f7787;
+  color: var(--color-primary);
   letter-spacing: 0.05em;
 }
 
@@ -849,7 +861,7 @@
   margin-top: 14px;
   font-family: var(--font-title);
   font-size: clamp(1.2rem, 2.2vw, 1.8rem);
-  color: #2f76a3;
+  color: var(--color-info);
   letter-spacing: 0.04em;
 }
 
