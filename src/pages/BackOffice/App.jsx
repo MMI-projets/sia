@@ -1,14 +1,13 @@
-/*
-* Page d'accueil du back-office
-*/
+import Sidebar from '../../components/backoffice/Sidebar';
 import React from 'react';
 
 function BackOfficeHome() {
-  return (
-    <>
-        <h1>Back-Office</h1>
-    </>
-  )
+    return (
+        <>
+            <Sidebar />
+            <h1>Accès Administrateur</h1>
+        </>
+    )
 }
 
 export default BackOfficeHome
