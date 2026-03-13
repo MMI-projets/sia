@@ -5,6 +5,7 @@ import NotFound from "./pages/NotFound/App";
 import AuthApp from "./pages/Auth/App";
 import Login from "./pages/Auth/Login";
 import Register from "./pages/Auth/Register";
+import ForgotPassword from "./pages/Auth/ForgotPassword";
 
 function PrivateRoute({ children }) {
   const token = localStorage.getItem("token");
@@ -25,9 +26,11 @@ function App() {
           <Route index element={<Navigate to="login" replace />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
+          <Route path="forgot-password" element={<ForgotPassword />} />
         </Route>
         <Route path="/login" element={<Navigate to="/auth/login" replace />} />
         <Route path="/register" element={<Navigate to="/auth/register" replace />} />
+        <Route path="/forgot-password" element={<Navigate to="/auth/forgot-password" replace />} />
         <Route
           path="/experience"
           element={

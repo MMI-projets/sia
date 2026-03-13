@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import { useNavigate } from "react-router";
 import Authnavbar from "./Authnavbar";
 import BeamOverlay from "./BeamOverlay";
@@ -13,11 +14,12 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [beamY, setBeamY] = useState(0);
+  const [beamOrigin, setBeamOrigin] = useState({ x: 0, y: 0 });
+  const [beamTarget, setBeamTarget] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const cardRef = useRef(null);
-  const pwFieldRef = useRef(null);
+  const eyeRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -28,13 +30,17 @@ export default function Login() {
   }, [navigate]);
 
   useEffect(() => {
-    if (!showPassword || !pwFieldRef.current || !cardRef.current) {
+    if (!showPassword || !eyeRef.current || !cardRef.current) {
       return;
     }
-
     const cardRect = cardRef.current.getBoundingClientRect();
-    const fieldRect = pwFieldRef.current.getBoundingClientRect();
-    setBeamY(fieldRect.top - cardRect.top + fieldRect.height / 2);
+    const eyeRect = eyeRef.current.getBoundingClientRect();
+    const origin = {
+      x: eyeRect.left - cardRect.left + eyeRect.width / 2,
+      y: eyeRect.top - cardRect.top + eyeRect.height / 2,
+    };
+    setBeamOrigin(origin);
+    setBeamTarget(origin.y);
   }, [showPassword]);
 
   async function handleSubmit(e) {
@@ -71,12 +77,12 @@ export default function Login() {
           return;
         }
 
-        setError("Echec de connexion. Veuillez reessayer.");
+        setError("Echec de connexion. Veuillez réessayer.");
         return;
       }
 
       if (!data?.token) {
-        setError("Echec de connexion. Veuillez reessayer.");
+        setError("Echec de connexion. Veuillez réessayer.");
         return;
       }
 
@@ -87,7 +93,7 @@ export default function Login() {
       if (err instanceof TypeError) {
         setError("Echec de connexion. Impossible de joindre le serveur.");
       } else {
-        setError("Echec de connexion. Veuillez reessayer.");
+        setError("Echec de connexion. Veuillez réessayer.");
       }
     } finally {
       setLoading(false);
@@ -101,11 +107,11 @@ export default function Login() {
 
     const rect = cardRef.current.getBoundingClientRect();
     const y = e.clientY - rect.top;
-    setBeamY(Math.max(0, Math.min(rect.height, y)));
+    setBeamTarget(Math.max(0, Math.min(rect.height, y)));
   }
 
   return (
-    <div className="login-shell">
+    <div className={`login-shell${showPassword ? " dark" : ""}`}>
       <Authnavbar type="login" />
 
       <header className="login-title">
@@ -114,7 +120,7 @@ export default function Login() {
       </header>
 
       <div ref={cardRef} className="login-card" onMouseMove={handleMouseMove}>
-        {showPassword ? <BeamOverlay beamY={beamY} /> : null}
+        {showPassword ? <BeamOverlay originX={beamOrigin.x} originY={beamOrigin.y} targetY={beamTarget} /> : null}
 
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="form-field">
@@ -133,7 +139,7 @@ export default function Login() {
             </div>
           </div>
 
-          <div ref={pwFieldRef} className="form-field">
+          <div className="form-field">
             <label htmlFor="password">Mot de passe</label>
             <div className="form-input-wrap">
               <input
@@ -147,6 +153,7 @@ export default function Login() {
                 className="form-input form-input--password"
               />
               <button
+                ref={eyeRef}
                 type="button"
                 className="eye-button"
                 onClick={() => setShowPassword((prev) => !prev)}
@@ -160,6 +167,12 @@ export default function Login() {
           <button type="submit" disabled={loading} className="submit-button">
             {loading ? "Connexion..." : "Sign in"}
           </button>
+
+          <div className="form-helper-links">
+            <Link to="/auth/forgot-password" className="form-helper-link">
+              Mot de passe oublié ?
+            </Link>
+          </div>
 
           {error ? <p className="form-error">{error}</p> : null}
         </form>

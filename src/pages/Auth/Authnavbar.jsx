@@ -31,7 +31,7 @@ function Authnavbar(props) {
         </div>
       ) : props.type === "login" ? (
         <div className="auth-nav-links">
-          Vous n'avez pas de compte ? 
+          Vous n'avez pas de compte ?
           <Link to="/auth/register" className="link">
             S'inscrire
           </Link>

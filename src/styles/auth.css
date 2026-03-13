@@ -12,6 +12,7 @@
   font-family: "Segoe UI", Arial, sans-serif;
   padding: 24px 12px;
   box-sizing: border-box;
+  transition: background 0.45s ease;
 }
 
 .auth-nav {
@@ -73,6 +74,7 @@
   background: #ffffff;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
   padding: 1.6rem 1.2rem;
+  transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
 }
 
 .beam-overlay {
@@ -84,6 +86,43 @@
   pointer-events: none;
   z-index: 0;
   overflow: visible;
+}
+
+@keyframes beam-flicker {
+  0%,  100% { opacity: 1; }
+  18%        { opacity: 0.88; }
+  22%        { opacity: 0.95; }
+  55%        { opacity: 0.92; }
+  60%        { opacity: 1; }
+  82%        { opacity: 0.85; }
+  86%        { opacity: 0.97; }
+}
+
+@keyframes beam-pulse {
+  0%,  100% { opacity: 0.75; }
+  50%        { opacity: 0.55; }
+}
+
+@keyframes source-breathe {
+  0%,  100% { opacity: 1;    transform: scale(1); }
+  50%        { opacity: 0.8;  transform: scale(0.88); }
+}
+
+.beam-halo {
+  animation: beam-pulse 3.4s ease-in-out infinite;
+}
+
+.beam-body {
+  animation: beam-flicker 4.1s ease-in-out infinite;
+}
+
+.beam-core {
+  animation: beam-flicker 4.1s ease-in-out infinite;
+}
+
+.beam-source {
+  transform-origin: left center;
+  animation: source-breathe 2.2s ease-in-out infinite;
 }
 
 .login-form {
@@ -119,6 +158,7 @@
   font-size: 0.92rem;
   outline: none;
   font-family: inherit;
+  transition: background 0.45s ease, border-color 0.45s ease, color 0.45s ease;
 }
 
 .form-input--password {
@@ -158,6 +198,18 @@
   cursor: not-allowed;
 }
 
+.form-helper-links {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.55rem;
+}
+
+.form-helper-link {
+  color: #1d4ed8;
+  text-decoration: underline;
+  font-size: 0.8rem;
+}
+
 .form-error {
   color: #dc2626;
   font-size: 0.82rem;
@@ -192,6 +244,64 @@ main {
   letter-spacing: 0.03em;
 }
 
+
+/* ─── Dark mode (eye active) ─── */
+.login-shell.dark {
+  background: #0f172a;
+}
+
+.login-shell.dark .login-title h1,
+.login-shell.dark .login-title p {
+  color: #e2e8f0;
+}
+
+.login-shell.dark .auth-nav-title {
+  color: #e2e8f0;
+}
+
+.login-shell.dark .auth-nav .link {
+  color: #facc15;
+}
+
+.login-shell.dark .auth-nav-links {
+  color: #94a3b8;
+}
+
+.login-shell.dark .login-card {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.55);
+}
+
+.login-shell.dark .form-field label {
+  color: #cbd5e1;
+  transition: color 0.45s ease;
+}
+
+.login-shell.dark .form-input {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.login-shell.dark .form-input::placeholder {
+  color: #475569;
+}
+
+.login-shell.dark .eye-button {
+  color: #facc15;
+  transition: color 0.45s ease;
+}
+
+.login-shell.dark .submit-button {
+  background: #facc15;
+  color: #0f172a;
+  transition: background 0.45s ease, color 0.45s ease;
+}
+
+.login-shell.dark .form-helper-link {
+  color: #facc15;
+}
 
 @media (max-width: 700px) {
   .auth-nav {
