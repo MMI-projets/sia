@@ -1,6 +1,7 @@
 const Sidebar = () => {
     return (
-        <div className="sidebar">
+        <aside
+            className="sidebar">
             <h2>SIA Admin</h2>
             <ul>
                 <li>
@@ -35,7 +36,7 @@ const Sidebar = () => {
                     </a>
                 </li>
             </ul>
-        </div>
+        </aside>
     );
 }
 
