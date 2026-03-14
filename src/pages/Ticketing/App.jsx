@@ -251,43 +251,43 @@ export default function Ticketing() {
   return (
     <main className="ticketing-page">
       {!isPremiumComplement && !isRecapPage && (
-      <section className="ticketing-hero">
-        <h1>LA BILLETTERIE</h1>
-        <p>
-          {isOfferPage
-            ? `Offre ${selectedOffer.toUpperCase()} sélectionnée.`
-            : "Prêt à franchir le cadre ? Sélectionnez votre porte d'entrée."}
-        </p>
+        <section className="ticketing-hero">
+          <h1>LA BILLETTERIE</h1>
+          <p>
+            {isOfferPage
+              ? `Offre ${selectedOffer.toUpperCase()} sélectionnée.`
+              : "Prêt à franchir le cadre ? Sélectionnez votre porte d'entrée."}
+          </p>
 
-        <div className="offer-grid">
-          {displayedOffers.map((offer) => (
-            <article key={offer.key} className="offer-card">
-              <div className={`offer-visual offer-visual--${offer.key}`} />
-              <h2>{offer.name}</h2>
-              <p>{offer.intro}</p>
-              <h3>Ce qui est inclus :</h3>
-              <ul>
-                {offer.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <p className="offer-profile">Profil recommandé : {offer.profile}</p>
-              <button
-                type="button"
-                className="ticket-cta"
-                onClick={() => {
-                  if (!isOfferPage) {
-                    navigate(`/billetterie/${offer.key}`);
-                  }
-                }}
-                disabled={isOfferPage}
-              >
-                {isOfferPage ? "Offre sélectionnée" : "Reserver un billet"}
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
+          <div className="offer-grid">
+            {displayedOffers.map((offer) => (
+              <article key={offer.key} className="offer-card">
+                <div className={`offer-visual offer-visual--${offer.key}`} />
+                <h2>{offer.name}</h2>
+                <p>{offer.intro}</p>
+                <h3>Ce qui est inclus :</h3>
+                <ul>
+                  {offer.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <p className="offer-profile">Profil recommandé : {offer.profile}</p>
+                <button
+                  type="button"
+                  className="ticket-cta"
+                  onClick={() => {
+                    if (!isOfferPage) {
+                      navigate(`/billetterie/${offer.key}`);
+                    }
+                  }}
+                  disabled={isOfferPage}
+                >
+                  {isOfferPage ? "Offre sélectionnée" : "Reserver un billet"}
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
 
       {!isOfferPage && !isPremiumComplement && !isRecapPage && (
@@ -297,189 +297,189 @@ export default function Ticketing() {
       )}
 
       {isOfferPage && !isPremiumComplement && !isRecapPage && (
-      <section className="ticketing-step">
-        <header className="step-topbar">
-          <Link to="/" className="back-btn">
-            Retour
-          </Link>
+        <section className="ticketing-step">
+          <header className="step-topbar">
+            <Link to="/" className="back-btn">
+              Retour
+            </Link>
 
-          <div className="step-indicator" aria-label="Progression reservation">
-            {[1, 2, 3, 4, 5].map((step) => (
-              <span key={step} className={`step-badge${step === 1 ? " active" : ""}`}>
-                {step}
-              </span>
-            ))}
-          </div>
-        </header>
-
-        <h2 className="step-title">VOTRE RÉSERVATION</h2>
-        
-        <div className={`step-block${openSections.date ? " is-open" : ""}`}>
-          <button
-            type="button"
-            className="step-block-trigger"
-            onClick={() => toggleSection("date")}
-            aria-expanded={openSections.date}
-          >
-            <h3>SELECTIONNER UNE DATE</h3>
-            <span className="step-block-icon">{openSections.date ? "-" : "+"}</span>
-          </button>
-
-          <div className="step-block-content" hidden={!openSections.date}>
-            <div className="calendar">
-              <div className="calendar-head">
-                <button type="button" className="calendar-nav" onClick={() => setMonthOffset((prev) => prev - 1)}>
-                  &#8249;
-                </button>
-                <strong>{`${MONTH_NAME[monthBase.getMonth()]} ${monthBase.getFullYear()}`}</strong>
-                <button type="button" className="calendar-nav" onClick={() => setMonthOffset((prev) => prev + 1)}>
-                  &#8250;
-                </button>
-              </div>
-
-              <div className="calendar-weekdays">
-                {WEEKDAY.map((day) => (
-                  <span key={day}>{day}</span>
-                ))}
-              </div>
-
-              <div className="calendar-grid">
-                {monthGrid.map((cell, index) => {
-                  const isSelected =
-                    Boolean(cell.value) &&
-                    Boolean(selectedDate) &&
-                    cell.value.toDateString() === selectedDate.toDateString();
-
-                  return (
-                    <button
-                      key={`${cell.label}-${index}`}
-                      type="button"
-                      className={`calendar-cell${isSelected ? " selected" : ""}`}
-                      disabled={cell.disabled}
-                      onClick={() => {
-                        if (cell.value) {
-                          setSelectedDate(cell.value);
-                          setOpenSections((prev) => ({ ...prev, time: true }));
-                        }
-                      }}
-                    >
-                      {cell.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className={`step-block${openSections.time ? " is-open" : ""}`}>
-          <button
-            type="button"
-            className="step-block-trigger"
-            onClick={() => toggleSection("time")}
-            aria-expanded={openSections.time}
-          >
-            <h3>SÉLECTIONNER UNE HEURE</h3>
-            <span className="step-block-icon">{openSections.time ? "-" : "+"}</span>
-          </button>
-
-          <div className="step-block-content" hidden={!openSections.time}>
-            <div className="slot-groups" role="radiogroup" aria-label="Choix horaire">
-              {TIME_GROUPS.map((group) => (
-                <div key={group.label} className="slot-group">
-                  <p>{group.label}</p>
-                  <div className="slot-grid">
-                    {group.slots.map((slot) => (
-                      <button
-                        key={slot}
-                        type="button"
-                        className={`slot-btn${selectedTime === slot ? " active" : ""}`}
-                        onClick={() => {
-                          setSelectedTime(slot);
-                          setOpenSections((prev) => ({ ...prev, tickets: true }));
-                        }}
-                        disabled={!selectedDate}
-                      >
-                        {slot}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+            <div className="step-indicator" aria-label="Progression reservation">
+              {[1, 2, 3, 4, 5].map((step) => (
+                <span key={step} className={`step-badge${step === 1 ? " active" : ""}`}>
+                  {step}
+                </span>
               ))}
             </div>
-          </div>
-        </div>
+          </header>
 
-        <div className={`step-block${openSections.tickets ? " is-open" : ""}`}>
-          <button
-            type="button"
-            className="step-block-trigger"
-            onClick={() => toggleSection("tickets")}
-            aria-expanded={openSections.tickets}
-          >
-            <h3>SELECTIONNER VOS BILLETS</h3>
-            <span className="step-block-icon">{openSections.tickets ? "-" : "+"}</span>
-          </button>
+          <h2 className="step-title">VOTRE RÉSERVATION</h2>
 
-          <div className="step-block-content" hidden={!openSections.tickets}>
-            <div className="tickets-layout">
-              <div className="tariff-list">
-                {TARIFFS.map((tariff) => (
-                  <article key={tariff.key} className="tariff-row">
-                    <div className="tariff-copy">
-                      <h4>{tariff.title}</h4>
-                      <p>{tariff.description}</p>
-                    </div>
+          <div className={`step-block${openSections.date ? " is-open" : ""}`}>
+            <button
+              type="button"
+              className="step-block-trigger"
+              onClick={() => toggleSection("date")}
+              aria-expanded={openSections.date}
+            >
+              <h3>SÉLECTIONNER UNE DATE</h3>
+              <span className="step-block-icon">{openSections.date ? "-" : "+"}</span>
+            </button>
 
-                    <div className="tariff-control">
-                      <span>{tariff.price}&#8364;</span>
-                      <button type="button" onClick={() => updateQty(tariff.key, "minus")}>
-                        -
+            <div className="step-block-content" hidden={!openSections.date}>
+              <div className="calendar">
+                <div className="calendar-head">
+                  <button type="button" className="calendar-nav" onClick={() => setMonthOffset((prev) => prev - 1)}>
+                    &#8249;
+                  </button>
+                  <strong>{`${MONTH_NAME[monthBase.getMonth()]} ${monthBase.getFullYear()}`}</strong>
+                  <button type="button" className="calendar-nav" onClick={() => setMonthOffset((prev) => prev + 1)}>
+                    &#8250;
+                  </button>
+                </div>
+
+                <div className="calendar-weekdays">
+                  {WEEKDAY.map((day) => (
+                    <span key={day}>{day}</span>
+                  ))}
+                </div>
+
+                <div className="calendar-grid">
+                  {monthGrid.map((cell, index) => {
+                    const isSelected =
+                      Boolean(cell.value) &&
+                      Boolean(selectedDate) &&
+                      cell.value.toDateString() === selectedDate.toDateString();
+
+                    return (
+                      <button
+                        key={`${cell.label}-${index}`}
+                        type="button"
+                        className={`calendar-cell${isSelected ? " selected" : ""}`}
+                        disabled={cell.disabled}
+                        onClick={() => {
+                          if (cell.value) {
+                            setSelectedDate(cell.value);
+                            setOpenSections((prev) => ({ ...prev, time: true }));
+                          }
+                        }}
+                      >
+                        {cell.label}
                       </button>
-                      <strong>{quantities[tariff.key]}</strong>
-                      <button type="button" onClick={() => updateQty(tariff.key, "plus")}>
-                        +
-                      </button>
-                    </div>
-                  </article>
-                ))}
+                    );
+                  })}
+                </div>
               </div>
-
-              <aside className="basket-card">
-                <h4>VOTRE PANIER</h4>
-                <p>{firstSelectedTariff}</p>
-                <small>
-                  {totalTickets} billet(s)
-                  <br />
-                  {selectedDate ? formatDate(selectedDate) : "--/--/----"} {selectedTime || "--h--"}
-                </small>
-                <strong>{totalPrice}&#8364;</strong>
-                <button
-                  type="button"
-                  onClick={openHolderPopup}
-                  disabled={!selectedDate || !selectedTime || totalTickets === 0}
-                >
-                  Suivant
-                </button>
-              </aside>
             </div>
           </div>
-        </div>
 
-        <footer className="step-footer">
-          <p>
-            Sélection : {selectedOffer.toUpperCase()} {selectedDate ? `| ${formatDate(selectedDate)}` : ""}
-            {selectedTime ? ` | ${selectedTime}` : ""}
-          </p>
-          <button
-            type="button"
-            className="next-btn"
-            disabled={!selectedDate || !selectedTime || totalTickets === 0}
-          >
-            Suivant
-          </button>
-        </footer>
-      </section>
+          <div className={`step-block${openSections.time ? " is-open" : ""}`}>
+            <button
+              type="button"
+              className="step-block-trigger"
+              onClick={() => toggleSection("time")}
+              aria-expanded={openSections.time}
+            >
+              <h3 className="step-block-icon-h3">SÉLECTIONNER UNE HEURE</h3>
+              <span className="step-block-icon">{openSections.time ? "-" : "+"}</span>
+            </button>
+
+            <div className="step-block-content" hidden={!openSections.time}>
+              <div className="slot-groups" role="radiogroup" aria-label="Choix horaire">
+                {TIME_GROUPS.map((group) => (
+                  <div key={group.label} className="slot-group">
+                    <p>{group.label}</p>
+                    <div className="slot-grid">
+                      {group.slots.map((slot) => (
+                        <button
+                          key={slot}
+                          type="button"
+                          className={`slot-btn${selectedTime === slot ? " active" : ""}`}
+                          onClick={() => {
+                            setSelectedTime(slot);
+                            setOpenSections((prev) => ({ ...prev, tickets: true }));
+                          }}
+                          disabled={!selectedDate}
+                        >
+                          {slot}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className={`step-block${openSections.tickets ? " is-open" : ""}`}>
+            <button
+              type="button"
+              className="step-block-trigger"
+              onClick={() => toggleSection("tickets")}
+              aria-expanded={openSections.tickets}
+            >
+              <h3 className="step-block-icon-h3">SELECTIONNER VOS BILLETS</h3>
+              <span className="step-block-icon">{openSections.tickets ? "-" : "+"}</span>
+            </button>
+
+            <div className="step-block-content" hidden={!openSections.tickets}>
+              <div className="tickets-layout">
+                <div className="tariff-list">
+                  {TARIFFS.map((tariff) => (
+                    <article key={tariff.key} className="tariff-row">
+                      <div className="tariff-copy">
+                        <h4>{tariff.title}</h4>
+                        <p>{tariff.description}</p>
+                      </div>
+
+                      <div className="tariff-control">
+                        <span>{tariff.price}&#8364;</span>
+                        <button type="button" onClick={() => updateQty(tariff.key, "minus")}>
+                          -
+                        </button>
+                        <strong>{quantities[tariff.key]}</strong>
+                        <button type="button" onClick={() => updateQty(tariff.key, "plus")}>
+                          +
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <aside className="basket-card">
+                  <h4>VOTRE PANIER</h4>
+                  <p>{firstSelectedTariff}</p>
+                  <small>
+                    {totalTickets} billet(s)
+                    <br />
+                    {selectedDate ? formatDate(selectedDate) : "--/--/----"} {selectedTime || "--h--"}
+                  </small>
+                  <strong>{totalPrice}&#8364;</strong>
+                  <button
+                    type="button"
+                    onClick={openHolderPopup}
+                    disabled={!selectedDate || !selectedTime || totalTickets === 0}
+                  >
+                    Suivant
+                  </button>
+                </aside>
+              </div>
+            </div>
+          </div>
+
+          <footer className="step-footer">
+            <p>
+              Sélection : {selectedOffer.toUpperCase()} {selectedDate ? `| ${formatDate(selectedDate)}` : ""}
+              {selectedTime ? ` | ${selectedTime}` : ""}
+            </p>
+            <button
+              type="button"
+              className="next-btn"
+              disabled={!selectedDate || !selectedTime || totalTickets === 0}
+            >
+              Suivant
+            </button>
+          </footer>
+        </section>
       )}
 
       {isPremiumComplement && (
@@ -587,12 +587,17 @@ export default function Ticketing() {
             </button>
 
             <div className="step-indicator" aria-label="Progression reservation">
-              {[1, 2, 3, 4, 5].map((step) => (
+              {[1, 2, 3].map((step) => (
                 <span key={step} className={`step-badge${step === 3 ? " active" : ""}`}>
                   {step}
                 </span>
               ))}
-              <small className="step-complement-label">RÉCAPITULATIF</small>
+              <small className="step-complement-label">Récapitulatif</small>
+              {[4, 5].map((step) => (
+                <span key={step} className="step-badge">
+                  {step}
+                </span>
+              ))}
             </div>
           </header>
 
