@@ -1,13 +1,15 @@
-const BackOfficeLayout = ({ children }) => {
+import Sidebar from "./Sidebar/Sidebar.jsx";
+import './BackOffice.css';
+import {Outlet} from "react-router";
+
+const BackOfficeLayout = () => {
   return (
-    <div className="backoffice-layout">
-      <header className="backoffice-header">
-        <h1>Back Office</h1>
-      </header>
-      <main className="backoffice-content">
-        {children}
-      </main>
-    </div>
+    <main className="backOffice">
+      <Sidebar />
+      <section className={"BackOfficeMain"}>
+          <Outlet />
+      </section>
+    </main>
   );
 };
 

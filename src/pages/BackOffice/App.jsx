@@ -1,11 +1,13 @@
-import Sidebar from '../../components/backoffice/Sidebar';
 import React from 'react';
+import BackOfficeLayout from "../../components/backoffice/BackOfficeLayout.jsx";
+import {Outlet} from "react-router";
 
 function BackOfficeHome() {
     return (
         <>
-            <Sidebar />
-            <h1>Accès Administrateur</h1>
+            <BackOfficeLayout>
+                <Outlet />
+            </BackOfficeLayout>
         </>
     )
 }
