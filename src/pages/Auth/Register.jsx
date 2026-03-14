@@ -2,14 +2,20 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 import Authnavbar from "./Authnavbar";
 import EyeIcon from "./EyeIcon";
+import { buildApiEndpoints } from "../../utils/apiEndpoint";
+import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
 import "../../styles/auth.css";
 
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").trim();
-const REGISTER_PATH = (import.meta.env.VITE_REGISTER_PATH || "/api/register").trim();
-
-const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-const REGISTER_ENDPOINT = isLocal ? "/api/register" : (REGISTER_PATH.startsWith("http") ? REGISTER_PATH : `${API_BASE_URL}${REGISTER_PATH}`);
+const REGISTER_ENDPOINTS = buildApiEndpoints([
+    import.meta.env.VITE_REGISTER_PATH,
+    "/api/auth/register",
+    "/auth/register",
+    "/register",
+    "/api/register",
+    "/signup",
+    "/api/signup",
+]);
 // ------------------------------
 
 export default function Register() {
@@ -37,46 +43,36 @@ export default function Register() {
         setError("");
         setSuccess("");
 
-        if (!formData.name || !formData.surname || !formData.username || !formData.email || !formData.password || !formData.confirmPassword) {
+        const payload = {
+            name: formData.name.trim(),
+            surname: formData.surname.trim(),
+            username: formData.username.trim(),
+            email: formData.email.trim().toLowerCase(),
+            password: formData.password,
+        };
+
+        if (!payload.name || !payload.surname || !payload.username || !payload.email || !payload.password || !formData.confirmPassword) {
             setError("Veuillez remplir tous les champs.");
             return;
         }
 
-        if (formData.password.length < 8) {
+        if (payload.password.length < 8) {
             setError("Le mot de passe doit contenir au moins 8 caracteres.");
             return;
         }
 
-        if (formData.password !== formData.confirmPassword) {
+        if (payload.password !== formData.confirmPassword) {
             setError("Les mots de passe ne correspondent pas.");
             return;
         }
 
         try {
-            const res = await fetch(REGISTER_ENDPOINT, {
-                method: "POST",
-                headers: { 
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    name: formData.name,
-                    surname: formData.surname,
-                    username: formData.username,
-                    email: formData.email,
-                    password: formData.password,
-                }),
-            });
+            const { response: res, data, attemptedEndpoints, allNotFound } = await postJsonWithFallback(REGISTER_ENDPOINTS, payload);
 
-            const rawBody = await res.text();
-            let data = null;
-
-            if (rawBody) {
-                try {
-                    data = JSON.parse(rawBody);
-                } catch {
-                    data = null;
-                }
+            if (allNotFound) {
+                console.error("Register endpoints not found", attemptedEndpoints);
+                setError("L'API d'inscription n'a pas ete trouvee sur le serveur.");
+                return;
             }
 
             if (!res.ok) {
@@ -90,11 +86,11 @@ export default function Register() {
                     return;
                 }
 
-                setError(data?.message || "Erreur lors de l'inscription. Veuillez réessayer.");
+                setError(data?.error || data?.message || "Erreur lors de l'inscription. Veuillez reessayer.");
                 return;
             }
 
-            setSuccess("Compte créé avec succès. Redirection...");
+            setSuccess(data?.message || "Compte cree avec succes. Redirection...");
             setTimeout(() => {
                 navigate("/auth/login", { replace: true });
             }, 1500);

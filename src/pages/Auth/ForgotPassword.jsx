@@ -1,12 +1,16 @@
 import { useState } from "react";
 import Authnavbar from "./Authnavbar";
+import { buildApiEndpoints } from "../../utils/apiEndpoint";
+import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
 import "../../styles/auth.css";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").trim();
-const FORGOT_PASSWORD_PATH = (import.meta.env.VITE_FORGOT_PASSWORD_PATH || "/api/forgot-password").trim();
-const FORGOT_PASSWORD_ENDPOINT = FORGOT_PASSWORD_PATH.startsWith("http")
-  ? FORGOT_PASSWORD_PATH
-  : `${API_BASE_URL}${FORGOT_PASSWORD_PATH}`;
+const FORGOT_PASSWORD_ENDPOINTS = buildApiEndpoints([
+  import.meta.env.VITE_FORGOT_PASSWORD_PATH,
+  "/api/auth/forgot-password",
+  "/auth/forgot-password",
+  "/forgot-password",
+  "/api/forgot-password",
+]);
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -21,14 +25,19 @@ export default function ForgotPassword() {
     setLoading(true);
 
     try {
-      const res = await fetch(FORGOT_PASSWORD_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({ email }),
+      const { response: res, data, allNotFound } = await postJsonWithFallback(FORGOT_PASSWORD_ENDPOINTS, {
+        email,
       });
+
+      if (allNotFound) {
+        setError("L'API de mot de passe oublie n'a pas ete trouvee sur le serveur.");
+        return;
+      }
+
+      if (res.status >= 400 && res.status < 500 && res.status !== 404) {
+        setError(data?.error || data?.message || "Requete invalide. Verifiez votre e-mail.");
+        return;
+      }
 
       if (!res.ok && res.status >= 500) {
         setError("Le serveur est temporairement indisponible. Veuillez réessayer.");

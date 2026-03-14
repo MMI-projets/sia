@@ -4,11 +4,19 @@ import { useNavigate } from "react-router";
 import Authnavbar from "./Authnavbar";
 import BeamOverlay from "./BeamOverlay";
 import EyeIcon from "./EyeIcon";
+import { buildApiEndpoints } from "../../utils/apiEndpoint";
+import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
 import "../../styles/auth.css";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").trim();
-const LOGIN_PATH = (import.meta.env.VITE_LOGIN_PATH || "/api/login").trim();
-const LOGIN_ENDPOINT = LOGIN_PATH.startsWith("http") ? LOGIN_PATH : `${API_BASE_URL}${LOGIN_PATH}`;
+const LOGIN_ENDPOINTS = buildApiEndpoints([
+  import.meta.env.VITE_LOGIN_PATH,
+  "/api/auth/login",
+  "/auth/login",
+  "/login",
+  "/api/login",
+  "/signin",
+  "/api/signin",
+]);
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -49,21 +57,15 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const res = await fetch(LOGIN_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+      const { response: res, data, attemptedEndpoints, allNotFound } = await postJsonWithFallback(LOGIN_ENDPOINTS, {
+        email,
+        password,
       });
 
-      const rawBody = await res.text();
-      let data = null;
-
-      if (rawBody) {
-        try {
-          data = JSON.parse(rawBody);
-        } catch {
-          data = null;
-        }
+      if (allNotFound) {
+        console.error("Login endpoints not found", attemptedEndpoints);
+        setError("L'API de connexion n'a pas ete trouvee sur le serveur.");
+        return;
       }
 
       if (!res.ok) {
@@ -77,12 +79,12 @@ export default function Login() {
           return;
         }
 
-        setError("Echec de connexion. Veuillez réessayer.");
+        setError(data?.error || data?.message || "Echec de connexion. Veuillez reessayer.");
         return;
       }
 
       if (!data?.token) {
-        setError("Echec de connexion. Veuillez réessayer.");
+        setError("Echec de connexion. Token manquant dans la reponse.");
         return;
       }
 
@@ -93,7 +95,7 @@ export default function Login() {
       if (err instanceof TypeError) {
         setError("Echec de connexion. Impossible de joindre le serveur.");
       } else {
-        setError("Echec de connexion. Veuillez réessayer.");
+        setError("Echec de connexion. Veuillez reessayer.");
       }
     } finally {
       setLoading(false);
@@ -165,7 +167,7 @@ export default function Login() {
           </div>
 
           <button type="submit" disabled={loading} className="submit-button">
-            {loading ? "Connexion..." : "Sign in"}
+            {loading ? "Connexion..." : "Se connecter"}
           </button>
 
           <div className="form-helper-links">
