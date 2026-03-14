@@ -3,6 +3,8 @@ import Home from "./pages/Home/App";
 import Experience from "./pages/experience/App";
 import NotFound from "./pages/NotFound/App";
 import BackOfficeHome from "./pages/BackOffice/App.jsx";
+import "./App.css"
+import "./fonts.css"
 
 function App() {
     return (
