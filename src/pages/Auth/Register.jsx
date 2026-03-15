@@ -16,7 +16,6 @@ const REGISTER_ENDPOINTS = buildApiEndpoints([
     "/signup",
     "/api/signup",
 ]);
-// ------------------------------
 
 export default function Register() {
     const navigate = useNavigate();
@@ -43,25 +42,32 @@ export default function Register() {
         setError("");
         setSuccess("");
 
+        const firstName = formData.name.trim();
+        const lastName = formData.surname.trim();
+        const username = formData.username.trim();
+        const email = formData.email.trim().toLowerCase();
+        const password = formData.password;
+        const confirmPassword = formData.confirmPassword;
+
         const payload = {
-            name: formData.name.trim(),
-            surname: formData.surname.trim(),
-            username: formData.username.trim(),
-            email: formData.email.trim().toLowerCase(),
-            password: formData.password,
+            surname: lastName,
+            name: firstName,
+            username,
+            email,
+            password,
         };
 
-        if (!payload.name || !payload.surname || !payload.username || !payload.email || !payload.password || !formData.confirmPassword) {
+        if (!firstName || !lastName || !username || !email || !password || !confirmPassword) {
             setError("Veuillez remplir tous les champs.");
             return;
         }
 
-        if (payload.password.length < 8) {
+        if (password.length < 8) {
             setError("Le mot de passe doit contenir au moins 8 caracteres.");
             return;
         }
 
-        if (payload.password !== formData.confirmPassword) {
+        if (password !== confirmPassword) {
             setError("Les mots de passe ne correspondent pas.");
             return;
         }
@@ -76,13 +82,23 @@ export default function Register() {
             }
 
             if (!res.ok) {
+                if (res.status === 400) {
+                    setError(data?.error || data?.message || "Requete invalide. Verifiez les champs saisis.");
+                    return;
+                }
+
                 if (res.status === 409) {
-                    setError("Cet email ou nom d'utilisateur est déjà utilisé.");
+                    setError(data?.error || data?.message || "Cet email ou nom d'utilisateur est deja utilise.");
+                    return;
+                }
+
+                if (res.status === 405) {
+                    setError(data?.error || data?.message || "Methode non autorisee sur l'endpoint d'inscription.");
                     return;
                 }
 
                 if (res.status >= 500) {
-                    setError("Erreur serveur. Veuillez réessayer plus tard.");
+                    setError(data?.error || data?.message || "Erreur serveur. Veuillez réessayer plus tard.");
                     return;
                 }
 

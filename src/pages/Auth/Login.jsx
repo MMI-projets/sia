@@ -12,10 +12,6 @@ const LOGIN_ENDPOINTS = buildApiEndpoints([
   import.meta.env.VITE_LOGIN_PATH,
   "/api/auth/login",
   "/auth/login",
-  "/login",
-  "/api/login",
-  "/signin",
-  "/api/signin",
 ]);
 
 export default function Login() {
@@ -56,11 +52,19 @@ export default function Login() {
     setError("");
     setLoading(true);
 
+    const payload = {
+      email: email.trim().toLowerCase(),
+      password,
+    };
+
+    if (!payload.email || !payload.password) {
+      setError("Veuillez renseigner l'email et le mot de passe.");
+      setLoading(false);
+      return;
+    }
+
     try {
-      const { response: res, data, attemptedEndpoints, allNotFound } = await postJsonWithFallback(LOGIN_ENDPOINTS, {
-        email,
-        password,
-      });
+      const { response: res, data, attemptedEndpoints, allNotFound } = await postJsonWithFallback(LOGIN_ENDPOINTS, payload);
 
       if (allNotFound) {
         console.error("Login endpoints not found", attemptedEndpoints);
@@ -69,13 +73,23 @@ export default function Login() {
       }
 
       if (!res.ok) {
-        if (res.status === 401 || res.status === 403) {
-          setError("Echec de connexion. Verifiez vos identifiants.");
+        if (res.status === 400) {
+          setError(data?.error || data?.message || "Requete invalide. Verifiez les champs saisis.");
+          return;
+        }
+
+        if (res.status === 401) {
+          setError(data?.error || data?.message || "Email ou mot de passe incorrect.");
+          return;
+        }
+
+        if (res.status === 405) {
+          setError(data?.error || data?.message || "Methode non autorisee sur l'endpoint de connexion.");
           return;
         }
 
         if (res.status >= 500) {
-          setError("Echec de connexion. Le serveur est temporairement indisponible.");
+          setError(data?.error || data?.message || "Echec de connexion. Le serveur est temporairement indisponible.");
           return;
         }
 
@@ -89,6 +103,9 @@ export default function Login() {
       }
 
       localStorage.setItem("token", data.token);
+      if (data?.account) {
+        localStorage.setItem("account", JSON.stringify(data.account));
+      }
       navigate("/experience");
     } catch (err) {
       console.error("Login request failed", err);
