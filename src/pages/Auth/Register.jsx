@@ -83,17 +83,17 @@ export default function Register() {
 
             if (!res.ok) {
                 if (res.status === 400) {
-                    setError(data?.error || data?.message || "Requete invalide. Verifiez les champs saisis.");
+                    setError(data?.error || data?.message || "Requête invalide. Verifiez les champs saisis.");
                     return;
                 }
 
                 if (res.status === 409) {
-                    setError(data?.error || data?.message || "Cet email ou nom d'utilisateur est deja utilise.");
+                    setError(data?.error || data?.message || "Cet email ou nom d'utilisateur est déjà utilisé.");
                     return;
                 }
 
                 if (res.status === 405) {
-                    setError(data?.error || data?.message || "Methode non autorisee sur l'endpoint d'inscription.");
+                    setError(data?.error || data?.message || "Méthode non autorisée sur l'endpoint d'inscription.");
                     return;
                 }
 
