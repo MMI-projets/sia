@@ -133,6 +133,9 @@ export default function Ticketing() {
   const [showPremiumComplement, setShowPremiumComplement] = useState(false);
   const [premiumOptionQty, setPremiumOptionQty] = useState(0);
   const [showRecap, setShowRecap] = useState(false);
+  const [checkoutStage, setCheckoutStage] = useState("selection");
+  const [identificationEmail, setIdentificationEmail] = useState("");
+  const [identificationPassword, setIdentificationPassword] = useState("");
 
   const isKnownOffer = offerType === "standard" || offerType === "premium";
   const isOfferPage = Boolean(offerType) && isKnownOffer;
@@ -148,7 +151,10 @@ export default function Ticketing() {
   const firstSelectedTariff =
     TARIFFS.find((item) => quantities[item.key] > 0)?.title || "BILLET ACCES STANDARD";
   const isPremiumComplement = isOfferPage && selectedOffer === "premium" && showPremiumComplement && !showRecap;
-  const isRecapPage = isOfferPage && showRecap;
+  const isRecapPage = isOfferPage && showRecap && checkoutStage === "selection";
+  const isIdentificationPage = isOfferPage && checkoutStage === "identification";
+  const isPaymentPage = isOfferPage && checkoutStage === "payment";
+  const isSuccessPage = isOfferPage && checkoutStage === "success";
   const premiumTotalPrice = totalPrice + premiumOptionQty * PREMIUM_OPTION_PRICE;
 
   const displayedOffers = useMemo(() => {
@@ -245,12 +251,13 @@ export default function Ticketing() {
   useEffect(() => {
     if (isOfferPage) {
       setSelectedOffer(offerType);
+      setCheckoutStage("selection");
     }
   }, [isOfferPage, offerType]);
 
   return (
     <main className="ticketing-page">
-      {!isPremiumComplement && !isRecapPage && (
+      {!isPremiumComplement && !isRecapPage && !isIdentificationPage && !isPaymentPage && !isSuccessPage && (
         <section className="ticketing-hero">
           <h1>LA BILLETTERIE</h1>
           <p>
@@ -290,13 +297,13 @@ export default function Ticketing() {
         </section>
       )}
 
-      {!isOfferPage && !isPremiumComplement && !isRecapPage && (
+      {!isOfferPage && !isPremiumComplement && !isRecapPage && !isIdentificationPage && !isPaymentPage && !isSuccessPage && (
         <section className="ticketing-step">
           <p className="step-reference">Choisissez une offre pour accéder à sa page dédiée de réservation.</p>
         </section>
       )}
 
-      {isOfferPage && !isPremiumComplement && !isRecapPage && (
+      {isOfferPage && !isPremiumComplement && !isRecapPage && !isIdentificationPage && !isPaymentPage && !isSuccessPage && (
         <section className="ticketing-step">
           <header className="step-topbar">
             <Link to="/" className="back-btn">
@@ -651,8 +658,168 @@ export default function Ticketing() {
 
           <footer className="step-footer">
             <span />
-            <button type="button" className="next-btn">Suivant</button>
+            <button type="button" className="next-btn" onClick={() => setCheckoutStage("identification")}>
+              Suivant
+            </button>
           </footer>
+        </section>
+      )}
+
+      {isIdentificationPage && (
+        <section className="ticketing-step ticketing-step--identification">
+          <header className="step-topbar">
+            <button type="button" className="back-btn" onClick={() => setCheckoutStage("selection")}>
+              Retour
+            </button>
+
+            <div className="step-indicator" aria-label="Progression reservation">
+              {[1, 2, 3, 4, 5].map((step) => (
+                <span key={step} className={`step-badge${step === 4 ? " active" : ""}`}>
+                  {step}
+                </span>
+              ))}
+              <small className="step-complement-label">IDENTIFICATION</small>
+            </div>
+          </header>
+
+          <h2 className="step-title">IDENTIFICATION</h2>
+          <p className="step-reference">SAISISSEZ VOS IDENTIFIANTS</p>
+
+          <div className="identification-layout">
+            <article className="identification-card">
+              <div className="identification-circle" aria-hidden="true">
+                <div className="identification-emblem">SIA</div>
+              </div>
+
+              <form
+                className="identification-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  setCheckoutStage("payment");
+                }}
+              >
+                <input
+                  type="text"
+                  placeholder="Identifiant"
+                  value={identificationEmail}
+                  onChange={(event) => setIdentificationEmail(event.target.value)}
+                  required
+                />
+                <input
+                  type="password"
+                  placeholder="••••••••••"
+                  value={identificationPassword}
+                  onChange={(event) => setIdentificationPassword(event.target.value)}
+                  required
+                />
+                <button type="submit" className="next-btn">
+                  Se connecter
+                </button>
+              </form>
+            </article>
+
+            <aside className="basket-card basket-card--id">
+              <h4>VOTRE PANIER</h4>
+              <p>{firstSelectedTariff}</p>
+              <small>
+                {totalTickets} billet{totalTickets > 1 ? "s" : ""}
+                <br />
+                {selectedDate ? formatDate(selectedDate) : "31/03/2026"} {selectedTime || "14:00"}
+              </small>
+              <strong>{totalPrice}&#8364;</strong>
+
+              <hr />
+              <p>OPTION RÉALITÉ VIRTUELLE</p>
+              <small>{premiumOptionQty} option</small>
+              <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
+
+              <hr />
+              <strong className="basket-total">TOTAL : {premiumTotalPrice}&#8364;</strong>
+            </aside>
+          </div>
+        </section>
+      )}
+
+      {isPaymentPage && (
+        <section className="ticketing-step ticketing-step--payment">
+          <header className="step-topbar">
+            <button type="button" className="back-btn" onClick={() => setCheckoutStage("identification")}>
+              Retour
+            </button>
+
+            <div className="step-indicator" aria-label="Progression reservation">
+              {[1, 2, 3, 4, 5].map((step) => (
+                <span key={step} className={`step-badge${step === 5 ? " active" : ""}`}>
+                  {step}
+                </span>
+              ))}
+              <small className="step-complement-label">PAIEMENT</small>
+            </div>
+          </header>
+
+          <h2 className="step-title">VALIDATION DE VOTRE COMMANDE</h2>
+
+          <div className="recap-wrapper payment-wrapper">
+            <article className="recap-card payment-card">
+              <h3>VOTRE RÉCAPITULATIF DE COMMANDE</h3>
+
+              <div className="recap-line payment-line">
+                <div className="recap-line-main">
+                  <div className="recap-line-top">
+                    <span className="recap-label">BILLET ACCÈS STANDARD</span>
+                    <button type="button" className="recap-icon-btn" aria-label="Supprimer">🗑</button>
+                  </div>
+                  <small>
+                    {totalTickets} billet{totalTickets > 1 ? "s" : ""}
+                    <br />
+                    {selectedDate ? formatDate(selectedDate) : "31/03/2026"} à {selectedTime || "14:00"}
+                  </small>
+                  <div className="recap-line-bottom">
+                    <strong>{totalPrice}&#8364;</strong>
+                    <button type="button" className="recap-icon-btn" aria-label="Modifier">✎</button>
+                  </div>
+                </div>
+              </div>
+
+              <hr className="recap-separator" />
+
+              <div className="recap-line payment-line">
+                <div className="recap-line-main">
+                  <div className="recap-line-top">
+                    <span className="recap-label">OPTION RÉALITÉ VIRTUELLE</span>
+                    <button type="button" className="recap-icon-btn" aria-label="Supprimer">🗑</button>
+                  </div>
+                  <small>{premiumOptionQty} option</small>
+                  <div className="recap-line-bottom">
+                    <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
+                    <button type="button" className="recap-icon-btn" aria-label="Modifier">✎</button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="recap-total">TOTAL : <strong>{premiumTotalPrice}&#8364;</strong></div>
+            </article>
+          </div>
+
+          <footer className="step-footer step-footer--pay">
+            <span />
+            <button type="button" className="next-btn" onClick={() => setCheckoutStage("success")}>Payer</button>
+          </footer>
+        </section>
+      )}
+
+      {isSuccessPage && (
+        <section className="ticketing-step ticketing-step--success">
+          <h2 className="step-title">MERCI POUR VOTRE COMMANDE !</h2>
+          <p className="success-copy">
+            Vous allez recevoir un email de confirmation avec vos billets.
+            <br />
+            Vos billets sont également disponibles depuis votre espace « Mon compte ».
+          </p>
+
+          <button type="button" className="next-btn" onClick={() => navigate("/")}>
+            Télécharger mes billets
+          </button>
         </section>
       )}
 
