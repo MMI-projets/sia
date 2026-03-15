@@ -10,7 +10,17 @@ export default defineConfig({
         target: "https://api.sia-exposition.fr",
         changeOrigin: true,
         secure: false,
-        rewrite: (path) => path.replace(/^\/api/, ""),
+        rewrite: (path) => {
+          if (path === "/api/auth/login") {
+            return "/api/login";
+          }
+
+          if (path === "/api/auth/register") {
+            return "/api/register";
+          }
+
+          return path;
+        },
       },
     },
   },

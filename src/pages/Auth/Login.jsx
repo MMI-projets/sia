@@ -10,8 +10,10 @@ import "../../styles/auth.css";
 
 const LOGIN_ENDPOINTS = buildApiEndpoints([
   import.meta.env.VITE_LOGIN_PATH,
+  "/api/login",
   "/api/auth/login",
   "/auth/login",
+  "/login",
 ]);
 
 export default function Login() {

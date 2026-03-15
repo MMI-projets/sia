@@ -6,13 +6,12 @@ import { buildApiEndpoints } from "../../utils/apiEndpoint";
 import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
 import "../../styles/auth.css";
 
-
 const REGISTER_ENDPOINTS = buildApiEndpoints([
     import.meta.env.VITE_REGISTER_PATH,
+    "/api/register",
     "/api/auth/register",
     "/auth/register",
     "/register",
-    "/api/register",
     "/signup",
     "/api/signup",
 ]);

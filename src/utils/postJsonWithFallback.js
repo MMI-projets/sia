@@ -13,6 +13,7 @@ function safeParseJson(text) {
 export async function postJsonWithFallback(endpoints, payload) {
   const attemptedEndpoints = [];
   let lastTypeError = null;
+  let receivedHttpResponse = false;
 
   for (const endpoint of endpoints) {
     attemptedEndpoints.push(endpoint);
@@ -26,6 +27,7 @@ export async function postJsonWithFallback(endpoints, payload) {
         },
         body: JSON.stringify(payload),
       });
+      receivedHttpResponse = true;
 
       const text = await response.text();
       const data = safeParseJson(text);
@@ -51,7 +53,7 @@ export async function postJsonWithFallback(endpoints, payload) {
     }
   }
 
-  if (lastTypeError) {
+  if (lastTypeError && !receivedHttpResponse) {
     throw lastTypeError;
   }
 

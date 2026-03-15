@@ -9,6 +9,11 @@ function normalizeEndpoint(path) {
   }
 
   if (/^https?:\/\//i.test(value)) {
+    if (IS_DEV && API_BASE_URL && value.startsWith(API_BASE_URL)) {
+      const relativePath = value.slice(API_BASE_URL.length);
+      return relativePath.startsWith("/") ? relativePath : `/${relativePath}`;
+    }
+
     return value;
   }
 
