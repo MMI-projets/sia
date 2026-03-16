@@ -5,38 +5,27 @@ import {NavLink} from "react-router";
 
 const Sidebar = () => {
 
-    const menuItems = [
-        {
-            name: "Home",
-            icon: <HomeIcon className={"sidebar-icon"}/>,
-            href: "/backoffice"
-        },
-        {
-            name: "Users",
-            icon: <UserIcon className={"sidebar-icon"}/>,
-            href: "/backoffice/users"
-        }
-    ];
+    const menuItems = [{
+        name: "Home", icon: <HomeIcon className={"sidebar-icon"}/>, href: "/backoffice"
+    }, {
+        name: "Users", icon: <UserIcon className={"sidebar-icon"}/>, href: "/backoffice/users"
+    }];
 
-    return (
-        <aside
+    return (<nav
             className="sidebar">
             <ul className={"sidebar-menu"}>
-                <li className={clsx("sidebar-menu__item")}>
-                    {menuItems.map((item) => (
+                {menuItems.map((item) => (<li key={item.href} className={"sidebar-menu__item"}>
                         <NavLink
-                            key={item.href}
                             to={item.href}
-                            end={item.href === "/backoffice"} // Home actif seulement sur /backoffice exact
-                            className={({ isActive }) =>
-                                clsx("sidebar-menu__item__link", isActive && "active")
-                            }
+                            end={item.href === "/backoffice"}
+                            className={({isActive}) => clsx("sidebar-menu__item__link", isActive && "active")}
                         >
                             {item.icon}
-                            {item.name}
+                            <span className={"sidebar-menu__item__name"}>
+                                {item.name}
+                            </span>
                         </NavLink>
-                    ))}
-                </li>
+                    </li>))}
             </ul>
             <div className={"sidebar-profile"}>
                 <img src="/assets/img/pfp-default.webp" alt="" className={"sidebar-profile__pfp"}/>
@@ -45,8 +34,7 @@ const Sidebar = () => {
                     <span className={"badge badge__green"}>Admin</span>
                 </div>
             </div>
-        </aside>
-    );
+        </nav>);
 }
 
 export default Sidebar;
