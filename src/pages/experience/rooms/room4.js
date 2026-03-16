@@ -6,15 +6,100 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 	room4Group.position.set(0, 0, -34);
 	scene.add(room4Group);
 
+	const createSandTexture = () => {
+		const canvas = document.createElement('canvas');
+		canvas.width = 1024;
+		canvas.height = 1024;
+		const ctx = canvas.getContext('2d');
+
+		const baseGradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+		baseGradient.addColorStop(0, '#cda55f');
+		baseGradient.addColorStop(0.45, '#b98f4d');
+		baseGradient.addColorStop(1, '#9c7440');
+		ctx.fillStyle = baseGradient;
+		ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+		for (let i = 0; i < 6200; i += 1) {
+			const alpha = 0.03 + Math.random() * 0.08;
+			ctx.fillStyle = Math.random() > 0.5
+				? `rgba(248, 220, 160, ${alpha})`
+				: `rgba(116, 82, 42, ${alpha * 0.85})`;
+			const size = 1 + Math.random() * 2.2;
+			ctx.beginPath();
+			ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, size, 0, Math.PI * 2);
+			ctx.fill();
+		}
+
+		ctx.strokeStyle = 'rgba(78, 56, 29, 0.24)';
+		ctx.lineWidth = 2;
+		for (let i = 0; i < 80; i += 1) {
+			const y = 20 + i * 13;
+			ctx.beginPath();
+			ctx.moveTo(0, y);
+			for (let x = 0; x <= canvas.width; x += 32) {
+				const waveY = y + Math.sin((x + i * 14) * 0.032) * (1.5 + (i % 3));
+				ctx.lineTo(x, waveY);
+			}
+			ctx.stroke();
+		}
+
+		const texture = new THREE.CanvasTexture(canvas);
+		texture.wrapS = THREE.RepeatWrapping;
+		texture.wrapT = THREE.RepeatWrapping;
+		texture.repeat.set(3.4, 2.8);
+		texture.colorSpace = THREE.SRGBColorSpace;
+		return texture;
+	};
+
+	const createSandBumpTexture = () => {
+		const canvas = document.createElement('canvas');
+		canvas.width = 1024;
+		canvas.height = 1024;
+		const ctx = canvas.getContext('2d');
+
+		ctx.fillStyle = '#7f7f7f';
+		ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+		for (let i = 0; i < 7600; i += 1) {
+			const shade = Math.floor(92 + Math.random() * 84);
+			ctx.fillStyle = `rgb(${shade}, ${shade}, ${shade})`;
+			const size = 0.8 + Math.random() * 2;
+			ctx.beginPath();
+			ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, size, 0, Math.PI * 2);
+			ctx.fill();
+		}
+
+		ctx.strokeStyle = 'rgba(170, 170, 170, 0.32)';
+		ctx.lineWidth = 1.4;
+		for (let i = 0; i < 120; i += 1) {
+			const y = i * 9;
+			ctx.beginPath();
+			ctx.moveTo(0, y);
+			for (let x = 0; x <= canvas.width; x += 24) {
+				ctx.lineTo(x, y + Math.sin((x + i * 12) * 0.05) * 1.6);
+			}
+			ctx.stroke();
+		}
+
+		const texture = new THREE.CanvasTexture(canvas);
+		texture.wrapS = THREE.RepeatWrapping;
+		texture.wrapT = THREE.RepeatWrapping;
+		texture.repeat.set(3.4, 2.8);
+		return texture;
+	};
+
 	const floor = new THREE.Mesh(
 		new THREE.PlaneGeometry(14, 11),
 		new THREE.MeshStandardMaterial({
-			color: 0x5f3a2f,
-			roughness: 0.94,
+			map: createSandTexture(),
+			bumpMap: createSandBumpTexture(),
+			bumpScale: 0.2,
+			roughness: 0.95,
 			metalness: 0.03,
 		})
 	);
 	floor.rotation.x = -Math.PI / 2;
+	floor.receiveShadow = true;
 	room4Group.add(floor);
 
 	const leftWall = new THREE.Mesh(
@@ -143,15 +228,27 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 	const zoneCount = revealZones.length;
 	const zoneActivationThreshold = 0.72;
 	const announcedZones = new Set();
+	const localHitSmoothing = 0.22;
+	const zoneGainMultiplier = 0.82;
+	const edgeGainMultiplier = 0.18;
+	const revealSolveThreshold = 0.985;
+	const hintCooldownMs = 420;
 
 	let uvActive = false;
 	let revealProgress = 0;
 	let lastPercent = -1;
 	let lastHeatHint = '';
+	let lastHintTimestamp = 0;
 	let solved = false;
 
 	const centerRaycaster = new THREE.Raycaster();
 	const centerNdc = new THREE.Vector2(0, 0);
+	const viewDir = new THREE.Vector3();
+	const uvTargetOffset = new THREE.Vector3();
+	const localHitVector = new THREE.Vector3();
+	const smoothedLocalHit = new THREE.Vector2();
+	const targetLocalHit = new THREE.Vector2();
+	let hasSmoothedHit = false;
 
 	const toggleUvLamp = () => {
 		uvActive = !uvActive;
@@ -171,11 +268,11 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 	};
 
 	const update = (deltaSeconds) => {
-		const viewDir = new THREE.Vector3();
 		camera.getWorldDirection(viewDir);
 
 		uvLight.position.copy(camera.position);
-		uvTarget.position.copy(camera.position).add(viewDir.clone().multiplyScalar(8));
+		uvTargetOffset.copy(viewDir).multiplyScalar(8);
+		uvTarget.position.copy(camera.position).add(uvTargetOffset);
 
 		if (!uvActive || solved) {
 			uvGlow.material.opacity = 0;
@@ -188,25 +285,40 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 
 		if (intersects.length > 0) {
 			const hit = intersects[0].point;
-			uvGlow.position.copy(hit).add(new THREE.Vector3(0, 0, 0.03));
+			uvGlow.position.copy(hit);
+			uvGlow.position.z += 0.03;
 			uvGlow.material.opacity = 0.55;
 
-			const localHit = plaqueHidden.worldToLocal(hit.clone());
+			localHitVector.copy(hit);
+			plaqueHidden.worldToLocal(localHitVector);
+
+			if (!hasSmoothedHit) {
+				smoothedLocalHit.set(localHitVector.x, localHitVector.y);
+				hasSmoothedHit = true;
+			} else {
+				targetLocalHit.set(localHitVector.x, localHitVector.y);
+				smoothedLocalHit.lerp(targetLocalHit, localHitSmoothing);
+			}
+
 			let nearestZone = null;
 			let nearestDistance = Number.POSITIVE_INFINITY;
-			let gainedInZone = false;
 			revealZones.forEach((zone, index) => {
-				const dx = localHit.x - zone.x;
-				const dy = localHit.y - zone.y;
+				const dx = smoothedLocalHit.x - zone.x;
+				const dy = smoothedLocalHit.y - zone.y;
 				const distance = Math.sqrt(dx * dx + dy * dy);
 				if (distance < nearestDistance) {
 					nearestDistance = distance;
 					nearestZone = zone;
 				}
-				if (distance <= zone.radius && zone.progress < 1) {
-					const gain = (1 - distance / zone.radius) * deltaSeconds * 0.65;
+
+				if (zone.progress >= 1) {
+					return;
+				}
+
+				if (distance <= zone.radius) {
+					const centerFactor = 1 - distance / zone.radius;
+					const gain = (centerFactor * zoneGainMultiplier + edgeGainMultiplier) * deltaSeconds;
 					zone.progress = Math.min(1, zone.progress + gain);
-					gainedInZone = true;
 
 					if (zone.progress >= zoneActivationThreshold && !announcedZones.has(index)) {
 						announcedZones.add(index);
@@ -216,12 +328,10 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 							message: `Trace UV ${announcedZones.size}/${zoneCount} révélée.`,
 						});
 					}
+				} else if (distance <= zone.radius * 1.18 && zone.progress < zoneActivationThreshold) {
+					zone.progress = Math.max(0, zone.progress - deltaSeconds * 0.03);
 				}
 			});
-
-			if (!gainedInZone && nearestZone && nearestZone.progress < 1) {
-				nearestZone.progress = Math.min(1, nearestZone.progress + deltaSeconds * 0.04);
-			}
 
 			const heatHint =
 				nearestZone && nearestDistance <= nearestZone.radius * 0.45
@@ -230,8 +340,10 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 						? 'warm'
 						: 'cold';
 
-			if (heatHint !== lastHeatHint) {
+			const now = performance.now();
+			if (heatHint !== lastHeatHint && now - lastHintTimestamp > hintCooldownMs) {
 				lastHeatHint = heatHint;
+				lastHintTimestamp = now;
 				onProgress({
 					status: 'hint',
 					reveal: revealProgress,
@@ -249,7 +361,7 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 			plaqueHidden.material.opacity = Math.max(plaqueHidden.material.opacity, revealProgress);
 
 			const percent = Math.floor(revealProgress * 100);
-			if (percent !== lastPercent && percent % 5 === 0) {
+			if (percent !== lastPercent && percent % 4 === 0) {
 				lastPercent = percent;
 				onProgress({
 					status: 'progress',
@@ -261,8 +373,9 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 				});
 			}
 
-			if (!solved && revealProgress >= 1) {
+			if (!solved && revealProgress >= revealSolveThreshold) {
 				solved = true;
+				revealProgress = 1;
 
 				gsap.to(plaqueHidden.material, {
 					opacity: 1,

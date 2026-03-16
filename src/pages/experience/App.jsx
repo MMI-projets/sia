@@ -2,9 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { initGame } from './game';
 import './game.css';
 
+const PROMO_STORAGE_KEY = 'sia_promo_code';
+const PROMO_UNLOCK_KEY = 'sia_promo_unlocked_by_game';
+
 function App() {
     const canvasRef = useRef(null);
     const wrapperRef = useRef(null);
+    const [hasStarted, setHasStarted] = useState(false);
+    const [isHudCompact, setIsHudCompact] = useState(false);
     const [uiState, setUiState] = useState({
         title: 'Salle 1 : les symboles',
         objective: 'Active les hiéroglyphes dans un cycle précis pour ouvrir la porte.',
@@ -48,19 +53,19 @@ function App() {
     const showEndOverlay = uiState.showEndOverlay && uiState.title === 'Victoire';
 
     useEffect(() => {
-        if (canvasRef.current) {
-            try {
-                initGame(canvasRef.current, setUiState);
-            } catch (error) {
-                console.error('Init game failed:', error);
-                setUiState((previous) => ({
-                    ...previous,
-                    status: 'Erreur de chargement du moteur 3D. Ouvre la console pour le detail.',
-                    centerMessage: 'Erreur 3D',
-                }));
-            }
+        if (!hasStarted || !canvasRef.current) return;
+
+        try {
+            initGame(canvasRef.current, setUiState);
+        } catch (error) {
+            console.error('Init game failed:', error);
+            setUiState((previous) => ({
+                ...previous,
+                status: 'Erreur de chargement du moteur 3D. Ouvre la console pour le detail.',
+                centerMessage: 'Erreur 3D',
+            }));
         }
-    }, []);
+    }, [hasStarted]);
 
     useEffect(() => {
         const syncFullscreenState = () => {
@@ -88,6 +93,20 @@ function App() {
         };
     }, [uiState.centerMessage]);
 
+    useEffect(() => {
+        const handleShortcuts = (event) => {
+            const key = event.key.toLowerCase();
+            if (key === 'h') {
+                setIsHudCompact((previous) => !previous);
+            }
+        };
+
+        window.addEventListener('keydown', handleShortcuts);
+        return () => {
+            window.removeEventListener('keydown', handleShortcuts);
+        };
+    }, []);
+
     const handleToggleFullscreen = async () => {
         const host = wrapperRef.current;
         if (!host) return;
@@ -106,6 +125,61 @@ function App() {
         }
     };
 
+    const handleCopyPromoCode = async () => {
+        if (!uiState.promoCode) return;
+
+        try {
+            await navigator.clipboard.writeText(uiState.promoCode);
+            setUiState((previous) => ({
+                ...previous,
+                centerMessage: 'Code promo copie',
+            }));
+        } catch {
+            setUiState((previous) => ({
+                ...previous,
+                centerMessage: 'Copie impossible sur ce navigateur',
+            }));
+        }
+    };
+
+    const handleGoToTicketing = () => {
+        if (!uiState.promoCode) return;
+
+        try {
+            window.localStorage.setItem(PROMO_STORAGE_KEY, uiState.promoCode);
+            window.localStorage.setItem(PROMO_UNLOCK_KEY, '1');
+        } catch {
+            // Ignore storage errors and continue navigation.
+        }
+    };
+
+    if (!hasStarted) {
+        return (
+            <main className="mini-intro-page">
+                <section className="mini-intro-shell">
+                    <h1>MINI-JEUX</h1>
+
+                    <div className="mini-preview-card" aria-label="Apercu du mini-jeu">
+                        <div className="mini-preview-visual" />
+                        <div className="mini-preview-overlay">
+                            <h2>Mini-Jeux</h2>
+                            <button type="button" onClick={() => setHasStarted(true)}>Jouer</button>
+                        </div>
+                    </div>
+
+                    <p className="mini-intro-copy">
+                        Ce jeu a ete concu comme une courte experience interactive, permettant de prolonger
+                        l'univers d'exploration et de mystere present sur le site. Prenez le temps d'observer
+                        les details, testez les objets que vous trouvez et essayez de comprendre quels mecanismes
+                        activer pour reussir a vous echapper.
+                    </p>
+
+                    <p className="mini-intro-signoff">Bonne exploration... et bon jeu !</p>
+                </section>
+            </main>
+        );
+    }
+
     return (
         <main ref={wrapperRef} className={`escape-game-wrapper ${isFullscreen ? 'is-fullscreen' : ''}`}>
             <div className="game-shell">
@@ -119,6 +193,9 @@ function App() {
                         <strong>{uiState.timerLabel}</strong>
                     </div>
                     <div className="game-actions">
+                        <button type="button" onClick={() => setIsHudCompact((previous) => !previous)}>
+                            {isHudCompact ? 'Afficher infos (H)' : 'Masquer infos (H)'}
+                        </button>
                         <button type="button" onClick={handleToggleFullscreen}>
                             {isFullscreen ? 'Quitter plein écran' : 'Plein écran'}
                         </button>
@@ -128,7 +205,7 @@ function App() {
                     </div>
                 </header>
 
-                <section className="game-help-panel" aria-live="polite">
+                <section className={`game-help-panel${isHudCompact ? ' is-compact' : ''}`} aria-live="polite">
                     <div className="game-help-grid">
                         <p className="help-item"><strong>Objectif :</strong> {uiState.objective}</p>
                         <p className="help-item"><strong>Contrôles :</strong> {uiState.controls}</p>
@@ -155,6 +232,9 @@ function App() {
                         <div className="promo-box" aria-label="Code promo exclusif">
                             <span>Code promo exclusif joueur:</span>
                             <strong>{uiState.promoCode}</strong>
+                            <button type="button" className="promo-copy-btn" onClick={handleCopyPromoCode}>
+                                Copier
+                            </button>
                         </div>
                     ) : null}
                 </section>
@@ -169,7 +249,13 @@ function App() {
                                 <p><strong>Temps final :</strong> {uiState.finalTimeLabel}</p>
                                 <p><strong>Etoiles :</strong> {'★'.repeat(uiState.stars)}{'☆'.repeat(3 - uiState.stars)}</p>
                                 <p><strong>Code promo :</strong> {uiState.promoCode}</p>
-                                <a className="ticketing-button" href={uiState.ticketingUrl}>Aller vers la billetterie</a>
+                                <a
+                                    className="ticketing-button"
+                                    href={uiState.promoCode ? `${uiState.ticketingUrl}?promo=${encodeURIComponent(uiState.promoCode)}` : uiState.ticketingUrl}
+                                    onClick={handleGoToTicketing}
+                                >
+                                    Aller vers la billetterie
+                                </a>
                             </div>
                         </div>
                     ) : null}

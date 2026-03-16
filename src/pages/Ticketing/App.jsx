@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import "../../styles/ticketing.css";
+import pharaonImage from "../../assets/image/pharaon.png";
 
 const MONTH_NAME = [
   "JAN",
@@ -82,6 +83,49 @@ const TICKET_OFFERS = [
 ];
 
 const PREMIUM_OPTION_PRICE = 10;
+const PROMO_DISCOUNT_RATE = 0.1;
+const PROMO_STORAGE_KEY = "sia_promo_code";
+const PROMO_UNLOCK_KEY = "sia_promo_unlocked_by_game";
+
+function padNumber(value) {
+  return String(value).padStart(2, "0");
+}
+
+function createOrderReference() {
+  const now = new Date();
+  const datePart = `${now.getFullYear()}${padNumber(now.getMonth() + 1)}${padNumber(now.getDate())}`;
+  const timePart = `${padNumber(now.getHours())}${padNumber(now.getMinutes())}${padNumber(now.getSeconds())}`;
+  const randomPart = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `SIA-${datePart}-${timePart}-${randomPart}`;
+}
+
+function buildTicketCode(orderReference, ticketIndex) {
+  return `${orderReference}-${padNumber(ticketIndex + 1)}`;
+}
+
+function buildPdfFileName(orderReference) {
+  return `billets-${orderReference.toLowerCase()}.pdf`;
+}
+
+function buildTicketPayload({
+  orderReference,
+  ticketCode,
+  fullName,
+  tariffTitle,
+  offerLabel,
+  visitDate,
+  visitTime,
+}) {
+  return [
+    `ref=${orderReference}`,
+    `ticket=${ticketCode}`,
+    `name=${encodeURIComponent(fullName)}`,
+    `tariff=${encodeURIComponent(tariffTitle)}`,
+    `offer=${encodeURIComponent(offerLabel)}`,
+    `date=${visitDate}`,
+    `time=${visitTime}`,
+  ].join(";");
+}
 
 function buildMonthGrid(date) {
   const year = date.getFullYear();
@@ -113,7 +157,9 @@ function buildMonthGrid(date) {
 
 export default function Ticketing() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { offerType } = useParams();
+  const [orderReference] = useState(() => createOrderReference());
   const [selectedOffer, setSelectedOffer] = useState("standard");
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState("");
@@ -136,6 +182,10 @@ export default function Ticketing() {
   const [checkoutStage, setCheckoutStage] = useState("selection");
   const [identificationEmail, setIdentificationEmail] = useState("");
   const [identificationPassword, setIdentificationPassword] = useState("");
+  const [savedPromoCode, setSavedPromoCode] = useState("");
+  const [paymentTimestamp, setPaymentTimestamp] = useState("");
+  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const [pdfDownloadError, setPdfDownloadError] = useState("");
 
   const isKnownOffer = offerType === "standard" || offerType === "premium";
   const isOfferPage = Boolean(offerType) && isKnownOffer;
@@ -156,6 +206,18 @@ export default function Ticketing() {
   const isPaymentPage = isOfferPage && checkoutStage === "payment";
   const isSuccessPage = isOfferPage && checkoutStage === "success";
   const premiumTotalPrice = totalPrice + premiumOptionQty * PREMIUM_OPTION_PRICE;
+  const hasPromoDiscount = Boolean(savedPromoCode);
+  const promoDiscountAmount = hasPromoDiscount
+    ? Math.round(premiumTotalPrice * PROMO_DISCOUNT_RATE * 100) / 100
+    : 0;
+  const finalTotalPrice = Math.max(
+    0,
+    Math.round((premiumTotalPrice - promoDiscountAmount) * 100) / 100
+  );
+
+  function formatPrice(amount) {
+    return amount.toFixed(2).replace(".", ",");
+  }
 
   const displayedOffers = useMemo(() => {
     if (!isOfferPage) {
@@ -183,6 +245,159 @@ export default function Ticketing() {
 
     return list;
   }, [quantities]);
+
+  const ticketDownloadData = useMemo(
+    () =>
+      selectedTickets.map((ticket) => {
+        const holder = ticketHolders.find((item) => item.ticketId === ticket.id);
+        const firstName = holder?.firstName?.trim() || "Visiteur";
+        const lastName = holder?.lastName?.trim() || `#${ticket.index}`;
+
+        return {
+          ...ticket,
+          firstName,
+          lastName,
+          fullName: `${firstName} ${lastName}`,
+        };
+      }),
+    [selectedTickets, ticketHolders]
+  );
+
+  const downloadTicketsPdf = useEffectEvent(async () => {
+    if (totalTickets === 0 || isGeneratingPdf) {
+      return;
+    }
+
+    setIsGeneratingPdf(true);
+    setPdfDownloadError("");
+
+    try {
+      const [{ jsPDF }, qrCodeModule, jsBarcodeModule] = await Promise.all([
+        import("jspdf"),
+        import("qrcode"),
+        import("jsbarcode"),
+      ]);
+      const QRCode = qrCodeModule.default;
+      const JsBarcode = jsBarcodeModule.default;
+      const doc = new jsPDF({ unit: "mm", format: "a4" });
+      const visitDate = selectedDate ? formatDate(selectedDate) : "Date à confirmer";
+      const visitTime = selectedTime || "Horaire à confirmer";
+      const issueTimestamp = paymentTimestamp || new Date().toLocaleString("fr-FR");
+      const offerLabel = selectedOffer === "premium" ? "Accès premium" : "Accès standard";
+      const premiumLabel =
+        selectedOffer === "premium" && premiumOptionQty > 0
+          ? `${premiumOptionQty} option(s) réalité virtuelle`
+          : "Aucune option réalité virtuelle";
+      const promoLabel = hasPromoDiscount
+        ? `${savedPromoCode} (-${formatPrice(promoDiscountAmount)} EUR)`
+        : "Aucun code promo";
+      const buyerEmail = identificationEmail.trim() || "Non renseigné";
+
+      for (const [index, ticket] of ticketDownloadData.entries()) {
+        const ticketCode = buildTicketCode(orderReference, index);
+        const qrPayload = buildTicketPayload({
+          orderReference,
+          ticketCode,
+          fullName: ticket.fullName,
+          tariffTitle: ticket.tariffTitle,
+          offerLabel,
+          visitDate,
+          visitTime,
+        });
+        const qrCodeDataUrl = await QRCode.toDataURL(qrPayload, {
+          errorCorrectionLevel: "M",
+          margin: 1,
+          width: 256,
+          color: {
+            dark: "#202127",
+            light: "#FFFFFF",
+          },
+        });
+        const barcodeCanvas = document.createElement("canvas");
+
+        JsBarcode(barcodeCanvas, ticketCode, {
+          format: "CODE128",
+          displayValue: false,
+          margin: 0,
+          width: 2,
+          height: 52,
+          background: "#ffffff",
+          lineColor: "#202127",
+        });
+
+        const barcodeDataUrl = barcodeCanvas.toDataURL("image/png");
+
+        if (index > 0) {
+          doc.addPage();
+        }
+
+        doc.setFillColor(61, 126, 132);
+        doc.roundedRect(12, 12, 186, 26, 6, 6, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(22);
+        doc.text("Billet SIA", 20, 24);
+        doc.setFontSize(10);
+        doc.text("Exposition immersive - accès validé a l'entrée", 20, 31);
+
+        doc.setTextColor(32, 33, 39);
+        doc.setDrawColor(214, 216, 221);
+        doc.roundedRect(12, 46, 186, 172, 6, 6);
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(16);
+        doc.text(ticket.fullName, 20, 62);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(11);
+        doc.text(ticket.tariffTitle, 20, 71);
+
+        doc.setFont("helvetica", "bold");
+        doc.text("Informations de visite", 20, 86);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Offre : ${offerLabel}`, 20, 95);
+        doc.text(`Date : ${visitDate}`, 20, 103);
+        doc.text(`Heure : ${visitTime}`, 20, 111);
+        doc.text(`Billet : ${ticket.index}/${totalTickets}`, 20, 119);
+        doc.text(`Code billet : ${ticketCode}`, 20, 127);
+
+        doc.addImage(qrCodeDataUrl, "PNG", 146, 54, 36, 36);
+        doc.addImage(barcodeDataUrl, "PNG", 136, 95, 52, 16);
+        doc.setFontSize(8);
+        doc.text("QR code de controle", 153, 93, { align: "center" });
+        doc.text(ticketCode, 162, 114, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.text("Commande", 20, 136);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Reference : ${orderReference}`, 20, 145);
+        doc.text(`Code billet : ${ticketCode}`, 20, 153);
+        doc.text(`Emission : ${issueTimestamp}`, 20, 161);
+        doc.text(`Contact : ${buyerEmail}`, 20, 169);
+
+        doc.setFont("helvetica", "bold");
+        doc.text("Complement", 20, 186);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Option VR : ${premiumLabel}`, 20, 195);
+        doc.text(`Code promo : ${promoLabel}`, 20, 203);
+        doc.text(`Montant total commande : ${formatPrice(finalTotalPrice)} EUR`, 20, 211);
+
+        doc.setFontSize(9);
+        doc.setTextColor(95, 100, 112);
+        doc.text(
+          "Présentez ce billet PDF a l'entrée avec une pièce d'identité si un justificatif est requis.",
+          20,
+          230,
+          { maxWidth: 170 }
+        );
+      }
+
+      doc.save(buildPdfFileName(orderReference));
+    } catch {
+      setPdfDownloadError("Impossible de générer le PDF pour le moment.");
+    } finally {
+      setIsGeneratingPdf(false);
+    }
+  });
 
   function toggleSection(section) {
     setOpenSections((prev) => ({
@@ -249,6 +464,38 @@ export default function Ticketing() {
   }, [offerType, isKnownOffer, navigate]);
 
   useEffect(() => {
+    const queryPromo = new URLSearchParams(location.search).get("promo")?.trim().toUpperCase() || "";
+    let storedPromo = "";
+    let hasPromoUnlock = false;
+
+    try {
+      storedPromo = window.localStorage.getItem(PROMO_STORAGE_KEY)?.trim().toUpperCase() || "";
+      hasPromoUnlock = window.localStorage.getItem(PROMO_UNLOCK_KEY) === "1";
+    } catch {
+      storedPromo = "";
+      hasPromoUnlock = false;
+    }
+
+    if (!hasPromoUnlock) {
+      setSavedPromoCode("");
+      return;
+    }
+
+    const nextPromoCode = queryPromo || storedPromo;
+    if (!nextPromoCode) {
+      return;
+    }
+
+    setSavedPromoCode(nextPromoCode);
+
+    try {
+      window.localStorage.setItem(PROMO_STORAGE_KEY, nextPromoCode);
+    } catch {
+      // Ignore storage errors and keep UI state only.
+    }
+  }, [location.search]);
+
+  useEffect(() => {
     if (isOfferPage) {
       setSelectedOffer(offerType);
       setCheckoutStage("selection");
@@ -257,6 +504,12 @@ export default function Ticketing() {
 
   return (
     <main className="ticketing-page">
+      {savedPromoCode && (
+        <p className="promo-import-banner">
+          Code promo importé automatiquement : <strong>{savedPromoCode}</strong>
+        </p>
+      )}
+
       {!isPremiumComplement && !isRecapPage && !isIdentificationPage && !isPaymentPage && !isSuccessPage && (
         <section className="ticketing-hero">
           <h1>LA BILLETTERIE</h1>
@@ -568,8 +821,13 @@ export default function Ticketing() {
                 <p>OPTION RÉALITÉ VIRTUELLE</p>
                 <small>{premiumOptionQty} option</small>
                 <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
+                {hasPromoDiscount && (
+                  <small className="promo-discount-line">
+                    Remise promo (-10%) : -{formatPrice(promoDiscountAmount)}&#8364;
+                  </small>
+                )}
                 <hr />
-                <strong className="basket-total">TOTAL : {premiumTotalPrice}&#8364;</strong>
+                <strong className="basket-total">TOTAL : {formatPrice(finalTotalPrice)}&#8364;</strong>
                 <button type="button" onClick={() => setShowRecap(true)}>Suivant</button>
               </article>
             </aside>
@@ -650,8 +908,24 @@ export default function Ticketing() {
                 </>
               )}
 
+              {hasPromoDiscount && (
+                <>
+                  <hr className="recap-separator" />
+                  <div className="recap-line">
+                    <div className="recap-line-main">
+                      <div className="recap-line-top">
+                        <span className="recap-label">Code promo ({savedPromoCode})</span>
+                      </div>
+                      <div className="recap-line-bottom">
+                        <strong>-{formatPrice(promoDiscountAmount)}&#8364;</strong>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+
               <div className="recap-total">
-                TOTAL : <strong>{premiumTotalPrice}&#8364;</strong>
+                TOTAL : <strong>{formatPrice(finalTotalPrice)}&#8364;</strong>
               </div>
             </article>
           </div>
@@ -688,7 +962,7 @@ export default function Ticketing() {
           <div className="identification-layout">
             <article className="identification-card">
               <div className="identification-circle" aria-hidden="true">
-                <div className="identification-emblem">SIA</div>
+                <img src={pharaonImage} alt="" className="identification-pharaon" />
               </div>
 
               <form
@@ -733,8 +1007,17 @@ export default function Ticketing() {
               <small>{premiumOptionQty} option</small>
               <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
 
+              {hasPromoDiscount && (
+                <>
+                  <hr />
+                  <small className="promo-discount-line">
+                    Remise promo (-15%) : -{formatPrice(promoDiscountAmount)}&#8364;
+                  </small>
+                </>
+              )}
+
               <hr />
-              <strong className="basket-total">TOTAL : {premiumTotalPrice}&#8364;</strong>
+              <strong className="basket-total">TOTAL : {formatPrice(finalTotalPrice)}&#8364;</strong>
             </aside>
           </div>
         </section>
@@ -797,13 +1080,39 @@ export default function Ticketing() {
                 </div>
               </div>
 
-              <div className="recap-total">TOTAL : <strong>{premiumTotalPrice}&#8364;</strong></div>
+              {hasPromoDiscount && (
+                <>
+                  <hr className="recap-separator" />
+                  <div className="recap-line payment-line">
+                    <div className="recap-line-main">
+                      <div className="recap-line-top">
+                        <span className="recap-label">Code promo ({savedPromoCode})</span>
+                      </div>
+                      <div className="recap-line-bottom">
+                        <strong>-{formatPrice(promoDiscountAmount)}&#8364;</strong>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              <div className="recap-total">TOTAL : <strong>{formatPrice(finalTotalPrice)}&#8364;</strong></div>
             </article>
           </div>
 
           <footer className="step-footer step-footer--pay">
             <span />
-            <button type="button" className="next-btn" onClick={() => setCheckoutStage("success")}>Payer</button>
+            <button
+              type="button"
+              className="next-btn"
+              onClick={() => {
+                setPaymentTimestamp(new Date().toLocaleString("fr-FR"));
+                setPdfDownloadError("");
+                setCheckoutStage("success");
+              }}
+            >
+              Payer
+            </button>
           </footer>
         </section>
       )}
@@ -817,9 +1126,28 @@ export default function Ticketing() {
             Vos billets sont également disponibles depuis votre espace « Mon compte ».
           </p>
 
-          <button type="button" className="next-btn" onClick={() => navigate("/")}>
-            Télécharger mes billets
-          </button>
+          <p className="success-note">
+            {isGeneratingPdf
+              ? "Generation du PDF en cours..."
+              : "Cliquez sur le bouton ci-dessous pour telecharger vos billets en PDF."}
+          </p>
+
+          {pdfDownloadError && <p className="success-error">{pdfDownloadError}</p>}
+
+          <div className="success-actions">
+            <button
+              type="button"
+              className="next-btn"
+              onClick={() => void downloadTicketsPdf()}
+              disabled={isGeneratingPdf || totalTickets === 0}
+            >
+              {isGeneratingPdf ? "Preparation..." : "Telecharger mes billets en PDF"}
+            </button>
+
+            <button type="button" className="ghost-btn" onClick={() => navigate("/")}>
+              Retour a l'accueil
+            </button>
+          </div>
         </section>
       )}
 

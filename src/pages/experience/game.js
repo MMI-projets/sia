@@ -24,6 +24,30 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     let lastDisplayedSecond = -1;
     const promoCode = 'SIA-ESCAPE-2026';
 
+    const hardwareThreads = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
+    const deviceMemory = typeof navigator !== 'undefined' && navigator.deviceMemory ? navigator.deviceMemory : 8;
+    const hasTouch = typeof navigator !== 'undefined' ? navigator.maxTouchPoints > 0 : false;
+    const isLowPowerDevice = hardwareThreads <= 4 || deviceMemory <= 4 || hasTouch;
+    const qualityProfile = isLowPowerDevice
+        ? {
+            maxPixelRatio: 1.25,
+            shadowMapSize: 512,
+            bloomStrength: 0.4,
+            bloomRadius: 0.62,
+            bloomThreshold: 0.95,
+            dustCount: 140,
+            dustUpdateStride: 2,
+        }
+        : {
+            maxPixelRatio: 2,
+            shadowMapSize: 1024,
+            bloomStrength: 0.48,
+            bloomRadius: 0.75,
+            bloomThreshold: 0.92,
+            dustCount: 220,
+            dustUpdateStride: 1,
+        };
+
     const formatElapsedTime = (totalSeconds) => {
         const minutes = Math.floor(totalSeconds / 60);
         const seconds = totalSeconds % 60;
@@ -68,7 +92,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.set(0, 2, 5);
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.45;
@@ -79,9 +103,9 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     const renderPass = new RenderPass(scene, camera);
     const bloomPass = new UnrealBloomPass(
         new THREE.Vector2(window.innerWidth, window.innerHeight),
-        0.48,
-        0.75,
-        0.92
+        qualityProfile.bloomStrength,
+        qualityProfile.bloomRadius,
+        qualityProfile.bloomThreshold
     );
     const vignettePass = new ShaderPass({
         uniforms: {
@@ -126,7 +150,7 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     };
 
     resizeRendererToCanvas();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, qualityProfile.maxPixelRatio));
 
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.62);
     scene.add(ambientLight);
@@ -141,11 +165,11 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     const pointLight = new THREE.PointLight(0xffbd7f, 24, 30);
     pointLight.position.set(0, 4, 2);
     pointLight.castShadow = true;
-    pointLight.shadow.mapSize.set(1024, 1024);
+    pointLight.shadow.mapSize.set(qualityProfile.shadowMapSize, qualityProfile.shadowMapSize);
     pointLight.shadow.bias = -0.0008;
     scene.add(pointLight);
 
-    const dustCount = 220;
+    const dustCount = qualityProfile.dustCount;
     const dustPositions = new Float32Array(dustCount * 3);
     for (let index = 0; index < dustCount; index += 1) {
         const offset = index * 3;
@@ -200,6 +224,8 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         minZ: -39.2,
         maxZ: -31.2,
     };
+    const navigationForward = new THREE.Vector3();
+    const navigationRight = new THREE.Vector3();
 
     // Room visibility management
     const room1Group = new THREE.Group();
@@ -530,13 +556,13 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         if (room3Controls.lookDown) roomPitch -= lookSpeed * deltaSeconds;
         roomPitch = Math.min(maxPitch, Math.max(-maxPitch, roomPitch));
 
-        const forward = new THREE.Vector3(-Math.sin(room3Yaw), 0, -Math.cos(room3Yaw));
-        const right = new THREE.Vector3(Math.cos(room3Yaw), 0, -Math.sin(room3Yaw));
+        navigationForward.set(-Math.sin(room3Yaw), 0, -Math.cos(room3Yaw));
+        navigationRight.set(Math.cos(room3Yaw), 0, -Math.sin(room3Yaw));
 
-        if (room3Controls.forward) camera.position.addScaledVector(forward, distance);
-        if (room3Controls.backward) camera.position.addScaledVector(forward, -distance);
-        if (room3Controls.left) camera.position.addScaledVector(right, -distance);
-        if (room3Controls.right) camera.position.addScaledVector(right, distance);
+        if (room3Controls.forward) camera.position.addScaledVector(navigationForward, distance);
+        if (room3Controls.backward) camera.position.addScaledVector(navigationForward, -distance);
+        if (room3Controls.left) camera.position.addScaledVector(navigationRight, -distance);
+        if (room3Controls.right) camera.position.addScaledVector(navigationRight, distance);
 
         const bounds = currentRoom === ROOMS.ROOM4 ? room4Bounds : room3Bounds;
         camera.position.x = Math.min(bounds.maxX, Math.max(bounds.minX, camera.position.x));
@@ -554,8 +580,10 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         );
     };
 
+    let frameIndex = 0;
     const animate = () => {
         requestAnimationFrame(animate);
+        frameIndex += 1;
         const deltaSeconds = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.elapsedTime;
 
@@ -575,17 +603,19 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         hemiLight.intensity = 0.56 + Math.sin(elapsed * 0.21) * 0.03;
         rimLight.intensity = 0.38 + Math.sin(elapsed * 0.6) * 0.04;
 
-        const positions = dustGeometry.attributes.position;
-        for (let index = 0; index < dustCount; index += 1) {
-            const offset = index * 3;
-            positions.array[offset + 1] += deltaSeconds * 0.08;
-            positions.array[offset] += Math.sin(elapsed + index * 0.21) * deltaSeconds * 0.008;
+        if (frameIndex % qualityProfile.dustUpdateStride === 0) {
+            const positions = dustGeometry.attributes.position;
+            for (let index = 0; index < dustCount; index += 1) {
+                const offset = index * 3;
+                positions.array[offset + 1] += deltaSeconds * 0.08;
+                positions.array[offset] += Math.sin(elapsed + index * 0.21) * deltaSeconds * 0.008;
 
-            if (positions.array[offset + 1] > 6.2) {
-                positions.array[offset + 1] = 0.35;
+                if (positions.array[offset + 1] > 6.2) {
+                    positions.array[offset + 1] = 0.35;
+                }
             }
+            positions.needsUpdate = true;
         }
-        positions.needsUpdate = true;
 
         updateRoom3Navigation(deltaSeconds);
         room4?.update(deltaSeconds);
