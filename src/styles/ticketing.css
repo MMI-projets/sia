@@ -150,6 +150,29 @@
   flex-direction: column;
 }
 
+.offer-grid--selected {
+  grid-template-columns: 1fr;
+}
+
+.offer-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.offer-card--selected {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.offer-card--selected .offer-visual {
+  width: min(320px, 42%);
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
 .offer-visual {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -308,6 +331,8 @@
   font-weight: 500;
   color: var(--color-primary);
   font-family: 'Cinzel', serif;
+  font-size: clamp(1.2rem, 2.2vw, 2rem);
+  letter-spacing: 0.01em;
 }
 
 .step-block-icon-h3 {
@@ -334,7 +359,7 @@
 
 .step-block h3 {
   margin: 0 0 8px;
-  font-size: clamp(1.75rem, 2.7vw, 3rem);
+  font-size: clamp(1.2rem, 2.2vw, 2rem);
   font-weight: 500;
   color: var(--color-text);
   font-family: 'Cinzel', serif;
@@ -1120,9 +1145,24 @@
     grid-template-columns: 1fr;
   }
 
+  .offer-card--selected {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .offer-card--selected .offer-visual {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
   .step-topbar {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .step-block h3,
+  .step-block-trigger h3 {
+    font-size: clamp(1.1rem, 5vw, 1.55rem);
   }
 
   .step-footer {

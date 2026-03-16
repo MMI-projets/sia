@@ -5,6 +5,43 @@ export const createRoom2 = (scene, onWin) => {
     const rings = [];
     const ringCount = 3;
     const ringMarkers = [];
+    const alignedRings = new Set(); // Track which rings are locked
+
+    const playClickSound = () => {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Create a short click/lock sound using oscillators and envelope
+        const now = audioContext.currentTime;
+        const duration = 0.15;
+        
+        // First oscillator - main click (higher frequency)
+        const osc1 = audioContext.createOscillator();
+        const gain1 = audioContext.createGain();
+        osc1.connect(gain1);
+        gain1.connect(audioContext.destination);
+        
+        osc1.frequency.setValueAtTime(800, now);
+        osc1.frequency.exponentialRampToValueAtTime(200, now + duration);
+        gain1.gain.setValueAtTime(0.3, now);
+        gain1.gain.exponentialRampToValueAtTime(0.01, now + duration);
+        
+        osc1.start(now);
+        osc1.stop(now + duration);
+        
+        // Second oscillator - resonance (lower frequency)
+        const osc2 = audioContext.createOscillator();
+        const gain2 = audioContext.createGain();
+        osc2.connect(gain2);
+        gain2.connect(audioContext.destination);
+        
+        osc2.frequency.setValueAtTime(400, now);
+        osc2.frequency.exponentialRampToValueAtTime(100, now + duration);
+        gain2.gain.setValueAtTime(0.15, now);
+        gain2.gain.exponentialRampToValueAtTime(0.01, now + duration);
+        
+        osc2.start(now);
+        osc2.stop(now + duration);
+    };
 
     const createBandTexture = () => {
         const canvas = document.createElement('canvas');
@@ -389,15 +426,28 @@ export const createRoom2 = (scene, onWin) => {
         rings.forEach((ring, index) => {
             const normalizedAngle = Math.abs(ring.rotation.z % (Math.PI * 2));
             const isAligned = normalizedAngle < 0.2 || normalizedAngle > (Math.PI * 2 - 0.2);
+            const isLocked = alignedRings.has(index);
 
-            ring.material.emissiveIntensity = isAligned ? 0.35 : 0.18;
+            // Locked rings have higher emissive intensity to show they're fixed
+            if (isLocked) {
+                ring.material.emissiveIntensity = 0.45;
+            } else {
+                ring.material.emissiveIntensity = isAligned ? 0.35 : 0.18;
+            }
 
             const markerState = ringMarkers[index];
             if (!markerState) return;
 
-            markerState.markerMaterial.color.set(isAligned ? 0x66d38b : 0x5eb4c5);
-            markerState.markerMaterial.emissive.set(isAligned ? 0x2d9f59 : 0x3f99ab);
-            markerState.markerMaterial.emissiveIntensity = isAligned ? 1.05 : 0.8;
+            // Locked rings show a different color (brighter green with white)
+            if (isLocked) {
+                markerState.markerMaterial.color.set(0x88ff99);
+                markerState.markerMaterial.emissive.set(0x55dd66);
+                markerState.markerMaterial.emissiveIntensity = 1.2;
+            } else {
+                markerState.markerMaterial.color.set(isAligned ? 0x66d38b : 0x5eb4c5);
+                markerState.markerMaterial.emissive.set(isAligned ? 0x2d9f59 : 0x3f99ab);
+                markerState.markerMaterial.emissiveIntensity = isAligned ? 1.05 : 0.8;
+            }
         });
     };
 
@@ -406,9 +456,17 @@ export const createRoom2 = (scene, onWin) => {
     const checkAlignment = () => {
         updateRingVisualState();
 
-        const isAligned = rings.every(ring => {
+        const isAligned = rings.every((ring, index) => {
             const angle = Math.abs(ring.rotation.z % (Math.PI * 2));
-            return angle < 0.2 || angle > (Math.PI * 2 - 0.2);
+            const ringIsAligned = angle < 0.2 || angle > (Math.PI * 2 - 0.2);
+            
+            // If ring is newly aligned, lock it and play sound
+            if (ringIsAligned && !alignedRings.has(index)) {
+                alignedRings.add(index);
+                playClickSound();
+            }
+            
+            return ringIsAligned;
         });
 
         if (isAligned) {
@@ -425,5 +483,9 @@ export const createRoom2 = (scene, onWin) => {
         }
     };
 
-    return { group: room2Group, rings, checkAlignment };
+    const isRingLocked = (ringIndex) => {
+        return alignedRings.has(ringIndex);
+    };
+
+    return { group: room2Group, rings, checkAlignment, isRingLocked };
 };

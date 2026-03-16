@@ -345,10 +345,10 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
                                     setUiState({
                                         title: 'Salle 4 : Chambre UV',
                                         objective: 'Révèle le message caché avec la lampe UV.',
-                                        controls: 'ZQSD/WASD pour bouger, R/E pour pivoter, flèches haut/bas pour lever/baisser la caméra, F pour activer la lampe UV.',
+                                        controls: 'ZQSD/WASD pour bouger, flèches gauche/droite pour pivoter, flèches haut/bas pour lever/baisser la caméra, F pour activer la lampe UV.',
                                         progress: 'Progression : 0% message révélé',
                                         status: 'Active la lampe UV puis vise les murs.',
-                                        keyboardHints: ['MOVE', 'LOOK', 'R', 'E', 'F'],
+                                        keyboardHints: ['MOVE', 'LOOK', 'F'],
                                     });
                                 });
                             },
@@ -373,10 +373,10 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
                         setUiState({
                             title: 'Salle 3 : Sarcophage mécanique',
                             objective: 'Trouve les 3 vrais leviers cachés dans la pièce.',
-                            controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, clic gauche pour activer un levier.',
+                            controls: 'Contrôles : ZQSD/WASD pour bouger, flèches gauche/droite pour pivoter, clic gauche pour activer un levier.',
                             progress: 'Progression : 0/3 leviers',
                             status: 'Certains leviers sont faux. Observe et teste.',
-                            keyboardHints: ['MOVE', 'R', 'E'],
+                            keyboardHints: ['MOVE'],
                         });
                     });
                 });
@@ -472,8 +472,17 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
 
         const intersects = raycaster.intersectObjects(room2.rings);
         if (intersects.length > 0) {
+            const clickedRing = intersects[0].object;
+            const ringIndex = clickedRing.userData.id;
+            
+            // Prevent dragging locked rings
+            if (room2.isRingLocked(ringIndex)) {
+                canvas.style.cursor = 'not-allowed';
+                return;
+            }
+            
             isDragging = true;
-            selectedRing = intersects[0].object;
+            selectedRing = clickedRing;
             previousMouseX = event.clientX;
             canvas.style.cursor = 'grabbing';
             selectedRingBaseEmissive = selectedRing.material.emissiveIntensity;
@@ -491,16 +500,19 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     });
 
     window.addEventListener('mouseup', () => {
-        if (!isDragging || !room2) return;
-
-        isDragging = false;
-        canvas.style.cursor = currentRoom === ROOMS.ROOM2 ? 'grab' : 'default';
-        if (selectedRing && selectedRingBaseEmissive !== null) {
-            selectedRing.material.emissiveIntensity = selectedRingBaseEmissive;
+        if (isDragging && room2) {
+            isDragging = false;
+            canvas.style.cursor = currentRoom === ROOMS.ROOM2 ? 'grab' : 'default';
+            if (selectedRing && selectedRingBaseEmissive !== null) {
+                selectedRing.material.emissiveIntensity = selectedRingBaseEmissive;
+            }
+            selectedRing = null;
+            selectedRingBaseEmissive = null;
+            room2.checkAlignment();
+        } else if (currentRoom === ROOMS.ROOM2) {
+            // Reset cursor if we were hovering over a locked ring
+            canvas.style.cursor = 'grab';
         }
-        selectedRing = null;
-        selectedRingBaseEmissive = null;
-        room2.checkAlignment();
     });
 
     window.addEventListener('resize', () => {
@@ -513,8 +525,8 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         if (key === 's') room3Controls.backward = true;
         if (key === 'a' || key === 'q') room3Controls.left = true;
         if (key === 'd') room3Controls.right = true;
-        if (key === 'e') room3Controls.turnRight = true;
-        if (key === 'r') room3Controls.turnLeft = true;
+        if (event.key === 'ArrowRight') room3Controls.turnRight = true;
+        if (event.key === 'ArrowLeft') room3Controls.turnLeft = true;
         if (event.key === 'ArrowUp') room3Controls.lookUp = true;
         if (event.key === 'ArrowDown') room3Controls.lookDown = true;
 
@@ -529,8 +541,8 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         if (key === 's') room3Controls.backward = false;
         if (key === 'a' || key === 'q') room3Controls.left = false;
         if (key === 'd') room3Controls.right = false;
-        if (key === 'e') room3Controls.turnRight = false;
-        if (key === 'r') room3Controls.turnLeft = false;
+        if (event.key === 'ArrowRight') room3Controls.turnRight = false;
+        if (event.key === 'ArrowLeft') room3Controls.turnLeft = false;
         if (event.key === 'ArrowUp') room3Controls.lookUp = false;
         if (event.key === 'ArrowDown') room3Controls.lookDown = false;
     });
