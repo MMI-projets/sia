@@ -10,10 +10,25 @@ function safeParseJson(text) {
   }
 }
 
+function isEndpointOrMethodMismatch(response, data) {
+  if (response.status === 404 || response.status === 405) {
+    return true;
+  }
+
+  const message = `${data?.error || ""} ${data?.message || ""}`.toLowerCase();
+
+  return (
+    message.includes("endpoint not found") ||
+    message.includes("method not allowed") ||
+    message.includes("endpoint not found or method not allowed")
+  );
+}
+
 export async function postJsonWithFallback(endpoints, payload) {
   const attemptedEndpoints = [];
   let lastTypeError = null;
   let receivedHttpResponse = false;
+  let lastServerFailure = null;
 
   for (const endpoint of endpoints) {
     attemptedEndpoints.push(endpoint);
@@ -32,7 +47,17 @@ export async function postJsonWithFallback(endpoints, payload) {
       const text = await response.text();
       const data = safeParseJson(text);
 
-      if (response.status === 404) {
+      if (isEndpointOrMethodMismatch(response, data)) {
+        continue;
+      }
+
+      if (response.status >= 500) {
+        lastServerFailure = {
+          response,
+          data,
+          attemptedEndpoints,
+          allNotFound: false,
+        };
         continue;
       }
 
@@ -55,6 +80,10 @@ export async function postJsonWithFallback(endpoints, payload) {
 
   if (lastTypeError && !receivedHttpResponse) {
     throw lastTypeError;
+  }
+
+  if (lastServerFailure) {
+    return lastServerFailure;
   }
 
   return {

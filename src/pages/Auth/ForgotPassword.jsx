@@ -7,8 +7,6 @@ import "../../styles/auth.css";
 const FORGOT_PASSWORD_ENDPOINTS = buildApiEndpoints([
   import.meta.env.VITE_FORGOT_PASSWORD_PATH,
   "/api/auth/forgot-password",
-  "/auth/forgot-password",
-  "/forgot-password",
   "/api/forgot-password",
 ]);
 

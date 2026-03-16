@@ -9,11 +9,6 @@ import "../../styles/auth.css";
 const REGISTER_ENDPOINTS = buildApiEndpoints([
     import.meta.env.VITE_REGISTER_PATH,
     "/api/register",
-    "/api/auth/register",
-    "/auth/register",
-    "/register",
-    "/signup",
-    "/api/signup",
 ]);
 
 export default function Register() {

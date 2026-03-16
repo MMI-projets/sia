@@ -11,12 +11,28 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
         rewrite: (path) => {
+          if (path === "/api/login") {
+            return "/auth/login";
+          }
+
           if (path === "/api/auth/login") {
-            return "/api/login";
+            return "/auth/login";
+          }
+
+          if (path === "/api/signup") {
+            return "/api/register";
           }
 
           if (path === "/api/auth/register") {
             return "/api/register";
+          }
+
+          if (path === "/api/forgot-password") {
+            return "/auth/forgot-password";
+          }
+
+          if (path === "/api/auth/forgot-password") {
+            return "/auth/forgot-password";
           }
 
           return path;
