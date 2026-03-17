@@ -29,6 +29,22 @@ export default function Login() {
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token) {
+      try {
+        const payload = JSON.parse(atob(token.split(".")[1]));
+        const isExpired = payload.exp && Date.now() / 1000 > payload.exp;
+        if (isExpired) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("account");
+          localStorage.removeItem("role");
+          return;
+        }
+      } catch {
+        // Token malformé → on le supprime
+        localStorage.removeItem("token");
+        localStorage.removeItem("account");
+        localStorage.removeItem("role");
+        return;
+      }
       navigate("/experience", { replace: true });
     }
   }, [navigate]);
@@ -105,6 +121,9 @@ export default function Login() {
       localStorage.setItem("token", data.token);
       if (data?.account) {
         localStorage.setItem("account", JSON.stringify(data.account));
+        if (data.account.role) {
+          localStorage.setItem("role", data.account.role);
+        }
       }
       navigate("/experience");
     } catch (err) {

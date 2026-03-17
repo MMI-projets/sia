@@ -13,10 +13,29 @@ import BackOfficeDashboard from "./components/backoffice/BackOfficeDashboard.jsx
 import "./App.css";
 import "./fonts.css";
 
+function isTokenValid(token) {
+    if (!token) return false;
+    try {
+        const payload = JSON.parse(atob(token.split(".")[1]));
+        if (payload.exp && Date.now() / 1000 > payload.exp) {
+            localStorage.removeItem("token");
+            localStorage.removeItem("account");
+            localStorage.removeItem("role");
+            return false;
+        }
+        return true;
+    } catch {
+        localStorage.removeItem("token");
+        localStorage.removeItem("account");
+        localStorage.removeItem("role");
+        return false;
+    }
+}
+
 function PrivateRoute({ children }) {
     const token = localStorage.getItem("token");
 
-    if (!token) {
+    if (!isTokenValid(token)) {
         return <Navigate to="/auth/login" replace />;
     }
 
@@ -25,9 +44,19 @@ function PrivateRoute({ children }) {
 
 function AdminRoute({ children }) {
     const token = localStorage.getItem("token");
-    const role = localStorage.getItem("role");
+    const role = (() => {
+        const explicitRole = localStorage.getItem("role");
+        if (explicitRole) return explicitRole;
 
-    if (!token) {
+        try {
+            const account = JSON.parse(localStorage.getItem("account") || "{}");
+            return account?.role || "";
+        } catch {
+            return "";
+        }
+    })();
+
+    if (!isTokenValid(token)) {
         return <Navigate to="/auth/login" replace />;
     }
 
