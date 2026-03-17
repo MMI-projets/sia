@@ -94,6 +94,17 @@ function App() {
     }, [uiState.centerMessage]);
 
     useEffect(() => {
+        if (!uiState.showEndOverlay || !uiState.promoCode) return;
+
+        try {
+            window.localStorage.setItem(PROMO_STORAGE_KEY, uiState.promoCode);
+            window.localStorage.setItem(PROMO_UNLOCK_KEY, '1');
+        } catch {
+            // Ignore storage errors and keep the promo code visible in the UI.
+        }
+    }, [uiState.showEndOverlay, uiState.promoCode]);
+
+    useEffect(() => {
         const handleShortcuts = (event) => {
             const key = event.key.toLowerCase();
             if (key === 'h') {

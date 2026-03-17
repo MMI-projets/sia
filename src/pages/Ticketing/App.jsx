@@ -386,6 +386,12 @@ export default function Ticketing() {
     }
 
     if (!hasPromoUnlock) {
+      try {
+        window.localStorage.removeItem(PROMO_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors and keep UI state only.
+      }
+
       setSavedPromoCode("");
       return;
     }
