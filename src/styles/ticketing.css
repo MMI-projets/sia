@@ -326,6 +326,7 @@
   padding: 0;
   cursor: pointer;
 }
+
 .step-block-trigger h3 {
   margin: 0;
   font-weight: 500;
@@ -961,20 +962,21 @@
 }
 
 .identification-circle {
-  width: clamp(320px, 36vw, 420px);
+  width: clamp(310px, 36vw, 400px);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: #e2cb79;
   position: absolute;
-  left: 150px;
-  top: 10px;
+  left: 230px;
+  top: 5px;
 }
 
 .identification-pharaon {
-  width: clamp(100px, 10vw, 130px);
+  width: clamp(90px, 10vw, 130px);
   position: absolute;
-  top: clamp(74px, 7vw, 98px);
-  right: clamp(34px, 4.5vw, 52px);
+  top: clamp(50px, 8vw, 6px);
+  left: calc(clamp(190px, 27vw, 240px) + 113px);
+  transform: translateX(-50%);
   object-fit: contain;
 }
 
@@ -995,7 +997,7 @@
   position: relative;
   z-index: 2;
   margin-top: 228px;
-  margin-left: clamp(282px, 29vw, 390px);
+  margin-left: clamp(246px, 27vw, 350px);
   display: grid;
   gap: 18px;
   width: min(460px, 100%);
@@ -1197,7 +1199,8 @@
   .identification-pharaon {
     width: clamp(114px, 26vw, 156px);
     top: clamp(72px, 18vw, 102px);
-    right: clamp(40px, 9vw, 66px);
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .identification-form {

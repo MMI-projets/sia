@@ -60,6 +60,7 @@ export default function TicketingView({
   ticketHolders,
   updateHolder,
   handleHolderContinue,
+  handleSelectionContinue,
   handleEditMainBooking,
   handleDeleteMainBooking,
   handleEditPremiumOption,
@@ -284,7 +285,7 @@ export default function TicketingView({
                     onClick={openHolderPopup}
                     disabled={!selectedDate || !selectedTime || totalTickets === 0}
                   >
-                    Suivant
+                    Renseigner les noms
                   </button>
                 </aside>
               </div>
@@ -299,6 +300,7 @@ export default function TicketingView({
             <button
               type="button"
               className="next-btn"
+              onClick={handleSelectionContinue}
               disabled={!selectedDate || !selectedTime || totalTickets === 0}
             >
               Suivant
@@ -595,10 +597,14 @@ export default function TicketingView({
               </small>
               <strong>{totalPrice}&#8364;</strong>
 
-              <hr />
-              <p>OPTION RÉALITÉ VIRTUELLE</p>
-              <small>{premiumOptionQty} option</small>
-              <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
+              {selectedOffer === "premium" && (
+                <>
+                  <hr />
+                  <p>OPTION RÉALITÉ VIRTUELLE</p>
+                  <small>{premiumOptionQty} option</small>
+                  <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
+                </>
+              )}
 
               {hasPromoDiscount && (
                 <>
@@ -659,19 +665,21 @@ export default function TicketingView({
 
               <hr className="recap-separator" />
 
-              <div className="recap-line payment-line">
-                <div className="recap-line-main">
-                  <div className="recap-line-top">
-                    <span className="recap-label">OPTION RÉALITÉ VIRTUELLE</span>
-                    <button type="button" className="recap-icon-btn" aria-label="Supprimer">🗑</button>
-                  </div>
-                  <small>{premiumOptionQty} option</small>
-                  <div className="recap-line-bottom">
-                    <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
-                    <button type="button" className="recap-icon-btn" aria-label="Modifier">✎</button>
+              {selectedOffer === "premium" && (
+                <div className="recap-line payment-line">
+                  <div className="recap-line-main">
+                    <div className="recap-line-top">
+                      <span className="recap-label">OPTION RÉALITÉ VIRTUELLE</span>
+                      <button type="button" className="recap-icon-btn" aria-label="Supprimer">🗑</button>
+                    </div>
+                    <small>{premiumOptionQty} option</small>
+                    <div className="recap-line-bottom">
+                      <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
+                      <button type="button" className="recap-icon-btn" aria-label="Modifier">✎</button>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               {hasPromoDiscount && (
                 <>

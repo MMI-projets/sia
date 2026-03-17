@@ -286,13 +286,6 @@ export default function Ticketing() {
       return;
     }
 
-    setTicketHolders(
-      selectedTickets.map((ticket) => ({
-        ticketId: ticket.id,
-        firstName: "",
-        lastName: "",
-      }))
-    );
     setIsHolderPopupOpen(true);
   }
 
@@ -310,7 +303,9 @@ export default function Ticketing() {
 
   function handleHolderContinue() {
     setIsHolderPopupOpen(false);
+  }
 
+  function handleSelectionContinue() {
     if (selectedOffer === "premium") {
       setShowPremiumComplement(true);
     } else {
@@ -354,6 +349,22 @@ export default function Ticketing() {
   function handleDeletePremiumOption() {
     setPremiumOptionQty(0);
   }
+
+  useEffect(() => {
+    setTicketHolders((prev) =>
+      selectedTickets.map((ticket) => {
+        const existingHolder = prev.find((holder) => holder.ticketId === ticket.id);
+
+        return (
+          existingHolder || {
+            ticketId: ticket.id,
+            firstName: "",
+            lastName: "",
+          }
+        );
+      })
+    );
+  }, [selectedTickets]);
 
   useEffect(() => {
     if (offerType && !isKnownOffer) {
@@ -453,6 +464,7 @@ export default function Ticketing() {
       ticketHolders={ticketHolders}
       updateHolder={updateHolder}
       handleHolderContinue={handleHolderContinue}
+      handleSelectionContinue={handleSelectionContinue}
       handleEditMainBooking={handleEditMainBooking}
       handleDeleteMainBooking={handleDeleteMainBooking}
       handleEditPremiumOption={handleEditPremiumOption}
