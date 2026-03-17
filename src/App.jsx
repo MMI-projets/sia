@@ -6,43 +6,83 @@ import AuthApp from "./pages/Auth/App";
 import Login from "./pages/Auth/Login";
 import Register from "./pages/Auth/Register";
 import ForgotPassword from "./pages/Auth/ForgotPassword";
+import BackOfficeHome from "./pages/BackOffice/App.jsx";
+import Users from "./pages/BackOffice/Users.jsx";
+import BackOfficeLayout from "./components/backoffice/BackOfficeLayout.jsx";
+import BackOfficeDashboard from "./components/backoffice/BackOfficeDashboard.jsx";
+import "./App.css";
+import "./fonts.css";
 
 function PrivateRoute({ children }) {
-  const token = localStorage.getItem("token");
+    const token = localStorage.getItem("token");
 
-  if (!token) {
-    return <Navigate to="/auth/login" replace />;
-  }
+    if (!token) {
+        return <Navigate to="/auth/login" replace />;
+    }
 
-  return children;
+    return children;
+}
+
+function AdminRoute({ children }) {
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+
+    if (!token) {
+        return <Navigate to="/auth/login" replace />;
+    }
+
+    if (role !== "admin") {
+        return <Navigate to="/" replace />;
+    }
+
+    return children;
 }
 
 function App() {
-  return (
-    <>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/auth" element={<AuthApp />}>
-          <Route index element={<Navigate to="login" replace />} />
-          <Route path="login" element={<Login />} />
-          <Route path="register" element={<Register />} />
-          <Route path="forgot-password" element={<ForgotPassword />} />
-        </Route>
-        <Route path="/login" element={<Navigate to="/auth/login" replace />} />
-        <Route path="/register" element={<Navigate to="/auth/register" replace />} />
-        <Route path="/forgot-password" element={<Navigate to="/auth/forgot-password" replace />} />
-        <Route
-          path="/experience"
-          element={
-            <PrivateRoute>
-              <Experience />
-            </PrivateRoute>
-          }
-        />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </>
-  )
+    return (
+        <>
+            <Routes>
+                <Route path="/" element={<Home />} />
+
+                {/* Auth */}
+                <Route path="/auth" element={<AuthApp />}>
+                    <Route index element={<Navigate to="login" replace />} />
+                    <Route path="login" element={<Login />} />
+                    <Route path="register" element={<Register />} />
+                    <Route path="forgot-password" element={<ForgotPassword />} />
+                </Route>
+                <Route path="/login" element={<Navigate to="/auth/login" replace />} />
+                <Route path="/register" element={<Navigate to="/auth/register" replace />} />
+                <Route path="/forgot-password" element={<Navigate to="/auth/forgot-password" replace />} />
+
+                {/* Experience (protégée) */}
+                <Route
+                    path="/experience"
+                    element={
+                        <PrivateRoute>
+                            <Experience />
+                        </PrivateRoute>
+                    }
+                />
+
+                {/* Back-office (admin uniquement) */}
+                <Route
+                    path="backoffice"
+                    element={
+                        <AdminRoute>
+                            <BackOfficeLayout />
+                        </AdminRoute>
+                    }
+                >
+                    <Route index element={<BackOfficeDashboard />} />
+                    <Route path="users" element={<Users />} />
+                    <Route path="experience" element={<BackOfficeHome />} />
+                </Route>
+
+                <Route path="*" element={<NotFound />} />
+            </Routes>
+        </>
+    );
 }
 
-export default App
+export default App;
