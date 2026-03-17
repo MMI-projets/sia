@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
 import "../../styles/homepage.css";
+import logoSia from "../../assets/image/logo-sia-transparent.png";
 
 export default function Home() {
   return (
@@ -17,17 +18,8 @@ export default function Home() {
       <header className="hp-nav">
         <Link to="/" className="hp-logo" aria-label="SIA — retour accueil">
           <span className="hp-logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 40 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M12 0 L12 10 Q6 13 4 20 Q2 28 6 36 Q10 44 20 48 Q30 44 34 36 Q38 28 36 20 Q34 13 28 10 L28 0 L22 6 L20 2 L18 6 Z"
-                fill="currentColor"
-              />
-              <ellipse cx="15" cy="23" rx="2.2" ry="2.8" fill="white" />
-              <ellipse cx="25" cy="23" rx="2.2" ry="2.8" fill="white" />
-              <path d="M17 32 Q20 35 23 32" stroke="white" strokeWidth="1.2" strokeLinecap="round" fill="none" />
-            </svg>
+            <img src={logoSia} alt="" />
           </span>
-          <span className="hp-logo-text">Sia</span>
         </Link>
 
         <nav aria-label="Navigation principale">
