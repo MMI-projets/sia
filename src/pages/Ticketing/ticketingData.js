@@ -13,7 +13,7 @@ export const MONTH_NAME = [
   "DEC",
 ];
 
-export const WEEKDAY = ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"];
+export const WEEKDAY = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 
 export const TIME_GROUPS = [
   {
