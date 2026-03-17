@@ -1,0 +1,344 @@
+/* =================================================================
+   Homepage — homepage.css
+   Le fond sera remplacé par une scène Three.js.
+   ================================================================= */
+
+@font-face {
+  font-family: 'RousseauDeco';
+  src: url('../assets/fonts/RousseauDeco.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ITC Benguiat Std';
+  src: url('../assets/fonts/ITCBenguiatStdBookCn.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('../assets/fonts/Cinzel-VariableFont_wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+/* ---- Racine ---- */
+
+.hp-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+/* ---- Placeholder 3D ---- */
+
+.hp-scene-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* Dégradé désert/ciel — sera remplacé par le canvas Three.js */
+  background: linear-gradient(
+    168deg,
+    #5fa8d3 0%,
+    #96c3da 16%,
+    #c8b88c 44%,
+    #c49a5a 62%,
+    #a87636 80%,
+    #8b5c24 100%
+  );
+}
+
+.hp-scene-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 55% at 68% 58%, rgba(215, 170, 85, 0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 35% at 50% 100%, rgba(100, 58, 8, 0.6) 0%, transparent 55%),
+    radial-gradient(ellipse 35% 25% at 18% 72%, rgba(135, 88, 28, 0.35) 0%, transparent 52%);
+  pointer-events: none;
+}
+
+.hp-scene-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'ITC Benguiat Std', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.25);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  padding: 7px 20px;
+  border-radius: 4px;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ---- Décoration sparkle (coin bas-droit) ---- */
+
+.hp-sparkle {
+  position: absolute;
+  bottom: 36px;
+  right: 44px;
+  z-index: 5;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  opacity: 0.55;
+  background: white;
+  clip-path: polygon(
+    50% 0%,   58% 40%,
+    100% 50%, 58% 60%,
+    50% 100%, 42% 60%,
+    0% 50%,   42% 40%
+  );
+}
+
+/* ---- Navbar ---- */
+
+.hp-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 44px;
+}
+
+/* Logo */
+
+.hp-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.hp-logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: #fff;
+  border-radius: 50%;
+  color: #111;
+  flex-shrink: 0;
+}
+
+.hp-logo-mark svg {
+  width: 22px;
+  height: 26px;
+}
+
+.hp-logo-text {
+  font-family: 'RousseauDeco', serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  line-height: 1;
+}
+
+/* Liste de liens */
+
+.hp-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hp-nav-link {
+  position: relative;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  padding-bottom: 7px;
+  transition: color 0.2s;
+}
+
+.hp-nav-link:hover {
+  color: #fff;
+}
+
+.hp-nav-link--active {
+  color: #fff;
+  font-weight: 700;
+}
+
+.hp-nav-link--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Bouton langue */
+
+.hp-lang-btn {
+  background: transparent;
+  border: none;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.hp-lang-btn:hover {
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ---- Héro ---- */
+
+.hp-hero {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 64px 80px;
+}
+
+.hp-hero-copy {
+  max-width: 660px;
+}
+
+.hp-hero-title {
+  margin: 0 0 14px;
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  color: #fff;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
+}
+
+.hp-hero-subtitle {
+  margin: 0;
+  font-family: 'ITC Benguiat Std', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Barre d'ouverture ---- */
+
+.hp-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px 34px;
+}
+
+.hp-open-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(12, 12, 12, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 999px;
+  padding: 14px 14px 14px 26px;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
+}
+
+.hp-open-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4cce77;
+  box-shadow: 0 0 8px rgba(76, 206, 119, 0.75);
+  flex-shrink: 0;
+}
+
+.hp-open-text {
+  font-family: 'ITC Benguiat Std', serif;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+}
+
+.hp-cta {
+  display: inline-block;
+  background: #fff;
+  color: #0e0e0e;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding: 12px 26px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.hp-cta:hover {
+  background: #f0f0f0;
+  color: #111;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 640px) {
+  .hp-nav {
+    padding: 16px 22px;
+  }
+
+  .hp-nav-list {
+    gap: 28px;
+  }
+
+  .hp-hero {
+    padding: 0 24px 100px;
+  }
+
+  .hp-footer {
+    padding: 0 16px 24px;
+  }
+
+  .hp-open-bar {
+    gap: 10px;
+    padding: 12px 12px 12px 18px;
+  }
+
+  .hp-open-text {
+    font-size: 0.82rem;
+  }
+
+  .hp-sparkle {
+    display: none;
+  }
+}
