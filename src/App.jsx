@@ -1,17 +1,31 @@
-import { Navigate, Route, Routes } from "react-router";
+import {Navigate, Route, Routes} from "react-router";
+import {lazy, Suspense} from "react";
+
+// Pages publiques
 import Home from "./pages/Home/App";
-import Experience from "./pages/experience/App";
 import NotFound from "./pages/NotFound/App";
+import Ticketing from "./pages/Ticketing/App";
+
+// Auth pages
 import AuthApp from "./pages/Auth/App";
 import Login from "./pages/Auth/Login";
 import Register from "./pages/Auth/Register";
 import ForgotPassword from "./pages/Auth/ForgotPassword";
-import BackOfficeHome from "./pages/BackOffice/App.jsx";
-import Users from "./pages/BackOffice/Users.jsx";
+
+// BackOffice (admin)
 import BackOfficeLayout from "./components/backoffice/BackOfficeLayout.jsx";
 import BackOfficeDashboard from "./components/backoffice/BackOfficeDashboard.jsx";
+import Users from "./pages/BackOffice/Users.jsx";
+import BackOfficeHome from "./pages/BackOffice/App.jsx";
+
+// Game (lazy load)
+const Experience = lazy(() => import("./pages/experience/App"));
+
+// Styles
 import "./App.css";
 import "./fonts.css";
+
+// ============ AUTH GUARDS ============
 
 function isTokenValid(token) {
     if (!token) return false;
@@ -32,17 +46,17 @@ function isTokenValid(token) {
     }
 }
 
-function PrivateRoute({ children }) {
+function PrivateRoute({children}) {
     const token = localStorage.getItem("token");
 
     if (!isTokenValid(token)) {
-        return <Navigate to="/auth/login" replace />;
+        return <Navigate to="/auth/login" replace/>;
     }
 
     return children;
 }
 
-function AdminRoute({ children }) {
+function AdminRoute({children}) {
     const token = localStorage.getItem("token");
     const role = (() => {
         const explicitRole = localStorage.getItem("role");
@@ -57,60 +71,70 @@ function AdminRoute({ children }) {
     })();
 
     if (!isTokenValid(token)) {
-        return <Navigate to="/auth/login" replace />;
+        return <Navigate to="/auth/login" replace/>;
     }
 
     if (role !== "admin") {
-        return <Navigate to="/" replace />;
+        return <Navigate to="/" replace/>;
     }
 
     return children;
 }
 
+// ============ MAIN APP ============
+
 function App() {
     return (
-        <>
+        <Suspense fallback={null}>
             <Routes>
-                <Route path="/" element={<Home />} />
+                {/* Public routes */}
+                <Route path="/" element={<Home/>}/>
 
                 {/* Auth */}
-                <Route path="/auth" element={<AuthApp />}>
-                    <Route index element={<Navigate to="login" replace />} />
-                    <Route path="login" element={<Login />} />
-                    <Route path="register" element={<Register />} />
-                    <Route path="forgot-password" element={<ForgotPassword />} />
+                <Route path="/auth" element={<AuthApp/>}>
+                    <Route index element={<Navigate to="login" replace/>}/>
+                    <Route path="login" element={<Login/>}/>
+                    <Route path="register" element={<Register/>}/>
+                    <Route path="forgot-password" element={<ForgotPassword/>}/>
                 </Route>
-                <Route path="/login" element={<Navigate to="/auth/login" replace />} />
-                <Route path="/register" element={<Navigate to="/auth/register" replace />} />
-                <Route path="/forgot-password" element={<Navigate to="/auth/forgot-password" replace />} />
 
-                {/* Experience (protégée) */}
+                {/* Redirects for old paths */}
+                <Route path="/login" element={<Navigate to="/auth/login" replace/>}/>
+                <Route path="/register" element={<Navigate to="/auth/register" replace/>}/>
+                <Route path="/forgot-password" element={<Navigate to="/auth/forgot-password" replace/>}/>
+
+                {/* Experience - protected (requires auth) */}
                 <Route
                     path="/experience"
                     element={
                         <PrivateRoute>
-                            <Experience />
+                            <Experience/>
                         </PrivateRoute>
                     }
                 />
 
-                {/* Back-office (admin uniquement) */}
+                {/* Ticketing - public */}
+                <Route path="/billetterie" element={<Ticketing/>}/>
+                <Route path="/billetterie/:offerType" element={<Ticketing/>}/>
+
+                {/* Back-office - admin only */}
                 <Route
                     path="backoffice"
                     element={
                         <AdminRoute>
-                            <BackOfficeLayout />
+                            <BackOfficeLayout/>
                         </AdminRoute>
                     }
                 >
-                    <Route index element={<BackOfficeDashboard />} />
-                    <Route path="users" element={<Users />} />
-                    <Route path="experience" element={<BackOfficeHome />} />
+                    <Route index element={<BackOfficeDashboard/>}/>
+                    <Route path="users" element={<Users/>}/>
+                    <Route path="experience" element={<BackOfficeHome/>}/>
                 </Route>
 
-                <Route path="*" element={<NotFound />} />
+                {/* 404 */}
+                <Route path="*" element={<NotFound/>}/>
             </Routes>
-        </>
+        </Suspense>
     );
 }
 

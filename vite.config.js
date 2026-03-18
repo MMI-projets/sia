@@ -14,19 +14,15 @@ export default defineConfig({
           if (path === "/api/auth/login") {
             return "/api/login";
           }
-
           if (path === "/api/signup") {
             return "/api/register";
           }
-
           if (path === "/api/auth/register") {
             return "/api/register";
           }
-
           if (path === "/api/auth/forgot-password") {
             return "/api/forgot-password";
           }
-
           return path;
         },
       },
@@ -39,4 +35,4 @@ export default defineConfig({
       },
     },
   },
-}) 
+})
