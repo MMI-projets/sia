@@ -9,6 +9,7 @@ import Ticketing from "./pages/Ticketing/App";
 // Auth pages
 import AuthApp from "./pages/Auth/App";
 import Login from "./pages/Auth/Login";
+import Logout from "./pages/Auth/Logout";
 import Register from "./pages/Auth/Register";
 import ForgotPassword from "./pages/Auth/ForgotPassword";
 
@@ -94,6 +95,7 @@ function App() {
                 <Route path="/auth" element={<AuthApp/>}>
                     <Route index element={<Navigate to="login" replace/>}/>
                     <Route path="login" element={<Login/>}/>
+                    <Route path="logout" element={<Logout/>}/>
                     <Route path="register" element={<Register/>}/>
                     <Route path="forgot-password" element={<ForgotPassword/>}/>
                 </Route>
