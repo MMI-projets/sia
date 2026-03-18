@@ -1,22 +1,25 @@
 import { useId } from "react";
 
-export default function BeamOverlay({ originX, originY, targetY }) {
+export default function BeamOverlay({ originX, originY, targetY, className = "beam-overlay" }) {
   const ids = {
     gradHalo:   useId(),
     gradBody:   useId(),
     gradCore:   useId(),
     gradSource: useId(),
+    gradImpact: useId(),
     blurHalo:   useId(),
     blurBody:   useId(),
     blurSource: useId(),
+    blurImpact: useId(),
   };
 
   const beamLen = 700;
 
   // Direction vector: from eye toward aimed point on the left
-  const aimX = -60;
+  const aimX = 16;
+  const aimY = targetY;
   const dx = aimX - originX;
-  const dy = targetY - originY;
+  const dy = aimY - originY;
   const dist = Math.sqrt(dx * dx + dy * dy) || 1;
   const nx = dx / dist;
   const ny = dy / dist;
@@ -31,7 +34,7 @@ export default function BeamOverlay({ originX, originY, targetY }) {
     `${originX},${originY} ${fx + px * spread},${fy + py * spread} ${fx - px * spread},${fy - py * spread}`;
 
   return (
-    <svg className="beam-overlay" preserveAspectRatio="none">
+    <svg className={className} preserveAspectRatio="none">
       <defs>
         <linearGradient id={ids.gradHalo} gradientUnits="userSpaceOnUse"
           x1={originX} y1={originY} x2={fx} y2={fy}>
@@ -60,9 +63,16 @@ export default function BeamOverlay({ originX, originY, targetY }) {
           <stop offset="100%" stopColor="#facc15" stopOpacity="0" />
         </radialGradient>
 
+        <radialGradient id={ids.gradImpact} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fffbe9" stopOpacity="0.98" />
+          <stop offset="38%" stopColor="#fde68a" stopOpacity="0.78" />
+          <stop offset="100%" stopColor="#facc15" stopOpacity="0" />
+        </radialGradient>
+
         <filter id={ids.blurHalo}><feGaussianBlur stdDeviation="9" /></filter>
         <filter id={ids.blurBody}><feGaussianBlur stdDeviation="4" /></filter>
         <filter id={ids.blurSource}><feGaussianBlur stdDeviation="5" /></filter>
+        <filter id={ids.blurImpact}><feGaussianBlur stdDeviation="4.5" /></filter>
       </defs>
 
       {/* Outer halo */}
@@ -94,6 +104,14 @@ export default function BeamOverlay({ originX, originY, targetY }) {
         rx="20" ry="20"
         fill={`url(#${ids.gradSource})`}
         filter={`url(#${ids.blurSource})`}
+      />
+
+      {/* Impact glow at the beam end */}
+      <circle className="beam-impact"
+        cx={aimX} cy={aimY}
+        r="52"
+        fill={`url(#${ids.gradImpact})`}
+        filter={`url(#${ids.blurImpact})`}
       />
     </svg>
   );

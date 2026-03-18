@@ -961,14 +961,68 @@
   overflow: hidden;
 }
 
+.ticketing-beam-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes ticketing-beam-flicker {
+  0%, 100% { opacity: 1; }
+  18% { opacity: 0.88; }
+  22% { opacity: 0.95; }
+  55% { opacity: 0.92; }
+  60% { opacity: 1; }
+  82% { opacity: 0.85; }
+  86% { opacity: 0.97; }
+}
+
+@keyframes ticketing-beam-pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes ticketing-source-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.88); }
+}
+
+@keyframes ticketing-impact-breathe {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.92); }
+}
+
+.ticketing-beam-overlay .beam-halo {
+  animation: ticketing-beam-pulse 3.4s ease-in-out infinite;
+}
+
+.ticketing-beam-overlay .beam-body,
+.ticketing-beam-overlay .beam-core {
+  animation: ticketing-beam-flicker 4.1s ease-in-out infinite;
+}
+
+.ticketing-beam-overlay .beam-source {
+  transform-origin: left center;
+  animation: ticketing-source-breathe 2.2s ease-in-out infinite;
+}
+
+.ticketing-beam-overlay .beam-impact {
+  transform-origin: center;
+  animation: ticketing-impact-breathe 2.8s ease-in-out infinite;
+}
+
 .identification-circle {
   width: clamp(310px, 36vw, 400px);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: #e2cb79;
+  background: transparent;
   position: absolute;
   left: 230px;
   top: 5px;
+  z-index: 2;
 }
 
 .identification-pharaon {
@@ -978,6 +1032,7 @@
   left: calc(clamp(190px, 27vw, 240px) + 113px);
   transform: translateX(-50%);
   object-fit: contain;
+  z-index: 2;
 }
 
 .identification-emblem {
@@ -995,7 +1050,7 @@
 
 .identification-form {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   margin-top: 228px;
   margin-left: clamp(246px, 27vw, 350px);
   display: grid;
@@ -1015,6 +1070,31 @@
   font-size: 1.18rem;
   line-height: 1;
   text-align: center;
+}
+
+.identification-password-wrap {
+  position: relative;
+  width: min(236px, 100%);
+}
+
+.identification-password-wrap .identification-password-input {
+  width: 100%;
+  padding-right: 46px;
+}
+
+.identification-eye-button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: var(--color-primary-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
 }
 
 .identification-form .next-btn {

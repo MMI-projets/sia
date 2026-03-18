@@ -179,7 +179,6 @@ function App() {
             window.localStorage.setItem(PROMO_STORAGE_KEY, uiState.promoCode);
             window.localStorage.setItem(PROMO_UNLOCK_KEY, '1');
         } catch {
-            // Ignore storage errors.
         }
     }, [uiState.showEndOverlay, uiState.promoCode]);
 
@@ -210,7 +209,6 @@ function App() {
             window.localStorage.setItem(PROMO_STORAGE_KEY, uiState.promoCode);
             window.localStorage.setItem(PROMO_UNLOCK_KEY, '1');
         } catch {
-            // Ignore storage errors and continue navigation.
         }
     };
 

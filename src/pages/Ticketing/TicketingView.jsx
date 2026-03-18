@@ -1,5 +1,8 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import pharaonImage from "../../assets/image/pharaon.png";
+import BeamOverlay from "../Auth/BeamOverlay";
+import EyeIcon from "../Auth/EyeIcon";
 import {
   MONTH_NAME,
   WEEKDAY,
@@ -66,6 +69,38 @@ export default function TicketingView({
   handleEditPremiumOption,
   handleDeletePremiumOption,
 }) {
+  const [showIdentificationPassword, setShowIdentificationPassword] = useState(false);
+  const [beamOrigin, setBeamOrigin] = useState({ x: 0, y: 0 });
+  const [beamTarget, setBeamTarget] = useState(0);
+  const identificationCardRef = useRef(null);
+  const identificationEyeRef = useRef(null);
+
+  useEffect(() => {
+    if (!showIdentificationPassword || !identificationCardRef.current || !identificationEyeRef.current) {
+      return;
+    }
+
+    const cardRect = identificationCardRef.current.getBoundingClientRect();
+    const eyeRect = identificationEyeRef.current.getBoundingClientRect();
+    const origin = {
+      x: eyeRect.left - cardRect.left + eyeRect.width / 2,
+      y: eyeRect.top - cardRect.top + eyeRect.height / 2,
+    };
+
+    setBeamOrigin(origin);
+    setBeamTarget(origin.y);
+  }, [showIdentificationPassword]);
+
+  function handleIdentificationMouseMove(event) {
+    if (!showIdentificationPassword || !identificationCardRef.current) {
+      return;
+    }
+
+    const rect = identificationCardRef.current.getBoundingClientRect();
+    const y = event.clientY - rect.top;
+    setBeamTarget(Math.max(0, Math.min(rect.height, y)));
+  }
+
   return (
     <main className="ticketing-page">
       {savedPromoCode && (
@@ -555,7 +590,20 @@ export default function TicketingView({
           <p className="step-reference">SAISISSEZ VOS IDENTIFIANTS</p>
 
           <div className="identification-layout">
-            <article className="identification-card">
+            <article
+              ref={identificationCardRef}
+              className="identification-card"
+              onMouseMove={handleIdentificationMouseMove}
+            >
+              {showIdentificationPassword ? (
+                <BeamOverlay
+                  originX={beamOrigin.x}
+                  originY={beamOrigin.y}
+                  targetY={beamTarget}
+                  className="ticketing-beam-overlay"
+                />
+              ) : null}
+
               <div className="identification-circle" aria-hidden="true">
                 <img src={pharaonImage} alt="" className="identification-pharaon" />
               </div>
@@ -574,13 +622,25 @@ export default function TicketingView({
                   onChange={(event) => setIdentificationEmail(event.target.value)}
                   required
                 />
-                <input
-                  type="password"
-                  placeholder="••••••••••"
-                  value={identificationPassword}
-                  onChange={(event) => setIdentificationPassword(event.target.value)}
-                  required
-                />
+                <div className="identification-password-wrap">
+                  <input
+                    type={showIdentificationPassword ? "text" : "password"}
+                    placeholder="••••••••••"
+                    value={identificationPassword}
+                    onChange={(event) => setIdentificationPassword(event.target.value)}
+                    required
+                    className="identification-password-input"
+                  />
+                  <button
+                    ref={identificationEyeRef}
+                    type="button"
+                    className="identification-eye-button"
+                    onClick={() => setShowIdentificationPassword((prev) => !prev)}
+                    aria-label={showIdentificationPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+                  >
+                    <EyeIcon open={showIdentificationPassword} />
+                  </button>
+                </div>
                 <button type="submit" className="next-btn">
                   Se connecter
                 </button>
