@@ -9,7 +9,7 @@
     border-radius: 2.16625rem;
 }
 
-.sidebar-profile {
+.sidebarProfile {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -18,21 +18,21 @@
     gap: 15px;
 }
 
-.sidebar-profile__pfp {
+.sidebarProfilePfp {
     width: 55px;
     height: 55px;
     border-radius: 50%;
     object-fit: cover;
 }
 
-.profile__title {
+.profileTitle {
     font-size: 18px;
     font-weight: bold;
     color: #333;
     margin: 0;
 }
 
-.sidebar-profile__info {
+.sidebarProfileInfo {
     display: flex;
     flex-direction: column;
     align-items: start;
@@ -41,7 +41,7 @@
 }
 
 
-.sidebar-menu {
+.sidebarMenu {
     list-style: none;
     margin: 0;
     display: flex;
@@ -50,7 +50,7 @@
     padding: 20px;
 }
 
-.sidebar-menu__item {
+.sidebarMenuItem {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -58,7 +58,7 @@
     width: 100%;
 }
 
-.sidebar-menu__item__link {
+.sidebarMenuItemLink {
     text-decoration: none;
     color: #333;
     font-size: 18px;
@@ -73,20 +73,36 @@
     width: 100%;
 }
 
-.sidebar-menu__item__link.active {
+.active {
     background-color: #d5e1ed;
     font-weight: bold;
 }
 
-.sidebar-menu__item__link:hover {
+.sidebarMenuItemLink:hover {
     background-color: #f0f2f5;
 }
 
-.sidebar-menu__item__link.active:hover {
+.active:hover {
     background-color: #d5e1ed;
 }
 
-.sidebar-icon {
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0.35rem .75rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badgeGreen {
+    background-color: #9fd6a1;
+    color: #0b370e;
+}
+
+.sidebarIcon {
     width: 20px;
     height: 20px;
     margin-right: 10px;
@@ -101,34 +117,34 @@
         border-radius: 0;
     }
 
-    .sidebar-menu__item__name {
+    .sidebarMenuItemName {
         display: none;
     }
 
-    .sidebar-profile__info {
+    .sidebarProfileInfo {
         display: none;
     }
 
-    .sidebar-profile {
+    .sidebarProfile {
         padding: 10px;
     }
 
-    .sidebar-profile__pfp {
+    .sidebarProfilePfp {
         width: 40px;
         height: 40px;
     }
 
-    .sidebar-menu {
+    .sidebarMenu {
         padding: 10px;
     }
 
-    .sidebar-icon {
+    .sidebarIcon {
         margin-right: 0 !important;
         width: 20px;
         height: 20px;
     }
 
-    .sidebar-profile {
+    .sidebarProfile {
         justify-content: center;
     }
 }

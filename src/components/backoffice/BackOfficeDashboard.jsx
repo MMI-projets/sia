@@ -1,6 +1,8 @@
+import BackOfficeStyles from './BackOffice.module.css';
+
 const BackOfficeDashboard = () => {
     return (
-        <div className="backoffice-dashboard">
+        <div>
             <h1>Dashboard</h1>
         </div>
     );
