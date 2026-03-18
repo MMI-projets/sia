@@ -1,8 +1,20 @@
 import { Link, NavLink } from "react-router";
+import { useState } from "react";
 import "../../styles/homepage.css";
 import logoSia from "../../assets/image/logo-sia-transparent.png";
+import caseBdAccueilImg from "../../assets/image/case-bd-accueil.png";
+
+const themeItems = [
+  "L'immersion",
+  "Les planches",
+  "Le miroir",
+  "Le décodage",
+  "L'héritage",
+];
 
 export default function Home() {
+  const [selectedThemeIndex, setSelectedThemeIndex] = useState(null);
+
   return (
     <div className="hp-root">
 
@@ -47,7 +59,7 @@ export default function Home() {
             </li>
             <li>
               <NavLink
-                to="/oeuvres"
+                to="/billetterie"
                 className={({ isActive }) =>
                   `hp-nav-link${isActive ? " hp-nav-link--active" : ""}`
                 }
@@ -77,6 +89,63 @@ export default function Home() {
           <Link to="/billetterie" className="hp-cta">BILLETTERIE</Link>
         </div>
       </footer>
+
+      <section className="hp-extended" aria-label="Suite de la page d'accueil">
+        <div className="hp-extended-shell">
+          <h2 className="hp-extended-title">REDOUVREZ VOS BD COMME VOUS LES AVEZ JAMAIS CONNUS</h2>
+          <p className="hp-extended-intro">
+            <strong>Bienvenue dans SIA</strong>
+            <br />
+            Ici, votre perception peut évoluer à travers de nouveaux récits. Notre exposition a pour objectif de
+            revisiter certaines BD classiques comme Blake et Mortimer ou Tintin et de questionner les visions très
+            occidentales qu'elles véhiculaient à l'époque. Nous sommes ici pour raconter ces histoires autrement,
+            en donnant une voix et un point de vue différents, pour offrir une lecture plus inclusive et nuancée des
+            récits que nous aimons.
+          </p>
+
+          <div className="hp-extended-row hp-extended-row--themes">
+            <figure className="hp-comic-spotlight">
+              <img src={caseBdAccueilImg} alt="Case de bande dessinee mise en avant" />
+            </figure>
+
+            <ol className="hp-theme-list" aria-label="Parcours en cinq étapes">
+              {themeItems.map((item, index) => {
+                const isSelected = selectedThemeIndex === index;
+                const hasSelection = selectedThemeIndex !== null;
+
+                return (
+                  <li key={item}>
+                    <button
+                      type="button"
+                      className={`hp-theme-item${isSelected ? " is-selected" : ""}${
+                        hasSelection && !isSelected ? " is-dimmed" : ""
+                      }`}
+                      onClick={() => setSelectedThemeIndex(index)}
+                      aria-pressed={isSelected}
+                    >
+                      <span className="hp-theme-index">{index + 1}</span>
+                      <span>{item}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          <div className="hp-extended-row hp-extended-row--trailer">
+            <p className="hp-extended-copy">
+              L'exposition propose une relecture analytique des classiques de la bande dessinée
+              (Tintin : Les Cigares du Pharaon, Blake &amp; Mortimer : Le Mystère de la Grande Pyramide)
+              en confrontant l'imaginaire des auteurs aux réalités culturelles et archéologiques.
+            </p>
+
+            <a href="/experience" className="hp-trailer-card" aria-label="Voir le trailer de l'exposition">
+              <span className="hp-trailer-play" aria-hidden="true" />
+              <span className="hp-trailer-label">TRAILER VIDÉO : NOM DU TRAILER</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
     </div>
   );

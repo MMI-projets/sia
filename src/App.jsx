@@ -47,16 +47,6 @@ function isTokenValid(token) {
     }
 }
 
-function PrivateRoute({children}) {
-    const token = localStorage.getItem("token");
-
-    if (!isTokenValid(token)) {
-        return <Navigate to="/auth/login" replace/>;
-    }
-
-    return children;
-}
-
 function AdminRoute({children}) {
     const token = localStorage.getItem("token");
     const role = (() => {
@@ -105,15 +95,8 @@ function App() {
                 <Route path="/register" element={<Navigate to="/auth/register" replace/>}/>
                 <Route path="/forgot-password" element={<Navigate to="/auth/forgot-password" replace/>}/>
 
-                {/* Experience - protected (requires auth) */}
-                <Route
-                    path="/experience"
-                    element={
-                        <PrivateRoute>
-                            <Experience/>
-                        </PrivateRoute>
-                    }
-                />
+                {/* Experience - public */}
+                <Route path="/experience" element={<Experience/>}/>
 
                 {/* Ticketing - public */}
                 <Route path="/billetterie" element={<Ticketing/>}/>

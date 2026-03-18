@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import Authnavbar from "./Authnavbar";
 import BeamOverlay from "./BeamOverlay";
 import EyeIcon from "./EyeIcon";
+import pharaonImg from "../../assets/image/pharaon.png";
 import { buildApiEndpoints } from "../../utils/apiEndpoint";
 import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
 import "../../styles/auth.css";
@@ -20,6 +21,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [beamOrigin, setBeamOrigin] = useState({ x: 0, y: 0 });
   const [beamTarget, setBeamTarget] = useState(0);
+  const [orbShift, setOrbShift] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const cardRef = useRef(null);
@@ -61,6 +63,7 @@ export default function Login() {
     };
     setBeamOrigin(origin);
     setBeamTarget(origin.y);
+    setOrbShift(0);
   }, [showPassword]);
 
   async function handleSubmit(e) {
@@ -146,10 +149,15 @@ export default function Login() {
     const rect = cardRef.current.getBoundingClientRect();
     const y = e.clientY - rect.top;
     setBeamTarget(Math.max(0, Math.min(rect.height, y)));
+
+    const x = e.clientX - rect.left;
+    const centerX = rect.width * 0.5;
+    const deltaX = x - centerX;
+    setOrbShift(Math.max(-36, Math.min(36, deltaX * 0.12)));
   }
 
   return (
-    <div className={`login-shell${showPassword ? " dark" : ""}`}>
+    <div className="login-shell">
       <Authnavbar type="login" />
 
       <header className="login-title">
@@ -157,8 +165,18 @@ export default function Login() {
         <p>Accedez a votre espace</p>
       </header>
 
-      <div ref={cardRef} className="login-card" onMouseMove={handleMouseMove}>
+      <div
+        ref={cardRef}
+        className="login-card login-card--ornate login-card--login"
+        style={{ "--login-orb-shift": `${showPassword ? orbShift : 0}px` }}
+        onMouseMove={handleMouseMove}
+      >
         {showPassword ? <BeamOverlay originX={beamOrigin.x} originY={beamOrigin.y} targetY={beamTarget} /> : null}
+
+        <div className="login-art" aria-hidden="true">
+          <span className={`login-orb${showPassword ? " is-awake" : ""}`} />
+          <img src={pharaonImg} alt="" className="login-pharaon" />
+        </div>
 
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="form-field">

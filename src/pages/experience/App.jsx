@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { initGame } from './game';
 import './game.css';
+import SiteNavbar from '../../components/SiteNavbar';
 
 const PROMO_STORAGE_KEY = 'sia_promo_code';
 const PROMO_UNLOCK_KEY = 'sia_promo_unlocked_by_game';
+const NEUTRAL_TOUCH_CONTROLS = {
+    forward: false,
+    backward: false,
+    left: false,
+    right: false,
+    turnLeft: false,
+    turnRight: false,
+    lookUp: false,
+    lookDown: false,
+};
 
 function App() {
     const canvasRef = useRef(null);
@@ -26,6 +37,20 @@ function App() {
         keyboardHints: [],
     });
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const [isTouchDevice, setIsTouchDevice] = useState(false);
+    const [touchControls, setTouchControls] = useState({
+        forward: false,
+        backward: false,
+        left: false,
+        right: false,
+        turnLeft: false,
+        turnRight: false,
+        lookUp: false,
+        lookDown: false,
+        uvToggleNonce: 0,
+    });
+    const touchControlsRef = useRef(touchControls);
+    const showTouchControlsRef = useRef(false);
 
     const parseProgress = (value) => {
         const ratioMatch = value.match(/(\d+)\s*\/\s*(\d+)/);
@@ -45,20 +70,86 @@ function App() {
     const showLookCross = keyboardHints.includes('LOOK');
     const actionHints = keyboardHints.filter((h) => h !== 'MOVE' && h !== 'LOOK');
     const showEndOverlay = uiState.showEndOverlay && uiState.title === 'Victoire';
+    const showTouchControls = isTouchDevice && (showMoveCross || showLookCross);
+
+    const setTouchControlState = (key, value) => {
+        setTouchControls((prev) => {
+            if (prev[key] === value) return prev;
+            return {
+                ...prev,
+                [key]: value,
+            };
+        });
+    };
+
+    const handleUvToggleTouch = () => {
+        setTouchControls((prev) => ({
+            ...prev,
+            uvToggleNonce: prev.uvToggleNonce + 1,
+        }));
+    };
+
+    const touchPressHandlers = (key) => ({
+        onPointerDown: () => setTouchControlState(key, true),
+        onPointerUp: () => setTouchControlState(key, false),
+        onPointerCancel: () => setTouchControlState(key, false),
+        onPointerLeave: () => setTouchControlState(key, false),
+    });
+
+    useEffect(() => {
+        touchControlsRef.current = touchControls;
+    }, [touchControls]);
+
+    useEffect(() => {
+        showTouchControlsRef.current = showTouchControls;
+    }, [showTouchControls]);
 
     useEffect(() => {
         if (!hasStarted || !canvasRef.current) return;
+        let cleanupGame = null;
         try {
-            initGame(canvasRef.current, setUiState);
+            cleanupGame = initGame(canvasRef.current, setUiState, {
+                getTouchControls: () => {
+                    if (!showTouchControlsRef.current) {
+                        return {
+                            ...NEUTRAL_TOUCH_CONTROLS,
+                            uvToggleNonce: touchControlsRef.current.uvToggleNonce,
+                        };
+                    }
+                    return touchControlsRef.current;
+                },
+            });
         } catch (error) {
             console.error('Init game failed:', error);
-            setUiState((prev) => ({
-                ...prev,
-                status: 'Erreur de chargement du moteur 3D.',
-                centerMessage: 'Erreur 3D',
-            }));
+            window.setTimeout(() => {
+                setUiState((prev) => ({
+                    ...prev,
+                    status: 'Erreur de chargement du moteur 3D.',
+                    centerMessage: 'Erreur 3D',
+                }));
+            }, 0);
         }
+
+        return () => {
+            if (typeof cleanupGame === 'function') {
+                cleanupGame();
+            }
+        };
     }, [hasStarted]);
+
+    useEffect(() => {
+        const detectTouch = () => {
+            const hasTouchCapability =
+                window.matchMedia('(pointer: coarse)').matches ||
+                window.matchMedia('(hover: none)').matches ||
+                navigator.maxTouchPoints > 0;
+            setIsTouchDevice(hasTouchCapability);
+        };
+
+        detectTouch();
+        window.addEventListener('resize', detectTouch);
+        return () => window.removeEventListener('resize', detectTouch);
+    }, []);
 
     useEffect(() => {
         const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -125,31 +216,36 @@ function App() {
 
     if (!hasStarted) {
         return (
-            <main className="mini-intro-page">
-                <section className="mini-intro-shell">
-                    <h1>MINI-JEUX</h1>
-                    <div className="mini-preview-card" aria-label="Aperçu du mini-jeu">
-                        <div className="mini-preview-visual" />
-                        <div className="mini-preview-overlay">
-                            <h2>Mini-Jeux</h2>
-                            <button type="button" onClick={() => setHasStarted(true)}>Jouer</button>
+            <>
+                <SiteNavbar backgroundColor="#ebebed" />
+                <main className="mini-intro-page">
+                    <section className="mini-intro-shell">
+                        <h1>MINI-JEUX</h1>
+                        <div className="mini-preview-card" aria-label="Aperçu du mini-jeu">
+                            <div className="mini-preview-visual" />
+                            <div className="mini-preview-overlay">
+                                <h2>Mini-Jeux</h2>
+                                <button type="button" onClick={() => setHasStarted(true)}>Jouer</button>
+                            </div>
                         </div>
-                    </div>
-                    <p className="mini-intro-copy">
-                        Ce jeu a été conçu comme une courte expérience interactive, permettant de prolonger
-                        l'univers d'exploration et de mystère présent sur le site. Prenez le temps d'observer
-                        les détails, testez les objets que vous trouvez et essayez de comprendre quels mécanismes
-                        activer pour réussir à vous échapper.
-                    </p>
-                    <p className="mini-intro-signoff">Bonne exploration... et bon jeu !</p>
-                </section>
-            </main>
+                        <p className="mini-intro-copy">
+                            Ce jeu a été conçu comme une courte expérience interactive, permettant de prolonger
+                            l'univers d'exploration et de mystère présent sur le site. Prenez le temps d'observer
+                            les détails, testez les objets que vous trouvez et essayez de comprendre quels mécanismes
+                            activer pour réussir à vous échapper.
+                        </p>
+                        <p className="mini-intro-signoff">Bonne exploration... et bon jeu !</p>
+                    </section>
+                </main>
+            </>
         );
     }
 
     return (
-        <main ref={wrapperRef} className={`escape-game-wrapper ${isFullscreen ? 'is-fullscreen' : ''}`}>
-            <div className="game-shell">
+        <>
+            <SiteNavbar backgroundColor="#ebebed" />
+            <main ref={wrapperRef} className={`escape-game-wrapper ${isFullscreen ? 'is-fullscreen' : ''}`}>
+                <div className="game-shell">
                 <header className="game-topbar">
                     <div className="game-title-group">
                         <p className="game-kicker">Escape Experience</p>
@@ -225,7 +321,7 @@ function App() {
                         </div>
                     )}
 
-                    {keyboardHints.length > 0 && (
+                    {!isTouchDevice && keyboardHints.length > 0 && (
                         <div className="keyboard-hints" aria-label="Touches clavier utiles">
                             {showMoveCross && (
                                 <div className="key-cluster" aria-label="Déplacement">
@@ -266,10 +362,35 @@ function App() {
                             )}
                         </div>
                     )}
+                    {showTouchControls && (
+                        <div className="touch-hints" aria-label="Controles tactiles">
+                            <div className="touch-cluster touch-cluster-move" aria-label="Deplacement">
+                                <button type="button" className="touch-btn" aria-label="Avancer" {...touchPressHandlers('forward')}>↑</button>
+                                <button type="button" className="touch-btn" aria-label="Tourner a gauche" {...touchPressHandlers('turnLeft')}>↺</button>
+                                <button type="button" className="touch-btn" aria-label="Tourner a droite" {...touchPressHandlers('turnRight')}>↻</button>
+                                <button type="button" className="touch-btn" aria-label="Aller a gauche" {...touchPressHandlers('left')}>←</button>
+                                <button type="button" className="touch-btn touch-btn-center" aria-label="Reculer" {...touchPressHandlers('backward')}>↓</button>
+                                <button type="button" className="touch-btn" aria-label="Aller a droite" {...touchPressHandlers('right')}>→</button>
+                            </div>
+
+                            <div className="touch-cluster touch-cluster-look" aria-label="Camera">
+                                {showLookCross && (
+                                    <>
+                                        <button type="button" className="touch-btn" aria-label="Regarder vers le haut" {...touchPressHandlers('lookUp')}>⌃</button>
+                                        <button type="button" className="touch-btn" aria-label="Regarder vers le bas" {...touchPressHandlers('lookDown')}>⌄</button>
+                                    </>
+                                )}
+                                {actionHints.includes('F') && (
+                                    <button type="button" className="touch-btn touch-btn-action" aria-label="Activer la lampe UV" onClick={handleUvToggleTouch}>UV</button>
+                                )}
+                            </div>
+                        </div>
+                    )}
                     <div className="hud-reticle" aria-hidden="true" />
                 </div>
-            </div>
-        </main>
+                </div>
+            </main>
+        </>
     );
 }
 

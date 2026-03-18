@@ -2,6 +2,7 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 import Authnavbar from "./Authnavbar";
 import EyeIcon from "./EyeIcon";
+import pharaonImg from "../../assets/image/pharaon.png";
 import { buildApiEndpoints } from "../../utils/apiEndpoint";
 import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
 import "../../styles/auth.css";
@@ -119,7 +120,12 @@ export default function Register() {
                 <p>Creez votre compte</p>
             </header>
 
-            <div className="login-card">
+            <div className="login-card login-card--ornate login-card--login">
+                <div className="login-art" aria-hidden="true">
+                    <span className="login-orb" />
+                    <img src={pharaonImg} alt="" className="login-pharaon" />
+                </div>
+
                 <form onSubmit={handleSubmit} noValidate className="login-form">
                     <div className="form-field">
                         <label htmlFor="name">Prénom</label>
