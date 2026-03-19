@@ -92,7 +92,7 @@ export default function Home() {
 
       <section className="hp-extended" aria-label="Suite de la page d'accueil">
         <div className="hp-extended-shell">
-          <h2 className="hp-extended-title">REDOUVREZ VOS BD COMME VOUS LES AVEZ JAMAIS CONNUS</h2>
+          <h2 className="hp-extended-title">RETOUVREZ VOS BD COMME VOUS LES AVEZ JAMAIS CONNUS</h2>
           <p className="hp-extended-intro">
             <strong>Bienvenue dans SIA</strong>
             <br />

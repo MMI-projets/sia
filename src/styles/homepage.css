@@ -295,9 +295,9 @@
 
 .hp-extended-row--themes {
   margin-top: 78px;
-  grid-template-columns: minmax(240px, 380px) minmax(260px, 420px);
+  grid-template-columns: minmax(250px, 380px) minmax(260px, 420px);
   justify-content: space-between;
-  gap: 62px;
+  gap: 70px;
 }
 
 .hp-comic-spotlight {
@@ -305,19 +305,9 @@
   justify-self: center;
   width: min(430px, 100%);
   display: grid;
-  place-items: center;
+  place-items: left;
 }
 
-.hp-comic-spotlight img {
-  width: 100%;
-  max-width: 360px;
-  display: block;
-  box-shadow:
-    0 0 96px rgba(224, 176, 82, 0.62),
-    0 14px 30px rgba(0, 0, 0, 0.46);
-  transform: rotate(8deg);
-  transform-origin: center;
-}
 
 .hp-theme-list {
   margin: 0;
@@ -390,7 +380,7 @@
   margin: 0;
   max-width: 430px;
   font-family: 'ITC Benguiat Std', serif;
-  font-size: clamp(1.15rem, 1.35vw, 1.6rem);
+  font-size: 1.25rem; 
   line-height: 1.35;
   color: rgba(241, 241, 241, 0.9);
 }
@@ -459,7 +449,7 @@
 .hp-open-bar {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   background: rgba(12, 12, 12, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);

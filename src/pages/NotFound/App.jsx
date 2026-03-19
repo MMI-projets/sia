@@ -1,4 +1,4 @@
-import SiteNavbar from "../../components/SiteNavbar";
+import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 
 export default function NotFound() {
   return (

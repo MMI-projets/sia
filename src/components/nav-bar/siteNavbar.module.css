@@ -1,4 +1,4 @@
-.site-nav {
+.siteNav {
   position: relative;
   z-index: 10;
   width: 100%;
@@ -11,13 +11,13 @@
   background: var(--site-nav-page-bg, #f5f5f5);
 }
 
-.site-nav-inner {
+.siteNavInner {
   display: flex;
   justify-content: center;
   justify-self: center;
 }
 
-.site-logo {
+.siteLogo {
   display: flex;
   align-items: center;
   justify-self: start;
@@ -26,7 +26,7 @@
   color: #000;
 }
 
-.site-logo-mark {
+.siteLogoMark {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -35,13 +35,13 @@
   flex-shrink: 0;
 }
 
-.site-logo-mark img {
+.siteLogoMark img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.site-nav-list {
+.siteNavList {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -51,7 +51,7 @@
   gap: 54px;
 }
 
-.site-nav-link {
+.siteNavLink {
   font-family: "Cinzel", "Times New Roman", serif;
   font-size: 1.25rem;
   font-weight: 700;
@@ -64,15 +64,15 @@
   position: relative;
 }
 
-.site-nav-link:hover {
+.siteNavLink:hover {
   color: #000000;
 }
 
-.site-nav-link--active {
+.siteNavLinkActive {
   color: #000000;
 }
 
-.site-nav-link--active::after {
+.siteNavLinkActive::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -84,7 +84,7 @@
   background: #000000;
 }
 
-.site-lang-btn {
+.siteLangBtn {
   background: transparent;
   border: none;
   justify-self: end;
@@ -98,26 +98,26 @@
   transition: color 0.2s;
 }
 
-.site-lang-btn:hover {
+.siteLangBtn:hover {
   color: #000;
 }
 
 @media (max-width: 640px) {
-  .site-nav {
+  .siteNav {
     padding: 16px 22px;
     column-gap: 10px;
   }
 
-  .site-nav-list {
+  .siteNavList {
     gap: 28px;
   }
 
-  .site-logo-mark {
+  .siteLogoMark {
     width: 74px;
     height: 74px;
   }
 
-  .site-nav-link {
+  .siteNavLink {
     font-size: 1rem;
     letter-spacing: 0.08em;
   }

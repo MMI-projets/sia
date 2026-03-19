@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { initGame } from './game';
 import './game.css';
-import SiteNavbar from '../../components/SiteNavbar';
+import SiteNavbar from '../../components/nav-bar/SiteNavbar';
 
 const PROMO_STORAGE_KEY = 'sia_promo_code';
 const PROMO_UNLOCK_KEY = 'sia_promo_unlocked_by_game';

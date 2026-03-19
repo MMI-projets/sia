@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Authnavbar from "./Authnavbar";
+import AuthTextField from "../../components/auth/AuthTextField";
 import pharaonImg from "../../assets/image/pharaon.png";
 import { buildApiEndpoints } from "../../utils/apiEndpoint";
 import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
@@ -70,21 +71,17 @@ export default function ForgotPassword() {
         </div>
 
         <form className="login-form" onSubmit={handleSubmit} noValidate>
-          <div className="form-field">
-            <label htmlFor="email">E-mail</label>
-            <div className="form-input-wrap">
-              <input
-                id="email"
-                type="email"
-                placeholder="Votre e-mail"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-                required
-                className="form-input"
-              />
-            </div>
-          </div>
+          <AuthTextField
+            id="email"
+            name="email"
+            label="E-mail"
+            type="email"
+            placeholder="Votre e-mail"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
+            required
+          />
 
           <button type="submit" disabled={loading} className="submit-button">
             {loading ? "Envoi..." : "Envoyer le lien"}

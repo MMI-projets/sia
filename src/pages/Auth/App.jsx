@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import SiteNavbar from "../../components/SiteNavbar";
+import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 
 export default function AuthApp() {
   return (

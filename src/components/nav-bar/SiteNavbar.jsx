@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router";
-import "../styles/site-navbar.css";
-import logoSia from "../assets/image/logo-sia-transparent.png";
+import NavStyles from "./siteNavbar.module.css";
+import logoSia from "../../assets/image/logo-sia-transparent.png";
 
 const links = [
   { to: "/", label: "Accueil", end: true },
@@ -10,22 +10,22 @@ const links = [
 
 export default function SiteNavbar({ backgroundColor = "transparent" }) {
   return (
-    <header className="site-nav" role="banner" style={{ "--site-nav-page-bg": backgroundColor }}>
-      <Link to="/" className="site-logo" aria-label="SIA — retour accueil">
-        <span className="site-logo-mark" aria-hidden="true">
+    <header className={NavStyles.siteNav} role="banner" style={{ "--site-nav-page-bg": backgroundColor }}>
+      <Link to="/" className={NavStyles.siteLogo} aria-label="SIA — retour accueil">
+        <span className={NavStyles.siteLogoMark} aria-hidden="true">
           <img src={logoSia} alt="" />
         </span>
       </Link>
 
-      <nav className="site-nav-inner" aria-label="Navigation principale">
-        <ul className="site-nav-list">
+      <nav className={NavStyles.siteNavInner} aria-label="Navigation principale">
+        <ul className={NavStyles.siteNavList}>
           {links.map((link) => (
             <li key={link.to}>
               <NavLink
                 to={link.to}
                 end={link.end}
                 className={({ isActive }) =>
-                  `site-nav-link${isActive ? " site-nav-link--active" : ""}`
+                  `${NavStyles.siteNavLink}${isActive ? ` ${NavStyles.siteNavLinkActive}` : ""}`
                 }
               >
                 {link.label}
@@ -35,7 +35,7 @@ export default function SiteNavbar({ backgroundColor = "transparent" }) {
         </ul>
       </nav>
 
-      <button type="button" className="site-lang-btn">EN&nbsp;/&nbsp;FR</button>
+      <button type="button" className={NavStyles.siteLangBtn}>EN&nbsp;/&nbsp;FR</button>
     </header>
   );
 }

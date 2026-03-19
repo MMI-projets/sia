@@ -3,7 +3,8 @@ import { Link } from "react-router";
 import { useNavigate } from "react-router";
 import Authnavbar from "./Authnavbar";
 import BeamOverlay from "./BeamOverlay";
-import EyeIcon from "./EyeIcon";
+import AuthTextField from "../../components/auth/AuthTextField";
+import AuthPasswordField from "../../components/auth/AuthPasswordField";
 import pharaonImg from "../../assets/image/pharaon.png";
 import { buildApiEndpoints } from "../../utils/apiEndpoint";
 import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
@@ -170,46 +171,33 @@ export default function Login() {
         </div>
 
         <form className="login-form" onSubmit={handleSubmit}>
-          <div className="form-field">
-            <label htmlFor="email">E-mail</label>
-            <div className="form-input-wrap">
-              <input
-                id="email"
-                type="text"
-                placeholder="Votre identifiant"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="off"
-                required
-                className="form-input"
-              />
-            </div>
-          </div>
+          <AuthTextField
+            id="email"
+            name="email"
+            label="E-mail"
+            type="text"
+            placeholder="Votre identifiant"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="off"
+            required
+            hideLabel
+          />
 
-          <div className="form-field">
-            <label htmlFor="password">Mot de passe</label>
-            <div className="form-input-wrap">
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Votre mot de passe"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="off"
-                required
-                className="form-input form-input--password"
-              />
-              <button
-                ref={eyeRef}
-                type="button"
-                className="eye-button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? "Masquer" : "Afficher"}
-              >
-                <EyeIcon open={showPassword} />
-              </button>
-            </div>
-          </div>
+          <AuthPasswordField
+            id="password"
+            name="password"
+            label="Mot de passe"
+            placeholder="Votre mot de passe"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="off"
+            required
+            showPassword={showPassword}
+            onTogglePassword={() => setShowPassword((prev) => !prev)}
+            buttonRef={eyeRef}
+            hideLabel
+          />
 
           <button type="submit" disabled={loading} className="submit-button">
             {loading ? "Connexion..." : "Se connecter"}

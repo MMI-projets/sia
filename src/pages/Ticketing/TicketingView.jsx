@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import pharaonImage from "../../assets/image/pharaon.png";
 import BeamOverlay from "../Auth/BeamOverlay";
-import EyeIcon from "../Auth/EyeIcon";
+import AuthTextField from "../../components/auth/AuthTextField";
+import AuthPasswordField from "../../components/auth/AuthPasswordField";
+import StepIndicator from "../../components/ticketing/StepIndicator";
+import BasketCard from "../../components/ticketing/BasketCard";
 import {
   MONTH_NAME,
   WEEKDAY,
@@ -164,13 +167,7 @@ export default function TicketingView({
               Retour
             </Link>
 
-            <div className="step-indicator" aria-label="Progression reservation">
-              {[1, 2, 3, 4, 5].map((step) => (
-                <span key={step} className={`step-badge${step === 1 ? " active" : ""}`}>
-                  {step}
-                </span>
-              ))}
-            </div>
+            <StepIndicator steps={[1, 2, 3, 4, 5]} activeStep={1} />
           </header>
 
           <h2 className="step-title">VOTRE RÉSERVATION</h2>
@@ -306,8 +303,7 @@ export default function TicketingView({
                   ))}
                 </div>
 
-                <aside className="basket-card">
-                  <h4>VOTRE PANIER</h4>
+                <BasketCard>
                   <p>{firstSelectedTariff}</p>
                   <small>
                     {totalTickets} billet(s)
@@ -315,14 +311,10 @@ export default function TicketingView({
                     {selectedDate ? formatDate(selectedDate) : "--/--/----"} {selectedTime || "--h--"}
                   </small>
                   <strong>{totalPrice}&#8364;</strong>
-                  <button
-                    type="button"
-                    onClick={openHolderPopup}
-                    disabled={!selectedDate || !selectedTime || totalTickets === 0}
-                  >
+                  <button type="button" onClick={openHolderPopup} disabled={!selectedDate || !selectedTime || totalTickets === 0}>
                     Renseigner les noms
                   </button>
-                </aside>
+                </BasketCard>
               </div>
             </div>
           </div>
@@ -351,14 +343,7 @@ export default function TicketingView({
               Retour
             </button>
 
-            <div className="step-indicator" aria-label="Progression reservation">
-              {[1, 2, 3, 4, 5].map((step) => (
-                <span key={step} className={`step-badge${step === 2 ? " active" : ""}`}>
-                  {step}
-                </span>
-              ))}
-              <small className="step-complement-label">EN COMPLEMENT</small>
-            </div>
+            <StepIndicator steps={[1, 2, 3, 4, 5]} activeStep={2} label="EN COMPLEMENT" />
           </header>
 
           <h2 className="step-title">ENRICHISSEZ VOTRE EXPÉRIENCE</h2>
@@ -406,8 +391,7 @@ export default function TicketingView({
             </article>
 
             <aside className="premium-baskets">
-              <article className="basket-card basket-card--compact">
-                <h4>VOTRE PANIER</h4>
+              <BasketCard className="basket-card--compact">
                 <p>{firstSelectedTariff}</p>
                 <small>
                   {totalTickets} billet(s)
@@ -416,10 +400,9 @@ export default function TicketingView({
                 </small>
                 <strong>{totalPrice}&#8364;</strong>
                 <button type="button">Suivant</button>
-              </article>
+              </BasketCard>
 
-              <article className="basket-card basket-card--compact">
-                <h4>VOTRE PANIER</h4>
+              <BasketCard className="basket-card--compact">
                 <p>OPTION RÉALITÉ VIRTUELLE</p>
                 <small>{premiumOptionQty} option</small>
                 <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
@@ -431,7 +414,7 @@ export default function TicketingView({
                 <hr />
                 <strong className="basket-total">TOTAL : {formatPrice(finalTotalPrice)}&#8364;</strong>
                 <button type="button" onClick={() => setShowRecap(true)}>Suivant</button>
-              </article>
+              </BasketCard>
             </aside>
           </div>
         </section>
@@ -453,19 +436,12 @@ export default function TicketingView({
               Retour
             </button>
 
-            <div className="step-indicator" aria-label="Progression reservation">
-              {[1, 2, 3].map((step) => (
-                <span key={step} className={`step-badge${step === 3 ? " active" : ""}`}>
-                  {step}
-                </span>
-              ))}
-              <small className="step-complement-label">Récapitulatif</small>
-              {[4, 5].map((step) => (
-                <span key={step} className="step-badge">
-                  {step}
-                </span>
-              ))}
-            </div>
+            <StepIndicator
+              steps={[1, 2, 3, 4, 5]}
+              activeStep={3}
+              label="Récapitulatif"
+              showInactiveAfterLabel
+            />
           </header>
 
           <h2 className="step-title">RÉCAPITULATIF</h2>
@@ -576,14 +552,7 @@ export default function TicketingView({
               Retour
             </button>
 
-            <div className="step-indicator" aria-label="Progression reservation">
-              {[1, 2, 3, 4, 5].map((step) => (
-                <span key={step} className={`step-badge${step === 4 ? " active" : ""}`}>
-                  {step}
-                </span>
-              ))}
-              <small className="step-complement-label">IDENTIFICATION</small>
-            </div>
+            <StepIndicator steps={[1, 2, 3, 4, 5]} activeStep={4} label="IDENTIFICATION" />
           </header>
 
           <h2 className="step-title">IDENTIFICATION</h2>
@@ -615,40 +584,48 @@ export default function TicketingView({
                   setCheckoutStage("payment");
                 }}
               >
-                <input
+                <AuthTextField
+                  id="ticketing-identification-email"
+                  name="ticketing-identification-email"
+                  label="Identifiant"
                   type="text"
                   placeholder="Identifiant"
                   value={identificationEmail}
                   onChange={(event) => setIdentificationEmail(event.target.value)}
                   required
+                  hideLabel
+                  ariaLabel="Identifiant"
+                  wrapperClassName="identification-field"
+                  inputWrapClassName="identification-field-wrap"
+                  className="identification-input"
                 />
-                <div className="identification-password-wrap">
-                  <input
-                    type={showIdentificationPassword ? "text" : "password"}
-                    placeholder="••••••••••"
-                    value={identificationPassword}
-                    onChange={(event) => setIdentificationPassword(event.target.value)}
-                    required
-                    className="identification-password-input"
-                  />
-                  <button
-                    ref={identificationEyeRef}
-                    type="button"
-                    className="identification-eye-button"
-                    onClick={() => setShowIdentificationPassword((prev) => !prev)}
-                    aria-label={showIdentificationPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-                  >
-                    <EyeIcon open={showIdentificationPassword} />
-                  </button>
-                </div>
+                <AuthPasswordField
+                  id="ticketing-identification-password"
+                  name="ticketing-identification-password"
+                  label="Mot de passe"
+                  placeholder="••••••••••"
+                  value={identificationPassword}
+                  onChange={(event) => setIdentificationPassword(event.target.value)}
+                  required
+                  showPassword={showIdentificationPassword}
+                  onTogglePassword={() => setShowIdentificationPassword((prev) => !prev)}
+                  buttonRef={identificationEyeRef}
+                  hideLabel
+                  inputAriaLabel="Mot de passe"
+                  toggleAriaLabelOpen="Afficher le mot de passe"
+                  toggleAriaLabelClose="Masquer le mot de passe"
+                  wrapperClassName="identification-field"
+                  inputWrapClassName="identification-password-wrap identification-field-wrap"
+                  inputClassName="form-input form-input--password identification-input identification-password-input"
+                  buttonClassName="identification-eye-button"
+                />
                 <button type="submit" className="next-btn">
                   Se connecter
                 </button>
               </form>
             </article>
 
-            <aside className="basket-card basket-card--id">
-              <h4>VOTRE PANIER</h4>
+            <BasketCard className="basket-card--id">
               <p>{firstSelectedTariff}</p>
               <small>
                 {totalTickets} billet{totalTickets > 1 ? "s" : ""}
@@ -677,7 +654,7 @@ export default function TicketingView({
 
               <hr />
               <strong className="basket-total">TOTAL : {formatPrice(finalTotalPrice)}&#8364;</strong>
-            </aside>
+            </BasketCard>
           </div>
         </section>
       )}
@@ -689,14 +666,7 @@ export default function TicketingView({
               Retour
             </button>
 
-            <div className="step-indicator" aria-label="Progression reservation">
-              {[1, 2, 3, 4, 5].map((step) => (
-                <span key={step} className={`step-badge${step === 5 ? " active" : ""}`}>
-                  {step}
-                </span>
-              ))}
-              <small className="step-complement-label">PAIEMENT</small>
-            </div>
+            <StepIndicator steps={[1, 2, 3, 4, 5]} activeStep={5} label="PAIEMENT" />
           </header>
 
           <h2 className="step-title">VALIDATION DE VOTRE COMMANDE</h2>
