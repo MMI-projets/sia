@@ -337,6 +337,7 @@
   font-size: clamp(1.8rem, 2.6vw, 2.1rem);
   line-height: 1.1;
   color: rgba(250, 250, 250, 0.94);
+  text-decoration: none;
   transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
 }
 
@@ -650,3 +651,4 @@
     text-align: center;
   }
 }
+
