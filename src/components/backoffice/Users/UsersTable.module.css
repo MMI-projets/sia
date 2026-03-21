@@ -67,6 +67,18 @@
   cursor: not-allowed;
 }
 
+.roleSelect {
+  background-color: #f7f8fb;
+  border-radius: 0.75rem;
+  border-color: rgba(11, 19, 36, 0.3);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.roleSelect:focus-visible {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
 .modalActions {
   display: flex;
   justify-content: flex-end;

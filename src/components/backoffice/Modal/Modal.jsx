@@ -13,13 +13,9 @@ const Modal = ({isOpen, onClose, children}) => {
 
     useEffect(() => {
         if (isOpen) {
+            const currentActive = document.activeElement;
+            lastFocusedElementRef.current = currentActive instanceof HTMLElement ? currentActive : null;
             setShouldRender(true);
-        }
-    }, [isOpen]);
-
-    useEffect(() => {
-        if (isOpen) {
-            lastFocusedElementRef.current = document.activeElement;
         }
     }, [isOpen]);
 
@@ -76,13 +72,13 @@ const Modal = ({isOpen, onClose, children}) => {
     }, [isOpen]);
 
     useEffect(() => {
-        if (!shouldRender) return;
-        closeButtonRef.current?.focus();
-    }, [shouldRender]);
+        if (isOpen && shouldRender) {
+            closeButtonRef.current?.focus();
+        }
+    }, [isOpen, shouldRender]);
 
     useEffect(() => {
-        if (shouldRender) return;
-        if (!isOpen) {
+        if (!isOpen && !shouldRender) {
             lastFocusedElementRef.current?.focus?.();
         }
     }, [isOpen, shouldRender]);

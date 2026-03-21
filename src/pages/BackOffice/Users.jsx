@@ -1,11 +1,11 @@
 import Table from '../../components/backoffice/Table/Table';
 import UsersTable from "../../components/backoffice/Users/UsersTable.jsx";
+import PageHeader from "../../components/backoffice/PageHeader/PageHeader.jsx";
 
 const Users = () => {
     return (
         <div className={"backoffice-content"}>
-            <h1 className={"backoffice-content__title"}>Users</h1>
-            <p className={"backoffice-content__description"}>Manage SIA's users. <br/> You can view, edit, and delete user accounts, as well as assign roles and permissions.</p>
+            <PageHeader title={"Users"} description={"Manage users and their permissions"} btnIconName={"plus"} btnAction={() => alert("Add user")}/>
             <UsersTable/>
         </div>
     );

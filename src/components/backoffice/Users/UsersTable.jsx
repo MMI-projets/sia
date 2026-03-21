@@ -76,7 +76,7 @@ const UsersTable = () => {
         fetchUsers();
     }, []);
 
-    const fetchUsers = async () => {
+        const fetchUsers = async () => {
         try {
             setLoading(true);
             setError(null);
@@ -297,6 +297,7 @@ const UsersTable = () => {
                                 value={formData.role}
                                 onChange={handleInputChange}
                                 required
+                                className={usersStyles.roleSelect}
                             >
                                 <option value=''>Select a role</option>
                                 <option value='admin'>admin</option>
