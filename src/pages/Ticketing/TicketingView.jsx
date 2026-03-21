@@ -15,6 +15,7 @@ import {
 } from "./ticketingData";
 
 export default function TicketingView({
+  basePath = "/billetterie",
   savedPromoCode,
   isPremiumComplement,
   isRecapPage,
@@ -57,6 +58,9 @@ export default function TicketingView({
   setIdentificationPassword,
   setPaymentTimestamp,
   setPdfDownloadError,
+  handlePaymentSubmit,
+  paymentError,
+  isPaying,
   isGeneratingPdf,
   pdfDownloadError,
   downloadTicketsPdf,
@@ -140,7 +144,7 @@ export default function TicketingView({
                     className="ticket-cta"
                     onClick={() => {
                       if (!isOfferPage) {
-                        navigate(`/billetterie/${offer.key}`);
+                        navigate(`${basePath}/${offer.key}`);
                       }
                     }}
                     disabled={isOfferPage}
@@ -733,16 +737,18 @@ export default function TicketingView({
 
           <footer className="step-footer step-footer--pay">
             <span />
+            {paymentError ? <p className="success-error">{paymentError}</p> : null}
             <button
               type="button"
               className="next-btn"
-              onClick={() => {
+              onClick={() => void (handlePaymentSubmit ? handlePaymentSubmit() : (() => {
                 setPaymentTimestamp(new Date().toLocaleString("fr-FR"));
                 setPdfDownloadError("");
                 setCheckoutStage("success");
-              }}
+              })())}
+              disabled={Boolean(isPaying)}
             >
-              Payer
+              {isPaying ? "Paiement en cours..." : "Payer"}
             </button>
           </footer>
         </section>

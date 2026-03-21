@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import "../../styles/ticketing.css";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
@@ -46,6 +46,8 @@ export default function Ticketing() {
   const [identificationPassword, setIdentificationPassword] = useState("");
   const [savedPromoCode, setSavedPromoCode] = useState("");
   const [paymentTimestamp, setPaymentTimestamp] = useState("");
+  const [isPaying, setIsPaying] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [pdfDownloadError, setPdfDownloadError] = useState("");
 
@@ -55,10 +57,7 @@ export default function Ticketing() {
   const monthBase = useMemo(() => new Date(2026, 2 + monthOffset, 1), [monthOffset]);
   const monthGrid = useMemo(() => buildMonthGrid(monthBase), [monthBase]);
   const totalTickets = quantities.outsideEee + quantities.insideEee + quantities.under18;
-  const totalPrice =
-    quantities.outsideEee * 32 +
-    quantities.insideEee * 22 +
-    quantities.under18 * 0;
+  const totalPrice = quantities.outsideEee * 32 + quantities.insideEee * 22;
 
   const firstSelectedTariff =
     TARIFFS.find((item) => quantities[item.key] > 0)?.title || "BILLET ACCES STANDARD";
@@ -125,7 +124,7 @@ export default function Ticketing() {
     [selectedTickets, ticketHolders]
   );
 
-  const downloadTicketsPdf = useEffectEvent(async () => {
+  const downloadTicketsPdf = useCallback(async () => {
     if (totalTickets === 0 || isGeneratingPdf) {
       return;
     }
@@ -259,7 +258,31 @@ export default function Ticketing() {
     } finally {
       setIsGeneratingPdf(false);
     }
-  });
+  }, [
+    totalTickets,
+    isGeneratingPdf,
+    selectedDate,
+    selectedTime,
+    paymentTimestamp,
+    selectedOffer,
+    premiumOptionQty,
+    hasPromoDiscount,
+    savedPromoCode,
+    promoDiscountAmount,
+    identificationEmail,
+    ticketDownloadData,
+    orderReference,
+    finalTotalPrice,
+  ]);
+
+  const handlePaymentSubmit = useCallback(async () => {
+    setIsPaying(true);
+    setPaymentError("");
+    setPaymentTimestamp(new Date().toLocaleString("fr-FR"));
+    setPdfDownloadError("");
+    setCheckoutStage("success");
+    setIsPaying(false);
+  }, []);
 
   function toggleSection(section) {
     setOpenSections((prev) => ({
@@ -422,6 +445,7 @@ export default function Ticketing() {
     <>
       <SiteNavbar backgroundColor="#ebebed" />
       <TicketingView
+        basePath="/billetterie"
         savedPromoCode={savedPromoCode}
         isPremiumComplement={isPremiumComplement}
         isRecapPage={isRecapPage}
@@ -464,6 +488,9 @@ export default function Ticketing() {
         setIdentificationPassword={setIdentificationPassword}
         setPaymentTimestamp={setPaymentTimestamp}
         setPdfDownloadError={setPdfDownloadError}
+        handlePaymentSubmit={handlePaymentSubmit}
+        paymentError={paymentError}
+        isPaying={isPaying}
         isGeneratingPdf={isGeneratingPdf}
         pdfDownloadError={pdfDownloadError}
         downloadTicketsPdf={downloadTicketsPdf}
