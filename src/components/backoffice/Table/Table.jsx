@@ -1,18 +1,64 @@
-/*
-* Tableau component to display data in a tabular format.
-*
-* Props:
-* - data: An array of objects representing the rows of the table.
-* - actionArray: An array of strings representing the column headers.
-*
-* Example usage:
-* <Table
-*   data={[
-*     { name: 'John Doe', age: 30, city: 'New York' },
-*     { name: 'Jane Smith', age: 25, city: 'Los Angeles' },
-*   ]}
-*   actionArray={['Modify', 'Delete']}
-* />
-*
-* This component maps over the provided data and actionArray to create a table with dynamic columns and rows. Each row includes action buttons based on the actionArray.
-*/
+import TableStyles from './Table.module.css';
+
+const Table = ({ columns, data, loading, error, onEdit, onDelete }) => {
+    if (loading) return <div className={TableStyles.loading}>Loading...</div>;
+    if (error) return <div className={TableStyles.error}>Error: {error}</div>;
+
+    return (
+        <div className={TableStyles.tableContainer}>
+            <table className={TableStyles.table}>
+                <thead>
+                <tr>
+                    {columns.map((col) => (
+                        <th key={col.key}>{col.label}</th>
+                    ))}
+                    {(onEdit || onDelete) && <th>Actions</th>}
+                </tr>
+                </thead>
+                <tbody>
+                {data.length === 0 ? (
+                    <tr>
+                        <td colSpan={columns.length + 1} className={TableStyles.noData}>
+                            No data found
+                        </td>
+                    </tr>
+                ) : (
+                    data.map((row) => (
+                        <tr key={row.id}>
+                            {columns.map((col) => (
+                                <td key={col.key}>
+                                    {col.render ? col.render(row[col.key], row) : row[col.key]}
+                                </td>
+                            ))}
+                            {(onEdit || onDelete) && (
+                                <td className={TableStyles.actions}>
+                                    {onEdit && (
+                                        <button
+                                            className={TableStyles.btnEdit}
+                                            onClick={() => onEdit(row.id)}
+                                            title="Edit"
+                                        >
+                                            Edit
+                                        </button>
+                                    )}
+                                    {onDelete && (
+                                        <button
+                                            className={TableStyles.btnDelete}
+                                            onClick={() => onDelete(row.id)}
+                                            title="Delete"
+                                        >
+                                            Delete
+                                        </button>
+                                    )}
+                                </td>
+                            )}
+                        </tr>
+                    ))
+                )}
+                </tbody>
+            </table>
+        </div>
+    );
+};
+
+export default Table;

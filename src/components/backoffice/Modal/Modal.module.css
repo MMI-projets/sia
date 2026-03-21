@@ -1,0 +1,76 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(23, 47, 145, 0.13);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(9px);
+}
+
+.modalContent {
+  position: relative;
+  width: min(560px, 92vw);
+  max-height: 90vh;
+  padding: 2.25rem 2.5rem;
+  background-color: rgb(240, 242, 245);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 30px rgba(4, 8, 20, 0.05);
+  overflow-y: auto;
+  color: #202124;
+  animation: modalFloat 280ms ease-out;
+}
+
+.modalClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50rem;
+  border: 0;
+  background: rgba(11, 19, 36, 0.05);
+  color: #0B1324;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.modalClose:focus-visible {
+  outline: 2px solid #0B1324;
+  outline-offset: 2px;
+}
+
+.modalCloseIcon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+@keyframes modalFloat {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalFloat {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
