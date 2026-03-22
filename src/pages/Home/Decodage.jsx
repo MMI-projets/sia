@@ -1,15 +1,11 @@
 import { Link } from "react-router";
 import "../../styles/section.css";
-
-const themeItems = [
-  { label: "L'immersion", to: "/immersion" },
-  { label: "Les planches", to: "/planches" },
-  { label: "Le miroir", to: "/miroir" },
-  { label: "Le décodage", to: "/decodage" },
-  { label: "L'héritage", to: "/heritage" },
-];
+import SummaryNav from "./SummaryNav";
+import useAutoNextSummaryPage from "./useAutoNextSummaryPage";
 
 export default function Decodage() {
+  useAutoNextSummaryPage();
+
   return (
     <section className="im-section" aria-label="Section décodage">
       <div className="im-shell">
@@ -47,21 +43,7 @@ export default function Decodage() {
           </div>
         </div>
 
-        <aside
-          className="im-summary"
-          aria-label="Sommaire de la page d'accueil"
-        >
-          <ol className="im-summary-list">
-            {themeItems.map((item, index) => (
-              <li key={index}>
-                <Link to={item.to} className="im-summary-link">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <span className="im-summary-line" aria-hidden="true" />
-        </aside>
+        <SummaryNav />
       </div>
     </section>
   );

@@ -41,6 +41,19 @@
   object-fit: contain;
 }
 
+.siteLogoMarkOnDark {
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(245, 215, 142, 0.22) 0%, rgba(245, 215, 142, 0.08) 48%, rgba(245, 215, 142, 0) 72%);
+  box-shadow:
+    0 0 0 1px rgba(245, 215, 142, 0.22),
+    0 0 30px rgba(245, 215, 142, 0.18);
+}
+
+.siteLogoMarkOnDark img {
+  filter: drop-shadow(0 0 8px rgba(245, 215, 142, 0.4));
+}
+
 .siteNavList {
   margin: 0;
   padding: 0;
@@ -58,18 +71,18 @@
   letter-spacing: 0.13em;
   text-transform: uppercase;
   text-decoration: none;
-  color: rgba(0, 0, 0, 0.76);
+  color: var(--site-nav-link-color, rgba(0, 0, 0, 0.76));
   padding-bottom: 7px;
   transition: color 0.2s;
   position: relative;
 }
 
 .siteNavLink:hover {
-  color: #000000;
+  color: var(--site-nav-active-color, #000000);
 }
 
 .siteNavLinkActive {
-  color: #000000;
+  color: var(--site-nav-active-color, #000000);
 }
 
 .siteNavLinkActive::after {
@@ -81,7 +94,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #000000;
+  background: var(--site-nav-active-color, #000000);
 }
 
 .siteLangBtn {
@@ -92,14 +105,14 @@
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: rgba(0, 0, 0, 0.82);
+  color: var(--site-nav-lang-color, rgba(0, 0, 0, 0.82));
   cursor: pointer;
   padding: 0;
   transition: color 0.2s;
 }
 
 .siteLangBtn:hover {
-  color: #000;
+  color: var(--site-nav-active-color, #000);
 }
 
 @media (max-width: 640px) {

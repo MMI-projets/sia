@@ -8,12 +8,29 @@ const links = [
   { to: "/billetterie", label: "Œuvres" },
 ];
 
-export default function SiteNavbar({ backgroundColor = "transparent" }) {
+export default function SiteNavbar({
+  backgroundColor = "transparent",
+  className = "",
+  linkColor,
+  activeColor,
+  langColor,
+  logoOnDark = false,
+}) {
+  const styleVars = {
+    "--site-nav-page-bg": backgroundColor,
+    ...(linkColor ? { "--site-nav-link-color": linkColor } : {}),
+    ...(activeColor ? { "--site-nav-active-color": activeColor } : {}),
+    ...(langColor ? { "--site-nav-lang-color": langColor } : {}),
+  };
+
   return (
-    <header className={NavStyles.siteNav} role="banner" style={{ "--site-nav-page-bg": backgroundColor }}>
+    <header className={`${NavStyles.siteNav} ${className}`.trim()} role="banner" style={styleVars}>
       <Link to="/" className={NavStyles.siteLogo} aria-label="SIA — retour accueil">
-        <span className={NavStyles.siteLogoMark} aria-hidden="true">
-          <img src={logoSia} alt="" />
+        <span
+          className={`${NavStyles.siteLogoMark}${logoOnDark ? ` ${NavStyles.siteLogoMarkOnDark}` : ""}`}
+          aria-hidden="true"
+        >
+          <img src={logoSia} alt="Logo SIA" />
         </span>
       </Link>
 

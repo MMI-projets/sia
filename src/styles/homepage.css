@@ -103,7 +103,7 @@
   right: 0;
   bottom: 0;
   height: 1px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(0, 0, 0, 0.78);
 }
 
 /* Logo */
@@ -114,7 +114,7 @@
   justify-self: start;
   gap: 0;
   text-decoration: none;
-  color: #fff;
+  color: #000000;
 }
 
 .hp-logo-mark {
@@ -141,6 +141,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  color: #000000;
 }
 
 .hp-nav-link {
@@ -150,7 +151,7 @@
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(0, 0, 0, 0.88);
   text-decoration: none;
   padding-bottom: 7px;
   transition: color 0.2s;
@@ -165,17 +166,7 @@
   font-weight: 700;
 }
 
-.hp-nav-link--active::after {
-  content: '';
-  position: absolute;
-  bottom: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #fff;
-}
+
 
 /* Bouton langue */
 
@@ -184,10 +175,10 @@
   border: none;
   justify-self: end;
   font-family: 'Cinzel', serif;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 800;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(0, 0, 0, 0.992);
   cursor: pointer;
   padding: 0;
   transition: color 0.2s;
@@ -302,7 +293,7 @@
 
 .hp-comic-spotlight {
   margin: 0;
-  justify-self: center;
+  justify-self: start;
   width: min(430px, 100%);
   display: grid;
   place-items: left;
@@ -589,6 +580,7 @@
   }
 
   .hp-comic-spotlight {
+    justify-self: center;
     width: min(340px, 92%);
   }
 

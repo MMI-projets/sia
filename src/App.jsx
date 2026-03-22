@@ -3,10 +3,10 @@ import {lazy, Suspense} from "react";
 
 // Pages publiques
 import Home from "./pages/Home/App";
+import Immersion from "./pages/Home/Immersion";
 import NotFound from "./pages/NotFound/App";
 import Ticketing from "./pages/Ticketing/App";
 import TicketingV2 from "./pages/TicketV2/App";
-import ThemePage from "./pages/Themes/ThemePage";
 
 // Auth pages
 import AuthApp from "./pages/Auth/App";
@@ -28,6 +28,7 @@ const Experience = lazy(() => import("./pages/experience/App"));
 // Styles
 import "./App.css";
 import "./fonts.css";
+import "./styles/pageTransitions.css";
 
 // ============ AUTH GUARDS ============
 
@@ -86,23 +87,23 @@ function App() {
                     <Route path="/" element={<Home/>}/>
                     <Route
                         path="/immersion"
-                        element={<ThemePage title="L'Immersion" description="Plongez dans les dispositifs immersifs de l'Agence pour observer comment le decor bascule de la fiction vers le reel."/>}
+                        element={<Immersion/>}
                     />
                     <Route
                         path="/planches"
-                        element={<ThemePage title="Les Planches" description="Explorez les planches originales et leur construction narrative pour comprendre les choix de mise en scene et de regard."/>}
+                        element={<Immersion/>}
                     />
                     <Route
                         path="/miroir"
-                        element={<ThemePage title="Le Miroir" description="Cette section confronte les representions de la BD avec des references historiques afin de mettre en lumiere les ecarts."/>}
+                        element={<Immersion/>}
                     />
                     <Route
                         path="/decodage"
-                        element={<ThemePage title="Le Decodage" description="Decryptez les symboles, cadrages et stereotypes visuels pour lire les oeuvres avec un oeil critique et contextualise."/>}
+                        element={<Immersion/>}
                     />
                     <Route
                         path="/heritage"
-                        element={<ThemePage title="L'Heritage" description="Retrouvez l'impact de ces recits sur notre imaginaire collectif et les nouvelles pistes proposees par l'exposition."/>}
+                        element={<Immersion/>}
                     />
 
                     {/* Auth */}
