@@ -5,6 +5,22 @@ export const createRoom2 = (scene, onWin) => {
     const rings = [];
     const ringCount = 3;
     const ringMarkers = [];
+    const FULL_ROTATION = Math.PI * 2;
+    const ALIGN_TOLERANCE = 0.16;
+    const SNAP_DURATION = 0.12;
+    let lockedRingCount = 0;
+    let hasWon = false;
+
+    const normalizeAngle = (angle) => {
+        let value = angle % FULL_ROTATION;
+        if (value < 0) value += FULL_ROTATION;
+        return value;
+    };
+
+    const getDistanceToTarget = (angle) => {
+        const normalized = normalizeAngle(angle);
+        return Math.min(normalized, FULL_ROTATION - normalized);
+    };
 
     const createBandTexture = () => {
         const canvas = document.createElement('canvas');
@@ -321,7 +337,7 @@ export const createRoom2 = (scene, onWin) => {
         ring.rotation.z = Math.random() * Math.PI * 2;
         ring.position.set(0, 2, -13);
 
-        ring.userData = { isRing: true, id: i };
+        ring.userData = { isRing: true, id: i, isLocked: false };
         rings.push(ring);
         room2Group.add(ring);
     }
@@ -387,8 +403,8 @@ export const createRoom2 = (scene, onWin) => {
 
     const updateRingVisualState = () => {
         rings.forEach((ring, index) => {
-            const normalizedAngle = Math.abs(ring.rotation.z % (Math.PI * 2));
-            const isAligned = normalizedAngle < 0.2 || normalizedAngle > (Math.PI * 2 - 0.2);
+            const isLocked = Boolean(ring.userData.isLocked);
+            const isAligned = isLocked || getDistanceToTarget(ring.rotation.z) <= ALIGN_TOLERANCE;
 
             ring.material.emissiveIntensity = isAligned ? 0.35 : 0.18;
 
@@ -401,18 +417,34 @@ export const createRoom2 = (scene, onWin) => {
         });
     };
 
+    const lockRingIfAligned = (ring) => {
+        if (ring.userData.isLocked) return false;
+        if (getDistanceToTarget(ring.rotation.z) > ALIGN_TOLERANCE) return false;
+
+        ring.userData.isLocked = true;
+        lockedRingCount += 1;
+        gsap.killTweensOf(ring.rotation);
+        gsap.to(ring.rotation, {
+            z: 0,
+            duration: SNAP_DURATION,
+            ease: 'power2.out',
+        });
+        return true;
+    };
+
     updateRingVisualState();
 
     const checkAlignment = () => {
-        updateRingVisualState();
-
-        const isAligned = rings.every(ring => {
-            const angle = Math.abs(ring.rotation.z % (Math.PI * 2));
-            return angle < 0.2 || angle > (Math.PI * 2 - 0.2);
+        rings.forEach((ring) => {
+            lockRingIfAligned(ring);
         });
 
-        if (isAligned) {
-            console.log("Mécanisme activé !");
+        updateRingVisualState();
+
+        const isAligned = lockedRingCount === ringCount;
+
+        if (isAligned && !hasWon) {
+            hasWon = true;
 
             gsap.to(anchor.material, {
                 emissiveIntensity: 1.15,

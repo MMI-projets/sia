@@ -25,18 +25,18 @@ export async function generateTicketsPdf({
   const QRCode = qrCodeModule.default;
   const JsBarcode = jsBarcodeModule.default;
   const doc = new jsPDF({ unit: "mm", format: "a4" });
-  const visitDate = selectedDate ? formatDate(selectedDate) : "Date a confirmer";
-  const visitTime = selectedTime || "Horaire a confirmer";
+  const visitDate = selectedDate ? formatDate(selectedDate) : "Date à confirmer";
+  const visitTime = selectedTime || "Horaire à confirmer";
   const issueTimestamp = paymentTimestamp || new Date().toLocaleString("fr-FR");
-  const offerLabel = selectedOffer === "premium" ? "Acces premium" : "Acces standard";
+  const offerLabel = selectedOffer === "premium" ? "Accès premium" : "Accès standard";
   const premiumLabel =
     selectedOffer === "premium" && premiumOptionQty > 0
-      ? `${premiumOptionQty} option(s) realite virtuelle`
-      : "Aucune option realite virtuelle";
+      ? `${premiumOptionQty} option(s) réalite virtuelle`
+      : "Aucune option réalite virtuelle";
   const promoLabel = hasPromoDiscount
     ? `${savedPromoCode} (-${formatPrice(promoDiscountAmount)} EUR)`
     : "Aucun code promo";
-  const buyerEmail = identificationEmail.trim() || "Non renseigne";
+  const buyerEmail = identificationEmail.trim() || "Non renseigné";
 
   for (const [index, ticket] of ticketDownloadData.entries()) {
     const ticketCode = buildTicketCode(orderReference, index);
