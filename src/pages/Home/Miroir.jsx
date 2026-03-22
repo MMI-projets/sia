@@ -1,12 +1,12 @@
 import { Link } from "react-router";
-import "../../styles/immmersion.module.css";
+import "../../styles/section.css";
 
 const summaryItems = [
   { id: "immersion", label: "Immersion", to: "/immersion" },
   { id: "planches", label: "Planches", to: "/planches" },
   { id: "miroir", label: "Miroir", to: "/miroir" },
-  { id: "decodage", label: "Decodage", to: "/decodage" },
-  { id: "heritage", label: "Heritage", to: "/heritage" },
+  { id: "decodage", label: "Décodage", to: "/decodage" },
+  { id: "heritage", label: "Héritage", to: "/heritage" },
 ];
 
 export default function Immersion() {
@@ -15,69 +15,53 @@ export default function Immersion() {
       <div className="im-shell">
         <div className="im-content">
           <header className="im-top" id="immersion-top">
-            <h2 className="im-title">L&apos;IMMERSION</h2>
-            <p className="im-intro">
-              Franchissez la ligne claire pour explorer l&apos;envers du decor.
-            </p>
+            <h2 className="im-title">Le Miroir</h2>
           </header>
 
-          <section className="im-devices" id="immersion-devices" aria-label="Dispositifs de l'agence">
-            <h3 className="im-devices-title">LES DISPOSITIFS DE L&apos;AGENCE</h3>
+          <div className="">
 
-            <div className="im-vr-block">
-              <div className="im-vr-copy">
-                <p className="im-vr-kicker">L&apos;EXPERIENCE VR : "LE MYTHE A L&apos;EPREUVE DU REEL"</p>
+          </div>
 
-                <h4 className="im-vr-subtitle" id="immersion-concept">LE CONCEPT</h4>
-                <p className="im-vr-text">
-                  Equipe d&apos;un casque, le visiteur commence l&apos;aventure dans une case mythique et poursuit
-                  l&apos;exploration dans une numerisation 3D inspiree d&apos;un site archeologique reel.
+          <section>
+            <h3>
+              Franchissez la ligne claire pour explorer l&apos;envers du décor
+            </h3>
+
+            <div className="explanation">
+                <p className="">
+                  Ici la précision du dessin affronte la rigueur de la science.
                 </p>
-
-                <h4 className="im-vr-subtitle">L&apos;EFFET DE BASCULE</h4>
-                <p className="im-vr-text">
-                  D&apos;un simple clic sur la manette, le decor de ligne claire se transforme en espace
-                  historise. Le passage souligne l&apos;ecart entre fiction et recherche.
+                <p>
+                  Si Hergé et Jacobs ont copié les temples au millimètre près,
+                  leur récit tord souvent la réalité.
                 </p>
-
-                <h4 className="im-vr-subtitle">LA VALEUR AJOUTEE</h4>
-                <p className="im-vr-text">
-                  En confrontant la retrofresque dessinee et les donnees documentees, l&apos;experience replace
-                  l&apos;imaginaire dans un contexte culturel plus juste.
+                <p>
+                  Tandis que Tintin, Blake et Mortimer s&apos;aventurent dans une
+                  Égypte de fantasmes et de chambres secrètes, l&apos;archéologie
+                  réelle, elle, se heurte à la poussière et au temps long.
                 </p>
-              </div>
-
-              <div className="im-vr-visual">
-                <div className="im-image-placeholder im-image-placeholder--headset">PLACEHOLDER IMAGE CASQUE VR</div>
-                <span className="im-visual-track" aria-hidden="true" />
-              </div>
+                
             </div>
           </section>
 
-          <section className="im-comparison" id="immersion-comparison" aria-label="Comparaison experience">
-            <article className="im-card">
-              <h4 className="im-card-title">SANS CASQUE VR</h4>
-              <div className="im-image-placeholder im-image-placeholder--card">PLACEHOLDER IMAGE AVANT</div>
-            </article>
-            <article className="im-card">
-              <h4 className="im-card-title">AVEC CASQUE VR</h4>
-              <div className="im-image-placeholder im-image-placeholder--card">PLACEHOLDER IMAGE APRES</div>
-            </article>
-          </section>
-
           <div className="im-cta-wrap" id="immersion-ticket">
-            <Link to="/billetterie" className="im-cta">RESERVER UN BILLET</Link>
+            <Link to="/billetterie" className="im-cta">
+              RÉSERVER UN BILLET
+            </Link>
           </div>
         </div>
 
-        <aside className="im-summary" aria-label="Sommaire de la page d'accueil">
+        <aside
+          className="im-summary"
+          aria-label="Sommaire de la page d'accueil"
+        >
           <ol className="im-summary-list">
             {summaryItems.map((item, index) => (
               <li key={item.id}>
                 <Link
                   to={item.to}
                   className="im-summary-dot im-summary-dot--link"
-                  aria-label={`Aller a la page ${item.label}`}
+                  aria-label={`Aller à la page ${item.label}`}
                 >
                   {index + 1}
                 </Link>

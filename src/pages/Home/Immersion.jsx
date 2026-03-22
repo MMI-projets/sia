@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import "../../styles/immersion.module.css";
+import "../../styles/section.css";
 
 const summaryItems = [
   { id: "immersion", label: "Immersion", to: "/immersion" },
