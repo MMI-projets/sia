@@ -7,7 +7,7 @@ export default function Immersion() {
   const location = useLocation();
   const sections = useMemo(
     () => [
-      { id: "imx-s1", label: "L'immersion" },
+      { id: "imx-s1", label: "Les dispositifs de l'agence" },
       { id: "imx-s2", label: "Les planches" },
       { id: "imx-s3", label: "Le miroir" },
       { id: "imx-s4", label: "Le decodage" },
@@ -29,11 +29,15 @@ export default function Immersion() {
     };
 
     const targetId = routeToSection[location.pathname] || "imx-s1";
-    setActiveId(targetId);
+    requestAnimationFrame(() => {
+      setActiveId(targetId);
+    });
 
     if (targetId === "imx-s1") {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      setShowNav(false);
+      requestAnimationFrame(() => {
+        setShowNav(false);
+      });
       return;
     }
 
@@ -133,7 +137,9 @@ export default function Immersion() {
                 href={`#${section.id}`}
                 className={`imx-side-link${activeId === section.id ? " is-active" : ""}`}
                 onClick={(event) => handleNavClick(event, section.id)}
-                aria-label={`Aller a la section ${index + 1}`}
+                aria-label={`Aller a la section ${section.label}`}
+                data-label={section.label}
+                title={section.label}
               >
                 {index + 1}
               </a>
@@ -142,9 +148,14 @@ export default function Immersion() {
         </ol>
         <span className="imx-side-line" aria-hidden="true" />
       </nav>
+      
 
       <section className="imx-panel imx-panel--devices" id="imx-s1" aria-label="Les dispositifs de l'agence">
         <div className="imx-shell">
+          <div className="imx-intro-bridge imx-reveal">
+            <p>Franchissez la ligne claire pour explorer l&apos;envers du decor.</p>
+          </div>
+
           <h2 className="imx-panel-title imx-reveal">LES DISPOSITIFS DE L&apos;AGENCE</h2>
 
           <div className="imx-vr-layout imx-reveal">

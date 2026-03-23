@@ -4,6 +4,7 @@ import {lazy, Suspense} from "react";
 // Pages publiques
 import Home from "./pages/Home/App";
 import Immersion from "./pages/Home/Immersion";
+import AboutPage from "./pages/About/App";
 import NotFound from "./pages/NotFound/App";
 import Ticketing from "./pages/Ticketing/App";
 import TicketingV2 from "./pages/TicketV2/App";
@@ -105,6 +106,7 @@ function App() {
                         path="/heritage"
                         element={<Immersion/>}
                     />
+                    <Route path="/qui-sommes-nous" element={<AboutPage/>}/>
 
                     {/* Auth */}
                     <Route path="/auth" element={<AuthApp/>}>
