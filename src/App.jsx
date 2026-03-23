@@ -4,7 +4,6 @@ import {lazy, Suspense} from "react";
 // Pages publiques
 import Home from "./pages/Home/App";
 import NotFound from "./pages/NotFound/App";
-import Ticketing from "./pages/Ticketing/App";
 import TicketingV2 from "./pages/TicketV2/App";
 import ThemePage from "./pages/Themes/ThemePage";
 
@@ -123,8 +122,8 @@ function App() {
                     <Route path="/experience" element={<Experience/>}/>
 
                     {/* Ticketing - public */}
-                    <Route path="/billetterie" element={<Ticketing/>}/>
-                    <Route path="/billetterie/:offerType" element={<Ticketing/>}/>
+                    <Route path="/billetterie" element={<TicketingV2/>}/>
+                    <Route path="/billetterie/:offerType" element={<TicketingV2/>}/>
                     <Route path="/v2/billeterie" element={<TicketingV2/>}/>
                     <Route path="/v2/billeterie/:offerType" element={<TicketingV2/>}/>
                     <Route path="/v2/billetterie" element={<TicketingV2/>}/>

@@ -38,6 +38,18 @@ export default function TicketingView({
   setSelectedTime,
   updateQty,
   quantities,
+  slotAvailabilityByTime = {},
+  classicRemainingSeats = 10,
+  vrRemainingSeats = 10,
+  isLoadingAvailability = false,
+  capacityError = "",
+  myBookings = [],
+  myBookingsError = "",
+  isLoadingMyBookings = false,
+  activeBookingActionId = "",
+  handleConfirmBooking,
+  handleCancelBooking,
+  isSelectionUnavailable = false,
   firstSelectedTariff,
   totalTickets,
   formatDate,
@@ -52,10 +64,14 @@ export default function TicketingView({
   finalTotalPrice,
   setShowRecap,
   setCheckoutStage,
+  handleProceedToIdentification,
   identificationEmail,
   setIdentificationEmail,
   identificationPassword,
   setIdentificationPassword,
+  identificationError = "",
+  isAuthenticating = false,
+  handleIdentificationSubmit,
   setPaymentTimestamp,
   setPdfDownloadError,
   handlePaymentSubmit,
@@ -107,6 +123,8 @@ export default function TicketingView({
     const y = event.clientY - rect.top;
     setBeamTarget(Math.max(0, Math.min(rect.height, y)));
   }
+
+  const maxVrSelectable = Math.max(0, Math.min(totalTickets, vrRemainingSeats));
 
   return (
     <main className="ticketing-page">
@@ -251,24 +269,35 @@ export default function TicketingView({
                   <div key={group.label} className="slot-group">
                     <p>{group.label}</p>
                     <div className="slot-grid">
-                      {group.slots.map((slot) => (
-                        <button
-                          key={slot}
-                          type="button"
-                          className={`slot-btn${selectedTime === slot ? " active" : ""}`}
-                          onClick={() => {
-                            setSelectedTime(slot);
-                            setOpenSections((prev) => ({ ...prev, tickets: true }));
-                          }}
-                          disabled={!selectedDate}
-                        >
-                          {slot}
-                        </button>
-                      ))}
+                      {group.slots.map((slot) => {
+                        const slotAvailability = slotAvailabilityByTime[slot] || {
+                          classicRemaining: 10,
+                          vrRemaining: 10,
+                        };
+                        const isSlotFull =
+                          slotAvailability.classicRemaining <= 0 && slotAvailability.vrRemaining <= 0;
+
+                        return (
+                          <button
+                            key={slot}
+                            type="button"
+                            className={`slot-btn${selectedTime === slot ? " active" : ""}`}
+                            onClick={() => {
+                              setSelectedTime(slot);
+                              setOpenSections((prev) => ({ ...prev, tickets: true }));
+                            }}
+                            disabled={!selectedDate || isSlotFull}
+                            title={isSlotFull ? "Complet" : `${slotAvailability.classicRemaining} place(s) restante(s)`}
+                          >
+                            {slot}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 ))}
               </div>
+              {isLoadingAvailability ? <p className="step-hint">Verification des disponibilites...</p> : null}
             </div>
           </div>
 
@@ -299,7 +328,7 @@ export default function TicketingView({
                           -
                         </button>
                         <strong>{quantities[tariff.key]}</strong>
-                        <button type="button" onClick={() => updateQty(tariff.key, "plus")}>
+                        <button type="button" onClick={() => updateQty(tariff.key, "plus")} disabled={totalTickets >= classicRemainingSeats}>
                           +
                         </button>
                       </div>
@@ -320,6 +349,12 @@ export default function TicketingView({
                   </button>
                 </BasketCard>
               </div>
+              {selectedDate && selectedTime ? (
+                <p className="step-hint">
+                  Restant sur ce creneau - Classique: {classicRemainingSeats} / 10, VR: {vrRemainingSeats} / 10
+                </p>
+              ) : null}
+              {capacityError ? <p className="success-error">{capacityError}</p> : null}
             </div>
           </div>
 
@@ -387,10 +422,15 @@ export default function TicketingView({
                     -
                   </button>
                   <strong>{premiumOptionQty}</strong>
-                  <button type="button" onClick={() => setPremiumOptionQty((prev) => prev + 1)}>
+                  <button
+                    type="button"
+                    onClick={() => setPremiumOptionQty((prev) => prev + 1)}
+                    disabled={premiumOptionQty >= maxVrSelectable}
+                  >
                     +
                   </button>
                 </div>
+                <p className="step-hint">VR restant sur ce creneau: {vrRemainingSeats} / 10</p>
               </div>
             </article>
 
@@ -542,7 +582,17 @@ export default function TicketingView({
 
           <footer className="step-footer">
             <span />
-            <button type="button" className="next-btn" onClick={() => setCheckoutStage("identification")}>
+            <button
+              type="button"
+              className="next-btn"
+              onClick={() => {
+                if (handleProceedToIdentification) {
+                  handleProceedToIdentification();
+                  return;
+                }
+                setCheckoutStage("identification");
+              }}
+            >
               Suivant
             </button>
           </footer>
@@ -585,6 +635,10 @@ export default function TicketingView({
                 className="identification-form"
                 onSubmit={(event) => {
                   event.preventDefault();
+                  if (handleIdentificationSubmit) {
+                    void handleIdentificationSubmit();
+                    return;
+                  }
                   setCheckoutStage("payment");
                 }}
               >
@@ -623,9 +677,10 @@ export default function TicketingView({
                   inputClassName="form-input form-input--password identification-input identification-password-input"
                   buttonClassName="identification-eye-button"
                 />
-                <button type="submit" className="next-btn">
-                  Se connecter
+                <button type="submit" className="next-btn" disabled={isAuthenticating}>
+                  {isAuthenticating ? "Connexion..." : "Se connecter"}
                 </button>
+                {identificationError ? <p className="success-error">{identificationError}</p> : null}
               </form>
             </article>
 
@@ -737,6 +792,7 @@ export default function TicketingView({
 
           <footer className="step-footer step-footer--pay">
             <span />
+            {capacityError ? <p className="success-error">{capacityError}</p> : null}
             {paymentError ? <p className="success-error">{paymentError}</p> : null}
             <button
               type="button"
@@ -746,7 +802,7 @@ export default function TicketingView({
                 setPdfDownloadError("");
                 setCheckoutStage("success");
               })())}
-              disabled={Boolean(isPaying)}
+              disabled={Boolean(isPaying) || isSelectionUnavailable}
             >
               {isPaying ? "Paiement en cours..." : "Payer"}
             </button>
@@ -785,6 +841,53 @@ export default function TicketingView({
               Retour a l'accueil
             </button>
           </div>
+
+          <section className="bookings-panel" aria-live="polite">
+            <h3>Mes reservations</h3>
+            {myBookingsError ? <p className="success-error">{myBookingsError}</p> : null}
+            {isLoadingMyBookings ? <p className="step-hint">Chargement des reservations...</p> : null}
+            {!isLoadingMyBookings && myBookings.length === 0 ? (
+              <p className="step-hint">Aucune reservation pour le moment.</p>
+            ) : null}
+
+            {myBookings.map((booking) => {
+              const isPending = booking.status === "pending";
+              const isCancelled = booking.status === "cancelled";
+              const isBusy = String(activeBookingActionId) === String(booking.id_booking);
+
+              return (
+                <article key={booking.id_booking} className="booking-row">
+                  <div className="booking-row-main">
+                    <strong>{booking.type === "vr" ? "Option VR" : "Billet classique"}</strong>
+                    <small>
+                      {booking.dateLabel || booking.date || "--/--/----"} a {booking.startTimeLabel || booking.start_time || "--:--"}
+                    </small>
+                    <small>{booking.nb_places} place(s)</small>
+                  </div>
+
+                  <div className="booking-row-actions">
+                    <span className={`booking-status booking-status--${booking.status}`}>{booking.status}</span>
+                    <button
+                      type="button"
+                      className="ghost-btn"
+                      disabled={!isPending || isBusy}
+                      onClick={() => void (handleConfirmBooking ? handleConfirmBooking(booking.id_booking) : null)}
+                    >
+                      Confirmer
+                    </button>
+                    <button
+                      type="button"
+                      className="ghost-btn"
+                      disabled={isCancelled || isBusy}
+                      onClick={() => void (handleCancelBooking ? handleCancelBooking(booking.id_booking) : null)}
+                    >
+                      Annuler
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </section>
         </section>
       )}
 

@@ -10,6 +10,7 @@ import {
   PROMO_DISCOUNT_RATE,
   PROMO_STORAGE_KEY,
   PROMO_UNLOCK_KEY,
+  MAX_PLACES_PER_SLOT_AND_TYPE,
   createOrderReference,
   buildTicketCode,
   buildPdfFileName,
@@ -50,6 +51,7 @@ export default function Ticketing() {
   const [paymentError, setPaymentError] = useState("");
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [pdfDownloadError, setPdfDownloadError] = useState("");
+  const [capacityError, setCapacityError] = useState("");
 
   const isKnownOffer = offerType === "standard" || offerType === "premium";
   const isOfferPage = Boolean(offerType) && isKnownOffer;
@@ -292,7 +294,16 @@ export default function Ticketing() {
   }
 
   function updateQty(key, direction) {
+    const MAX = MAX_PLACES_PER_SLOT_AND_TYPE;
     setQuantities((prev) => {
+      const currentTotal = prev.outsideEee + prev.insideEee + prev.under18;
+
+      if (direction === "plus" && currentTotal >= MAX) {
+        setCapacityError(`Maximum ${MAX} billets classiques par creneau.`);
+        return prev;
+      }
+
+      setCapacityError("");
       const nextValue = direction === "plus" ? prev[key] + 1 : Math.max(0, prev[key] - 1);
       return { ...prev, [key]: nextValue };
     });
