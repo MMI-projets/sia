@@ -3,6 +3,7 @@ import {lazy, Suspense} from "react";
 
 // Pages publiques
 import Home from "./pages/Home/App";
+import NosUnivers from "./pages/Home/Univers.jsx";
 import Immersion from "./pages/Home/Immersion";
 import AboutPage from "./pages/About/App";
 import NotFound from "./pages/NotFound/App";
@@ -107,6 +108,7 @@ function App() {
                         element={<Immersion/>}
                     />
                     <Route path="/qui-sommes-nous" element={<AboutPage/>}/>
+                    <Route path="/nos-univers" element={<NosUnivers/>}/>
 
                     {/* Auth */}
                     <Route path="/auth" element={<AuthApp/>}>

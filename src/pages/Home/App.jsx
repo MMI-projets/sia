@@ -25,11 +25,11 @@ export default function Home() {
 
       {/* === Barre de navigation === */}
       <SiteNavbar
-        className="hp-nav"
+        className="hp-nav homepage"
         backgroundColor="transparent"
-        linkColor="rgba(0, 0, 0, 0.9)"
-        activeColor="#ffffff"
-        langColor="rgba(0, 0, 0, 0.96)"
+        linkColor="#111"
+        activeColor="#111"
+        langColor="#111"
       />
 
       {/* === Contenu héro === */}

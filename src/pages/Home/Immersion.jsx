@@ -11,7 +11,6 @@ export default function Immersion() {
       { id: "imx-s2", label: "Les planches" },
       { id: "imx-s3", label: "Le miroir" },
       { id: "imx-s4", label: "Le decodage" },
-      { id: "imx-s5", label: "L'heritage" },
     ],
     []
   );
@@ -25,7 +24,6 @@ export default function Immersion() {
       "/planches": "imx-s2",
       "/miroir": "imx-s3",
       "/decodage": "imx-s4",
-      "/heritage": "imx-s5",
     };
 
     const targetId = routeToSection[location.pathname] || "imx-s1";
@@ -156,7 +154,7 @@ export default function Immersion() {
             <p>Franchissez la ligne claire pour explorer l&apos;envers du decor.</p>
           </div>
 
-          <h2 className="imx-panel-title imx-reveal">LES DISPOSITIFS DE L&apos;AGENCE</h2>
+          <h2 className="imx-panel-title imx-reveal">Les dispositifs de l'agence</h2>
 
           <div className="imx-vr-layout imx-reveal">
             <div className="imx-vr-copy">
@@ -211,7 +209,7 @@ export default function Immersion() {
           </div>
 
           <div className="imx-cta-wrap imx-reveal">
-            <Link to="/billetterie" className="imx-cta">RESERVER UN BILLET</Link>
+            <Link to="/billetterie" className="imx-cta">Réserver un billet</Link>
           </div>
         </div>
       </section>
@@ -291,15 +289,7 @@ export default function Immersion() {
         </div>
       </section>
 
-      <section className="imx-panel" id="imx-s5" aria-label="Section l'heritage">
-        <div className="imx-shell imx-panel-copy imx-reveal">
-          <h2>05 · L&apos;HERITAGE</h2>
-          <p>
-            La derniere section ouvre sur l&apos;impact contemporain de ces recits et les pistes d&apos;une transmission plus
-            inclusive et historiquement situee.
-          </p>
-        </div>
-      </section>
+      
     </main>
   );
 }

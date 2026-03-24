@@ -9,6 +9,18 @@
   padding: 22px 44px;
   box-sizing: border-box;
   background: var(--site-nav-page-bg, #f5f5f5);
+  /* Remove border/shadow for homepage */
+}
+
+/* Homepage nav: force all text to black and remove underline/line */
+.siteNav.homepage,
+.siteNav.homepage * {
+  --site-nav-link-color: #111 !important;
+  --site-nav-active-color: #111 !important;
+  --site-nav-lang-color: #111 !important;
+  color: #111 !important;
+  box-shadow: none !important;
+  border: none !important;
 }
 
 .siteNavInner {
@@ -80,12 +92,16 @@
   text-decoration: none;
   color: var(--site-nav-link-color, rgba(0, 0, 0, 0.76));
   padding-bottom: 5px;
-  transition: color 0.2s;
   position: relative;
+  transition: color 0.28s cubic-bezier(.4,0,.2,1), background 0.28s cubic-bezier(.4,0,.2,1), box-shadow 0.28s cubic-bezier(.4,0,.2,1), transform 0.22s cubic-bezier(.4,0,.2,1);
 }
 
-.siteNavLink:hover {
+.siteNavLink:hover,
+.siteNavLink:focus-visible {
   color: var(--site-nav-active-color, #000000);
+  background: rgba(0,0,0,0.02);
+  box-shadow: 0 1.5px 4px 0 rgba(0,0,0,0.03);
+  transform: translateY(-0.5px) scale(1.01);
 }
 
 .siteNavLinkActive {
@@ -102,6 +118,7 @@
   height: 5px;
   border-radius: 50%;
   background: var(--site-nav-active-color, #000000);
+  transition: background 0.28s cubic-bezier(.4,0,.2,1);
 }
 
 .siteSubLink {
@@ -191,7 +208,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid var(--site-nav-active-color, #000000);
+  border: 1.5px solid var(--site-nav-active-color, #000000);
   padding: 10px 18px;
   text-decoration: none;
   text-transform: uppercase;
@@ -199,13 +216,23 @@
   font-size: 0.74rem;
   letter-spacing: 0.11em;
   color: var(--site-nav-active-color, #000000);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  background: #fff;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
+  transition: background 0.32s cubic-bezier(.4,0,.2,1), color 0.32s cubic-bezier(.4,0,.2,1), box-shadow 0.32s cubic-bezier(.4,0,.2,1), border-color 0.32s cubic-bezier(.4,0,.2,1), transform 0.22s cubic-bezier(.4,0,.2,1);
+}
+
+.homepage .siteCta {
+  background: transparent;
+  box-shadow: none;
 }
 
 .siteCta:hover,
 .siteCta:focus-visible {
   background: var(--site-nav-active-color, #000000);
-  color: var(--site-nav-page-bg, #f5f5f5);
+  color: #fff !important;
+  border-color: var(--site-nav-active-color, #000000);
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.06);
+  transform: translateY(-1px) scale(1.01);
 }
 
 .siteMenuBtn {
