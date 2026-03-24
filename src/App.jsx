@@ -13,6 +13,7 @@ import Login from "./pages/Auth/Login";
 import Logout from "./pages/Auth/Logout";
 import Register from "./pages/Auth/Register";
 import ForgotPassword from "./pages/Auth/ForgotPassword";
+import Profile from "./pages/Auth/Profile/Profile";
 
 // BackOffice (admin)
 import BackOfficeLayout from "./components/backoffice/BackOfficeLayout.jsx";
@@ -81,7 +82,6 @@ function App() {
         <Suspense fallback={null}>
             <>
                 <Routes>
-                    {/* Public routes */}
                     <Route path="/" element={<Home/>}/>
                     <Route
                         path="/immersion"
@@ -111,17 +111,15 @@ function App() {
                         <Route path="logout" element={<Logout/>}/>
                         <Route path="register" element={<Register/>}/>
                         <Route path="forgot-password" element={<ForgotPassword/>}/>
+                        <Route path={"profile"} element={<Profile/>}/>
                     </Route>
 
-                    {/* Redirects for old paths */}
                     <Route path="/login" element={<Navigate to="/auth/login" replace/>}/>
                     <Route path="/register" element={<Navigate to="/auth/register" replace/>}/>
                     <Route path="/forgot-password" element={<Navigate to="/auth/forgot-password" replace/>}/>
 
-                    {/* Experience - public */}
                     <Route path="/experience" element={<Experience/>}/>
 
-                    {/* Ticketing - public */}
                     <Route path="/billetterie" element={<TicketingV2/>}/>
                     <Route path="/billetterie/:offerType" element={<TicketingV2/>}/>
                     <Route path="/v2/billeterie" element={<TicketingV2/>}/>

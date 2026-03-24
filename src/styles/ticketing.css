@@ -1282,22 +1282,11 @@
   border: 1px solid transparent;
 }
 
-.booking-status--pending {
-  background: #fff3cd;
-  color: #8b6a00;
-  border-color: #ecd38a;
-}
-
-.booking-status--confirmed {
-  background: #daf5e4;
-  color: #1f6b3d;
-  border-color: #a8e1bf;
-}
-
-.booking-status--cancelled {
-  background: #f4dede;
-  color: #8a2c2c;
-  border-color: #dfb2b2;
+.success-secondary-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 @media (max-width: 900px) {

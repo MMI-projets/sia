@@ -12,7 +12,7 @@
 
 ### A. Gros composant et fort couplage
 
-- `src/pages/Ticketing/App.jsx` porte beaucoup de responsabilites en meme temps:
+- `src/pages/Ticketing/Profile.jsx` porte beaucoup de responsabilites en meme temps:
   - routing implicite (`offerType`),
   - machine d'etats checkout,
   - logique metier (totaux, promo),
@@ -38,7 +38,7 @@
 
 ### Nouveaux fichiers
 
-- `src/pages/TicketV2/App.jsx`
+- `src/pages/TicketV2/Profile.jsx`
 - `src/pages/TicketV2/hooks/useTicketingController.js`
 - `src/pages/TicketV2/services/bookingsApi.js`
 - `src/pages/TicketV2/services/ticketPdf.js`
@@ -58,7 +58,7 @@
 
 ## 3) Routes ajoutees
 
-Dans `src/App.jsx`:
+Dans `src/Profile.jsx`:
 
 - `/v2/billeterie`
 - `/v2/billeterie/:offerType`
