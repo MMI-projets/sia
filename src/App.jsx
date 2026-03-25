@@ -1,13 +1,11 @@
 import {Navigate, Route, Routes} from "react-router";
 import {lazy, Suspense} from "react";
 
-// Pages publiques
 import Home from "./pages/Home/App";
 import NotFound from "./pages/NotFound/App";
 import TicketingV2 from "./pages/TicketV2/App";
 import ThemePage from "./pages/Themes/ThemePage";
 
-// Auth pages
 import AuthApp from "./pages/Auth/App";
 import Login from "./pages/Auth/Login";
 import Logout from "./pages/Auth/Logout";
@@ -15,7 +13,7 @@ import Register from "./pages/Auth/Register";
 import ForgotPassword from "./pages/Auth/ForgotPassword";
 import Profile from "./pages/Auth/Profile/Profile";
 
-// BackOffice (admin)
+
 import BackOfficeLayout from "./components/backoffice/BackOfficeLayout.jsx";
 import BackOfficeDashboard from "./components/backoffice/BackOfficeDashboard.jsx";
 import Users from "./pages/BackOffice/Users.jsx";
@@ -25,11 +23,8 @@ import Footer from "./components/footer/footer.jsx";
 // Game (lazy load)
 const Experience = lazy(() => import("./pages/experience/App"));
 
-// Styles
 import "./App.css";
 import "./fonts.css";
-
-// ============ AUTH GUARDS ============
 
 function isTokenValid(token) {
     if (!token) return false;
@@ -75,12 +70,11 @@ function AdminRoute({children}) {
     return children;
 }
 
-// ============ MAIN APP ============
-
 function App() {
     return (
         <Suspense fallback={null}>
-            <>
+            <div className="app">
+                <main className="app-content">
                 <Routes>
                     <Route path="/" element={<Home/>}/>
                     <Route
@@ -127,7 +121,6 @@ function App() {
                     <Route path="/v2/billetterie" element={<TicketingV2/>}/>
                     <Route path="/v2/billetterie/:offerType" element={<TicketingV2/>}/>
 
-                    {/* Back-office - admin only */}
                     <Route
                         path="backoffice"
                         element={
@@ -144,8 +137,9 @@ function App() {
                     {/* 404 */}
                     <Route path="*" element={<NotFound/>}/>
                 </Routes>
+                </main>
                 <Footer/>
-            </>
+            </div>
         </Suspense>
     );
 }

@@ -80,20 +80,25 @@
       #2f6f77 100%);
 }
 
-.ticketing-page {
-  min-height: 100vh;
+body {
+  min-height: 100vh !important;
   background: var(--color-bg);
+}
+
+.ticketing-page {
+  height: 100%;
+
   color: var(--color-text);
   padding: 44px 24px 56px;
   box-sizing: border-box;
-  font-family: var(--font-title)
+  font-family: var(--font-title), serif;
 }
 
 .promo-import-banner {
   width: min(1220px, 100%);
   margin: 0 auto 18px;
   border: 1px solid rgba(61, 126, 132, 0.36);
-  border-radius: 999px;
+  border-radius: 50em;
   background: rgba(61, 126, 132, 0.08);
   color: #225c62;
   padding: 10px 16px;
@@ -229,17 +234,21 @@
 
 .ticket-cta {
   font-family: 'Cinzel', serif;
-  margin-top: 18px;
+  margin-top: 3px;
   align-self: flex-start;
   border: none;
-  border-radius: 999px;
+  border-radius: 50em;
   background: var(--color-primary);
   color: #f8fbfe;
   padding: 12px 22px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 700;
-  margin-top: auto;
+}
+
+.ticket-cta:disabled {
+  background: #1f570c;
+  cursor: default;
 }
 
 .ticketing-step {
@@ -261,7 +270,7 @@
   justify-content: center;
   min-width: 120px;
   min-height: 42px;
-  border-radius: 999px;
+  border-radius: 50em;
   border: 1px solid var(--color-border-strong);
   color: var(--color-primary);
   text-decoration: none;
@@ -277,7 +286,7 @@
 .step-badge {
   width: 38px;
   height: 38px;
-  border-radius: 999px;
+  border-radius: 50em;
   border: 1px solid var(--color-border-strong);
   display: grid;
   place-items: center;
@@ -409,6 +418,18 @@
   color: #333;
   font-size: 0.85rem;
   border-radius: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.calendar-cell:hover:not(:disabled):not(.selected) {
+  background: #e0e0e3;
+  border: 1px solid #c8c8cc;
+}
+
+.calendar-cell.selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
 }
 
 .calendar-cell.selected {
@@ -455,6 +476,12 @@
   color: #2a2d35;
   min-width: 0;
   font-size: 0.86rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.slot-btn:hover:not(:disabled):not(.active) {
+  background: #e0e0e3;
+  border: 1px solid #c8c8cc;
 }
 
 .slot-btn.active {
@@ -525,7 +552,7 @@
   width: 34px;
   height: 34px;
   border: none;
-  border-radius: 999px;
+  border-radius: 50em;
   background: #e8e8ea;
   color: #3a3a3a;
   padding: 0;
@@ -571,7 +598,8 @@
 
 .basket-card button {
   border: none;
-  border-radius: 999px;
+  border-radius: 50em;
+  padding: 5px 15px;
   background: var(--btn-gold-gradient);
   color: var(--btn-gold-text);
   text-transform: uppercase;
@@ -679,7 +707,7 @@
 
 .holder-btn {
   border: none;
-  border-radius: 999px;
+  border-radius: 50em;
   min-height: 42px;
   padding: 0 18px;
   text-transform: uppercase;
@@ -712,14 +740,20 @@
 
 .next-btn {
   border: none;
-  border-radius: 999px;
+  border-radius: 50em;
   background: var(--color-primary);
   color: #fff;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   min-width: 130px;
   min-height: 54px;
-  box-shadow: 0 6px 16px rgba(26, 98, 103, 0.35);
+  box-shadow: 0 6px 16px rgba(26, 98, 103, 0.15);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.next-btn:hover {
+    background: var(--color-primary-deep);
+    box-shadow: 0 8px 20px rgba(26, 98, 103, 0.25);
 }
 
 .next-btn:disabled {
@@ -813,7 +847,7 @@
   width: 34px;
   height: 34px;
   border: none;
-  border-radius: 999px;
+  border-radius: 50em;
   background: #e0e1e4;
   color: #3a3e42;
   font-size: 1.2rem;
@@ -1074,7 +1108,7 @@
 .identification-form input {
   width: min(236px, 100%);
   height: 40px;
-  border-radius: 999px;
+  border-radius: 50em;
   border: 1px solid #2b2c30;
   background: transparent;
   padding: 0 16px;
@@ -1226,7 +1260,7 @@
 .ghost-btn {
   min-width: 260px;
   min-height: 52px;
-  border-radius: 999px;
+  border-radius: 50em;
   border: 1px solid var(--color-border-strong);
   background: transparent;
   color: var(--color-primary);
@@ -1274,7 +1308,7 @@
 }
 
 .booking-status {
-  border-radius: 999px;
+  border-radius: 50em;
   padding: 4px 10px;
   font-size: 0.8rem;
   text-transform: uppercase;

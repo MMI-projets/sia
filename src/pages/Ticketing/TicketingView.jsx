@@ -706,7 +706,7 @@ export default function TicketingView({
                                 <>
                                     <hr/>
                                     <small className="promo-discount-line">
-                                        Remise promo (-15%) : -{formatPrice(promoDiscountAmount)}&#8364;
+                                        Remise promo (-10%) : -{formatPrice(promoDiscountAmount)}&#8364;
                                     </small>
                                 </>
                             )}
@@ -842,7 +842,7 @@ export default function TicketingView({
                             <button type="button" className="ghost-btn" onClick={() => navigate("/")}>
                                 Retour a l'accueil
                             </button>
-                            <button type="button" className="ghost-btn" onClick={() => navigate("/Profile")}>
+                            <button type="button" className="ghost-btn" onClick={() => navigate("/auth/profile")}>
                                 Accéder a mon compte
                             </button>
                         </div>
