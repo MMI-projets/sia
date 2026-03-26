@@ -54,7 +54,7 @@
 
 .auth-nav-title {
   margin: 0;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: 1rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -91,7 +91,7 @@
 }
 
 .login-title h1 {
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: clamp(1.5rem, 2.8vw, 2.1rem);
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -334,7 +334,7 @@
 
 .form-field label {
   display: block;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: 0.78rem;
   font-weight: 600;
   margin-bottom: 0.38rem;
@@ -396,7 +396,7 @@
   color: var(--auth-btn-gold-text);
   border: 1px solid rgba(198, 171, 98, 0.55);
   border-radius: 999px;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;

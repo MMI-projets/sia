@@ -47,13 +47,6 @@
   font-style: italic;
 }
 
-@font-face {
-  font-family: 'Cinzel';
-  src: url('../assets/fonts/Cinzel-variable.woff2') format('woff2');
-  font-weight: 900;
-  font-style: normal;
-}
-
 :root {
   --font-title: 'RousseauDeco', serif;
   --font-copy: 'ITC Benguiat Std', serif;
@@ -191,7 +184,7 @@
 }
 
 .offer-card h2 {
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-weight: 300;
   margin: 0 0 10px;
   font-size: 1.7rem;
@@ -228,7 +221,7 @@
 }
 
 .ticket-cta {
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   margin-top: 18px;
   align-self: flex-start;
   border: none;
@@ -331,13 +324,13 @@
   margin: 0;
   font-weight: 500;
   color: var(--color-primary);
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: clamp(1.2rem, 2.2vw, 2rem);
   letter-spacing: 0.01em;
 }
 
 .step-block-icon-h3 {
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: 1.15rem;
   display: flex;
   align-items: center;
@@ -363,7 +356,7 @@
   font-size: clamp(1.2rem, 2.2vw, 2rem);
   font-weight: 500;
   color: var(--color-text);
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   letter-spacing: 0.01em;
 }
 
@@ -1103,7 +1096,7 @@
   min-height: 44px;
   text-transform: uppercase;
   letter-spacing: 0;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: 1.08rem;
   line-height: 1;
   box-shadow: 0 4px 12px rgba(26, 98, 103, 0.35);

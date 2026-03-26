@@ -1,0 +1,332 @@
+.recentBookingsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.bookingsTableContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.viewAllContainer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.viewAllButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.viewAllButton:hover {
+    background-color: #2563eb;
+}
+
+.viewAllButton:active {
+    background-color: #1d4ed8;
+}
+
+.buttonIcon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.downloadButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: #10b981;
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.downloadButton:hover:not(:disabled) {
+    background-color: #059669;
+}
+
+.downloadButton:active:not(:disabled) {
+    background-color: #047857;
+}
+
+.downloadButton:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.downloadIcon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.loadingMessage,
+.errorMessage,
+.emptyMessage {
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.loadingMessage {
+    background-color: #f0f9ff;
+    color: #0369a1;
+}
+
+.errorMessage {
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+.emptyMessage {
+    background-color: #f5f5f5;
+    color: #666;
+}
+
+/* Filtres */
+.filtersContainer {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #e0e7ff;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.filtersContainer:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.filtersHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(90deg, #f8f9fa 0%, #f3f4f6 100%);
+    border-bottom: 1px solid #e0e7ff;
+    transition: all 0.3s ease;
+}
+
+.toggleFiltersButton {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.toggleFiltersButton:hover {
+    color: #3b82f6;
+    transform: translateX(2px);
+}
+
+.funnelIcon {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+.toggleFiltersButton:hover .funnelIcon {
+    transform: scale(1.1);
+}
+
+.filterBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    color: white;
+    border-radius: 50%;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.resetButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+}
+
+.resetButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.resetButton:active {
+    transform: translateY(0);
+}
+
+.resetIcon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.filtersContent {
+    padding: 2rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filterGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.filterLabel {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1f2937;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filterInput {
+    padding: 0.75rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.filterInput:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), inset 0 0 0 1px rgba(59, 130, 246, 0.05);
+    background-color: #f0f9ff;
+}
+
+.filterInput::placeholder {
+    color: #9ca3af;
+}
+
+.filterCheckboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.filterCheckboxLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.filterCheckboxLabel:hover {
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+.customCheckbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 0;
+    height: 0;
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkboxCustom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid #d1d5db;
+    border-radius: 0.375rem;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.checkboxCustom::after {
+    content: '';
+    position: absolute;
+    width: 0.35rem;
+    height: 0.65rem;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.3s ease;
+}
+
+.filterCheckboxLabel:hover .checkboxCustom {
+    border-color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+.customCheckbox:checked + .checkboxCustom {
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    border-color: #1e40af;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.customCheckbox:checked + .checkboxCustom::after {
+    transform: rotate(45deg) scale(1);
+}
+
+.checkboxText {
+    color: #374151;
+    font-weight: 500;
+}
+

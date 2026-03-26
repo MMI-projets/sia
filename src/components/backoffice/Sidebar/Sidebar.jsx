@@ -1,5 +1,5 @@
 import SidebarStyle from './Sidebar.module.css';
-import {HomeIcon, UserIcon} from '@heroicons/react/24/solid'
+import {HomeIcon, UserIcon, TicketIcon} from '@heroicons/react/24/solid'
 import clsx from "clsx";
 import {NavLink} from "react-router";
 import SidebarProfile from "./SidebarProfile.jsx";
@@ -10,6 +10,8 @@ const Sidebar = () => {
         name: "Home", icon: <HomeIcon className={SidebarStyle.sidebarIcon}/>, href: "/backoffice"
     }, {
         name: "Users", icon: <UserIcon className={SidebarStyle.sidebarIcon}/>, href: "/backoffice/users"
+    }, {
+        name: "Réservations", icon: <TicketIcon className={SidebarStyle.sidebarIcon}/>, href: "/backoffice/bookings"
     }];
 
     const getFullName = () => {

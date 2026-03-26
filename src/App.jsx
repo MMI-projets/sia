@@ -17,6 +17,7 @@ import ForgotPassword from "./pages/Auth/ForgotPassword";
 import BackOfficeLayout from "./components/backoffice/BackOfficeLayout.jsx";
 import BackOfficeDashboard from "./components/backoffice/BackOfficeDashboard.jsx";
 import Users from "./pages/BackOffice/Users.jsx";
+import Bookings from "./pages/BackOffice/Bookings.jsx";
 import BackOfficeHome from "./pages/BackOffice/App.jsx";
 
 // Game (lazy load)
@@ -114,6 +115,7 @@ function App() {
                 >
                     <Route index element={<BackOfficeDashboard/>}/>
                     <Route path="users" element={<Users/>}/>
+                    <Route path="bookings" element={<Bookings/>}/>
                     <Route path="experience" element={<BackOfficeHome/>}/>
                 </Route>
 

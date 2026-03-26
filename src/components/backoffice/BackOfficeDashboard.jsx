@@ -4,6 +4,7 @@ import {UserGroupIcon} from '@heroicons/react/24/solid'
 import PageHeader from "./PageHeader/PageHeader.jsx";
 import {buildApiEndpoints} from "../../utils/apiEndpoint.js";
 import {useEffect} from "react";
+import RecentBookingsTable from "./Bookings/RecentBookingsTable.jsx";
 
 const USERS_ENDPOINT = buildApiEndpoints([
     import.meta.env.VITE_ADMIN_USERS_PATH ?? '/api/admin/users',
@@ -74,7 +75,7 @@ const BackOfficeDashboard = () => {
                 <h2>
                     Billets récents
                 </h2>
-
+                <RecentBookingsTable />
             </section>
         </>
     );

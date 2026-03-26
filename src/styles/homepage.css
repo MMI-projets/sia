@@ -14,12 +14,6 @@
 }
 
 @font-face {
-  font-family: 'Cinzel';
-  src: url('../assets/fonts/Cinzel-VariableFont_wght.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-}
-@font-face {
   font-family: 'DXRigraf';
   src: url(../assets/fonts/DXRigraf.woff2) format('woff2');
   font-weight: normal;
@@ -145,7 +139,7 @@
 
 .hp-nav-link {
   position: relative;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -183,7 +177,7 @@
   background: transparent;
   border: none;
   justify-self: end;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -217,7 +211,7 @@
 
 .hp-hero-title {
   margin: 0 0 8px;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-weight: 700;
   font-size: clamp(2.4rem, 4.8vw, 4.3rem);
   line-height: 1.02;
@@ -269,7 +263,7 @@
 .hp-extended-title {
   margin: 0;
   text-align: center;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: 2rem;
   line-height: 1.15;
   letter-spacing: 0.06em;
@@ -450,7 +444,7 @@
   right: 8px;
   bottom: -38px;
   text-align: left;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: 0.95rem;
   letter-spacing: 0.05em;
   color: rgba(232, 222, 196, 0.88);
@@ -490,7 +484,7 @@
   display: inline-block;
   background: #fff;
   color: #0e0e0e;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-weight: 700;
   font-size: 0.82rem;
   letter-spacing: 0.1em;

@@ -58,7 +58,7 @@
 .mini-preview-overlay h2 {
 	margin: 0;
 	font-size: clamp(2rem, 4vw, 3.1rem);
-	font-family: 'Cinzel', serif;
+	font-family: 'RousseauDeco', serif;
 	letter-spacing: 0.03em;
 }
 
@@ -87,7 +87,7 @@
 
 .mini-intro-signoff {
 	margin: -8px 0 0;
-	font-family: 'Cinzel', serif;
+	font-family: 'RousseauDeco', serif;
 	font-size: clamp(1.15rem, 1.8vw, 1.45rem);
 	font-weight: 700;
 	text-transform: uppercase;
