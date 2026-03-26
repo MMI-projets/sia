@@ -52,11 +52,11 @@
 }
 
 .siteNavLink {
-  font-family: "Cinzel", "Times New Roman", serif;
+  font-family: 'RousseauDeco', sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.13em;
-  text-transform: uppercase;
+
   text-decoration: none;
   color: rgba(0, 0, 0, 0.76);
   padding-bottom: 7px;
@@ -88,7 +88,7 @@
   background: transparent;
   border: none;
   justify-self: end;
-  font-family: "Cinzel", "Times New Roman", serif;
+  font-family: 'RousseauDeco', sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;

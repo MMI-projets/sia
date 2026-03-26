@@ -54,10 +54,10 @@
 
 .auth-nav-title {
   margin: 0;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', sans-serif;
   font-size: 1rem;
   letter-spacing: 0.11em;
-  text-transform: uppercase;
+
   color: var(--auth-primary-deep);
 }
 
@@ -91,11 +91,11 @@
 }
 
 .login-title h1 {
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', sans-serif;
   font-size: clamp(1.5rem, 2.8vw, 2.1rem);
   font-weight: 700;
   letter-spacing: 0.09em;
-  text-transform: uppercase;
+
   margin: 0;
   color: var(--auth-primary-deep);
   background-image: var(--auth-title-gradient);
@@ -334,13 +334,13 @@
 
 .form-field label {
   display: block;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   margin-bottom: 0.38rem;
   color: var(--auth-primary-ink);
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+
 }
 
 .form-input-wrap {
@@ -396,12 +396,12 @@
   color: var(--auth-btn-gold-text);
   border: 1px solid rgba(198, 171, 98, 0.55);
   border-radius: 999px;
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', sans-serif;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+
 }
 
 .submit-button:disabled {
@@ -441,7 +441,6 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 }
 
 .register-form {
