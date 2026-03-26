@@ -63,8 +63,8 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
     // UI state
     let uiState = {
         title: 'Salle 1 : les symboles',
-        objective: 'Active les hiéroglyphes dans un cycle précis.',
-        controls: 'Contrôle : clic gauche sur un symbole mural.',
+        objective: 'Active les hiéroglyphes dans le bon ordre (Indice : regarde la frise dorée en haut).',
+        controls: 'Clic gauche sur un symbole pour l\'activer.',
         progress: 'Progression : 0/4',
         status: 'Observe les symboles.',
         timerLabel: '00:00',
@@ -388,11 +388,11 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
 
                         setUiState({
                             title: 'Salle 3 : Sarcophage mécanique',
-                            objective: 'Trouve les 3 vrais leviers cachés dans la pièce.',
-                            controls: 'Contrôles : ZQSD/WASD + flèches gauche/droite pour pivoter, ou pad tactile mobile. Appuie/clic pour activer un levier.',
+                            objective: 'Trouve les 3 vrais leviers devant le sarcophage.',
+                            controls: 'Observe et clique directement sur les leviers. (Déplacements désactivés pour cette salle).',
                             progress: 'Progression : 0/3 leviers',
                             status: 'Certains leviers sont faux. Observe et teste.',
-                            keyboardHints: ['MOVE', '←', '→'],
+                            keyboardHints: [], // Plus de touches de déplacement affichées
                         });
                     });
                 });
@@ -663,10 +663,16 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
         const distance = moveSpeed * deltaSeconds;
 
         const touchControls = getTouchControls ? getTouchControls() : null;
-        const forwardActive = room3Controls.forward || touchControls?.forward === true;
-        const backwardActive = room3Controls.backward || touchControls?.backward === true;
-        const leftActive = room3Controls.left || touchControls?.left === true;
-        const rightActive = room3Controls.right || touchControls?.right === true;
+        
+        // On limite les déplacements (forward, backward, left, right) uniquement à la Salle 4
+        const isRoom4 = currentRoom === ROOMS.ROOM4;
+        
+        const forwardActive = isRoom4 && (room3Controls.forward || touchControls?.forward === true);
+        const backwardActive = isRoom4 && (room3Controls.backward || touchControls?.backward === true);
+        const leftActive = isRoom4 && (room3Controls.left || touchControls?.left === true);
+        const rightActive = isRoom4 && (room3Controls.right || touchControls?.right === true);
+        
+        // La rotation de la tête reste possible partout
         const turnLeftActive = room3Controls.turnLeft || touchControls?.turnLeft === true;
         const turnRightActive = room3Controls.turnRight || touchControls?.turnRight === true;
         const lookUpActive = room3Controls.lookUp || touchControls?.lookUp === true;

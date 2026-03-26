@@ -34,7 +34,7 @@ export const transitionToRoom2 = (camera, room1, onComplete) => {
 export const transitionToRoom3 = (camera, onComplete) => {
     if (camera) {
         gsap.to(camera.position, {
-            z: -19,
+            z: -14.5, // Caméra reculée pour avoir une vue d'ensemble sans se déplacer
             duration: 1.6,
             ease: 'power2.inOut',
             onComplete,

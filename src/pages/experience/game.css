@@ -1,3 +1,57 @@
+.instructions-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(30, 38, 54, 0.72);
+	pointer-events: all;
+}
+
+.instructions-card {
+	background: rgba(255,255,255,0.98);
+	border-radius: 18px;
+	box-shadow: 0 8px 32px rgba(40,60,90,0.18);
+	padding: 38px 32px 28px;
+	max-width: 420px;
+	text-align: center;
+	border: 2px solid #3b7e94;
+}
+
+.instructions-card h2 {
+	margin: 0 0 18px;
+	font-size: 2.1rem;
+	font-family: 'RousseauDeco', serif;
+	color: #3b7e94;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.instructions-card p {
+	font-size: 1.18rem;
+	color: #2f333c;
+	margin-bottom: 22px;
+	font-family: 'ITCBenguiatStd', serif;
+	line-height: 1.5;
+}
+
+.instructions-btn {
+	border: none;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #3b7e94 0%, #6ea6c5 100%);
+	color: #fff;
+	font-size: 1.1rem;
+	font-family: 'RousseauDeco', serif;
+	font-weight: 700;
+	padding: 12px 38px;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(40,60,90,0.10);
+	transition: background 0.18s;
+}
+.instructions-btn:hover {
+	background: linear-gradient(90deg, #2f6f77 0%, #3b7e94 100%);
+}
 .mini-intro-page {
 	min-height: 100vh;
 	background: #F5F5F5;
@@ -792,4 +846,26 @@
 		height: calc(100dvh - 250px);
 		min-height: 340px;
 	}
+}
+
+/* Nouvel overlay par-dessus le canvas 3D */
+.room-instruction-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 10;
+	background: rgba(15, 22, 35, 0.85);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	backdrop-filter: blur(4px);
+}
+
+.room-instruction-overlay .instructions-card {
+	border: 2px solid #5eb4c5;
+}
+
+.room-instruction-overlay p strong {
+	color: #3b7e94;
+	font-family: 'RousseauDeco', serif;
+	letter-spacing: 0.05em;
 }

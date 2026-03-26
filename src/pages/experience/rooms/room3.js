@@ -179,15 +179,15 @@ export const createRoom3 = (scene, onWin, onProgress = () => { }) => {
 	room3Group.add(projectorRight);
 
 	const leverConfigs = [
-		{ x: -3.6, z: -1.9, isReal: true },
-		{ x: -2.9, z: -1.2, isReal: false },
-		{ x: -2.2, z: -0.8, isReal: false },
-		{ x: -0.9, z: -2.3, isReal: true },
-		{ x: -0.1, z: -1.5, isReal: false },
-		{ x: 0.8, z: -0.6, isReal: false },
-		{ x: 2.3, z: -2.1, isReal: true },
-		{ x: 3.0, z: -1.4, isReal: false },
-		{ x: 3.7, z: -1.0, isReal: false },
+		{ x: -3.6, z: 0.5, isReal: true },
+		{ x: -2.7, z: 0.5, isReal: false },
+		{ x: -1.8, z: 0.5, isReal: false },
+		{ x: -0.9, z: 0.5, isReal: true },
+		{ x: 0, z: 0.5, isReal: false },
+		{ x: 0.9, z: 0.5, isReal: false },
+		{ x: 1.8, z: 0.5, isReal: true },
+		{ x: 2.7, z: 0.5, isReal: false },
+		{ x: 3.6, z: 0.5, isReal: false },
 	];
 
 	const leverHandles = [];

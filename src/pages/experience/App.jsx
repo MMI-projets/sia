@@ -21,10 +21,12 @@ function App() {
     const wrapperRef = useRef(null);
     const [hasStarted, setHasStarted] = useState(false);
     const [isHudCompact, setIsHudCompact] = useState(false);
+    const [currentRoomTitle, setCurrentRoomTitle] = useState('');
+    const [showOverlay, setShowOverlay] = useState(false);
     const [uiState, setUiState] = useState({
         title: 'Salle 1 : les symboles',
-        objective: 'Active les hiéroglyphes dans un cycle précis pour ouvrir la porte.',
-        controls: 'Contrôle : clic gauche sur un symbole mural.',
+        objective: 'Active les hiéroglyphes dans le bon ordre (Indice : regarde la frise dorée en haut).',
+        controls: 'Clic gauche sur un symbole pour l\'activer.',
         progress: 'Progression : 0/4',
         status: 'Observe les symboles et suis le cycle indique.',
         timerLabel: '00:00',
@@ -51,6 +53,14 @@ function App() {
     });
     const touchControlsRef = useRef(touchControls);
     const showTouchControlsRef = useRef(false);
+
+    useEffect(() => {
+        // Affiche l'overlay à chaque changement de salle
+        if (uiState.title && uiState.title !== currentRoomTitle && uiState.title.startsWith('Salle')) {
+            setCurrentRoomTitle(uiState.title);
+            setShowOverlay(true);
+        }
+    }, [uiState.title, currentRoomTitle]);
 
     const parseProgress = (value) => {
         const ratioMatch = value.match(/(\d+)\s*\/\s*(\d+)/);
@@ -241,7 +251,7 @@ function App() {
 
     return (
         <>
-                <SiteNavbar backgroundColor="#F5F5F5" />
+            <SiteNavbar backgroundColor="#F5F5F5" />
             <main ref={wrapperRef} className={`escape-game-wrapper ${isFullscreen ? 'is-fullscreen' : ''}`}>
                 <div className="game-shell">
                 <header className="game-topbar">
@@ -310,6 +320,21 @@ function App() {
 
                 <div id="game-canvas-container">
                     <canvas ref={canvasRef} className="game-canvas" />
+                    
+                    {/* NOUVEL OVERLAY D'INSTRUCTIONS */}
+                    {showOverlay && (
+                        <div className="room-instruction-overlay">
+                            <div className="instructions-card">
+                                <h2>{uiState.title}</h2>
+                                <p><strong>Objectif :</strong> {uiState.objective}</p>
+                                <p><strong>Comment jouer :</strong> {uiState.controls}</p>
+                                <button type="button" className="instructions-btn" onClick={() => setShowOverlay(false)}>
+                                    Commencer
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
                     {uiState.centerMessage && <div className="center-message">{uiState.centerMessage}</div>}
                     {showEndOverlay && (
                         <div className="end-overlay" role="dialog" aria-label="Résultat de fin de jeu">

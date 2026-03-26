@@ -337,7 +337,7 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
                 type: 'error',
                 found: 0,
                 total: correctSequence.length,
-                message: 'Mauvais ordre. Observe la frise sacree et recommence depuis le debut.',
+                message: 'Mauvais ordre ! Indice : Regarde la frise dorée (Soleil, Pyramide, Sceptre, Temple).',
             });
 
             symbols.forEach(s => {

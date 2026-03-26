@@ -1,7 +1,7 @@
 import { useLocation, useNavigate, useParams } from "react-router";
 import "../../styles/ticketing.css";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
-import TicketingView from "../Ticketing/TicketingView";
+import TicketingView from "./TicketingView";
 import { useTicketingController } from "./hooks/useTicketingController";
 
 const V2_BASE_PATH = "/v2/billeterie";
