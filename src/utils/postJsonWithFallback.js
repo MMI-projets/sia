@@ -24,7 +24,7 @@ function isEndpointOrMethodMismatch(response, data) {
   );
 }
 
-export async function postJsonWithFallback(endpoints, payload) {
+export async function postJsonWithFallback(endpoints, payload, requestInit = {}) {
   const attemptedEndpoints = [];
   let lastTypeError = null;
   let receivedHttpResponse = false;
@@ -34,12 +34,15 @@ export async function postJsonWithFallback(endpoints, payload) {
     attemptedEndpoints.push(endpoint);
 
     try {
+      const headers = {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        ...(requestInit.headers || {}),
+      };
       const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        ...requestInit,
+        method: requestInit.method || "POST",
+        headers,
         body: JSON.stringify(payload),
       });
       receivedHttpResponse = true;

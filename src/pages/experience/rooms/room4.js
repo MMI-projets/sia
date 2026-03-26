@@ -399,4 +399,3 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 
 	return { group: room4Group, toggleUvLamp, update };
 };
-

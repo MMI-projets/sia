@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { initGame } from './game';
 import './game.css';
+import SiteNavbar from '../../components/nav-bar/SiteNavbar';
 
 const PROMO_STORAGE_KEY = 'sia_promo_code';
 const PROMO_UNLOCK_KEY = 'sia_promo_unlocked_by_game';
+const NEUTRAL_TOUCH_CONTROLS = {
+    forward: false,
+    backward: false,
+    left: false,
+    right: false,
+    turnLeft: false,
+    turnRight: false,
+    lookUp: false,
+    lookDown: false,
+};
 
 function App() {
     const canvasRef = useRef(null);
@@ -26,22 +37,30 @@ function App() {
         keyboardHints: [],
     });
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const [isTouchDevice, setIsTouchDevice] = useState(false);
+    const [touchControls, setTouchControls] = useState({
+        forward: false,
+        backward: false,
+        left: false,
+        right: false,
+        turnLeft: false,
+        turnRight: false,
+        lookUp: false,
+        lookDown: false,
+        uvToggleNonce: 0,
+    });
+    const touchControlsRef = useRef(touchControls);
+    const showTouchControlsRef = useRef(false);
 
     const parseProgress = (value) => {
         const ratioMatch = value.match(/(\d+)\s*\/\s*(\d+)/);
         if (ratioMatch) {
             const current = Number(ratioMatch[1]);
             const total = Number(ratioMatch[2]);
-            if (total > 0) {
-                return Math.max(0, Math.min(100, Math.round((current / total) * 100)));
-            }
+            if (total > 0) return Math.max(0, Math.min(100, Math.round((current / total) * 100)));
         }
-
         const percentMatch = value.match(/(\d+)\s*%/);
-        if (percentMatch) {
-            return Math.max(0, Math.min(100, Number(percentMatch[1])));
-        }
-
+        if (percentMatch) return Math.max(0, Math.min(100, Number(percentMatch[1])));
         return 0;
     };
 
@@ -49,151 +68,193 @@ function App() {
     const keyboardHints = uiState.keyboardHints ?? [];
     const showMoveCross = keyboardHints.includes('MOVE');
     const showLookCross = keyboardHints.includes('LOOK');
-    const actionHints = keyboardHints.filter((hint) => hint !== 'MOVE' && hint !== 'LOOK');
+    const actionHints = keyboardHints.filter((h) => h !== 'MOVE' && h !== 'LOOK');
     const showEndOverlay = uiState.showEndOverlay && uiState.title === 'Victoire';
+    const showTouchControls = isTouchDevice && (showMoveCross || showLookCross);
+
+    const setTouchControlState = (key, value) => {
+        setTouchControls((prev) => {
+            if (prev[key] === value) return prev;
+            return {
+                ...prev,
+                [key]: value,
+            };
+        });
+    };
+
+    const handleUvToggleTouch = () => {
+        setTouchControls((prev) => ({
+            ...prev,
+            uvToggleNonce: prev.uvToggleNonce + 1,
+        }));
+    };
+
+    const touchPressHandlers = (key) => ({
+        onPointerDown: () => setTouchControlState(key, true),
+        onPointerUp: () => setTouchControlState(key, false),
+        onPointerCancel: () => setTouchControlState(key, false),
+        onPointerLeave: () => setTouchControlState(key, false),
+    });
+
+    useEffect(() => {
+        touchControlsRef.current = touchControls;
+    }, [touchControls]);
+
+    useEffect(() => {
+        showTouchControlsRef.current = showTouchControls;
+    }, [showTouchControls]);
 
     useEffect(() => {
         if (!hasStarted || !canvasRef.current) return;
-
+        let cleanupGame = null;
         try {
-            initGame(canvasRef.current, setUiState);
+            cleanupGame = initGame(canvasRef.current, setUiState, {
+                getTouchControls: () => {
+                    if (!showTouchControlsRef.current) {
+                        return {
+                            ...NEUTRAL_TOUCH_CONTROLS,
+                            uvToggleNonce: touchControlsRef.current.uvToggleNonce,
+                        };
+                    }
+                    return touchControlsRef.current;
+                },
+            });
         } catch (error) {
             console.error('Init game failed:', error);
-            setUiState((previous) => ({
-                ...previous,
-                status: 'Erreur de chargement du moteur 3D. Ouvre la console pour le detail.',
-                centerMessage: 'Erreur 3D',
-            }));
+            window.setTimeout(() => {
+                setUiState((prev) => ({
+                    ...prev,
+                    status: 'Erreur de chargement du moteur 3D.',
+                    centerMessage: 'Erreur 3D',
+                }));
+            }, 0);
         }
+
+        return () => {
+            if (typeof cleanupGame === 'function') {
+                cleanupGame();
+            }
+        };
     }, [hasStarted]);
 
     useEffect(() => {
-        const syncFullscreenState = () => {
-            setIsFullscreen(Boolean(document.fullscreenElement));
+        const detectTouch = () => {
+            const hasTouchCapability =
+                window.matchMedia('(pointer: coarse)').matches ||
+                window.matchMedia('(hover: none)').matches ||
+                navigator.maxTouchPoints > 0;
+            setIsTouchDevice(hasTouchCapability);
         };
 
-        document.addEventListener('fullscreenchange', syncFullscreenState);
-        return () => {
-            document.removeEventListener('fullscreenchange', syncFullscreenState);
-        };
+        detectTouch();
+        window.addEventListener('resize', detectTouch);
+        return () => window.removeEventListener('resize', detectTouch);
+    }, []);
+
+    useEffect(() => {
+        const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
+        document.addEventListener('fullscreenchange', sync);
+        return () => document.removeEventListener('fullscreenchange', sync);
     }, []);
 
     useEffect(() => {
         if (!uiState.centerMessage) return;
-
-        const timeoutId = window.setTimeout(() => {
-            setUiState((previous) => ({
-                ...previous,
-                centerMessage: '',
-            }));
+        const id = window.setTimeout(() => {
+            setUiState((prev) => ({ ...prev, centerMessage: '' }));
         }, 1800);
-
-        return () => {
-            window.clearTimeout(timeoutId);
-        };
+        return () => window.clearTimeout(id);
     }, [uiState.centerMessage]);
 
     useEffect(() => {
-        const handleShortcuts = (event) => {
-            const key = event.key.toLowerCase();
-            if (key === 'h') {
-                setIsHudCompact((previous) => !previous);
-            }
+        const handler = (e) => {
+            if (e.key.toLowerCase() === 'h') setIsHudCompact((prev) => !prev);
         };
-
-        window.addEventListener('keydown', handleShortcuts);
-        return () => {
-            window.removeEventListener('keydown', handleShortcuts);
-        };
+        window.addEventListener('keydown', handler);
+        return () => window.removeEventListener('keydown', handler);
     }, []);
+
+    useEffect(() => {
+        if (!uiState.showEndOverlay || !uiState.promoCode) return;
+        try {
+            window.localStorage.setItem(PROMO_STORAGE_KEY, uiState.promoCode);
+            window.localStorage.setItem(PROMO_UNLOCK_KEY, '1');
+        } catch {
+        }
+    }, [uiState.showEndOverlay, uiState.promoCode]);
 
     const handleToggleFullscreen = async () => {
         const host = wrapperRef.current;
         if (!host) return;
-
         try {
-            if (!document.fullscreenElement) {
-                await host.requestFullscreen();
-            } else {
-                await document.exitFullscreen();
-            }
+            if (!document.fullscreenElement) await host.requestFullscreen();
+            else await document.exitFullscreen();
         } catch {
-            setUiState((previous) => ({
-                ...previous,
-                status: 'Le plein écran est bloqué par le navigateur.',
-            }));
+            setUiState((prev) => ({ ...prev, status: 'Le plein écran est bloqué par le navigateur.' }));
         }
     };
 
     const handleCopyPromoCode = async () => {
         if (!uiState.promoCode) return;
-
         try {
             await navigator.clipboard.writeText(uiState.promoCode);
-            setUiState((previous) => ({
-                ...previous,
-                centerMessage: 'Code promo copie',
-            }));
+            setUiState((prev) => ({ ...prev, centerMessage: 'Code promo copié' }));
         } catch {
-            setUiState((previous) => ({
-                ...previous,
-                centerMessage: 'Copie impossible sur ce navigateur',
-            }));
+            setUiState((prev) => ({ ...prev, centerMessage: 'Copie impossible sur ce navigateur' }));
         }
     };
 
     const handleGoToTicketing = () => {
         if (!uiState.promoCode) return;
-
         try {
             window.localStorage.setItem(PROMO_STORAGE_KEY, uiState.promoCode);
             window.localStorage.setItem(PROMO_UNLOCK_KEY, '1');
         } catch {
-            // Ignore storage errors and continue navigation.
         }
     };
 
     if (!hasStarted) {
         return (
-            <main className="mini-intro-page">
-                <section className="mini-intro-shell">
-                    <h1>MINI-JEUX</h1>
-
-                    <div className="mini-preview-card" aria-label="Apercu du mini-jeu">
-                        <div className="mini-preview-visual" />
-                        <div className="mini-preview-overlay">
-                            <h2>Mini-Jeux</h2>
-                            <button type="button" onClick={() => setHasStarted(true)}>Jouer</button>
+            <>
+                    <SiteNavbar backgroundColor="#F5F5F5" />
+                <main className="mini-intro-page">
+                    <section className="mini-intro-shell">
+                        <h1>MINI-JEU</h1>
+                        <div className="mini-preview-card" aria-label="Aperçu du mini-jeu">
+                            <div className="mini-preview-visual" />
+                            <div className="mini-preview-overlay">
+                                <h2>Mini-Jeu</h2>
+                                <button type="button" onClick={() => setHasStarted(true)}>Jouer</button>
+                            </div>
                         </div>
-                    </div>
-
-                    <p className="mini-intro-copy">
-                        Ce jeu a ete concu comme une courte experience interactive, permettant de prolonger
-                        l'univers d'exploration et de mystere present sur le site. Prenez le temps d'observer
-                        les details, testez les objets que vous trouvez et essayez de comprendre quels mecanismes
-                        activer pour reussir a vous echapper.
-                    </p>
-
-                    <p className="mini-intro-signoff">Bonne exploration... et bon jeu !</p>
-                </section>
-            </main>
+                        <p className="mini-intro-copy">
+                            Ce jeu a été conçu comme une courte expérience interactive, permettant de prolonger
+                            l'univers d'exploration et de mystère présent sur le site. Prenez le temps d'observer
+                            les détails, testez les objets que vous trouvez et essayez de comprendre quels mécanismes
+                            activer pour réussir à vous échapper.
+                        </p>
+                        <p className="mini-intro-signoff">Bonne exploration... et bon jeu !</p>
+                    </section>
+                </main>
+            </>
         );
     }
 
     return (
-        <main ref={wrapperRef} className={`escape-game-wrapper ${isFullscreen ? 'is-fullscreen' : ''}`}>
-            <div className="game-shell">
+        <>
+                <SiteNavbar backgroundColor="#F5F5F5" />
+            <main ref={wrapperRef} className={`escape-game-wrapper ${isFullscreen ? 'is-fullscreen' : ''}`}>
+                <div className="game-shell">
                 <header className="game-topbar">
                     <div className="game-title-group">
                         <p className="game-kicker">Escape Experience</p>
                         <h1>{uiState.title}</h1>
                     </div>
-                    <div className="game-timer" aria-label="Chronometre de partie">
+                    <div className="game-timer" aria-label="Chronomètre de partie">
                         <span className="timer-label">Chrono</span>
                         <strong>{uiState.timerLabel}</strong>
                     </div>
                     <div className="game-actions">
-                        <button type="button" onClick={() => setIsHudCompact((previous) => !previous)}>
+                        <button type="button" onClick={() => setIsHudCompact((prev) => !prev)}>
                             {isHudCompact ? 'Afficher infos (H)' : 'Masquer infos (H)'}
                         </button>
                         <button type="button" onClick={handleToggleFullscreen}>
@@ -206,11 +267,20 @@ function App() {
                 </header>
 
                 <section className={`game-help-panel${isHudCompact ? ' is-compact' : ''}`} aria-live="polite">
-                    <div className="game-help-grid">
-                        <p className="help-item"><strong>Objectif :</strong> {uiState.objective}</p>
-                        <p className="help-item"><strong>Contrôles :</strong> {uiState.controls}</p>
+                    <div className="game-help-head">
+                        <p className="game-help-kicker">Briefing</p>
+                        <p className="game-help-room">{uiState.title}</p>
                     </div>
-
+                    <div className="game-help-grid">
+                        <article className="help-item">
+                            <span className="help-label">Objectif</span>
+                            <p>{uiState.objective}</p>
+                        </article>
+                        <article className="help-item">
+                            <span className="help-label">Comment jouer</span>
+                            <p>{uiState.controls}</p>
+                        </article>
+                    </div>
                     <div className="progress-row">
                         <span>{uiState.progress}</span>
                         <span>{progressValue}%</span>
@@ -218,36 +288,35 @@ function App() {
                     <div className="progress-track" role="progressbar" aria-label="Progression du jeu" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressValue}>
                         <div className="progress-fill" style={{ width: `${progressValue}%` }} />
                     </div>
+                    <p className="game-status"><span className="help-label-inline">Etat</span>{uiState.status}</p>
 
-                    <p className="game-status">{uiState.status}</p>
-
-                    {uiState.stars > 0 ? (
-                        <div className="result-row" aria-label="Resultat final">
+                    {uiState.stars > 0 && (
+                        <div className="result-row" aria-label="Résultat final">
                             <p><strong>Temps final :</strong> {uiState.finalTimeLabel}</p>
-                            <p><strong>Etoiles :</strong> {'★'.repeat(uiState.stars)}{'☆'.repeat(3 - uiState.stars)}</p>
+                            <p><strong>Étoiles :</strong> {'★'.repeat(uiState.stars)}{'☆'.repeat(3 - uiState.stars)}</p>
                         </div>
-                    ) : null}
+                    )}
 
-                    {uiState.promoCode ? (
+                    {uiState.promoCode && (
                         <div className="promo-box" aria-label="Code promo exclusif">
-                            <span>Code promo exclusif joueur:</span>
+                            <span>Code promo exclusif joueur :</span>
                             <strong>{uiState.promoCode}</strong>
                             <button type="button" className="promo-copy-btn" onClick={handleCopyPromoCode}>
                                 Copier
                             </button>
                         </div>
-                    ) : null}
+                    )}
                 </section>
 
                 <div id="game-canvas-container">
                     <canvas ref={canvasRef} className="game-canvas" />
-                    {uiState.centerMessage ? <div className="center-message">{uiState.centerMessage}</div> : null}
-                    {showEndOverlay ? (
-                        <div className="end-overlay" role="dialog" aria-label="Resultat de fin de jeu">
+                    {uiState.centerMessage && <div className="center-message">{uiState.centerMessage}</div>}
+                    {showEndOverlay && (
+                        <div className="end-overlay" role="dialog" aria-label="Résultat de fin de jeu">
                             <div className="end-overlay-card">
                                 <h2>Victoire</h2>
                                 <p><strong>Temps final :</strong> {uiState.finalTimeLabel}</p>
-                                <p><strong>Etoiles :</strong> {'★'.repeat(uiState.stars)}{'☆'.repeat(3 - uiState.stars)}</p>
+                                <p><strong>Étoiles :</strong> {'★'.repeat(uiState.stars)}{'☆'.repeat(3 - uiState.stars)}</p>
                                 <p><strong>Code promo :</strong> {uiState.promoCode}</p>
                                 <a
                                     className="ticketing-button"
@@ -258,10 +327,11 @@ function App() {
                                 </a>
                             </div>
                         </div>
-                    ) : null}
-                    {keyboardHints.length ? (
+                    )}
+
+                    {!isTouchDevice && keyboardHints.length > 0 && (
                         <div className="keyboard-hints" aria-label="Touches clavier utiles">
-                            {showMoveCross ? (
+                            {showMoveCross && (
                                 <div className="key-cluster" aria-label="Déplacement">
                                     <div className="key-cross">
                                         <span className="key-spacer" aria-hidden="true" />
@@ -275,9 +345,8 @@ function App() {
                                         <span className="key-spacer" aria-hidden="true" />
                                     </div>
                                 </div>
-                            ) : null}
-
-                            {showLookCross ? (
+                            )}
+                            {showLookCross && (
                                 <div className="key-cluster" aria-label="Caméra verticale">
                                     <div className="key-cross key-cross-look">
                                         <span className="key-spacer" aria-hidden="true" />
@@ -291,21 +360,45 @@ function App() {
                                         <span className="key-spacer" aria-hidden="true" />
                                     </div>
                                 </div>
-                            ) : null}
-
-                            {actionHints.length ? (
+                            )}
+                            {actionHints.length > 0 && (
                                 <div className="key-actions" aria-label="Touches action">
                                     {actionHints.map((hint) => (
                                         <span key={hint} className="keyboard-key">{hint}</span>
                                     ))}
                                 </div>
-                            ) : null}
+                            )}
                         </div>
-                    ) : null}
+                    )}
+                    {showTouchControls && (
+                        <div className="touch-hints" aria-label="Controles tactiles">
+                            <div className="touch-cluster touch-cluster-move" aria-label="Deplacement">
+                                <button type="button" className="touch-btn" aria-label="Avancer" {...touchPressHandlers('forward')}>↑</button>
+                                <button type="button" className="touch-btn" aria-label="Tourner a gauche" {...touchPressHandlers('turnLeft')}>↺</button>
+                                <button type="button" className="touch-btn" aria-label="Tourner a droite" {...touchPressHandlers('turnRight')}>↻</button>
+                                <button type="button" className="touch-btn" aria-label="Aller a gauche" {...touchPressHandlers('left')}>←</button>
+                                <button type="button" className="touch-btn touch-btn-center" aria-label="Reculer" {...touchPressHandlers('backward')}>↓</button>
+                                <button type="button" className="touch-btn" aria-label="Aller a droite" {...touchPressHandlers('right')}>→</button>
+                            </div>
+
+                            <div className="touch-cluster touch-cluster-look" aria-label="Camera">
+                                {showLookCross && (
+                                    <>
+                                        <button type="button" className="touch-btn" aria-label="Regarder vers le haut" {...touchPressHandlers('lookUp')}>⌃</button>
+                                        <button type="button" className="touch-btn" aria-label="Regarder vers le bas" {...touchPressHandlers('lookDown')}>⌄</button>
+                                    </>
+                                )}
+                                {actionHints.includes('F') && (
+                                    <button type="button" className="touch-btn touch-btn-action" aria-label="Activer la lampe UV" onClick={handleUvToggleTouch}>UV</button>
+                                )}
+                            </div>
+                        </div>
+                    )}
                     <div className="hud-reticle" aria-hidden="true" />
                 </div>
-            </div>
-        </main>
+                </div>
+            </main>
+        </>
     );
 }
 

@@ -1,9 +1,10 @@
+import BackOfficeSection from "../../components/backoffice/BackOfficeSection";
+
 const Users = () => {
     return (
-        <div className={"backoffice-content"}>
-            <h1 className={"backoffice-content__title"}>Users</h1>
-            <p className={"backoffice-content__description"}>Manage your users here.</p>
-        </div>
+        <BackOfficeSection title="Users" description="Manage your users here.">
+            <p className={"backoffice-content__description"}>User management tools will appear in this section.</p>
+        </BackOfficeSection>
     );
 }
 

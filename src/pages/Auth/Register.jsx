@@ -1,7 +1,9 @@
 import { useNavigate } from "react-router";
 import { useState } from "react";
 import Authnavbar from "./Authnavbar";
-import EyeIcon from "./EyeIcon";
+import AuthTextField from "../../components/auth/AuthTextField";
+import AuthPasswordField from "../../components/auth/AuthPasswordField";
+import pharaonImg from "../../assets/image/pharaon.png";
 import { buildApiEndpoints } from "../../utils/apiEndpoint";
 import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
 import "../../styles/auth.css";
@@ -119,125 +121,86 @@ export default function Register() {
                 <p>Creez votre compte</p>
             </header>
 
-            <div className="login-card">
+            <div className="login-card login-card--ornate login-card--login">
+                <div className="login-art" aria-hidden="true">
+                    <span className="login-orb" />
+                    <img src={pharaonImg} alt="" className="login-pharaon" />
+                </div>
+
                 <form onSubmit={handleSubmit} noValidate className="login-form">
-                    <div className="form-field">
-                        <label htmlFor="name">Prénom</label>
-                        <div className="form-input-wrap">
-                            <input
-                                id="name"
-                                name="name"
-                                type="text"
-                                placeholder="Votre prénom"
-                                value={formData.name}
-                                onChange={handleChange}
-                                autoComplete="given-name"
-                                required
-                                className="form-input"
-                            />
-                        </div>
-                    </div>
+                    <AuthTextField
+                        id="name"
+                        name="name"
+                        label="Prénom"
+                        type="text"
+                        placeholder="Votre prénom"
+                        value={formData.name}
+                        onChange={handleChange}
+                        autoComplete="given-name"
+                        required
+                    />
 
-                    <div className="form-field">
-                        <label htmlFor="surname">Nom</label>
-                        <div className="form-input-wrap">
-                            <input
-                                id="surname"
-                                name="surname"
-                                type="text"
-                                placeholder="Votre nom"
-                                value={formData.surname}
-                                onChange={handleChange}
-                                autoComplete="family-name"
-                                required
-                                className="form-input"
-                            />
-                        </div>
-                    </div>
+                    <AuthTextField
+                        id="surname"
+                        name="surname"
+                        label="Nom"
+                        type="text"
+                        placeholder="Votre nom"
+                        value={formData.surname}
+                        onChange={handleChange}
+                        autoComplete="family-name"
+                        required
+                    />
 
-                    <div className="form-field">
-                        <label htmlFor="username">Nom d'utilisateur</label>
-                        <div className="form-input-wrap">
-                            <input
-                                id="username"
-                                name="username"
-                                type="text"
-                                placeholder="Votre nom d'utilisateur"
-                                value={formData.username}
-                                onChange={handleChange}
-                                autoComplete="username"
-                                required
-                                className="form-input"
-                            />
-                        </div>
-                    </div>
+                    <AuthTextField
+                        id="username"
+                        name="username"
+                        label="Nom d'utilisateur"
+                        type="text"
+                        placeholder="Votre nom d'utilisateur"
+                        value={formData.username}
+                        onChange={handleChange}
+                        autoComplete="username"
+                        required
+                    />
 
-                    <div className="form-field">
-                        <label htmlFor="email">E-mail</label>
-                        <div className="form-input-wrap">
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                placeholder="Votre e-mail"
-                                value={formData.email}
-                                onChange={handleChange}
-                                autoComplete="email"
-                                required
-                                className="form-input"
-                            />
-                        </div>
-                    </div>
+                    <AuthTextField
+                        id="email"
+                        name="email"
+                        label="E-mail"
+                        type="email"
+                        placeholder="Votre e-mail"
+                        value={formData.email}
+                        onChange={handleChange}
+                        autoComplete="email"
+                        required
+                    />
 
-                    <div className="form-field">
-                        <label htmlFor="password">Mot de passe</label>
-                        <div className="form-input-wrap">
-                            <input
-                                id="password"
-                                name="password"
-                                type={showPassword ? "text" : "password"}
-                                placeholder="Votre mot de passe"
-                                value={formData.password}
-                                onChange={handleChange}
-                                autoComplete="new-password"
-                                required
-                                className="form-input form-input--password"
-                            />
-                            <button
-                                type="button"
-                                className="eye-button"
-                                onClick={() => setShowPassword((prev) => !prev)}
-                                aria-label={showPassword ? "Masquer" : "Afficher"}
-                            >
-                                <EyeIcon open={showPassword} />
-                            </button>
-                        </div>
-                    </div>
+                    <AuthPasswordField
+                        id="password"
+                        name="password"
+                        label="Mot de passe"
+                        placeholder="Votre mot de passe"
+                        value={formData.password}
+                        onChange={handleChange}
+                        autoComplete="new-password"
+                        required
+                        showPassword={showPassword}
+                        onTogglePassword={() => setShowPassword((prev) => !prev)}
+                    />
 
-                    <div className="form-field">
-                        <label htmlFor="confirmPassword">Confirmer le mot de passe</label>
-                        <div className="form-input-wrap">
-                            <input
-                                id="confirmPassword"
-                                name="confirmPassword"
-                                type={showConfirmPassword ? "text" : "password"}
-                                placeholder="Confirmez votre mot de passe"
-                                value={formData.confirmPassword}
-                                onChange={handleChange}
-                                autoComplete="new-password"
-                                required
-                                className="form-input form-input--password"
-                            />
-                            <button
-                                type="button"
-                                className="eye-button"
-                                onClick={() => setShowConfirmPassword((prev) => !prev)}
-                                aria-label={showConfirmPassword ? "Masquer" : "Afficher"}
-                            >
-                                <EyeIcon open={showConfirmPassword} />
-                            </button>
-                        </div>
-                    </div>
+                    <AuthPasswordField
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        label="Confirmer le mot de passe"
+                        placeholder="Confirmez votre mot de passe"
+                        value={formData.confirmPassword}
+                        onChange={handleChange}
+                        autoComplete="new-password"
+                        required
+                        showPassword={showConfirmPassword}
+                        onTogglePassword={() => setShowConfirmPassword((prev) => !prev)}
+                    />
 
                     <button type="submit" className="submit-button">
                         S'inscrire

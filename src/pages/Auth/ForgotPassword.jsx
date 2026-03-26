@@ -1,5 +1,7 @@
 import { useState } from "react";
 import Authnavbar from "./Authnavbar";
+import AuthTextField from "../../components/auth/AuthTextField";
+import pharaonImg from "../../assets/image/pharaon.png";
 import { buildApiEndpoints } from "../../utils/apiEndpoint";
 import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
 import "../../styles/auth.css";
@@ -62,23 +64,24 @@ export default function ForgotPassword() {
         <p>Recevez un lien de réinitialisation</p>
       </header>
 
-      <div className="login-card">
+      <div className="login-card login-card--ornate">
+        <div className="login-art" aria-hidden="true">
+          <span className="login-orb" />
+          <img src={pharaonImg} alt="" className="login-pharaon" />
+        </div>
+
         <form className="login-form" onSubmit={handleSubmit} noValidate>
-          <div className="form-field">
-            <label htmlFor="email">E-mail</label>
-            <div className="form-input-wrap">
-              <input
-                id="email"
-                type="email"
-                placeholder="Votre e-mail"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-                required
-                className="form-input"
-              />
-            </div>
-          </div>
+          <AuthTextField
+            id="email"
+            name="email"
+            label="E-mail"
+            type="email"
+            placeholder="Votre e-mail"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
+            required
+          />
 
           <button type="submit" disabled={loading} className="submit-button">
             {loading ? "Envoi..." : "Envoyer le lien"}

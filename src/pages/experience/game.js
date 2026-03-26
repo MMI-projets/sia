@@ -9,7 +9,7 @@ import { createRoom3 } from './rooms/room3';
 import { createRoom4 } from './rooms/room4';
 import { transitionToRoom2, transitionToRoom3, transitionToRoom4 } from './controls';
 
-export const initGame = (canvas, onUiUpdate = () => { }) => {
+export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
     const ROOMS = {
         ROOM1: 'room1',
         ROOM2: 'room2',
@@ -63,10 +63,10 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     // UI state
     let uiState = {
         title: 'Salle 1 : les symboles',
-        objective: 'Active les hieroglyphes dans un cycle précis.',
+        objective: 'Active les hiéroglyphes dans un cycle précis.',
         controls: 'Contrôle : clic gauche sur un symbole mural.',
         progress: 'Progression : 0/4',
-        status: 'Observe les symboles et suis le cycle indique.',
+        status: 'Observe les symboles.',
         timerLabel: '00:00',
         stars: 0,
         promoCode: '',
@@ -180,6 +180,8 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
 
     const dustGeometry = new THREE.BufferGeometry();
     dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+    const dustPositionAttribute = dustGeometry.getAttribute('position');
+    const dustPositionArray = dustPositionAttribute.array;
     const dustMaterial = new THREE.PointsMaterial({
         color: 0xfff2d2,
         size: 0.045,
@@ -226,6 +228,21 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     };
     const navigationForward = new THREE.Vector3();
     const navigationRight = new THREE.Vector3();
+    const getTouchControls = typeof options.getTouchControls === 'function' ? options.getTouchControls : null;
+    let lastUvToggleNonce = 0;
+    const ARROW_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
+    const KEY_TO_CONTROL = {
+        w: 'forward',
+        z: 'forward',
+        s: 'backward',
+        a: 'left',
+        q: 'left',
+        d: 'right',
+        ArrowRight: 'turnRight',
+        ArrowLeft: 'turnLeft',
+        ArrowUp: 'lookUp',
+        ArrowDown: 'lookDown',
+    };
 
     // Room visibility management
     const room1Group = new THREE.Group();
@@ -245,7 +262,6 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
             if (isTransitioning) return;
             isTransitioning = true;
             currentRoom = ROOMS.TRANSITION;
-            console.log("Victoire ! Transition en cours...");
             setUiState({
                 title: 'Transition vers la salle 2',
                 objective: 'Prépare-toi pour les disques.',
@@ -345,10 +361,10 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
                                     setUiState({
                                         title: 'Salle 4 : Chambre UV',
                                         objective: 'Révèle le message caché avec la lampe UV.',
-                                        controls: 'ZQSD/WASD pour bouger, R/E pour pivoter, flèches haut/bas pour lever/baisser la caméra, F pour activer la lampe UV.',
+                                        controls: 'Clavier: ZQSD/WASD + flèches (gauche/droite pivoter, haut/bas regarder) + F, ou pad tactile mobile avec bouton UV.',
                                         progress: 'Progression : 0% message révélé',
                                         status: 'Active la lampe UV puis vise les murs.',
-                                        keyboardHints: ['MOVE', 'LOOK', 'R', 'E', 'F'],
+                                        keyboardHints: ['MOVE', 'LOOK', '←', '→', 'F'],
                                     });
                                 });
                             },
@@ -373,10 +389,10 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
                         setUiState({
                             title: 'Salle 3 : Sarcophage mécanique',
                             objective: 'Trouve les 3 vrais leviers cachés dans la pièce.',
-                            controls: 'Contrôles : ZQSD/WASD pour bouger, R/E pour pivoter, clic gauche pour activer un levier.',
+                            controls: 'Contrôles : ZQSD/WASD + flèches gauche/droite pour pivoter, ou pad tactile mobile. Appuie/clic pour activer un levier.',
                             progress: 'Progression : 0/3 leviers',
                             status: 'Certains leviers sont faux. Observe et teste.',
-                            keyboardHints: ['MOVE', 'R', 'E'],
+                            keyboardHints: ['MOVE', '←', '→'],
                         });
                     });
                 });
@@ -419,123 +435,219 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
     let selectedRingBaseEmissive = null;
     let previousMouseX = 0;
 
-    const getPointerFromEvent = (event) => {
+    const getNormalizedPointer = (clientX, clientY) => {
         const rect = canvas.getBoundingClientRect();
         const isInside =
-            event.clientX >= rect.left &&
-            event.clientX <= rect.right &&
-            event.clientY >= rect.top &&
-            event.clientY <= rect.bottom;
+            clientX >= rect.left &&
+            clientX <= rect.right &&
+            clientY >= rect.top &&
+            clientY <= rect.bottom;
 
         if (!isInside) return null;
 
         return {
-            x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
-            y: -((event.clientY - rect.top) / rect.height) * 2 + 1,
+            x: ((clientX - rect.left) / rect.width) * 2 - 1,
+            y: -((clientY - rect.top) / rect.height) * 2 + 1,
         };
     };
 
-    canvas.addEventListener('click', (event) => {
-        const pointer = getPointerFromEvent(event);
-        if (!pointer) return;
+    const getPointerFromEvent = (event) => getNormalizedPointer(event.clientX, event.clientY);
+    const getTouchPointer = (touch) => getNormalizedPointer(touch.clientX, touch.clientY);
 
+    const updateRaycasterFromPointer = (pointer) => {
+        if (!pointer) return false;
         mouse.x = pointer.x;
         mouse.y = pointer.y;
-
         raycaster.setFromCamera(mouse, camera);
+        return true;
+    };
 
+    const triggerRoomClickInteraction = () => {
         if (currentRoom === ROOMS.ROOM1) {
             const intersects = raycaster.intersectObjects(room1.symbols);
             if (intersects.length > 0) {
                 room1.checkSequence(intersects[0].object);
             }
-            return;
+            return true;
         }
 
         if (currentRoom === ROOMS.ROOM3 && room3) {
             const intersects = raycaster.intersectObjects(room3.levers);
             if (intersects.length > 0) {
                 room3.pullLever(intersects[0].object);
+                return true;
             }
         }
-    });
 
-    canvas.addEventListener('mousedown', (event) => {
-        if (currentRoom !== ROOMS.ROOM2 || !room2) return;
+        return false;
+    };
 
-        const pointer = getPointerFromEvent(event);
-        if (!pointer) return;
-
-        mouse.x = pointer.x;
-        mouse.y = pointer.y;
-        raycaster.setFromCamera(mouse, camera);
-
-        const intersects = raycaster.intersectObjects(room2.rings);
-        if (intersects.length > 0) {
-            isDragging = true;
-            selectedRing = intersects[0].object;
-            previousMouseX = event.clientX;
-            canvas.style.cursor = 'grabbing';
-            selectedRingBaseEmissive = selectedRing.material.emissiveIntensity;
-            selectedRing.material.emissiveIntensity = Math.min(selectedRingBaseEmissive + 0.35, 1.2);
-        }
-    });
-
-    window.addEventListener('mousemove', (event) => {
-        if (!isDragging || !selectedRing) return;
-
-        const deltaX = event.clientX - previousMouseX;
-        selectedRing.rotation.z += deltaX * 0.01;
-        previousMouseX = event.clientX;
-        room2?.checkAlignment();
-    });
-
-    window.addEventListener('mouseup', () => {
-        if (!isDragging || !room2) return;
-
-        isDragging = false;
-        canvas.style.cursor = currentRoom === ROOMS.ROOM2 ? 'grab' : 'default';
+    const clearSelectedRingHighlight = () => {
         if (selectedRing && selectedRingBaseEmissive !== null) {
             selectedRing.material.emissiveIntensity = selectedRingBaseEmissive;
         }
         selectedRing = null;
         selectedRingBaseEmissive = null;
+    };
+
+    const finishRingDrag = (updateCursor = false) => {
+        if (!isDragging || !room2) return false;
+
+        isDragging = false;
+        if (updateCursor) {
+            canvas.style.cursor = currentRoom === ROOMS.ROOM2 ? 'grab' : 'default';
+        }
+        clearSelectedRingHighlight();
         room2.checkAlignment();
-    });
+        return true;
+    };
 
-    window.addEventListener('resize', () => {
+    const setMovementControlFromKeyEvent = (event, isPressed) => {
+        const lowerKey = event.key.toLowerCase();
+        const controlName = KEY_TO_CONTROL[event.key] ?? KEY_TO_CONTROL[lowerKey];
+        if (controlName) {
+            room3Controls[controlName] = isPressed;
+        }
+        return lowerKey;
+    };
+
+    const handleCanvasClick = (event) => {
+        const pointer = getPointerFromEvent(event);
+        if (!updateRaycasterFromPointer(pointer)) return;
+        triggerRoomClickInteraction();
+    };
+
+    const handleCanvasMouseDown = (event) => {
+        if (currentRoom !== ROOMS.ROOM2 || !room2) return;
+
+        const pointer = getPointerFromEvent(event);
+        if (!pointer) return;
+
+        if (!updateRaycasterFromPointer(pointer)) return;
+
+        const intersects = raycaster.intersectObjects(room2.rings);
+        const draggableIntersect = intersects.find(({ object }) => !object.userData?.isLocked);
+        if (draggableIntersect) {
+            isDragging = true;
+            selectedRing = draggableIntersect.object;
+            previousMouseX = event.clientX;
+            canvas.style.cursor = 'grabbing';
+            selectedRingBaseEmissive = selectedRing.material.emissiveIntensity;
+            selectedRing.material.emissiveIntensity = Math.min(selectedRingBaseEmissive + 0.35, 1.2);
+        }
+    };
+
+    const handleWindowMouseMove = (event) => {
+        if (!isDragging || !selectedRing) return;
+        if (selectedRing.userData?.isLocked) {
+            finishRingDrag(true);
+            return;
+        }
+
+        const deltaX = event.clientX - previousMouseX;
+        selectedRing.rotation.z += deltaX * 0.01;
+        previousMouseX = event.clientX;
+        room2?.checkAlignment();
+    };
+
+    const handleWindowMouseUp = () => {
+        finishRingDrag(true);
+    };
+
+    const handleTouchStart = (event) => {
+        if (currentRoom !== ROOMS.ROOM2 || !room2) return;
+        const touch = event.touches[0];
+        if (!touch) return;
+
+        const pointer = getTouchPointer(touch);
+        if (!pointer) return;
+
+        if (!updateRaycasterFromPointer(pointer)) return;
+
+        const intersects = raycaster.intersectObjects(room2.rings);
+        const draggableIntersect = intersects.find(({ object }) => !object.userData?.isLocked);
+        if (draggableIntersect) {
+            isDragging = true;
+            selectedRing = draggableIntersect.object;
+            previousMouseX = touch.clientX;
+            selectedRingBaseEmissive = selectedRing.material.emissiveIntensity;
+            selectedRing.material.emissiveIntensity = Math.min(selectedRingBaseEmissive + 0.35, 1.2);
+            event.preventDefault();
+        }
+    };
+
+    const handleTouchMove = (event) => {
+        if (!isDragging || !selectedRing) return;
+        if (selectedRing.userData?.isLocked) {
+            finishRingDrag();
+            event.preventDefault();
+            return;
+        }
+        const touch = event.touches[0];
+        if (!touch) return;
+
+        const deltaX = touch.clientX - previousMouseX;
+        selectedRing.rotation.z += deltaX * 0.01;
+        previousMouseX = touch.clientX;
+        room2?.checkAlignment();
+        event.preventDefault();
+    };
+
+    const handleTouchEnd = (event) => {
+        if (finishRingDrag()) {
+            event.preventDefault();
+            return;
+        }
+
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+
+        const pointer = getTouchPointer(touch);
+        if (!pointer) return;
+
+        if (!updateRaycasterFromPointer(pointer)) return;
+        if (triggerRoomClickInteraction()) {
+            event.preventDefault();
+        }
+    };
+
+    canvas.addEventListener('click', handleCanvasClick);
+    canvas.addEventListener('mousedown', handleCanvasMouseDown);
+    canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
+    canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+    canvas.addEventListener('touchend', handleTouchEnd, { passive: false });
+    window.addEventListener('mousemove', handleWindowMouseMove);
+    window.addEventListener('mouseup', handleWindowMouseUp);
+
+    const handleResize = () => {
         resizeRendererToCanvas();
-    });
+    };
+    window.addEventListener('resize', handleResize);
 
-    window.addEventListener('keydown', (event) => {
-        const key = event.key.toLowerCase();
-        if (key === 'w' || key === 'z') room3Controls.forward = true;
-        if (key === 's') room3Controls.backward = true;
-        if (key === 'a' || key === 'q') room3Controls.left = true;
-        if (key === 'd') room3Controls.right = true;
-        if (key === 'e') room3Controls.turnRight = true;
-        if (key === 'r') room3Controls.turnLeft = true;
-        if (event.key === 'ArrowUp') room3Controls.lookUp = true;
-        if (event.key === 'ArrowDown') room3Controls.lookDown = true;
+    const handleKeyDown = (event) => {
+        // On bloque le scroll natif avec les flèches pour garder un contrôle fluide en jeu.
+        if (ARROW_KEYS.has(event.key)) {
+            event.preventDefault();
+        }
+
+        const key = setMovementControlFromKeyEvent(event, true);
 
         if (key === 'f' && currentRoom === ROOMS.ROOM4 && room4 && !event.repeat) {
             room4.toggleUvLamp();
         }
-    });
+    };
 
-    window.addEventListener('keyup', (event) => {
-        const key = event.key.toLowerCase();
-        if (key === 'w' || key === 'z') room3Controls.forward = false;
-        if (key === 's') room3Controls.backward = false;
-        if (key === 'a' || key === 'q') room3Controls.left = false;
-        if (key === 'd') room3Controls.right = false;
-        if (key === 'e') room3Controls.turnRight = false;
-        if (key === 'r') room3Controls.turnLeft = false;
-        if (event.key === 'ArrowUp') room3Controls.lookUp = false;
-        if (event.key === 'ArrowDown') room3Controls.lookDown = false;
-    });
+    const handleKeyUp = (event) => {
+        if (ARROW_KEYS.has(event.key)) {
+            event.preventDefault();
+        }
 
-    // Frame updates
+        setMovementControlFromKeyEvent(event, false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
+
     const clock = new THREE.Clock();
 
     const updateRoom3Navigation = (deltaSeconds) => {
@@ -550,19 +662,38 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         const maxPitch = Math.PI / 3.2;
         const distance = moveSpeed * deltaSeconds;
 
-        if (room3Controls.turnLeft) room3Yaw += rotateSpeed * deltaSeconds;
-        if (room3Controls.turnRight) room3Yaw -= rotateSpeed * deltaSeconds;
-        if (room3Controls.lookUp) roomPitch += lookSpeed * deltaSeconds;
-        if (room3Controls.lookDown) roomPitch -= lookSpeed * deltaSeconds;
+        const touchControls = getTouchControls ? getTouchControls() : null;
+        const forwardActive = room3Controls.forward || touchControls?.forward === true;
+        const backwardActive = room3Controls.backward || touchControls?.backward === true;
+        const leftActive = room3Controls.left || touchControls?.left === true;
+        const rightActive = room3Controls.right || touchControls?.right === true;
+        const turnLeftActive = room3Controls.turnLeft || touchControls?.turnLeft === true;
+        const turnRightActive = room3Controls.turnRight || touchControls?.turnRight === true;
+        const lookUpActive = room3Controls.lookUp || touchControls?.lookUp === true;
+        const lookDownActive = room3Controls.lookDown || touchControls?.lookDown === true;
+
+        if (turnLeftActive) room3Yaw += rotateSpeed * deltaSeconds;
+        if (turnRightActive) room3Yaw -= rotateSpeed * deltaSeconds;
+        if (lookUpActive) roomPitch += lookSpeed * deltaSeconds;
+        if (lookDownActive) roomPitch -= lookSpeed * deltaSeconds;
         roomPitch = Math.min(maxPitch, Math.max(-maxPitch, roomPitch));
 
-        navigationForward.set(-Math.sin(room3Yaw), 0, -Math.cos(room3Yaw));
-        navigationRight.set(Math.cos(room3Yaw), 0, -Math.sin(room3Yaw));
+        if (currentRoom === ROOMS.ROOM4 && room4 && touchControls && Number.isFinite(touchControls.uvToggleNonce)) {
+            if (touchControls.uvToggleNonce > lastUvToggleNonce) {
+                room4.toggleUvLamp();
+                lastUvToggleNonce = touchControls.uvToggleNonce;
+            }
+        }
 
-        if (room3Controls.forward) camera.position.addScaledVector(navigationForward, distance);
-        if (room3Controls.backward) camera.position.addScaledVector(navigationForward, -distance);
-        if (room3Controls.left) camera.position.addScaledVector(navigationRight, -distance);
-        if (room3Controls.right) camera.position.addScaledVector(navigationRight, distance);
+        const sinYaw = Math.sin(room3Yaw);
+        const cosYaw = Math.cos(room3Yaw);
+        navigationForward.set(-sinYaw, 0, -cosYaw);
+        navigationRight.set(cosYaw, 0, -sinYaw);
+
+        if (forwardActive) camera.position.addScaledVector(navigationForward, distance);
+        if (backwardActive) camera.position.addScaledVector(navigationForward, -distance);
+        if (leftActive) camera.position.addScaledVector(navigationRight, -distance);
+        if (rightActive) camera.position.addScaledVector(navigationRight, distance);
 
         const bounds = currentRoom === ROOMS.ROOM4 ? room4Bounds : room3Bounds;
         camera.position.x = Math.min(bounds.maxX, Math.max(bounds.minX, camera.position.x));
@@ -570,19 +701,22 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         camera.position.y = 2;
 
         const lookDistance = 1;
-        const horizontalLength = Math.cos(roomPitch) * lookDistance;
-        const lookTargetY = camera.position.y + Math.sin(roomPitch) * lookDistance;
+        const cosPitch = Math.cos(roomPitch);
+        const sinPitch = Math.sin(roomPitch);
+        const horizontalLength = cosPitch * lookDistance;
+        const lookTargetY = camera.position.y + sinPitch * lookDistance;
 
         camera.lookAt(
-            camera.position.x - Math.sin(room3Yaw) * horizontalLength,
+            camera.position.x - sinYaw * horizontalLength,
             lookTargetY,
-            camera.position.z - Math.cos(room3Yaw) * horizontalLength
+            camera.position.z - cosYaw * horizontalLength
         );
     };
 
+    let animationFrameId = 0;
     let frameIndex = 0;
     const animate = () => {
-        requestAnimationFrame(animate);
+        animationFrameId = requestAnimationFrame(animate);
         frameIndex += 1;
         const deltaSeconds = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.elapsedTime;
@@ -604,22 +738,39 @@ export const initGame = (canvas, onUiUpdate = () => { }) => {
         rimLight.intensity = 0.38 + Math.sin(elapsed * 0.6) * 0.04;
 
         if (frameIndex % qualityProfile.dustUpdateStride === 0) {
-            const positions = dustGeometry.attributes.position;
             for (let index = 0; index < dustCount; index += 1) {
                 const offset = index * 3;
-                positions.array[offset + 1] += deltaSeconds * 0.08;
-                positions.array[offset] += Math.sin(elapsed + index * 0.21) * deltaSeconds * 0.008;
+                dustPositionArray[offset + 1] += deltaSeconds * 0.08;
+                dustPositionArray[offset] += Math.sin(elapsed + index * 0.21) * deltaSeconds * 0.008;
 
-                if (positions.array[offset + 1] > 6.2) {
-                    positions.array[offset + 1] = 0.35;
+                if (dustPositionArray[offset + 1] > 6.2) {
+                    dustPositionArray[offset + 1] = 0.35;
                 }
             }
-            positions.needsUpdate = true;
+            dustPositionAttribute.needsUpdate = true;
         }
 
         updateRoom3Navigation(deltaSeconds);
-        room4?.update(deltaSeconds);
+        if (currentRoom === ROOMS.ROOM4 && room4) {
+            room4.update(deltaSeconds);
+        }
         composer.render();
     };
     animate();
+
+    return () => {
+        canvas.removeEventListener('click', handleCanvasClick);
+        canvas.removeEventListener('mousedown', handleCanvasMouseDown);
+        canvas.removeEventListener('touchstart', handleTouchStart);
+        canvas.removeEventListener('touchmove', handleTouchMove);
+        canvas.removeEventListener('touchend', handleTouchEnd);
+        window.removeEventListener('mousemove', handleWindowMouseMove);
+        window.removeEventListener('mouseup', handleWindowMouseUp);
+        window.removeEventListener('resize', handleResize);
+        window.removeEventListener('keydown', handleKeyDown);
+        window.removeEventListener('keyup', handleKeyUp);
+        if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+        }
+    };
 };

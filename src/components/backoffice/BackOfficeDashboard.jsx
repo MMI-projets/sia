@@ -1,8 +1,10 @@
+import BackOfficeSection from "./BackOfficeSection";
+
 const BackOfficeDashboard = () => {
     return (
-        <div className="backoffice-dashboard">
-            <h1>Dashboard</h1>
-        </div>
+        <BackOfficeSection title="Dashboard" description="Overview of activity and key indicators.">
+            <p className="backoffice-dashboard-intro">Your dashboard widgets can be plugged in here.</p>
+        </BackOfficeSection>
     );
 };
 
