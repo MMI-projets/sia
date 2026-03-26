@@ -1,6 +1,6 @@
 .mini-intro-page {
 	min-height: 100vh;
-	background: #ebebed;
+	background: #F5F5F5;
 	padding: 34px 24px 60px;
 	box-sizing: border-box;
 	color: #30343d;
@@ -107,10 +107,7 @@
 	padding: 14px;
 	padding-bottom: calc(14px + env(safe-area-inset-bottom));
 	box-sizing: border-box;
-	background:
-		radial-gradient(circle at 16% 12%, rgba(170, 201, 228, 0.24) 0%, rgba(170, 201, 228, 0) 32%),
-		radial-gradient(circle at 86% 78%, rgba(131, 172, 204, 0.2) 0%, rgba(131, 172, 204, 0) 42%),
-		linear-gradient(180deg, #ebebed 0%, #e4e6ea 100%);
+	background: #F5F5F5;
 	color: var(--game-ink);
 }
 

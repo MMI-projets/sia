@@ -1,0 +1,132 @@
+:root {
+  --pink:             #e040a0;
+  --pink-light:       #FFC1F4;
+  --magenta:          #BD079C;
+  --gradient-kaleido: radial-gradient(ellipse at center, #FFB8E7 0%, #BD079C 100%);
+  --teal:       #4ecdc4;
+  --sky:        #5bb8d4;
+  --yellow:     #f5d26e;
+  --navy:       #1a1a2e;
+  --text:       #1c1c1c;
+  --white:      #f5F5F5;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.about-page {
+  background: var(--white);
+  min-height: 100vh;
+}
+
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px 24px 32px;
+  text-align: center;
+}
+
+.about-title {
+  font-family: 'RousseauDeco', serif;
+  font-size: clamp(3.5rem, 10vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--gradient-kaleido);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.about-lead {
+  display: none;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  align-items: start;
+  gap: 48px;
+  max-width: 920px;
+  margin: 40px auto 80px;
+  padding: 0 32px;
+}
+
+.about-logo-img {
+  width: 440px;
+  height: auto;
+  object-fit: contain;
+  margin-top: -60px;
+}
+
+.about-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-text-col h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin-bottom: 20px;
+  /* Gradient sur le texte */
+  background: var(--gradient-kaleido);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* fallback */
+}
+
+.about-text-col p { 
+  font-family: 'ITC Benguiat Std', serif;
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--text);
+  max-width: 580px;
+}
+
+/* ---------- CTA button ---------- */
+.about-cta {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 36px;
+  border-radius: 11px;
+  background: var(--pink-light);
+  color: var(--text);
+  font-family: 'ITC Benguiat Std', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.about-cta:hover {
+  background: var(--pink-light);
+  color: var(--text);
+  box-shadow: #FFC1F4 4px 4px 15px;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 680px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .about-logo-wrap {
+    justify-content: center;
+  }
+
+  .about-text-col p {
+    max-width: 100%;
+  }
+}

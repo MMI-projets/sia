@@ -1,0 +1,107 @@
+:root {
+    --font-title: 'RousseauDeco', serif;
+  --font-copy: 'ITC Benguiat Std', serif;
+  --font-copy-alt: 'Cinzel', serif;
+  --color-bg: #F5F5F5;
+  --color-surface: #f7f8f9;
+  --color-surface-soft: #ededee;
+  --color-border: #d6d8dd;
+  --color-border-strong: #9aaeb4;
+  --color-text: #202127;
+  --color-text-soft: #5f6470;
+  --color-primary: #3d7e84;
+  --color-primary-deep: #2f6f77;
+  --color-primary-ink: #285e64;
+  --color-info: #2f76a3;
+  --btn-gold-gradient: linear-gradient(180deg, #e6d9a7 0%, #c6ab62 100%);
+  --btn-gold-text: #4b4021;
+  --step-active-gradient: radial-gradient(circle at 30% 30%, #2f92d0 0%, #0d3e6b 84%);
+  --ticketing-title-fallback: #3d7e84;
+  --color-gradient: linear-gradient(90deg,
+      #2f6f77 0%,
+      #4e8798 34%,
+      #78a4be 50%,
+      #4e8798 66%,
+      #2f6f77 100%);
+}
+ 
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'RousseauDeco', 'Cinzel Decorative', serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.header h1 {
+  text-align: center;
+  font-size: 3rem;
+  color: var(--color-primary);
+  letter-spacing: 5px;
+  margin-bottom: 60px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 20px;
+}
+
+.section {
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+/* Permet d'inverser l'ordre image/texte pour la première section */
+.section-reverse {
+  flex-direction: row;
+}
+
+.year {
+  font-size: 4rem;
+  color: var(--color-gradient);
+  margin: 0 0 20px 0;
+  font-weight: bold;
+}
+
+.text-content {
+  flex: 1;
+  line-height: 1.6;
+  text-align: justify;
+  font-size: 0.95rem;
+}
+
+.image-container {
+  flex: 0 0 350px;
+  text-align: center;
+}
+
+.comic-cover {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+.comic-title {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 768px) {
+  .section, .section-reverse {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .image-container {
+    order: -1; /* Met l'image au dessus du texte sur mobile */
+    flex: 0 0 auto;
+    width: 80%;
+  }
+}

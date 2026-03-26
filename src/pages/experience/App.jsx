@@ -215,14 +215,14 @@ function App() {
     if (!hasStarted) {
         return (
             <>
-                <SiteNavbar backgroundColor="#ebebed" />
+                    <SiteNavbar backgroundColor="#F5F5F5" />
                 <main className="mini-intro-page">
                     <section className="mini-intro-shell">
-                        <h1>MINI-JEUX</h1>
+                        <h1>MINI-JEU</h1>
                         <div className="mini-preview-card" aria-label="Aperçu du mini-jeu">
                             <div className="mini-preview-visual" />
                             <div className="mini-preview-overlay">
-                                <h2>Mini-Jeux</h2>
+                                <h2>Mini-Jeu</h2>
                                 <button type="button" onClick={() => setHasStarted(true)}>Jouer</button>
                             </div>
                         </div>
@@ -241,7 +241,7 @@ function App() {
 
     return (
         <>
-            <SiteNavbar backgroundColor="#ebebed" />
+                <SiteNavbar backgroundColor="#F5F5F5" />
             <main ref={wrapperRef} className={`escape-game-wrapper ${isFullscreen ? 'is-fullscreen' : ''}`}>
                 <div className="game-shell">
                 <header className="game-topbar">

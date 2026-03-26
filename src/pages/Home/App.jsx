@@ -1,8 +1,7 @@
-import { Link, NavLink } from "react-router";
+import { Link } from "react-router";
 import "../../styles/homepage.css";
-import logoSia from "../../assets/image/logo-sia-transparent.png";
 import caseBdAccueilImg from "../../assets/image/case-bd-accueil.png";
-import Immersion from "./Immersion";
+import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 
 const themeItems = [
   { label: "L'immersion", to: "/immersion" },
@@ -25,51 +24,13 @@ export default function Home() {
       <span className="hp-sparkle" aria-hidden="true" />
 
       {/* === Barre de navigation === */}
-      <header className="hp-nav">
-        <Link to="/" className="hp-logo" aria-label="SIA — retour accueil">
-          <span className="hp-logo-mark" aria-hidden="true">
-            <img src={logoSia} alt="" />
-          </span>
-        </Link>
-
-        <nav aria-label="Navigation principale">
-          <ul className="hp-nav-list">
-            <li>
-              <NavLink
-                to="/"
-                end
-                className={({ isActive }) =>
-                  `hp-nav-link${isActive ? " hp-nav-link--active" : ""}`
-                }
-              >
-                Accueil
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/experience"
-                className={({ isActive }) =>
-                  `hp-nav-link${isActive ? " hp-nav-link--active" : ""}`
-                }
-              >
-                Mini-Jeux
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/billetterie"
-                className={({ isActive }) =>
-                  `hp-nav-link${isActive ? " hp-nav-link--active" : ""}`
-                }
-              >
-                Œuvres
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
-
-        <button type="button" className="hp-lang-btn">EN&nbsp;/&nbsp;FR</button>
-      </header>
+      <SiteNavbar
+        className="hp-nav homepage"
+        backgroundColor="transparent"
+        linkColor="#111"
+        activeColor="#111"
+        langColor="#111"
+      />
 
       {/* === Contenu héro === */}
       <section className="hp-hero" aria-label="Présentation de l'exposition">
