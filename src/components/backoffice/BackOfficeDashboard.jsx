@@ -1,25 +1,20 @@
 import PageHeader from "./PageHeader/PageHeader.jsx";
 import RecentBookingsTable from "./Bookings/RecentBookingsTable.jsx";
 import RecentUsersTable from "./Users/RecentUsersTable.jsx";
+import BackOfficeSection from "./BackOfficeSection";
 
 const BackOfficeDashboard = () => {
     return (
         <>
-            <PageHeader title={"Dashboard"} description={"Overview of recent activity"}/>
-            
-            <section style={{ marginBottom: '2rem' }}>
-                <h2 style={{ marginBottom: '1rem', fontSize: '1.25rem', fontWeight: '600', color: '#1f2937' }}>
-                    Utilisateurs récents
-                </h2>
-                <RecentUsersTable />
-            </section>
+            <PageHeader title="Dashboard" description="Overview of recent activity" />
 
-            <section>
-                <h2 style={{ marginBottom: '1rem', fontSize: '1.25rem', fontWeight: '600', color: '#1f2937' }}>
-                    Billets récents
-                </h2>
+            <BackOfficeSection title="Utilisateurs récents" description="Aperçu des derniers inscrits sur la plateforme.">
+                <RecentUsersTable />
+            </BackOfficeSection>
+
+            <BackOfficeSection title="Billets récents" description="Dernières réservations effectuées.">
                 <RecentBookingsTable />
-            </section>
+            </BackOfficeSection>
         </>
     );
 };

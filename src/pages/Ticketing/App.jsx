@@ -1,7 +1,7 @@
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import "../../styles/ticketing.css";
-import SiteNavbar from "../../components/SiteNavbar";
+import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 import TicketingView from "./TicketingView";
 import {
   TARIFFS,
@@ -10,6 +10,7 @@ import {
   PROMO_DISCOUNT_RATE,
   PROMO_STORAGE_KEY,
   PROMO_UNLOCK_KEY,
+  MAX_PLACES_PER_SLOT_AND_TYPE,
   createOrderReference,
   buildTicketCode,
   buildPdfFileName,
@@ -46,8 +47,11 @@ export default function Ticketing() {
   const [identificationPassword, setIdentificationPassword] = useState("");
   const [savedPromoCode, setSavedPromoCode] = useState("");
   const [paymentTimestamp, setPaymentTimestamp] = useState("");
+  const [isPaying, setIsPaying] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [pdfDownloadError, setPdfDownloadError] = useState("");
+  const [capacityError, setCapacityError] = useState("");
 
   const isKnownOffer = offerType === "standard" || offerType === "premium";
   const isOfferPage = Boolean(offerType) && isKnownOffer;
@@ -55,10 +59,7 @@ export default function Ticketing() {
   const monthBase = useMemo(() => new Date(2026, 2 + monthOffset, 1), [monthOffset]);
   const monthGrid = useMemo(() => buildMonthGrid(monthBase), [monthBase]);
   const totalTickets = quantities.outsideEee + quantities.insideEee + quantities.under18;
-  const totalPrice =
-    quantities.outsideEee * 32 +
-    quantities.insideEee * 22 +
-    quantities.under18 * 0;
+  const totalPrice = quantities.outsideEee * 32 + quantities.insideEee * 22;
 
   const firstSelectedTariff =
     TARIFFS.find((item) => quantities[item.key] > 0)?.title || "BILLET ACCES STANDARD";
@@ -125,7 +126,7 @@ export default function Ticketing() {
     [selectedTickets, ticketHolders]
   );
 
-  const downloadTicketsPdf = useEffectEvent(async () => {
+  const downloadTicketsPdf = useCallback(async () => {
     if (totalTickets === 0 || isGeneratingPdf) {
       return;
     }
@@ -259,7 +260,31 @@ export default function Ticketing() {
     } finally {
       setIsGeneratingPdf(false);
     }
-  });
+  }, [
+    totalTickets,
+    isGeneratingPdf,
+    selectedDate,
+    selectedTime,
+    paymentTimestamp,
+    selectedOffer,
+    premiumOptionQty,
+    hasPromoDiscount,
+    savedPromoCode,
+    promoDiscountAmount,
+    identificationEmail,
+    ticketDownloadData,
+    orderReference,
+    finalTotalPrice,
+  ]);
+
+  const handlePaymentSubmit = useCallback(async () => {
+    setIsPaying(true);
+    setPaymentError("");
+    setPaymentTimestamp(new Date().toLocaleString("fr-FR"));
+    setPdfDownloadError("");
+    setCheckoutStage("success");
+    setIsPaying(false);
+  }, []);
 
   function toggleSection(section) {
     setOpenSections((prev) => ({
@@ -269,7 +294,16 @@ export default function Ticketing() {
   }
 
   function updateQty(key, direction) {
+    const MAX = MAX_PLACES_PER_SLOT_AND_TYPE;
     setQuantities((prev) => {
+      const currentTotal = prev.outsideEee + prev.insideEee + prev.under18;
+
+      if (direction === "plus" && currentTotal >= MAX) {
+        setCapacityError(`Maximum ${MAX} billets classiques par creneau.`);
+        return prev;
+      }
+
+      setCapacityError("");
       const nextValue = direction === "plus" ? prev[key] + 1 : Math.max(0, prev[key] - 1);
       return { ...prev, [key]: nextValue };
     });
@@ -422,6 +456,7 @@ export default function Ticketing() {
     <>
       <SiteNavbar backgroundColor="#ebebed" />
       <TicketingView
+        basePath="/billetterie"
         savedPromoCode={savedPromoCode}
         isPremiumComplement={isPremiumComplement}
         isRecapPage={isRecapPage}
@@ -464,6 +499,9 @@ export default function Ticketing() {
         setIdentificationPassword={setIdentificationPassword}
         setPaymentTimestamp={setPaymentTimestamp}
         setPdfDownloadError={setPdfDownloadError}
+        handlePaymentSubmit={handlePaymentSubmit}
+        paymentError={paymentError}
+        isPaying={isPaying}
         isGeneratingPdf={isGeneratingPdf}
         pdfDownloadError={pdfDownloadError}
         downloadTicketsPdf={downloadTicketsPdf}

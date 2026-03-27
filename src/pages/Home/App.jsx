@@ -1,20 +1,17 @@
-import { Link, NavLink } from "react-router";
-import { useState } from "react";
+import { Link } from "react-router";
 import "../../styles/homepage.css";
-import logoSia from "../../assets/image/logo-sia-transparent.png";
 import caseBdAccueilImg from "../../assets/image/case-bd-accueil.png";
+import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 
 const themeItems = [
-  "L'immersion",
-  "Les planches",
-  "Le miroir",
-  "Le décodage",
-  "L'héritage",
+  { label: "L'immersion", to: "/immersion" },
+  { label: "Les planches", to: "/planches" },
+  { label: "Le miroir", to: "/miroir" },
+  { label: "Le décodage", to: "/decodage" },
+  { label: "L'héritage", to: "/heritage" },
 ];
 
 export default function Home() {
-  const [selectedThemeIndex, setSelectedThemeIndex] = useState(null);
-
   return (
     <div className="hp-root">
 
@@ -27,51 +24,13 @@ export default function Home() {
       <span className="hp-sparkle" aria-hidden="true" />
 
       {/* === Barre de navigation === */}
-      <header className="hp-nav">
-        <Link to="/" className="hp-logo" aria-label="SIA — retour accueil">
-          <span className="hp-logo-mark" aria-hidden="true">
-            <img src={logoSia} alt="" />
-          </span>
-        </Link>
-
-        <nav aria-label="Navigation principale">
-          <ul className="hp-nav-list">
-            <li>
-              <NavLink
-                to="/"
-                end
-                className={({ isActive }) =>
-                  `hp-nav-link${isActive ? " hp-nav-link--active" : ""}`
-                }
-              >
-                Accueil
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/experience"
-                className={({ isActive }) =>
-                  `hp-nav-link${isActive ? " hp-nav-link--active" : ""}`
-                }
-              >
-                Mini-Jeux
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/billetterie"
-                className={({ isActive }) =>
-                  `hp-nav-link${isActive ? " hp-nav-link--active" : ""}`
-                }
-              >
-                Œuvres
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
-
-        <button type="button" className="hp-lang-btn">EN&nbsp;/&nbsp;FR</button>
-      </header>
+      <SiteNavbar
+        className="hp-nav homepage"
+        backgroundColor="transparent"
+        linkColor="#111"
+        activeColor="#111"
+        langColor="#111"
+      />
 
       {/* === Contenu héro === */}
       <section className="hp-hero" aria-label="Présentation de l'exposition">
@@ -92,7 +51,7 @@ export default function Home() {
 
       <section className="hp-extended" aria-label="Suite de la page d'accueil">
         <div className="hp-extended-shell">
-          <h2 className="hp-extended-title">REDOUVREZ VOS BD COMME VOUS LES AVEZ JAMAIS CONNUS</h2>
+          <h2 className="hp-extended-title">RETOUVREZ VOS BD COMME VOUS LES AVEZ JAMAIS CONNUS</h2>
           <p className="hp-extended-intro">
             <strong>Bienvenue dans SIA</strong>
             <br />
@@ -109,26 +68,14 @@ export default function Home() {
             </figure>
 
             <ol className="hp-theme-list" aria-label="Parcours en cinq étapes">
-              {themeItems.map((item, index) => {
-                const isSelected = selectedThemeIndex === index;
-                const hasSelection = selectedThemeIndex !== null;
-
-                return (
-                  <li key={item}>
-                    <button
-                      type="button"
-                      className={`hp-theme-item${isSelected ? " is-selected" : ""}${
-                        hasSelection && !isSelected ? " is-dimmed" : ""
-                      }`}
-                      onClick={() => setSelectedThemeIndex(index)}
-                      aria-pressed={isSelected}
-                    >
-                      <span className="hp-theme-index">{index + 1}</span>
-                      <span>{item}</span>
-                    </button>
-                  </li>
-                );
-              })}
+              {themeItems.map((item, index) => (
+                <li key={item.label}>
+                  <Link to={item.to} className="hp-theme-item" aria-label={`Aller vers ${item.label}`}>
+                    <span className="hp-theme-index">{index + 1}</span>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ol>
           </div>
 
@@ -146,6 +93,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      
+
 
     </div>
   );

@@ -81,6 +81,20 @@ export const PREMIUM_OPTION_PRICE = 10;
 export const PROMO_DISCOUNT_RATE = 0.1;
 export const PROMO_STORAGE_KEY = "sia_promo_code";
 export const PROMO_UNLOCK_KEY = "sia_promo_unlocked_by_game";
+export const MAX_PLACES_PER_SLOT_AND_TYPE = 10;
+
+export function buildDefaultSlotAvailabilityMap() {
+  return TIME_GROUPS.reduce((map, group) => {
+    group.slots.forEach((slot) => {
+      map[slot] = {
+        classicRemaining: MAX_PLACES_PER_SLOT_AND_TYPE,
+        vrRemaining: MAX_PLACES_PER_SLOT_AND_TYPE,
+      };
+    });
+
+    return map;
+  }, {});
+}
 
 function padNumber(value) {
   return String(value).padStart(2, "0");

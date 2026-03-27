@@ -1,0 +1,22 @@
+.backoffice-section {
+  border: 1px solid #d8dde6;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 1rem;
+}
+
+.backoffice-section-header {
+  margin-bottom: 0.75rem;
+}
+
+.backoffice-section-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  color: #1d2b3a;
+}
+
+.backoffice-section-description {
+  margin: 0.4rem 0 0;
+  color: #4d5d70;
+  line-height: 1.4;
+}

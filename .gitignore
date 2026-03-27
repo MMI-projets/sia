@@ -32,4 +32,3 @@ dist-ssr
 .gitignore
 .env.development
 .npm
-.env.production.local

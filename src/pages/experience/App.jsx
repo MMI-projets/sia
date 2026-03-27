@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { initGame } from './game';
 import './game.css';
-import SiteNavbar from '../../components/SiteNavbar';
+import SiteNavbar from '../../components/nav-bar/SiteNavbar';
 
 const PROMO_STORAGE_KEY = 'sia_promo_code';
 const PROMO_UNLOCK_KEY = 'sia_promo_unlocked_by_game';
@@ -215,14 +215,14 @@ function App() {
     if (!hasStarted) {
         return (
             <>
-                <SiteNavbar backgroundColor="#ebebed" />
+                    <SiteNavbar backgroundColor="#F5F5F5" />
                 <main className="mini-intro-page">
                     <section className="mini-intro-shell">
-                        <h1>MINI-JEUX</h1>
+                        <h1>MINI-JEU</h1>
                         <div className="mini-preview-card" aria-label="Aperçu du mini-jeu">
                             <div className="mini-preview-visual" />
                             <div className="mini-preview-overlay">
-                                <h2>Mini-Jeux</h2>
+                                <h2>Mini-Jeu</h2>
                                 <button type="button" onClick={() => setHasStarted(true)}>Jouer</button>
                             </div>
                         </div>
@@ -241,7 +241,7 @@ function App() {
 
     return (
         <>
-            <SiteNavbar backgroundColor="#ebebed" />
+                <SiteNavbar backgroundColor="#F5F5F5" />
             <main ref={wrapperRef} className={`escape-game-wrapper ${isFullscreen ? 'is-fullscreen' : ''}`}>
                 <div className="game-shell">
                 <header className="game-topbar">
@@ -267,9 +267,19 @@ function App() {
                 </header>
 
                 <section className={`game-help-panel${isHudCompact ? ' is-compact' : ''}`} aria-live="polite">
+                    <div className="game-help-head">
+                        <p className="game-help-kicker">Briefing</p>
+                        <p className="game-help-room">{uiState.title}</p>
+                    </div>
                     <div className="game-help-grid">
-                        <p className="help-item"><strong>Objectif :</strong> {uiState.objective}</p>
-                        <p className="help-item"><strong>Contrôles :</strong> {uiState.controls}</p>
+                        <article className="help-item">
+                            <span className="help-label">Objectif</span>
+                            <p>{uiState.objective}</p>
+                        </article>
+                        <article className="help-item">
+                            <span className="help-label">Comment jouer</span>
+                            <p>{uiState.controls}</p>
+                        </article>
                     </div>
                     <div className="progress-row">
                         <span>{uiState.progress}</span>
@@ -278,7 +288,7 @@ function App() {
                     <div className="progress-track" role="progressbar" aria-label="Progression du jeu" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressValue}>
                         <div className="progress-fill" style={{ width: `${progressValue}%` }} />
                     </div>
-                    <p className="game-status">{uiState.status}</p>
+                    <p className="game-status"><span className="help-label-inline">Etat</span>{uiState.status}</p>
 
                     {uiState.stars > 0 && (
                         <div className="result-row" aria-label="Résultat final">
