@@ -22,7 +22,6 @@
   box-shadow: 0 0 30px rgba(4, 8, 20, 0.05);
   overflow-y: auto;
   color: #202124;
-  animation: modalFloat 280ms ease-out;
 }
 
 .modalClose {
@@ -39,7 +38,6 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: border-color 140ms ease, transform 140ms ease;
 }
 
 .modalClose:focus-visible {
@@ -47,30 +45,10 @@
   outline-offset: 2px;
 }
 
+
 .modalCloseIcon {
   width: 1.35rem;
   height: 1.35rem;
 }
 
-@keyframes modalFloat {
-  from {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes modalFloat {
-  from {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 

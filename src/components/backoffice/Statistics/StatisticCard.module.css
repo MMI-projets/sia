@@ -11,11 +11,10 @@
 	border: 1px solid #e8ebf3;
 	border-radius: 1rem;
 	background: var(--card-bg, #fff);
-	transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
 .card:hover {
-    transform: scale(1.02);
+    background: var(--card-bg, #fff);
 }
 
 .header {

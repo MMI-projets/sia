@@ -64,7 +64,6 @@
     font-size: 18px;
     padding: 10px 15px;
     border-radius: 0.91625rem;
-    transition: background-color 0.3s ease;
     display: flex;
     flex-direction: row;
     align-items: center;

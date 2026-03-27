@@ -1,26 +1,21 @@
-import { useState, useMemo } from 'react';
-import { useBookings } from '../../../hooks/useBookings';
+import { useState, useMemo, useEffect } from 'react';
 import { generateTicketsPdf } from '../../../pages/TicketV2/services/ticketPdf';
 import Table from '../Table/Table';
 import TableStyles from '../Table/Table.module.css';
 import BookingsStyles from './Bookings.module.css';
 import BookingsFilters from './BookingsFilters';
 import { ArrowDownTrayIcon } from '@heroicons/react/24/solid';
+import { getAuthToken, readErrorMessage, formatBookingDate, formatBookingTime } from '../../../utils/backoffice';
 
-function formatBookingDate(value) {
-    if (!value) return '-';
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return value;
-    return date.toLocaleDateString();
-}
+const BOOKINGS_ENDPOINT = '/api/bookings/admin';
 
-function formatBookingTime(value) {
-    if (!value) return '-';
-    return value;
-}
 
 const BookingsTable = () => {
-    const { bookings, loading, error } = useBookings();
+    const [bookings, setBookings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const [actionError, setActionError] = useState(null);
+    const [bookingActionId, setBookingActionId] = useState(null);
     const [downloadingId, setDownloadingId] = useState(null);
     const [downloadError, setDownloadError] = useState(null);
     const [filters, setFilters] = useState({
@@ -30,6 +25,84 @@ const BookingsTable = () => {
         dateTo: '',
         searchTerm: '',
     });
+
+    useEffect(() => {
+        async function loadBookings() {
+            try {
+                setLoading(true);
+                setError(null);
+
+                const token = getAuthToken();
+                if (!token) {
+                    setError('Missing auth token. Please log in again.');
+                    return;
+                }
+
+                const response = await fetch(BOOKINGS_ENDPOINT, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json',
+                    },
+                });
+
+                if (!response.ok) {
+                    const details = await readErrorMessage(response, response.statusText || 'Unable to fetch bookings.');
+                    setError(details);
+                    return;
+                }
+
+                const data = await response.json();
+                setBookings(Array.isArray(data) ? data : []);
+            } catch (err) {
+                setError(err instanceof Error ? err.message : 'Unable to fetch bookings.');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadBookings();
+    }, []);
+
+    async function cancelBookingById(bookingId) {
+        try {
+            setBookingActionId(bookingId);
+            setActionError(null);
+
+            const token = getAuthToken();
+            if (!token) {
+                const message = 'Missing auth token. Please log in again.';
+                setActionError(message);
+                return;
+            }
+
+            const endpoint = `${BOOKINGS_ENDPOINT}/delete/${encodeURIComponent(String(bookingId))}`;
+            const response = await fetch(endpoint, {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ status: 'cancelled' }),
+            });
+
+            if (!response.ok) {
+                const details = await readErrorMessage(response, response.statusText || 'Unable to cancel booking.');
+                setActionError(details);
+                return;
+            }
+
+            setBookings((previousBookings) => previousBookings.map((booking) => (
+                String(booking.id) === String(bookingId)
+                    ? { ...booking, status: 'cancelled' }
+                    : booking
+            )));
+        } catch (err) {
+            setActionError(err instanceof Error ? err.message : 'Unable to cancel booking.');
+        } finally {
+            setBookingActionId(null);
+        }
+    }
 
     // Filtrer les réservations selon les critères
     const filteredBookings = useMemo(() => {
@@ -115,6 +188,21 @@ const BookingsTable = () => {
         }
     };
 
+    const handleCancelBooking = async (booking) => {
+        if (!booking?.id || booking.status === 'cancelled') {
+            return;
+        }
+
+        const customerLabel = booking.account?.email || `${booking.account?.name || ''} ${booking.account?.surname || ''}`.trim() || `#${booking.id}`;
+        const shouldCancel = window.confirm(`Confirmer l'annulation de la réservation ${customerLabel} ?`);
+
+        if (!shouldCancel) {
+            return;
+        }
+
+        await cancelBookingById(booking.id);
+    };
+
     const COLUMNS = [
         { key: 'id', label: 'ID' },
         { key: 'date', label: 'Date', render: (value) => formatBookingDate(value) },
@@ -155,6 +243,7 @@ const BookingsTable = () => {
             render: (value, row) => {
                 const booking = row;
                 const isDownloading = downloadingId === booking.id;
+                const isCancelling = bookingActionId === booking.id;
                 const isCancelled = booking?.status === 'cancelled';
 
                 if (isCancelled) {
@@ -162,33 +251,31 @@ const BookingsTable = () => {
                 }
 
                 return (
-                    <button
-                        onClick={() => booking && handleDownloadPdf(booking)}
-                        disabled={isDownloading}
-                        className={BookingsStyles.downloadButton}
-                        title="Télécharger le PDF des billets"
-                    >
-                        <ArrowDownTrayIcon className={BookingsStyles.downloadIcon} />
-                        {isDownloading ? 'Génération...' : 'PDF'}
-                    </button>
+                    <div className={BookingsStyles.actionButtons}>
+                        <button
+                            onClick={() => booking && handleDownloadPdf(booking)}
+                            disabled={isDownloading || isCancelling}
+                            className={BookingsStyles.downloadButton}
+                            title="Télécharger le PDF des billets"
+                        >
+                            <ArrowDownTrayIcon className={BookingsStyles.downloadIcon} />
+                            {isDownloading ? 'Génération...' : 'PDF'}
+                        </button>
+                        <button
+                            onClick={() => booking && handleCancelBooking(booking)}
+                            disabled={isCancelling || isDownloading}
+                            className={BookingsStyles.cancelButton}
+                            title="Annuler la réservation"
+                        >
+                            {isCancelling ? 'Annulation...' : 'Annuler'}
+                        </button>
+                    </div>
                 );
             },
         },
     ];
 
-    if (downloadError) {
-        return (
-            <>
-                <div className={BookingsStyles.errorMessage}>Erreur : {downloadError}</div>
-                {loading ? null : (
-                    <div className={BookingsStyles.bookingsTableContainer}>
-                        <BookingsFilters filters={filters} onFiltersChange={setFilters} />
-                        <Table data={filteredBookings} columns={COLUMNS} keyField="id" />
-                    </div>
-                )}
-            </>
-        );
-    }
+    const runtimeError = actionError || downloadError;
 
     if (loading) return <div className={BookingsStyles.loadingMessage}>Chargement des réservations...</div>;
     if (error) return <div className={BookingsStyles.errorMessage}>Erreur : {error}</div>;
@@ -196,6 +283,7 @@ const BookingsTable = () => {
 
     return (
         <div className={BookingsStyles.bookingsTableContainer}>
+            {runtimeError ? <div className={BookingsStyles.errorMessage}>Erreur : {runtimeError}</div> : null}
             <BookingsFilters filters={filters} onFiltersChange={setFilters} />
             {filteredBookings.length === 0 ? (
                 <div className={BookingsStyles.emptyMessage}>Aucune réservation ne correspond aux filtres</div>

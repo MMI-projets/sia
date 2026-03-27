@@ -1,29 +1,60 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { useBookings } from '../../../hooks/useBookings';
 import { generateTicketsPdf } from '../../../pages/TicketV2/services/ticketPdf';
 import Table from '../Table/Table';
 import TableStyles from '../Table/Table.module.css';
 import BookingsStyles from './Bookings.module.css';
 import { ChevronRightIcon, ArrowDownTrayIcon } from '@heroicons/react/24/solid';
+import { getAuthToken, readErrorMessage, formatBookingDate, formatBookingTime } from '../../../utils/backoffice';
 
-function formatBookingDate(value) {
-    if (!value) return '-';
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return value;
-    return date.toLocaleDateString();
-}
+const RECENT_BOOKINGS_ENDPOINT = '/api/bookings/admin/5';
 
-function formatBookingTime(value) {
-    if (!value) return '-';
-    return value;
-}
 
 const RecentBookingsTable = () => {
     const navigate = useNavigate();
-    const { bookings, loading, error } = useBookings(5);
+    const [bookings, setBookings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
     const [downloadingId, setDownloadingId] = useState(null);
     const [downloadError, setDownloadError] = useState(null);
+
+    useEffect(() => {
+        async function loadRecentBookings() {
+            try {
+                setLoading(true);
+                setError(null);
+
+                const token = getAuthToken();
+                if (!token) {
+                    setError('Missing auth token. Please log in again.');
+                    return;
+                }
+
+                const response = await fetch(RECENT_BOOKINGS_ENDPOINT, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json',
+                    },
+                });
+
+                if (!response.ok) {
+                    const details = await readErrorMessage(response, response.statusText || 'Unable to fetch bookings.');
+                    setError(details);
+                    return;
+                }
+
+                const data = await response.json();
+                setBookings(Array.isArray(data) ? data : []);
+            } catch (err) {
+                setError(err instanceof Error ? err.message : 'Unable to fetch bookings.');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadRecentBookings();
+    }, []);
 
     const handleDownloadPdf = async (booking) => {
         setDownloadingId(booking.id);

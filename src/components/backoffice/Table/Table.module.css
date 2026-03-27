@@ -34,7 +34,6 @@
 
 .table tbody tr {
     border-bottom: 1px solid #e8ebf3;
-    transition: background-color 160ms ease;
 }
 
 .table tbody tr:hover {
@@ -67,7 +66,6 @@
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 160ms ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;

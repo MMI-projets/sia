@@ -53,7 +53,6 @@
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 0.8rem;
-  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
 }
 
 .modalFormField select:focus-visible {
@@ -94,7 +93,6 @@
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: transform 120ms ease;
 }
 
 .modalActions button:focus-visible {
