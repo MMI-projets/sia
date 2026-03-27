@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {buildApiEndpoints} from '../../../utils/apiEndpoint';
+import { getAuthToken, readErrorMessage, buildAuthHeaders } from '../../../utils/backoffice';
 import Table from '../Table/Table';
 import TableStyles from '../Table/Table.module.css';
 import Modal from "../Modal/Modal.jsx";
@@ -11,28 +12,12 @@ const USERS_ENDPOINT = buildApiEndpoints([
 const UPDATE_USER_ENDPOINT = import.meta.env.VITE_ADMIN_UPDATE_USER_PATH ?? '/auth/admin/update_user';
 const DELETE_USER_ENDPOINT = import.meta.env.VITE_ADMIN_DELETE_USER_PATH ?? '/api/admin/delete_user';
 
-function getAuthToken() {
-    return localStorage.getItem('token') || localStorage.getItem('access_token') || '';
-}
-
 function formatApiDate(value) {
     if (!value) return '-';
     const normalized = String(value).replace(' ', 'T');
     const date = new Date(normalized);
     if (Number.isNaN(date.getTime())) return value;
     return date.toLocaleDateString();
-}
-
-async function readErrorPayload(response) {
-    const contentType = response.headers.get('content-type') || '';
-    if (contentType.includes('application/json')) {
-        const json = await response.json().catch(() => null);
-        if (json && typeof json === 'object') {
-            return json.error || json.message || JSON.stringify(json);
-        }
-    }
-    const text = await response.text().catch(() => '');
-    return text || response.statusText || 'Unknown server error';
 }
 
 const COLUMNS = [
@@ -96,13 +81,12 @@ const UsersTable = () => {
             const response = await fetch(USERS_ENDPOINT, {
                 method: 'GET',
                 headers: {
-                    'Authorization': `Bearer ${token}`,
-                    'Content-Type': 'application/json',
+                    ...buildAuthHeaders(token),
                 },
             });
 
             if (!response.ok) {
-                const details = await readErrorPayload(response);
+                const details = await readErrorMessage(response, response.statusText || 'Unknown server error');
                 throw new Error(`GET ${USERS_ENDPOINT} failed (${response.status}): ${details}`);
             }
 
@@ -131,13 +115,13 @@ const UsersTable = () => {
             const response = await fetch(endpoint, {
                 method: 'DELETE',
                 headers: {
-                    'Authorization': `Bearer ${token}`,
+                    ...buildAuthHeaders(token),
                     'Content-Type': 'application/json',
                 },
             });
 
             if (!response.ok) {
-                const details = await readErrorPayload(response);
+                const details = await readErrorMessage(response, response.statusText || 'Unknown server error');
                 throw new Error(`DELETE user failed (${response.status}): ${details}`);
             }
 
@@ -206,14 +190,14 @@ const UsersTable = () => {
             const response = await fetch(UPDATE_USER_ENDPOINT, {
                 method: 'PUT',
                 headers: {
-                    'Authorization': `Bearer ${token}`,
+                    ...buildAuthHeaders(token),
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify(payload),
             });
 
             if (!response.ok) {
-                const details = await readErrorPayload(response);
+                const details = await readErrorMessage(response, response.statusText || 'Unknown server error');
                 throw new Error(`Update failed (${response.status}): ${details}`);
             }
 

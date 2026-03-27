@@ -9,6 +9,9 @@ i18n
     .use(initReactI18next)
     .init({
         fallbackLng: "fr",
+        supportedLngs: ["fr", "en"],
+        nonExplicitSupportedLngs: true,
+        load: "languageOnly",
         debug: import.meta.env.DEV,
         interpolation: {
             escapeValue: false,

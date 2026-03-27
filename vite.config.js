@@ -1,10 +1,22 @@
+/* eslint-env node */
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { cwd } from 'node:process'
 
 export default defineConfig(({ mode }) => {
     // Charge les variables d'environnement (ex: VITE_API_PROXY_TARGET)
-    const env = loadEnv(mode, process.cwd(), '')
+    const env = loadEnv(mode, cwd(), '')
     const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://api.localhost'
+
+            const forwardAuthHeaders = (proxy) => {
+        proxy.on('proxyReq', (proxyReq, req) => {
+            const authorization = req.headers['authorization']
+
+            if (authorization) {
+                proxyReq.setHeader('Authorization', authorization)
+            }
+        })
+    }
 
     return {
         plugins: [react()],
@@ -14,6 +26,7 @@ export default defineConfig(({ mode }) => {
                     target: apiProxyTarget,
                     changeOrigin: true,
                     secure: false,
+                    configure: forwardAuthHeaders,
                     rewrite: (path) => {
                         if (path === "/api/auth/login") return "/api/login"
                         if (path === "/api/signup") return "/api/register"
@@ -27,6 +40,7 @@ export default defineConfig(({ mode }) => {
                     target: apiProxyTarget,
                     changeOrigin: true,
                     secure: false,
+                    configure: forwardAuthHeaders,
                 },
             },
         },

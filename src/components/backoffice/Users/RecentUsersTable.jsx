@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { buildApiEndpoints } from '../../../utils/apiEndpoint';
 import Table from '../Table/Table';
 import TableStyles from '../Table/Table.module.css';
-import { getAuthToken, readErrorMessage } from '../../../utils/backoffice';
+import { getAuthToken, readErrorMessage, buildAuthHeaders } from '../../../utils/backoffice';
 
 const USERS_ENDPOINT = buildApiEndpoints([
     import.meta.env.VITE_ADMIN_USERS_PATH ?? '/api/admin/users',
@@ -28,8 +28,7 @@ const RecentUsersTable = () => {
                 const response = await fetch(USERS_ENDPOINT, {
                     method: 'GET',
                     headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Content-Type': 'application/json',
+                        ...buildAuthHeaders(token),
                     },
                 });
 

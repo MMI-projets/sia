@@ -5,7 +5,7 @@ import Table from '../Table/Table';
 import TableStyles from '../Table/Table.module.css';
 import BookingsStyles from './Bookings.module.css';
 import { ChevronRightIcon, ArrowDownTrayIcon } from '@heroicons/react/24/solid';
-import { getAuthToken, readErrorMessage, formatBookingDate, formatBookingTime } from '../../../utils/backoffice';
+import { getAuthToken, readErrorMessage, formatBookingDate, formatBookingTime, buildAuthHeaders } from '../../../utils/backoffice';
 
 const RECENT_BOOKINGS_ENDPOINT = '/api/bookings/admin/5';
 
@@ -33,8 +33,7 @@ const RecentBookingsTable = () => {
                 const response = await fetch(RECENT_BOOKINGS_ENDPOINT, {
                     method: 'GET',
                     headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Content-Type': 'application/json',
+                        ...buildAuthHeaders(token),
                     },
                 });
 

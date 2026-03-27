@@ -5,7 +5,7 @@ import TableStyles from '../Table/Table.module.css';
 import BookingsStyles from './Bookings.module.css';
 import BookingsFilters from './BookingsFilters';
 import { ArrowDownTrayIcon } from '@heroicons/react/24/solid';
-import { getAuthToken, readErrorMessage, formatBookingDate, formatBookingTime } from '../../../utils/backoffice';
+import { getAuthToken, readErrorMessage, formatBookingDate, formatBookingTime, buildAuthHeaders } from '../../../utils/backoffice';
 
 const BOOKINGS_ENDPOINT = '/api/bookings/admin';
 
@@ -41,8 +41,7 @@ const BookingsTable = () => {
                 const response = await fetch(BOOKINGS_ENDPOINT, {
                     method: 'GET',
                     headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Content-Type': 'application/json',
+                        ...buildAuthHeaders(token),
                     },
                 });
 
@@ -80,7 +79,7 @@ const BookingsTable = () => {
             const response = await fetch(endpoint, {
                 method: 'PATCH',
                 headers: {
-                    'Authorization': `Bearer ${token}`,
+                    ...buildAuthHeaders(token),
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ status: 'cancelled' }),
