@@ -1276,3 +1276,29 @@ html {
     line-height: 1.14;
   }
 }
+
+.planches-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  justify-items: center;
+  align-items: start;
+  padding: 40px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.planches-gallery img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+  background: #fff;
+  transition: transform 0.18s;
+}
+
+.planches-gallery img:hover {
+  transform: scale(1.04) rotate(-1deg);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+}

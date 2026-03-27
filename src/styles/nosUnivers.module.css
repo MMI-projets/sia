@@ -38,7 +38,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 5px;
-      margin-bottom: 60px;
+      margin-bottom: 65px;
       border-bottom: 2px solid #eee;
       padding-bottom: 20px;
     }
@@ -46,7 +46,7 @@
     .section {
       background-color: var(--color-bg);
       display: flex;
-      align-items: flex-start;
+      align-items: center; /* Centrage vertical */
       gap: 40px;
       margin-bottom: 80px;
     }
@@ -54,6 +54,8 @@
     /* Permet d'inverser l'ordre image/texte pour la première section */
     .section-reverse {
       flex-direction: row;
+      
+
     }
 
     .year {
@@ -74,9 +76,7 @@
       font-size: 1.125rem;
       color: var(--color-text);
     }
-    .description {
-      
-    }
+    
 
     .image-container {
       flex: 0 0 350px;
@@ -84,7 +84,7 @@
     }
 
     .comic-cover {
-      width: 50%;
+      width: 75%;
       height: auto;
       box-shadow: 0 15px 35px rgba(0,0,0,0.2);
       border-radius: 4px;
