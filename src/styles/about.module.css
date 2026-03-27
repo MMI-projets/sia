@@ -15,7 +15,6 @@
 .about-page {
   background: var(--white);
   min-height: 100vh;
-
 }
 
 .about-hero {
@@ -28,7 +27,7 @@
 
 .about-title {
   font-family: 'RousseauDeco', serif;
-  font-size: 4rem;
+  font-size: clamp(3.5rem, 10vw, 6.5rem);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -48,11 +47,9 @@
   grid-template-columns: 260px 1fr;
   align-items: start;
   gap: 48px;
-  width: 100vw;
-  max-width: none;
-  margin: 40px 0 80px 0;
-  padding: 0 48px;
-  box-sizing: border-box;
+  max-width: 920px;
+  margin: 40px auto 80px;
+  padding: 0 32px;
 }
 
 .about-logo-img {

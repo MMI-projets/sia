@@ -42,8 +42,8 @@ export default function AboutPage() {
           </p>
 
           <a href="https://kaleido-agency.com/" className={styles["about-cta"]}>
-  <span>Voir l'agence</span>
-</a>
+            <span>Voir l'agence</span>
+          </a>
         </div>
 
       </section>
