@@ -33,3 +33,11 @@ body {
 .skip-link:active {
     top: 10px;
 }
+
+body, .main-bg, .default-bg {
+  background-color: #F5F5F5 !important;
+}
+
+.site-navbar {
+  background-color: #F5F5F5 !important;
+}

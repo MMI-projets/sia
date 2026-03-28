@@ -51,7 +51,7 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
         ctx.lineWidth = 10;
         ctx.lineCap = 'round';
 
-        if (variant === 0) {
+        if (variant === 0) { // Soleil
             ctx.beginPath();
             ctx.moveTo(128, 55);
             ctx.bezierCurveTo(160, 55, 190, 88, 190, 128);
@@ -64,7 +64,7 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
             ctx.beginPath();
             ctx.arc(128, 128, 22, 0, Math.PI * 2);
             ctx.fill();
-        } else if (variant === 1) {
+        } else if (variant === 1) { // Sceptre
             ctx.beginPath();
             ctx.moveTo(128, 48);
             ctx.lineTo(128, 200);
@@ -73,7 +73,7 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
             ctx.moveTo(92, 150);
             ctx.bezierCurveTo(118, 186, 138, 186, 164, 150);
             ctx.stroke();
-        } else if (variant === 2) {
+        } else if (variant === 2) { // Pyramide
             ctx.beginPath();
             ctx.moveTo(60, 168);
             ctx.lineTo(128, 62);
@@ -83,7 +83,7 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
 
             ctx.fillStyle = 'rgba(199, 154, 69, 0.45)';
             ctx.fill();
-        } else {
+        } else { // Temple
             ctx.beginPath();
             ctx.moveTo(58, 184);
             ctx.lineTo(196, 184);
@@ -110,21 +110,73 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
         canvas.height = 128;
         const ctx = canvas.getContext('2d');
 
+        // Fond doré de la frise
         ctx.fillStyle = '#c79a45';
         ctx.fillRect(0, 0, 512, 128);
 
-        ctx.fillStyle = '#7f4f26';
-        for (let i = 0; i < 16; i++) {
-            const x = i * 32;
-            ctx.beginPath();
-            ctx.moveTo(x + 16, 12);
-            ctx.lineTo(x + 30, 64);
-            ctx.lineTo(x + 16, 116);
-            ctx.lineTo(x + 2, 64);
-            ctx.closePath();
-            ctx.fill();
-        }
+        ctx.strokeStyle = '#4a331a'; // Couleur d'encre sombre (marron/noir)
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
 
+        // Fonction utilitaire pour dessiner dans des blocs de 128px
+        const drawSymbol = (index, drawFn) => {
+            ctx.save();
+            ctx.translate(index * 128, 0);
+            drawFn();
+            ctx.restore();
+        };
+
+        // 1. Le Soleil (Ordre 1)
+        drawSymbol(0, () => {
+            ctx.beginPath();
+            ctx.arc(64, 64, 20, 0, Math.PI * 2);
+            ctx.stroke();
+            for(let i = 0; i < 8; i++) {
+                const angle = (i * Math.PI) / 4;
+                ctx.moveTo(64 + Math.cos(angle) * 30, 64 + Math.sin(angle) * 30);
+                ctx.lineTo(64 + Math.cos(angle) * 44, 64 + Math.sin(angle) * 44);
+            }
+            ctx.stroke();
+        });
+
+        // 2. La Pyramide (Ordre 2)
+        drawSymbol(1, () => {
+            ctx.beginPath();
+            ctx.moveTo(64, 30);
+            ctx.lineTo(24, 98);
+            ctx.lineTo(104, 98);
+            ctx.closePath();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(44, 64);
+            ctx.lineTo(84, 64);
+            ctx.stroke();
+        });
+
+        // 3. Le Sceptre (Ordre 3)
+        drawSymbol(2, () => {
+            ctx.beginPath();
+            ctx.moveTo(64, 98);
+            ctx.lineTo(64, 34);
+            ctx.bezierCurveTo(84, 20, 84, 46, 74, 46);
+            ctx.stroke();
+        });
+
+        // 4. Le Temple (Ordre 4)
+        drawSymbol(3, () => {
+            ctx.beginPath();
+            ctx.moveTo(24, 98); ctx.lineTo(104, 98);
+            ctx.moveTo(34, 98); ctx.lineTo(34, 48);
+            ctx.moveTo(94, 98); ctx.lineTo(94, 48);
+            ctx.moveTo(20, 48); ctx.lineTo(108, 48);
+            ctx.moveTo(24, 34); ctx.lineTo(104, 34);
+            ctx.lineTo(108, 48);
+            ctx.moveTo(20, 48); ctx.lineTo(24, 34);
+            ctx.stroke();
+        });
+
+        // Bordure de la frise
         ctx.strokeStyle = '#2f2418';
         ctx.lineWidth = 4;
         ctx.strokeRect(2, 2, 508, 124);
@@ -132,7 +184,7 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
         const texture = new THREE.CanvasTexture(canvas);
         texture.wrapS = THREE.RepeatWrapping;
         texture.wrapT = THREE.RepeatWrapping;
-        texture.repeat.set(4, 1);
+        texture.repeat.set(3, 1); 
         texture.colorSpace = THREE.SRGBColorSpace;
         return texture;
     };
@@ -181,6 +233,8 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
             map: createFriezeTexture(),
             roughness: 0.85,
             metalness: 0.15,
+            emissive: 0xc79a45, // Couleur de l'aura lumineuse
+            emissiveIntensity: 0.05 // Intensité de base faible
         })
     );
     friezeBand.position.set(0, 5.7, -6.25);
@@ -320,7 +374,6 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
         const id = clickedObject.userData.id;
         playerInput.push(id);
 
-        // Animation de flash au clic
         gsap.to(clickedObject.material, {
             emissiveIntensity: 2,
             duration: 0.2,
@@ -379,6 +432,20 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
             onWin();
         }
     };
+
+    // --- ANIMATIONS D'AMBIANCE ---
+
+    // Animation pour attirer l'attention sur la frise au chargement
+    gsap.to(friezeBand.material, {
+        emissiveIntensity: 0.65,
+        duration: 1.2,
+        yoyo: true,
+        repeat: 3, // Clignote 3 fois (aller-retour)
+        ease: 'power1.inOut',
+        onComplete: () => {
+            gsap.to(friezeBand.material, { emissiveIntensity: 0.05, duration: 1 });
+        }
+    });
 
     gsap.to(haze.material, {
         opacity: 0.12,

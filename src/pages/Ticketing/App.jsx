@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import "../../styles/ticketing.css";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
-import TicketingView from "../Ticketing/TicketingView";
+import TicketingView from "./TicketingView";
 import {
   TARIFFS,
   TICKET_OFFERS,

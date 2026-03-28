@@ -603,3 +603,7 @@ main {
     width: 126px;
   }
 }
+
+body, .main-bg, .default-bg {
+  background-color: #F5F5F5 !important;
+}

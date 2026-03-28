@@ -1,40 +1,16 @@
-    :root {
-      --font-title: 'RousseauDeco', serif;
-      --font-copy: 'ITC Benguiat Std', serif;
-      --font-copy-alt: 'Cinzel', serif;
-      --color-bg: #F5F5F5;
-      --color-text: #202127;
-      --color-text-soft: #5f6470;
-      --color-primary: #3d7e84;
-      --color-primary-deep: #2f6f77;
-      --color-primary-ink: #285e64;
-      --color-info: #2f76a3;
-      --btn-gold-gradient: linear-gradient(180deg, #e6d9a7 0%, #c6ab62 100%);
-      --btn-gold-text: #4b4021;
-      --step-active-gradient: radial-gradient(circle at 30% 30%, #2f92d0 0%, #0d3e6b 84%);
-      --ticketing-title-fallback: #3d7e84;
-      --color-gradient: linear-gradient(90deg,
-          #2f6f77 0%,
-          #4e8798 34%,
-          #78a4be 50%,
-          #4e8798 66%,
-          #2f6f77 100%);
-    }
-    
-
     .container {
       max-width: 1000px;
       margin: 0 auto;
       padding: 40px 20px;
       font-family: 'RousseauDeco', 'Cinzel Decorative', serif;
-      color: var(--color-text);
-      background-color: var(--color-bg);
+      color: #202127;
+      background-color: #F5F5F5;
     }
 
     .header h1 {
       text-align: center;
       font-size: 4rem;
-      background: var(--color-gradient);
+      background: linear-gradient(90deg, #2f6f77 0%, #4e8798 34%, #78a4be 50%, #4e8798 66%, #2f6f77 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 5px;
@@ -44,23 +20,20 @@
     }
 
     .section {
-      background-color: var(--color-bg);
+      background-color: #F5F5F5;
       display: flex;
-      align-items: center; /* Centrage vertical */
+      align-items: center;
       gap: 40px;
       margin-bottom: 80px;
     }
 
-    /* Permet d'inverser l'ordre image/texte pour la première section */
     .section-reverse {
       flex-direction: row;
-      
-
     }
 
     .year {
       font-size: 4rem;
-      background: var(--color-gradient);
+      background: linear-gradient(90deg, #2f6f77 0%, #4e8798 34%, #78a4be 50%, #4e8798 66%, #2f6f77 100%);
       font-family: 'RousseauDeco', serif;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -74,9 +47,8 @@
       text-align: justify;
       font-family: 'ITC Benguiat Std', serif;
       font-size: 1.125rem;
-      color: var(--color-text);
+      color: #202127;
     }
-    
 
     .image-container {
       flex: 0 0 350px;
@@ -98,15 +70,13 @@
       letter-spacing: 1px;
     }
 
-    /* Responsive pour mobile */
     @media (max-width: 768px) {
       .section, .section-reverse {
         flex-direction: column;
         align-items: center;
       }
-      
       .image-container {
-        order: -1; /* Met l'image au dessus du texte sur mobile */
+        order: -1;
         flex: 0 0 auto;
         width: 80%;
       }

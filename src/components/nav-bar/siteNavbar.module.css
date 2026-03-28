@@ -397,3 +397,7 @@
     font-size: 0.72rem;
   }
 }
+
+.site-navbar {
+  background-color: #F5F5F5 !important;
+}

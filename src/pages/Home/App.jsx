@@ -8,7 +8,6 @@ const themeItems = [
   { label: "Les planches", to: "/planches" },
   { label: "Le miroir", to: "/miroir" },
   { label: "Le décodage", to: "/decodage" },
-  { label: "L'héritage", to: "/heritage" },
 ];
 
 export default function Home() {

@@ -483,4 +483,3 @@ export async function createBookingsForSelection({
   const results = await Promise.all(calls);
   return results.flatMap((result) => normalizeBookingsList(result));
 }
-

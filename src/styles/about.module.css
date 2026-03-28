@@ -130,3 +130,7 @@
     max-width: 100%;
   }
 }
+
+body, .main-bg, .default-bg {
+  background-color: #F5F5F5 !important;
+}

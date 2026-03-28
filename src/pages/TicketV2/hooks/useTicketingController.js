@@ -843,4 +843,3 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     handleDeletePremiumOption,
   };
 }
-
