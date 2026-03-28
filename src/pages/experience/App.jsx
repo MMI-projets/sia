@@ -215,7 +215,7 @@ function App() {
     if (!hasStarted) {
         return (
             <>
-                    <SiteNavbar backgroundColor="#F5F5F5" />
+                <SiteNavbar/>
                 <main className="mini-intro-page">
                     <section className="mini-intro-shell">
                         <h1>MINI-JEU</h1>

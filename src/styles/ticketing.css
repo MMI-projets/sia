@@ -106,7 +106,7 @@ body {
     background: rgba(61, 126, 132, 0.08);
     color: #225c62;
     padding: 10px 16px;
-    font-family: var(--font-copy);
+    font-family: var(--font-copy), serif;
     font-size: 1rem;
     text-align: center;
 }

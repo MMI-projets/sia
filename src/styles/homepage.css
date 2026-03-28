@@ -12,13 +12,6 @@
   font-style: normal;
 }
 
-@font-face {
-  font-family: 'DXRigraf';
-  src: url(../assets/fonts/DXRigraf.woff2) format('woff2');
-  font-weight: normal;
-  font-style: normal;
-}
-
 /* ---- Racine ---- */
 
 .hp-root {
@@ -36,32 +29,36 @@
 
 /* ---- Placeholder 3D ---- */
 
+.hp-scene-pin {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  z-index: 1; /* Doit être > 0 pour créer un contexte d'empilement propre */
+}
+
 .hp-scene-placeholder {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 100dvh;
-  z-index: 0;
+  inset: 0;
+  z-index: 0; /* En dessous du texte (overlay) */
+  overflow: hidden;
   background: linear-gradient(
-    168deg,
-    #5fa8d3 0%,
-    #96c3da 16%,
-    #c8b88c 44%,
-    #c49a5a 62%,
-    #a87636 80%,
-    #8b5c24 100%
+          168deg,
+          #5fa8d3 0%,
+          #96c3da 16%,
+          #c8b88c 44%,
+          #c49a5a 62%,
+          #a87636 80%,
+          #8b5c24 100%
   );
 }
 
-.hp-scene-placeholder::before {
-  content: '';
+.hp-scene-canvas {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 80% 55% at 68% 58%, rgba(215, 170, 85, 0.45) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 35% at 50% 100%, rgba(100, 58, 8, 0.6) 0%, transparent 55%),
-    radial-gradient(ellipse 35% 25% at 18% 72%, rgba(135, 88, 28, 0.35) 0%, transparent 52%);
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Optionnel : évite que la souris interagisse avec le canvas s'il n'y a pas de contrôles 3D */
   pointer-events: none;
 }
 
@@ -71,14 +68,20 @@
 
 /* ---- Navbar ---- */
 
-.hp-nav {
-  position: relative;
-  z-index: 10;
+/* MODIFIÉ : La navbar doit être fixe pour rester en haut pendant le scroll du composant épinglé */
+.hp-nav.homepage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100; /* Le plus haut niveau d'empilement */
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   column-gap: 20px;
   padding: 22px 44px;
+  /* Optionnel mais recommandé : un léger dégradé pour que le menu reste lisible sur la 3D */
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, transparent 100%);
 }
 
 .hp-nav > nav {
@@ -158,8 +161,6 @@
   font-weight: 700;
 }
 
-
-
 /* Bouton langue */
 
 .hp-lang-btn {
@@ -170,7 +171,7 @@
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: rgba(0, 0, 0, 0.992);
+  color: rgba(0, 0, 0, 0.992); /* Si fond transparent + dégradé, passez en blanc (rgba(255,255,255,0.9)) si besoin */
   cursor: pointer;
   padding: 0;
   transition: color 0.2s;
@@ -183,14 +184,57 @@
 
 /* ---- Héro ---- */
 
+.hp-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column; /* Aligne le titre et la barre verticalement */
+  align-items: center;
+  justify-content: center;
+  gap: 48px; /* L'espacement entre le sous-titre et la barre */
+  pointer-events: none;
+}
+
 .hp-hero {
   position: relative;
-  z-index: 5;
-  min-height: calc(100dvh - 240px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 64px; /* Retrait des paddings haut/bas inutiles */
+  pointer-events: auto;
+}
+
+.hp-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
+  pointer-events: auto; /* Indispensable pour pouvoir cliquer sur le lien Billetterie ! */
+}
+
+.hp-open-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(12, 12, 12, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 999px;
+  padding: 10px 10px 10px 14px;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
+  margin-top: 0; /* Retrait du margin-top négatif de -110px */
+}
+
+/* MODIFIÉ : Retrait du min-height, le centrage est géré par l'overlay */
+.hp-hero {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 38px 64px 18px;
+  pointer-events: auto; /* Réactive les clics sur le texte/boutons à l'intérieur du hero */
 }
 
 .hp-hero-copy {
@@ -205,7 +249,6 @@
   font-size: clamp(2.4rem, 4.8vw, 4.3rem);
   line-height: 1.02;
   letter-spacing: 0.02em;
-
   color: #fff;
   text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
 }
@@ -221,16 +264,6 @@
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4);
 }
 
-/* ---- Barre d'ouverture ---- */
-
-.hp-footer {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  padding: 0 24px 48px;
-}
-
 /* ---- Suite Home ---- */
 
 .hp-extended {
@@ -239,9 +272,9 @@
   margin-top: 0;
   padding: 70px 0 88px;
   background:
-    radial-gradient(circle at 18% 24%, rgba(199, 153, 74, 0.18) 0%, rgba(199, 153, 74, 0) 33%),
-    radial-gradient(circle at 72% 74%, rgba(199, 153, 74, 0.16) 0%, rgba(199, 153, 74, 0) 38%),
-    linear-gradient(180deg, rgba(12, 14, 20, 0.97) 0%, rgba(11, 13, 18, 0.99) 100%);
+          radial-gradient(circle at 18% 24%, rgba(199, 153, 74, 0.18) 0%, rgba(199, 153, 74, 0) 33%),
+          radial-gradient(circle at 72% 74%, rgba(199, 153, 74, 0.16) 0%, rgba(199, 153, 74, 0) 38%),
+          linear-gradient(180deg, rgba(12, 14, 20, 0.97) 0%, rgba(11, 13, 18, 0.99) 100%);
 }
 
 .hp-extended-shell {
@@ -257,7 +290,6 @@
   line-height: 1.15;
   letter-spacing: 0.06em;
   color: #e5d6b0;
-
 }
 
 .hp-extended-intro {
@@ -288,9 +320,8 @@
   justify-self: start;
   width: min(430px, 100%);
   display: grid;
-  place-items: left;
+  place-items: start;
 }
-
 
 .hp-theme-list {
   margin: 0;
@@ -316,7 +347,7 @@
   padding: 0;
   text-align: left;
   cursor: pointer;
-  font-family: 'DXRigraf', serif;
+  font-family: 'ITC Benguiat Std', serif;
   font-size: clamp(1.8rem, 2.6vw, 2.1rem);
   line-height: 1.1;
   color: rgba(250, 250, 250, 0.94);
@@ -364,7 +395,7 @@
   margin: 0;
   max-width: 430px;
   font-family: 'ITC Benguiat Std', serif;
-  font-size: 1.25rem; 
+  font-size: 1.25rem;
   line-height: 1.35;
   color: rgba(241, 241, 241, 0.9);
 }
@@ -379,11 +410,11 @@
   text-decoration: none;
   min-height: 220px;
   background:
-    linear-gradient(112deg, rgba(14, 23, 29, 0.95) 0%, rgba(20, 26, 32, 0.95) 40%, rgba(9, 11, 16, 0.95) 100%),
-    radial-gradient(circle at 56% 58%, rgba(167, 193, 143, 0.24) 0%, rgba(167, 193, 143, 0) 58%);
+          linear-gradient(112deg, rgba(14, 23, 29, 0.95) 0%, rgba(20, 26, 32, 0.95) 40%, rgba(9, 11, 16, 0.95) 100%),
+          radial-gradient(circle at 56% 58%, rgba(167, 193, 143, 0.24) 0%, rgba(167, 193, 143, 0) 58%);
   box-shadow:
-    0 0 62px rgba(215, 164, 70, 0.5),
-    0 18px 30px rgba(0, 0, 0, 0.42);
+          0 0 62px rgba(215, 164, 70, 0.5),
+          0 18px 30px rgba(0, 0, 0, 0.42);
 }
 
 .hp-trailer-card::before {
@@ -430,19 +461,6 @@
   color: rgba(232, 222, 196, 0.88);
 }
 
-.hp-open-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(12, 12, 12, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 999px;
-  padding: 10px 10px 10px 14px;
-  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
-  margin-top: -110px;
-}
-
 .hp-open-dot {
   width: 9px;
   height: 9px;
@@ -454,10 +472,11 @@
 
 .hp-open-text {
   font-family: 'ITC Benguiat Std', serif;
-  font-size: 1,75rem;
+  font-size: 1.75rem;
   font-weight: 300;
   color: rgba(255, 255, 255, 0.88);
   white-space: nowrap;
+  margin-bottom: -0.4rem;
 }
 
 .hp-cta {
@@ -492,7 +511,7 @@
     height: 100dvh;
   }
 
-  .hp-nav {
+  .hp-nav.homepage {
     padding: 16px 22px;
     column-gap: 10px;
   }
@@ -512,7 +531,6 @@
   }
 
   .hp-hero {
-    min-height: calc(100dvh - 220px);
     padding: 0 24px;
   }
 
@@ -635,4 +653,3 @@
     text-align: center;
   }
 }
-

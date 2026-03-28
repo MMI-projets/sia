@@ -1,7 +1,8 @@
 body {
-    font-family: "DXRigraf", serif;
+    font-family: 'ITC Benguiat Std', serif;
     font-weight: 400;
     line-height: 1;
+    background: var(--color-bg);
 }
 
 #root {
@@ -14,9 +15,9 @@ body {
     flex-direction: column;
 }
 
-.app-content {
+/*.app-content {
     flex: 1;
-}
+}*/
 
 .skip-link {
     position: absolute;

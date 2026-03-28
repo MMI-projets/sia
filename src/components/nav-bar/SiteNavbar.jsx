@@ -107,7 +107,10 @@ export default function SiteNavbar({
                 className={NavStyles.siteMenuBtn}
                 aria-expanded={isMenuOpen}
                 aria-controls="site-main-navigation"
-                onClick={() => setIsMenuOpen((o) => { if (o) setIsWorksOpen(false); return !o; })}
+                onClick={() => setIsMenuOpen((o) => {
+                    if (o) setIsWorksOpen(false);
+                    return !o;
+                })}
             >
                 {t("nav.menu")}
             </button>

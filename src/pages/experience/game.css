@@ -1,6 +1,4 @@
 .mini-intro-page {
-	min-height: 100vh;
-	background: #F5F5F5;
 	padding: 34px 24px 60px;
 	box-sizing: border-box;
 	color: #30343d;
@@ -107,7 +105,6 @@
 	padding: 14px;
 	padding-bottom: calc(14px + env(safe-area-inset-bottom));
 	box-sizing: border-box;
-	background: #F5F5F5;
 	color: var(--game-ink);
 }
 
@@ -159,7 +156,7 @@
 	margin: 2px 0 0;
 	font-size: clamp(1.05rem, 1.2vw, 1.3rem);
 	line-height: 1.15;
-	font-family: 'DXRigraf', serif;
+	font-family: 'ITC Benguiat Std', serif;
 	font-weight: 600;
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
@@ -263,7 +260,7 @@
 
 .game-help-room {
 	margin: 0;
-	font-family: 'DXRigraf', serif;
+	font-family: 'ITC Benguiat Std', serif;
 	font-size: clamp(0.95rem, 1.2vw, 1.12rem);
 	line-height: 1.1;
 	letter-spacing: 0.03em;
@@ -475,7 +472,7 @@
 .end-overlay-card h2 {
 	margin: 0 0 8px;
 	font-size: 1.5rem;
-	font-family: 'DXRigraf', serif;
+	font-family: 'ITC Benguiat Std', serif;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 	color: #3b7e94;

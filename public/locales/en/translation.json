@@ -1,4 +1,8 @@
 {
+  "tintin": "Tintin",
+  "tintin.bdTitle": "The Adventures of Tintin : The Cigars of the Pharaoh",
+  "blakeMortimer": "Blake & Mortimer",
+  "blakeMortimer.bdTitle": "Blake & Mortimer : The Mystery of the Great Pyramid",
   "nav.accueil": "Home",
   "nav.minijeu": "Mini-Game",
   "nav.univers": "Our Universes",
@@ -6,5 +10,17 @@
   "nav.ticketing": "Book now",
   "nav.menu": "Menu",
   "nav.ariaHome": "Back to Home",
-  "nav.ariaMainNav": "Main navigation"
+  "nav.ariaMainNav": "Main navigation",
+  "univers.title": "Our Universes",
+  "univers.b&mdesc_one": "Blake and Mortimer is a famous comic book series created in 1946 by Edgar P. Jacobs. Originally published in Tintin magazine, Jacobs wrote and illustrated the stories himself. The series follows two British heroes with very different personalities: Captain Francis Blake, a secret service officer, and Professor Philip Mortimer, a brilliant scientist and adventurer.\n\nTheir adventures combine mystery, science fiction, and history. The art style is inspired by the \"ligne claire\" (clear line) technique made famous by Hergé, but Jacobs’ plots are often more complex and deeply researched.\n\nThe Mystery of the Great Pyramid\n\n",
+  "univers.b&mdesc_two": "One of their most iconic adventures is The Mystery of the Great Pyramid, first published in the early 1950s. The story takes Professor Mortimer to Egypt, where he discovers a mysterious papyrus linked to the Pharaoh Akhenaten.\n\nWhat begins as a simple archaeological study quickly turns into a dangerous investigation. A secret organization is trying to find an ancient secret hidden for thousands of years. From ancient riddles and hidden passages to chases across the desert and the tunnels of Giza, Blake and Mortimer must solve the mystery of the Great Pyramid of Cheops before it falls into the wrong hands.",
+  "univers.tintin.p1": "The Adventures of Tintin is a world-famous comic book series created by the Belgian artist Hergé. The young reporter first appeared in 1929 in Le Petit Vingtième. Following Tintin and his dog Snowy through investigations around the globe, the series mixes mystery, adventure, and humor. Its 'ligne claire' (clear line) style made it one of the most influential comics of the 20th century.",
+  "univers.tintin.p2": "Among these adventures, Cigars of the Pharaoh (serialized 1932-1934, then published as an album) begins in Egypt. There, Tintin discovers a mysterious tomb that leads him into an international investigation of an opium trafficking network. From Egypt to India, the story features secret societies, chases, and ancient riddles.",
+  "univers.tintin.p3": "The album also introduces the famous detectives Thomson and Thompson. In 1955, Hergé redrew and colored the entire story to fit the modern format of Casterman editions. This updated version, which is shorter and visually consistent with the post-war albums, is the most famous version today.",
+  "agency": {
+    "name": "The Agency",
+    "section.title": "Who are we?",
+    "section.p": "The exhibition 'Sia: Between Two Shores' is an original creation by the Kaleido agency. Just like a kaleidoscope that offers many perspectives, Kaleido creates cultural journeys that invite you to see things differently. Through accessible and nuanced storytelling, the agency explores how art is represented to show that the world is much broader than the stories we tell.",
+    "section.cta": "Visit the agency"
+  }
 }

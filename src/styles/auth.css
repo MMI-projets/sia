@@ -20,14 +20,13 @@
   --auth-btn-gold-text: #4b4021;
   --auth-title-gradient: linear-gradient(90deg, #2f6f77 0%, #4e8798 34%, #78a4be 50%, #4e8798 66%, #2f6f77 100%);
   min-height: 100dvh;
-  background: var(--auth-bg);
   display: flex;
   flex-direction: column;
   align-items: center;
   font-family: 'ITC Benguiat Std', serif;
   padding: 28px 14px;
   box-sizing: border-box;
-  transition: background 0.45s ease, color 0.45s ease;
+  transition: color 0.45s ease;
   color: var(--auth-text);
   position: relative;
   overflow: hidden;
@@ -38,7 +37,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: #f5f5f5;
 }
 
 .auth-nav {

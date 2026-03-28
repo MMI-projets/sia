@@ -1,4 +1,8 @@
 {
+  "tintin" : "Tintin",
+  "tintin.bdTitle": "Les Aventures de Tintin : Les Cigares du pharaon",
+  "blakeMortimer": "Blake & Mortimer",
+  "blakeMortimer.bdTitle": "Blake & Mortimer : Le Mystère de la Grande Pyramide",
   "nav.accueil": "Accueil",
   "nav.minijeu": "Mini-Jeu",
   "nav.univers": "Nos Univers",
@@ -6,5 +10,17 @@
   "nav.ticketing": "Réserver",
   "nav.menu": "Menu",
   "nav.ariaHome": "Retourner à l'accueil",
-  "nav.ariaMainNav": "Navigation principale"
+  "nav.ariaMainNav": "Navigation principale",
+  "univers.title": "Nos Univers",
+  "univers.b&mdesc_one": "Blake et Mortimer est une célèbre série de bande dessinée franco-belge créée en 1946 par Edgar P. Jacobs et publiée pour la première fois dans le Journal de Tintin. Jacobs en est à la fois le scénariste et le dessinateur. La série met en scène deux héros britanniques aux profils complémentaires : le capitaine Francis Blake, officier des services secrets, et le professeur Philip Mortimer, scientifique brillant et aventurier. Les histoires mêlent enquête, science-fiction, histoire et exploration, dans un style graphique proche de la « ligne claire », popularisée par Hergé, mais avec des intrigues souvent plus denses et très documentées.",
+  "univers.b&mdesc_two": "Parmi les aventures les plus marquantes figure Le Mystère de la Grande Pyramide, publiée en épisodes entre 1950 et 1954 avant de paraître en album. L’histoire entraîne le professeur Mortimer en Égypte, où il découvre un mystérieux papyrus lié au pharaon Akhenaton. Ce qui semble d’abord être une simple étude archéologique se transforme rapidement en enquête périlleuse : une organisation secrète cherche à mettre la main sur un ancien secret enfoui depuis des millénaires. Entre énigmes antiques, passages cachés et poursuites à travers le désert et les souterrains de Gizeh, Blake et Mortimer doivent percer le mystère caché au cœur de la grande pyramide de Khéops avant qu’il ne tombe entre de mauvaises mains.",
+  "univers.tintin.p1": "Les Aventures de Tintin est une célèbre série de bande dessinée créée par le belge Hergé, dont le jeune reporter apparaît pour la première fois en 1929 dans Le Petit Vingtième. Suivant Tintin et son chien Milou dans des enquêtes à travers le monde, la série mêle mystère, aventure et humour dans un style « ligne claire » qui en a fait l'une des BD les plus influentes du XXᵉ siècle.",
+  "univers.tintin.p2": "Parmi ces aventures, Les Cigares du pharaon (feuilleton 1932-1934, puis album) débute en Égypte, où Tintin découvre un tombeau mystérieux qui l'entraîne dans une enquête internationale sur un réseau de trafic d'opium. De l'Égypte à l'Inde, l'histoire enchaîne sociétés secrètes, poursuites et énigmes antiques.",
+  "univers.tintin.p3": "L'album introduit également les célèbres détectives Dupond et Dupont. En 1955, Hergé redessine et met en couleur l'intégralité de l'histoire pour l'adapter au format moderne des éditions Casterman. Cette version remaniée, plus courte et graphiquement cohérente avec les albums d'après-guerre, est aujourd'hui la plus connue.",
+  "agency" : {
+    "name": "L'Agence",
+    "section.title": "Qui sommes-nous ?",
+    "section.p" : "L'exposition Sia : Entre Deux Rives est une création originale de l'agence Kaleido. À l'image d'un kaléidoscope qui multiplie les points de vue, Kaleido conçoit des parcours culturels qui invitent à décaler le regard. À travers une médiation accessible et nuancée, l'agence interroge les représentations dans l'art pour révéler que le monde est plus vaste que son récit.",
+    "section.cta": "Voir l'agence"
+  }
 }

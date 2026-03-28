@@ -1,7 +1,7 @@
 :root {
     --font-title: 'RousseauDeco', serif;
   --font-copy: 'ITC Benguiat Std', serif;
-  --font-copy-alt: 'Cinzel', serif;
+  --font-copy-alt: 'RousseauDeco', serif;
   --color-bg: #F5F5F5;
   --color-surface: #f7f8f9;
   --color-surface-soft: #ededee;
@@ -30,9 +30,8 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 40px 20px;
-  font-family: 'RousseauDeco', 'Cinzel Decorative', serif;
+  font-family: 'RousseauDeco', serif;
   color: var(--color-text);
-  background-color: var(--color-bg);
 }
 
 .header h1 {
@@ -46,7 +45,6 @@
 }
 
 .section {
-  background-color: var(--color-bg);
   display: flex;
   align-items: flex-start;
   gap: 40px;
@@ -59,8 +57,11 @@
 }
 
 .year {
-  font-size: 4rem;
-  color: var(--color-gradient);
+  font-family: "RousseauDeco", serif;
+  font-size: 6rem;
+  font-style: normal;
+  line-height: normal;
+  color: #3D7E84;
   margin: 0 0 20px 0;
   font-weight: bold;
 }
@@ -70,6 +71,7 @@
   line-height: 1.6;
   text-align: justify;
   font-size: 0.95rem;
+  font-family: 'ITC Benguiat Std', serif;
 }
 
 .image-container {
