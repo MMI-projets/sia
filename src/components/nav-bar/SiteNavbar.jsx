@@ -86,9 +86,14 @@ export default function SiteNavbar({
         "--site-nav-lang-color": resolved.langColor,
     };
 
+    // Ensure 'homepage' class is present on the nav DOM node if passed in className
+    const extraClasses = className.split(" ").filter(Boolean);
+    const homepageClass = extraClasses.includes("homepage") ? "homepage" : "";
+    const navClassName = [NavStyles.siteNav, homepageClass, ...extraClasses.filter(c => c !== "homepage")].join(" ").trim();
+
     return (
         <header
-            className={`${NavStyles.siteNav} ${className}`.trim()}
+            className={navClassName}
             role="banner"
             style={cssVars}
         >

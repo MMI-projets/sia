@@ -1,83 +1,83 @@
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 40px 20px;
-      font-family: 'RousseauDeco', 'Cinzel Decorative', serif;
-      color: #202127;
-      background-color: #F5F5F5;
-    }
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'RousseauDeco', 'Cinzel Decorative', serif;
+  color: #202127;
+  background-color: #F5F5F5;
+}
 
-    .header h1 {
-      text-align: center;
-      font-size: 4rem;
-      background: linear-gradient(90deg, #2f6f77 0%, #4e8798 34%, #78a4be 50%, #4e8798 66%, #2f6f77 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 5px;
-      margin-bottom: 65px;
-      border-bottom: 2px solid #eee;
-      padding-bottom: 20px;
-    }
+.header h1 {
+  text-align: center;
+  font-size: 4rem;
+  background: linear-gradient(90deg, #2f6f77 0%, #4e8798 34%, #78a4be 50%, #4e8798 66%, #2f6f77 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 5px;
+  margin-bottom: 65px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 20px;
+}
 
-    .section {
-      background-color: #F5F5F5;
-      display: flex;
-      align-items: center;
-      gap: 40px;
-      margin-bottom: 80px;
-    }
+.section {
+  background-color: #F5F5F5;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 80px;
+}
 
-    .section-reverse {
-      flex-direction: row;
-    }
+.section-reverse {
+  flex-direction: row;
+}
 
-    .year {
-      font-size: 4rem;
-      background: linear-gradient(90deg, #2f6f77 0%, #4e8798 34%, #78a4be 50%, #4e8798 66%, #2f6f77 100%);
-      font-family: 'RousseauDeco', serif;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin: 0 0 20px 0;
-      font-weight: bold;
-    }
+.year {
+  font-size: 4rem;
+  background: linear-gradient(90deg, #2f6f77 0%, #4e8798 34%, #78a4be 50%, #4e8798 66%, #2f6f77 100%);
+  font-family: 'RousseauDeco', serif;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 20px 0;
+  font-weight: bold;
+}
 
-    .text-content {
-      flex: 1;
-      line-height: 1.6;
-      text-align: justify;
-      font-family: 'ITC Benguiat Std', serif;
-      font-size: 1.125rem;
-      color: #202127;
-    }
+.text-content {
+  flex: 1;
+  line-height: 1.6;
+  text-align: justify;
+  font-family: 'ITC Benguiat Std', serif;
+  font-size: 1.125rem;
+  color: #202127;
+}
 
-    .image-container {
-      flex: 0 0 350px;
-      text-align: center;
-    }
+.image-container {
+  flex: 0 0 350px;
+  text-align: center;
+}
 
-    .comic-cover {
-      width: 75%;
-      height: auto;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-      border-radius: 4px;
-    }
+.comic-cover {
+  width: 75%;
+  height: auto;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
 
-    .comic-title {
-      margin-top: 20px;
-      font-size: 1.2rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
+.comic-title {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 
-    @media (max-width: 768px) {
-      .section, .section-reverse {
-        flex-direction: column;
-        align-items: center;
-      }
-      .image-container {
-        order: -1;
-        flex: 0 0 auto;
-        width: 80%;
-      }
-    }
+@media (max-width: 768px) {
+  .section, .section-reverse {
+    flex-direction: column;
+    align-items: center;
+  }
+  .image-container {
+    order: -1;
+    flex: 0 0 auto;
+    width: 80%;
+  }
+}
