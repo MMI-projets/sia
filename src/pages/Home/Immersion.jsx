@@ -15,6 +15,8 @@ import Planche08 from "../../assets/image/planches/planche08.png";
 import Planche09 from "../../assets/image/planches/planche09.png";
 import Planche10 from "../../assets/image/planches/planche10.png";
 import Planche11 from "../../assets/image/planches/planche11.png";
+import TintinCongo from "../../assets/image/tintin-congo.png";
+import TintinPharaon from "../../assets/image/tintin-pharaon.png";
 
 
 export default function Immersion() {
@@ -138,7 +140,7 @@ export default function Immersion() {
       />
 
       <section className="imx-hero" id="imx-hero" aria-label="Introduction immersion">
-        <h1 className="imx-hero-title">L&apos;IMMERSION</h1>
+        <h1 className="imx-hero-title">L'IMMERSION</h1>
       </section>
 
       <nav className={`imx-side-nav${showNav ? " is-visible" : ""}`} aria-label="Sommaire immersion">
@@ -165,36 +167,36 @@ export default function Immersion() {
       <section className="imx-panel imx-panel--devices" id="imx-s1" aria-label="Les dispositifs de l'agence">
         <div className="imx-shell">
           <div className="imx-intro-bridge imx-reveal">
-            <p>Franchissez la ligne claire pour explorer l'envers du decor.</p>
+            <p>Franchissez la ligne claire pour explorer l'envers du décor.</p>
           </div>
 
           <h2 className="imx-panel-title imx-reveal">Les dispositifs de l'agence</h2>
 
           <div className="imx-vr-layout imx-reveal">
             <div className="imx-vr-copy">
-              <p className="imx-vr-kicker">L&apos;EXPERIENCE VR : "LE MYTHE A L'EPREUVE DU REEL"</p>
+              <p className="imx-vr-kicker">L'EXPERIENCE VR : "LE MYTHE A L'EPREUVE DU RÉEL"</p>
 
               <div className="imx-vr-block">
                 <h3>Le concept</h3>
                 <p>
-                  Equipe d&apos;un casque, le visiteur commence l'aventure dans une case mythique puis poursuit
-                  l&apos;exploration dans une numerisation 3D inspiree d'un site archeologique reel.
+                  Équipé d'un casque, le visiteur commence l'aventure dans une case mythique puis poursuit
+                  l'exploration dans une numérisation 3D inspirée d'un site archéologique réel.
                 </p>
               </div>
 
               <div className="imx-vr-block">
-                <h3>L&apos;effet de bascule</h3>
+                <h3>L'effet de bascule</h3>
                 <p>
-                  D&apos;un simple clic sur la manette, le decor de ligne claire se transforme en espace
-                  historise. Le passage souligne l&apos;ecart entre fiction et realite scientifique.
+                  D'un simple clic sur la manette, le décor de ligne claire se transforme en espace
+                  historisé. Le passage souligne l'écart entre fiction et réalite scientifique.
                 </p>
               </div>
 
               <div className="imx-vr-block">
                 <h3>La valeur ajoutée</h3>
                 <p>
-                  En confrontant les couloirs dessines et les donnees documentees, l&apos;experience replace
-                  l&apos;imaginaire dans un contexte culturel plus juste.
+                  En confrontant les couloirs dessines et les donnees documentées, l'experience replace
+                  l'imaginaire dans un contexte culturel plus juste.
                 </p>
               </div>
             </div>
@@ -229,17 +231,17 @@ export default function Immersion() {
         <div className="imx-shell imx-reveal">
           <h2 className="imx-panel-title">LES PLANCHES</h2>
           <div className="planches-gallery">
-            <img src={Planche01} alt="Planche 1" />
-            <img src={Planche02} alt="Planche 2" />
-            <img src={Planche03} alt="Planche 3" />
-            <img src={Planche04} alt="Planche 4" />
-            <img src={Planche05} alt="Planche 5" />
-            <img src={Planche06} alt="Planche 6" />
-            <img src={Planche07} alt="Planche 7" />
-            <img src={Planche08} alt="Planche 8" />
-            <img src={Planche09} alt="Planche 9" />
-            <img src={Planche10} alt="Planche 10" />
-            <img src={Planche11} alt="Planche 11" />
+            <img src={Planche01} alt="Planche de la Bande dessinée 1" />
+            <img src={Planche02} alt="Planche de la Bande dessinée 2" />
+            <img src={Planche03} alt="Planche de la Bande dessinée 3" />
+            <img src={Planche04} alt="Planche de la Bande dessinée 4" />
+            <img src={Planche05} alt="Planche de la Bande dessinée 5" />
+            <img src={Planche06} alt="Planche de la Bande dessinée 6" />
+            <img src={Planche07} alt="Planche de la Bande dessinée 7" />
+            <img src={Planche08} alt="Planche de la Bande dessinée 8" />
+            <img src={Planche09} alt="Planche de la Bande dessinée 9" />
+            <img src={Planche10} alt="Planche de la Bande dessinée 10" />
+            <img src={Planche11} alt="Planche de la Bande dessinée 11" />
           </div>
         </div>
       </section>
@@ -254,18 +256,18 @@ export default function Immersion() {
 
           <div className="imx-text-columns">
             <article>
-              <h3>Franchissez la ligne claire pour explorer l&apos;envers du decor</h3>
+              <h3>Franchissez la ligne claire pour explorer l'envers du décor</h3>
               <p>
-                Ici, la precision du dessin affronte la rigueur de la science. Si Herge et Jacobs ont copie les temples
-                au millimetre pres, leur recit tord souvent la realite. Tandis que Tintin et Mortimer s&apos;aventurent
-                dans une Egypte de fantasmes, l&apos;archeologie reelle se heurte au temps long.
+                Ici, la précision du dessin affronte la rigueur de la science. Si Herge et Jacobs ont copié les temples
+                au millimètre pres, leur récit tord souvent la réalite. Tandis que Tintin et Mortimer s'aventurent
+                dans une Egypte de fantasmes, l'archéologie réelle se heurte au temps long.
               </p>
             </article>
             <article>
-              <h3>Le « cliche » sous la loupe</h3>
+              <h3>Le « cliché » sous la loupe</h3>
               <p>
-                Nous passons les bulles au revelateur: comment les fantasmes coloniaux de l&apos;epoque se sont glisses
-                dans l&apos;aventure. L&apos;exposition decode ces biais sans les censurer, pour comprendre comment s&apos;est forge
+                Nous passons les bulles au révélateur: comment les fantasmes coloniaux de l'époque se sont glissés
+                dans l'aventure. L'exposition décode ces biais sans les censurer, pour comprendre comment s'est forgé
                 notre imaginaire collectif.
               </p>
             </article>
@@ -275,26 +277,29 @@ export default function Immersion() {
 
       <section className="imx-panel imx-panel--decodage" id="imx-s4" aria-label="Section le decodage">
         <div className="imx-shell imx-reveal">
-          <h2 className="imx-panel-title">LE DECODAGE</h2>
+          <h2 className="imx-panel-title">LE DÉCODAGE</h2>
 
           <div className="imx-decodage-row">
             <article className="imx-decodage-copy">
               <h3>Tintin et les Cigares du Pharaon</h3>
               <p>
-                Analyse des signes visuels: cadrage, point de vue et mise en scene de l&apos;Orient dans l&apos;imaginaire
-                d&apos;epoque. Chaque case est replacee dans son contexte historique et editorial.
+                Cette aventure de 1932-1934 illustre un orientalisme colonial typique. L'Égypte sert de simple décor exotique aux aventures d'un héros blanc, tandis que les Égyptiens sont réduits à des rôles secondaires stéréotypés : serviteurs, marchands malhonnêtes ou figurants dans leur propre pays. Le regard occidental domine, transformant une civilisation millénaire en mystère pittoresque. Cette vision paternaliste reflète l'appropriation culturelle de l'époque, où les cultures non-européennes étaient observées sans profondeur ni respect véritable de leur complexité.
               </p>
             </article>
-            <div className="imx-media-placeholder imx-media-placeholder--landscape">PLACEHOLDER CASES PHARAON</div>
+            <div className="media-bd">
+              <img src={TintinPharaon} alt="Tintin et les Cigares du Pharaon" />
+            </div>
           </div>
 
           <div className="imx-decodage-row imx-decodage-row--reverse">
-            <div className="imx-media-placeholder imx-media-placeholder--portrait">PLACEHOLDER CASES CONGO</div>
+            <div className="media-bd">
+              <img src={TintinCongo} alt="Tintin au Congo" />
+              
+            </div>
             <article className="imx-decodage-copy">
               <h3>Tintin au Congo</h3>
               <p>
-                Lecture critique des stereotypes et du racisme ordinaire presents dans les planches, avec un travail de
-                contextualisation pour comprendre les mecanismes narratifs et iconographiques.
+                Publié en 1930-1931, cet album reste le plus controversé de la série. Les Congolais y sont caricaturés avec des traits exagérés et systématiquement infantilisés, parlant un français approximatif et apparaissant comme naïfs et superstitieux. Tintin incarne le "bon blanc civilisateur", reflétant la propagande coloniale belge. Les Africains sont déshumanisés, réduits à des serviteurs sans individualité propre. Cette représentation véhicule des stéréotypes racistes profondément nocifs qui ont normalisé la hiérarchie raciale coloniale et justifié l'exploitation brutale du Congo.
               </p>
             </article>
           </div>

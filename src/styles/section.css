@@ -1,3 +1,21 @@
+/* === Tintin Decodage Images === */
+.media-bd img {
+  width: auto;
+  max-width: 450px;
+  height: auto;
+  max-height: 450px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 16px 0 rgba(201,168,76,0.13);
+}
+
+@media (max-width: 900px) {
+  .media-bd img {
+    max-width: 160px;
+    max-height: 220px;
+  }
+}
 /* ---- Section Immersion ---- */
 
 .im-section {
@@ -769,7 +787,7 @@ html {
 .imx-text-columns p {
   margin: 0;
   max-width: 860px;
-  font-family: 'EB Garamond', serif;
+  font-family: 'ITC Benguiat Std', serif;
   font-size: clamp(1.1rem, 1.45vw, 1.35rem);
   line-height: 1.36;
   color: #ece2cf;
@@ -786,16 +804,23 @@ html {
 .imx-decodage-copy h3 {
   margin: 0 0 12px;
   font-family: 'Cinzel', serif;
-  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.25rem);
   color: #f5d78e;
 }
 
 .imx-decodage-copy p {
   margin: 0;
-  font-family: 'EB Garamond', serif;
+  font-family: 'ITC Benguiat Std', serif;
   font-size: clamp(1.05rem, 1.4vw, 1.26rem);
   line-height: 1.34;
   color: #ece2cf;
+}
+.imx-decodage-row {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+  gap: 38px;
+  align-items: start;
 }
 
 .imx-media-placeholder--landscape {
@@ -807,6 +832,42 @@ html {
 }
 
 .imx-decodage-row--reverse {
+.imx-decodage-row .imx-media-placeholder--portrait {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 18px 8px;
+  min-height: 340px;
+}
+
+.imx-decodage-row .imx-media-placeholder--portrait img {
+  width: auto;
+  max-width: 270px;
+  height: auto;
+  max-height: 380px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 16px 0 rgba(201,168,76,0.13);
+  background: #fff;
+  border: 1.5px solid #e8dcc8;
+}
+@media (max-width: 1100px) {
+  .imx-decodage-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .imx-decodage-row .imx-media-placeholder--portrait {
+    min-height: 220px;
+    padding: 10px 0;
+  }
+  .imx-decodage-row .imx-media-placeholder--portrait img {
+    max-width: 180px;
+    max-height: 220px;
+  }
+}
   margin-top: 46px;
 }
 
@@ -928,7 +989,6 @@ html {
   }
 }
 
-/* ---- Screenshot Fidelity Overrides ---- */
 
 .imx-panel {
   padding: 160px 0 140px;
@@ -972,7 +1032,7 @@ html {
   font-size: clamp(1.8rem, 3.5vw, 2.8rem);
   letter-spacing: 0.05em;
   color: #eadfb8;
-  margin-bottom: 20px;
+  margin-bottom: 30 px;
 }
 
 .imx-panel-title::after {
@@ -983,7 +1043,6 @@ html {
   right: clamp(10px, 1.5vw, 20px);
   gap: 8px;
   z-index: 40;
-  /* Push center point down to avoid the fixed navbar (~64px tall) */
   top: calc(50% + 32px);
 }
 
