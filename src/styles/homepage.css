@@ -211,12 +211,15 @@
   display: flex;
   justify-content: center;
   padding: 0 24px;
-  pointer-events: auto; /* Indispensable pour pouvoir cliquer sur le lien Billetterie ! */
+  pointer-events: auto;
+  max-width: 700px;
+  width: 100%;
 }
 
 .hp-open-bar {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   background: rgba(12, 12, 12, 0.86);
   backdrop-filter: blur(14px);
@@ -224,7 +227,9 @@
   border-radius: 999px;
   padding: 10px 10px 10px 14px;
   box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
-  margin-top: 0; /* Retrait du margin-top négatif de -110px */
+  margin-top: 0;
+  max-width: 900px;
+  width: 100%;
 }
 
 /* MODIFIÉ : Retrait du min-height, le centrage est géré par l'overlay */
@@ -461,12 +466,19 @@
   color: rgba(232, 222, 196, 0.88);
 }
 
+.hp-dot-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+}
+
 .hp-open-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: #4cce77;
-  box-shadow: 0 0 8px rgba(76, 206, 119, 0.75);
   flex-shrink: 0;
 }
 
