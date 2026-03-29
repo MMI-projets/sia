@@ -1,0 +1,93 @@
+/* legal.css */
+
+.legal-page {
+  background-color: #F5F5F5;
+  min-height: 100vh;
+  padding: 80px 24px;
+  font-family: 'ITC Benguiat Std', serif;
+  color: #202127;
+}
+
+.legal-container {
+  max-width: 920px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 48px;
+  box-shadow: 0 10px 32px rgba(24, 56, 74, 0.08);
+  border: 1px solid #d6d8dd;
+}
+
+.legal-title {
+  font-family: 'RousseauDeco', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  margin: 0 0 40px 0;
+  background: linear-gradient(90deg, #2f6f77 0%, #4e8798 34%, #78a4be 50%, #4e8798 66%, #2f6f77 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.05em;
+}
+
+.legal-section {
+  margin-bottom: 36px;
+}
+
+.legal-section h2 {
+  font-family: 'RousseauDeco', serif;
+  font-size: 1.6rem;
+  color: #2f6f77;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(61, 126, 132, 0.2);
+  padding-bottom: 8px;
+  letter-spacing: 0.03em;
+}
+
+.legal-section p, 
+.legal-section ul {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: #33373b;
+  margin-bottom: 16px;
+}
+
+.legal-section ul {
+  padding-left: 24px;
+}
+
+.legal-section li {
+  margin-bottom: 8px;
+}
+
+.legal-section strong {
+  color: #285e64;
+  font-weight: bold;
+}
+
+/* Encart de prévention pour les droits d'auteur basé sur tes couleurs or/sable */
+.legal-warning {
+  background: rgba(198, 171, 98, 0.12);
+  border-left: 4px solid #c6ab62;
+  padding: 16px 24px;
+  border-radius: 4px;
+  margin-bottom: 40px;
+}
+
+.legal-warning strong {
+  color: #4b4021;
+  font-family: 'RousseauDeco', serif;
+  letter-spacing: 0.05em;
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .legal-page {
+    padding: 40px 16px;
+  }
+  .legal-container {
+    padding: 24px;
+  }
+}
