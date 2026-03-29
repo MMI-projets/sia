@@ -196,8 +196,7 @@ const Home = () => {
                         </div>
                         <div className="hp-extended-podcast">
                             <p>
-                                Notre équipe a également réalisé un podcast en anglais pour accompagner l'exposition, afin de vous
-                                permettre d'en apprendre davantage sur les thématiques abordées.
+                                {t("homepage.podcast")}
                             </p>
                         </div>
                     </div>

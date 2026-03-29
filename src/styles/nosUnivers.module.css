@@ -31,7 +31,6 @@
   padding: 40px 20px;
   font-family: 'RousseauDeco', 'Cinzel Decorative', serif;
   color: var(--color-text);
-  background-color: var(--color-bg);
 }
 
 .header h1 {
@@ -47,7 +46,6 @@
 }
 
 .section {
-  background-color: var(--color-bg);
   display: flex;
   align-items: center;
   gap: 40px;

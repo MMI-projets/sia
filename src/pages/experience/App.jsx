@@ -9,7 +9,7 @@ const PROMO_STORAGE_KEY = 'sia_promo_code';
 const PROMO_UNLOCK_KEY = 'sia_promo_unlocked_by_game';
 
 const App = () => {
-    const t = useTranslation().t;
+    const { t } = useTranslation();
     const canvasRef = useRef(null);
     const wrapperRef = useRef(null);
 
@@ -55,7 +55,6 @@ const App = () => {
 
         const cleanupGame = initGame(canvasRef.current, (newState) => {
             setUiState(prev => {
-
                 if (
                     newState.title &&
                     newState.title !== prev.title &&
@@ -64,7 +63,6 @@ const App = () => {
                     setShowInstructions(true);
                     setInstructionMode("room");
                 }
-
                 return { ...prev, ...newState };
             });
         });
@@ -88,7 +86,7 @@ const App = () => {
         } catch {
             setUiState(prev => ({
                 ...prev,
-                status: 'Fullscreen bloqué par le navigateur'
+                status: t('experience.messages.fullscreenError')
             }));
         }
     };
@@ -97,9 +95,9 @@ const App = () => {
         if (!uiState.promoCode) return;
         try {
             await navigator.clipboard.writeText(uiState.promoCode);
-            setUiState(prev => ({ ...prev, centerMessage: 'Code copié' }));
+            setUiState(prev => ({ ...prev, centerMessage: t('experience.messages.copySuccess') }));
         } catch {
-            setUiState(prev => ({ ...prev, centerMessage: 'Erreur copie' }));
+            setUiState(prev => ({ ...prev, centerMessage: t('experience.messages.copyError') }));
         }
     };
 
@@ -117,12 +115,11 @@ const App = () => {
                 <SiteNavbar backgroundColor="transparent" />
                 <main className="mini-intro-page">
                     <section className="mini-intro-shell">
-                        <h1>MINI-JEU</h1>
+                        <h1>{t('experience.intro.title')}</h1>
 
                         <div className="mini-preview-card">
                             <div className="mini-preview-visual" />
                             <div className="mini-preview-overlay">
-
                                 <button
                                     onClick={() => {
                                         setHasStarted(true);
@@ -130,16 +127,17 @@ const App = () => {
                                         setInstructionMode("global");
                                     }}
                                 >
-                                    Jouer
+                                    {t('experience.intro.button')}
                                 </button>
                             </div>
                         </div>
 
                         <p className="mini-intro-copy">
-                            Ce jeu a été conçu comme une courte expérience interactive, permettant de prolonger l’univers d’exploration et de mystère présenté sur le site. Prenez le temps d’observer les détails, testez les objets que vous trouvez et essayez de comprendre quels mécanismes activer pour réussir à vous échapper.                        </p>
+                            {t('experience.intro.description')}
+                        </p>
 
                         <h3 className="mini-intro-signoff">
-                            Bonne exploration… et bon jeu !
+                            {t('experience.intro.signoff')}
                         </h3>
                     </section>
                 </main>
@@ -159,24 +157,24 @@ const App = () => {
 
                     <header className="game-topbar">
                         <div className="game-title-group">
-                            <p className="game-kicker">Escape Experience</p>
+                            <p className="game-kicker">{t('experience.topbar.kicker')}</p>
                             <h1>{uiState.title}</h1>
                         </div>
 
                         <div className="game-timer">
-                            <span className="timer-label">Chrono</span>
+                            <span className="timer-label">{t('experience.topbar.timer')}</span>
                             <strong>{uiState.timerLabel}</strong>
                         </div>
 
                         <div className="game-actions">
                             <button onClick={() => setIsHudCompact(prev => !prev)}>
-                                {isHudCompact ? 'Afficher HUD' : 'Compacter HUD'}
+                                {isHudCompact ? t('experience.topbar.showInfo') : t('experience.topbar.hideInfo')}
                             </button>
                             <button onClick={handleToggleFullscreen}>
-                                Plein écran
+                                {isFullscreen ? t('experience.topbar.exitFullscreen') : t('experience.topbar.fullscreen')}
                             </button>
                             <button onClick={() => window.location.reload()}>
-                                Recommencer
+                                {t('experience.topbar.restart')}
                             </button>
                         </div>
                     </header>
@@ -212,7 +210,7 @@ const App = () => {
                                         className="promo-copy-btn"
                                         onClick={handleCopyPromoCode}
                                     >
-                                        Copier
+                                        {t('experience.hud.copy')}
                                     </button>
                                 </div>
                             )}
@@ -220,7 +218,6 @@ const App = () => {
                     )}
 
                     <div id="game-canvas-container">
-
                         <canvas ref={canvasRef} />
 
                         {showInstructions && !uiState.showEndOverlay && (
@@ -238,7 +235,7 @@ const App = () => {
                                         className="instructions-btn"
                                         onClick={() => setShowInstructions(false)}
                                     >
-                                        J'ai compris
+                                        {t('experience.messages.understand')}
                                     </button>
                                 </div>
                             </div>
@@ -255,15 +252,15 @@ const App = () => {
                         {uiState.showEndOverlay && (
                             <div className="end-overlay">
                                 <div className="end-overlay-card">
-                                    <h2>Victoire</h2>
-                                    <p>{uiState.finalTimeLabel}</p>
-                                    <p>{'★'.repeat(uiState.stars)}</p>
-                                    <p>{uiState.promoCode}</p>
+                                    <h2>{t('experience.messages.victory')}</h2>
+                                    <p>{t('experience.hud.finalTime')} {uiState.finalTimeLabel}</p>
+                                    <p>{t('experience.hud.stars')} {'★'.repeat(uiState.stars)}</p>
+                                    <p>{t('experience.hud.promoLabel')} <strong>{uiState.promoCode}</strong></p>
                                     <button
                                         className="instructions-btn"
                                         onClick={() => window.location.href = uiState.ticketingUrl}
                                     >
-                                        Accéder à la billetterie
+                                        {t('experience.messages.goTicketing')}
                                     </button>
                                 </div>
                             </div>

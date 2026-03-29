@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useTranslation } from "react-i18next";
 import { buildApiEndpoints } from '../../../utils/apiEndpoint.js';
 import { buildAuthHeaders, getAuthToken } from '../../../utils/backoffice.js';
 import styles from './Profile.module.css';
@@ -18,59 +19,10 @@ const [PASSWORD_URL] = buildApiEndpoints(['/api/me/password']);
 const [BOOKINGS_URL] = buildApiEndpoints(['/api/bookings/my']);
 const [DELETE_BOOKING_URL] = buildApiEndpoints(['/api/bookings/delete']);
 
-function formatDateFr(dateString) {
-    if (!dateString) return '';
-    const date = new Date(dateString);
-    return date
-        .toLocaleString('fr-FR', {
-            day: '2-digit',
-            month: 'long',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        })
-        .replace(',', ' à');
-}
-
-function formatShortDateFr(dateString) {
-    if (!dateString) return '';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-    });
-}
-
-const STATUS_LABELS = {
-    confirmed: 'Confirmée',
-    pending: 'En attente',
-    cancelled: 'Annulée',
-    passed: 'Passée',
-};
-
-const STATUS_STYLES = {
-    confirmed: 'statusConfirmed',
-    pending: 'statusPending',
-    cancelled: 'statusCancelled',
-    passed: 'statusPassed',
-};
-
-/**
- * Le bouton Annuler n'apparait que si :
- *  - le statut n'est ni "cancelled" ni "passed"
- *  - la date de la réservation n'est pas déjà passée
- */
-function isCancellable(booking) {
-    if (booking.status === 'cancelled' || booking.status === 'passed') return false;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const bookingDate = new Date(booking.date);
-    bookingDate.setHours(0, 0, 0, 0);
-    return bookingDate >= today;
-}
-
 const Profile = () => {
+    const { t, i18n } = useTranslation();
+    const currentLang = i18n.language === 'fr' ? 'fr-FR' : 'en-GB';
+
     const [user, setUser] = useState(defaultUser);
     const [bookings, setBookings] = useState([]);
     const [bookingsLoading, setBookingsLoading] = useState(true);
@@ -84,12 +36,33 @@ const Profile = () => {
     const [passwordForm, setPasswordForm] = useState({ current_password: '', new_password: '' });
     const [passwordStatus, setPasswordStatus] = useState('');
 
-    // Delete booking state
     const [confirmDelete, setConfirmDelete] = useState(null);
     const [deleteLoading, setDeleteLoading] = useState(false);
     const [deleteError, setDeleteError] = useState('');
 
     const navigate = useNavigate();
+
+    // Formatage dynamique selon la langue
+    const formatDate = (dateString) => {
+        if (!dateString) return '';
+        return new Date(dateString).toLocaleString(currentLang, {
+            day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
+        }).replace(',', i18n.language === 'fr' ? ' à' : ' at');
+    };
+
+    const formatShortDate = (dateString) => {
+        if (!dateString) return '';
+        return new Date(dateString).toLocaleDateString(currentLang, {
+            day: '2-digit', month: 'short', year: 'numeric',
+        });
+    };
+
+    const STATUS_STYLES = {
+        confirmed: 'statusConfirmed',
+        pending: 'statusPending',
+        cancelled: 'statusCancelled',
+        passed: 'statusPassed',
+    };
 
     function handleLogout() {
         localStorage.removeItem('token');
@@ -98,7 +71,15 @@ const Profile = () => {
         navigate('/login');
     }
 
-    // Fetch user profile
+    function isCancellable(booking) {
+        if (booking.status === 'cancelled' || booking.status === 'passed') return false;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const bookingDate = new Date(booking.date);
+        bookingDate.setHours(0, 0, 0, 0);
+        return bookingDate >= today;
+    }
+
     useEffect(() => {
         const token = getAuthToken();
         if (!token) {
@@ -113,62 +94,37 @@ const Profile = () => {
             .then(async (response) => {
                 if (!response.ok) {
                     if (response.status === 401) {
-                        setError('Session expirée ou non autorisée.');
+                        setError(t('profile.messages.session_expired'));
                         setTimeout(() => handleLogout(), 1500);
                     } else if (response.status === 404) {
-                        setError('Compte non trouvé.');
+                        setError(t('profile.messages.not_found'));
                     } else {
-                        setError('Erreur lors du chargement du profil.');
+                        setError(t('profile.messages.error_load'));
                     }
                     setLoading(false);
                     return;
                 }
                 const data = await response.json();
-                setUser({
-                    id: data.id,
-                    surname: data.surname,
-                    name: data.name,
-                    username: data.username,
-                    email: data.email,
-                    role: data.role,
-                    created_at: data.created_at,
-                    updated_at: data.updated_at,
-                    avatar: defaultAvatar,
-                });
-                setForm({
-                    username: data.username || '',
-                    email: data.email || '',
-                    surname: data.surname || '',
-                    name: data.name || '',
-                });
+                setUser({ ...data, avatar: defaultAvatar });
+                setForm({ username: data.username || '', email: data.email || '', surname: data.surname || '', name: data.name || '' });
                 setLoading(false);
             })
             .catch(() => {
-                setError('Erreur réseau ou serveur.');
+                setError(t('profile.messages.network_error'));
                 setLoading(false);
             });
-    }, [navigate]);
+    }, [navigate, t]);
 
-    // Fetch bookings
     useEffect(() => {
         let isMounted = true;
         const token = getAuthToken();
         if (!token) return;
 
-        fetch(BOOKINGS_URL, {
-            method: 'GET',
-            headers: buildAuthHeaders(),
-        })
+        fetch(BOOKINGS_URL, { method: 'GET', headers: buildAuthHeaders() })
             .then(async (response) => {
                 if (!isMounted) return;
                 if (!response.ok) {
-                    if (response.status === 401) {
-                        setBookingsError('Session expirée ou non autorisée.');
-                    } else if (response.status === 404) {
-                        setBookingsError('Aucune réservation trouvée.');
-                    } else {
-                        setBookingsError('Erreur lors du chargement des réservations.');
-                    }
+                    setBookingsError(t('profile.messages.error_load'));
                     setBookingsLoading(false);
                     return;
                 }
@@ -178,16 +134,12 @@ const Profile = () => {
             })
             .catch(() => {
                 if (!isMounted) return;
-                setBookingsError('Erreur réseau ou serveur.');
+                setBookingsError(t('profile.messages.network_error'));
                 setBookingsLoading(false);
             });
+        return () => { isMounted = false; };
+    }, [t]);
 
-        return () => {
-            isMounted = false;
-        };
-    }, []);
-
-    // Delete a booking
     async function handleDeleteBooking(bookingId) {
         setDeleteLoading(true);
         setDeleteError('');
@@ -197,23 +149,18 @@ const Profile = () => {
                 headers: { ...buildAuthHeaders(), 'Content-Type': 'application/json' },
                 body: JSON.stringify({ id_booking: bookingId }),
             });
-            const data = await response.json();
             if (!response.ok) {
-                setDeleteError(data.error || 'Erreur lors de la suppression.');
+                setDeleteError(t('profile.messages.error_load'));
                 setDeleteLoading(false);
                 return;
             }
             setBookings((prev) => prev.filter((b) => b.id !== bookingId));
             setConfirmDelete(null);
         } catch {
-            setDeleteError('Erreur réseau ou serveur.');
+            setDeleteError(t('profile.messages.network_error'));
         } finally {
             setDeleteLoading(false);
         }
-    }
-
-    function handleEditChange(e) {
-        setForm({ ...form, [e.target.name]: e.target.value });
     }
 
     async function handleUpdate(e) {
@@ -227,19 +174,15 @@ const Profile = () => {
             });
             const data = await response.json();
             if (!response.ok) {
-                setUpdateStatus(data.error || 'Erreur lors de la mise à jour.');
+                setUpdateStatus(data.error || t('profile.messages.error_load'));
                 return;
             }
             setUser((u) => ({ ...u, ...form, ...data }));
             setEditMode(false);
-            setUpdateStatus(data.status || 'Informations mises à jour avec succès');
+            setUpdateStatus(t('profile.messages.update_success'));
         } catch {
-            setUpdateStatus('Erreur réseau ou serveur.');
+            setUpdateStatus(t('profile.messages.network_error'));
         }
-    }
-
-    function handlePasswordChange(e) {
-        setPasswordForm({ ...passwordForm, [e.target.name]: e.target.value });
     }
 
     async function handlePasswordUpdate(e) {
@@ -251,300 +194,125 @@ const Profile = () => {
                 headers: { ...buildAuthHeaders(), 'Content-Type': 'application/json' },
                 body: JSON.stringify(passwordForm),
             });
-            const data = await response.json();
             if (!response.ok) {
-                setPasswordStatus(data.error || 'Erreur lors de la mise à jour du mot de passe.');
+                setPasswordStatus(t('profile.messages.error_load'));
                 return;
             }
-            setPasswordStatus(data.message || 'Mot de passe mis à jour avec succès');
+            setPasswordStatus(t('profile.messages.password_success'));
             setPasswordForm({ current_password: '', new_password: '' });
             setShowPasswordForm(false);
         } catch {
-            setPasswordStatus('Erreur réseau ou serveur.');
+            setPasswordStatus(t('profile.messages.network_error'));
         }
     }
 
-    if (loading) {
-        return <div className={styles.profileContainer}>Chargement du profil...</div>;
-    }
-
-    if (error) {
-        return (
-            <div className={styles.profileContainer}>
-                <div className={styles.errorMsg}>{error}</div>
-            </div>
-        );
-    }
+    if (loading) return <div className={styles.profileContainer}>{t('profile.loading')}</div>;
+    if (error) return <div className={styles.profileContainer}><div className={styles.errorMsg}>{error}</div></div>;
 
     return (
         <div className={styles.profileContainer}>
-            <img
-                src={user.avatar || defaultAvatar}
-                alt="Avatar"
-                className={styles.profileAvatar}
-            />
-            <div className={styles.profileName}>
-                {user.name} {user.surname}
-            </div>
+            <img src={user.avatar || defaultAvatar} alt="Avatar" className={styles.profileAvatar} />
+            <div className={styles.profileName}>{user.name} {user.surname}</div>
             <div className={styles.profileEmail}>{user.email}</div>
 
             <div className={styles.profileInfo}>
-        <span className={styles.profileInfoRow}>
-          <strong>Nom d'utilisateur :</strong> {user.username}
-        </span>
-                <span className={styles.profileInfoRow}>
-          <strong>Rôle :</strong> {user.role}
-        </span>
-                <span className={styles.profileInfoRow}>
-          <strong>Créé le :</strong> {formatDateFr(user.created_at)}
-        </span>
-                <span className={styles.profileInfoRow}>
-          <strong>Modifié le :</strong> {formatDateFr(user.updated_at)}
-        </span>
+                <span className={styles.profileInfoRow}><strong>{t('profile.labels.username')} :</strong> {user.username}</span>
+                <span className={styles.profileInfoRow}><strong>{t('profile.labels.role')} :</strong> {user.role}</span>
+                <span className={styles.profileInfoRow}><strong>{t('profile.labels.created')} :</strong> {formatDate(user.created_at)}</span>
+                <span className={styles.profileInfoRow}><strong>{t('profile.labels.updated')} :</strong> {formatDate(user.updated_at)}</span>
             </div>
 
             {editMode ? (
                 <form onSubmit={handleUpdate} className={styles.profileForm}>
                     <div className={styles.formGroup}>
-                        <label htmlFor="username">Nom d'utilisateur</label>
-                        <input
-                            id="username"
-                            name="username"
-                            value={form.username}
-                            onChange={handleEditChange}
-                            required
-                            className={styles.inputField}
-                        />
+                        <label>{t('profile.labels.username')}</label>
+                        <input name="username" value={form.username} onChange={(e) => setForm({...form, username: e.target.value})} required className={styles.inputField} />
                     </div>
                     <div className={styles.formGroup}>
-                        <label htmlFor="email">Email</label>
-                        <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            value={form.email}
-                            onChange={handleEditChange}
-                            required
-                            className={styles.inputField}
-                        />
+                        <label>{t('profile.labels.email')}</label>
+                        <input name="email" type="email" value={form.email} onChange={(e) => setForm({...form, email: e.target.value})} required className={styles.inputField} />
                     </div>
                     <div className={styles.formGroup}>
-                        <label htmlFor="surname">Nom</label>
-                        <input
-                            id="surname"
-                            name="surname"
-                            value={form.surname}
-                            onChange={handleEditChange}
-                            required
-                            className={styles.inputField}
-                        />
+                        <label>{t('profile.labels.surname')}</label>
+                        <input name="surname" value={form.surname} onChange={(e) => setForm({...form, surname: e.target.value})} required className={styles.inputField} />
                     </div>
                     <div className={styles.formGroup}>
-                        <label htmlFor="name">Prénom</label>
-                        <input
-                            id="name"
-                            name="name"
-                            value={form.name}
-                            onChange={handleEditChange}
-                            required
-                            className={styles.inputField}
-                        />
+                        <label>{t('profile.labels.name')}</label>
+                        <input name="name" value={form.name} onChange={(e) => setForm({...form, name: e.target.value})} required className={styles.inputField} />
                     </div>
                     <div className={styles.profileActions}>
-                        <button className={styles.profileButtonPrimary} type="submit">
-                            Enregistrer
-                        </button>
-                        <button
-                            className={styles.profileButton}
-                            type="button"
-                            onClick={() => setEditMode(false)}
-                        >
-                            Annuler
-                        </button>
+                        <button className={styles.profileButtonPrimary} type="submit">{t('profile.actions.save')}</button>
+                        <button className={styles.profileButton} type="button" onClick={() => setEditMode(false)}>{t('profile.actions.cancel')}</button>
                     </div>
-                    {updateStatus && (
-                        <div
-                            className={
-                                updateStatus.includes('succès')
-                                    ? styles.successMsg
-                                    : styles.errorMsg
-                            }
-                        >
-                            {updateStatus}
-                        </div>
-                    )}
+                    {updateStatus && <div className={updateStatus.includes('succès') || updateStatus.includes('success') ? styles.successMsg : styles.errorMsg}>{updateStatus}</div>}
                 </form>
             ) : (
                 <>
                     {showPasswordForm && (
                         <form onSubmit={handlePasswordUpdate} className={styles.profileForm}>
                             <div className={styles.formGroup}>
-                                <label htmlFor="current_password">Mot de passe actuel</label>
-                                <input
-                                    id="current_password"
-                                    name="current_password"
-                                    type="password"
-                                    value={passwordForm.current_password}
-                                    onChange={handlePasswordChange}
-                                    required
-                                    className={styles.inputField}
-                                />
-                            </div>
-                            <div className={styles.formGroup}>
-                                <label htmlFor="new_password">Nouveau mot de passe</label>
-                                <input
-                                    id="new_password"
-                                    name="new_password"
-                                    type="password"
-                                    value={passwordForm.new_password}
-                                    onChange={handlePasswordChange}
-                                    required
-                                    className={styles.inputField}
-                                />
+                                <label>{t('profile.actions.change_password')}</label>
+                                <input name="current_password" type="password" value={passwordForm.current_password} onChange={(e) => setPasswordForm({...passwordForm, current_password: e.target.value})} required className={styles.inputField} />
+                                <input name="new_password" type="password" value={passwordForm.new_password} onChange={(e) => setPasswordForm({...passwordForm, new_password: e.target.value})} required className={styles.inputField} />
                             </div>
                             <div className={styles.profileActions}>
-                                <button className={styles.profileButtonPrimary} type="submit">
-                                    Changer le mot de passe
-                                </button>
-                                <button
-                                    className={styles.profileButton}
-                                    type="button"
-                                    onClick={() => setShowPasswordForm(false)}
-                                >
-                                    Annuler
-                                </button>
+                                <button className={styles.profileButtonPrimary} type="submit">{t('profile.actions.confirm')}</button>
+                                <button className={styles.profileButton} type="button" onClick={() => setShowPasswordForm(false)}>{t('profile.actions.cancel')}</button>
                             </div>
-                            {passwordStatus && (
-                                <div
-                                    className={
-                                        passwordStatus.includes('succès')
-                                            ? styles.successMsg
-                                            : styles.errorMsg
-                                    }
-                                >
-                                    {passwordStatus}
-                                </div>
-                            )}
                         </form>
                     )}
-
                     <div className={styles.profileActions}>
-                        <button
-                            className={styles.profileButton}
-                            onClick={() => setEditMode(true)}
-                        >
-                            Modifier le profil
-                        </button>
-                        <button
-                            className={styles.profileButton}
-                            onClick={() => setShowPasswordForm(true)}
-                        >
-                            Changer le mot de passe
-                        </button>
-                        <button
-                            className={styles.profileButtonDanger}
-                            onClick={handleLogout}
-                        >
-                            Se déconnecter
-                        </button>
+                        <button className={styles.profileButton} onClick={() => setEditMode(true)}>{t('profile.actions.edit')}</button>
+                        <button className={styles.profileButton} onClick={() => setShowPasswordForm(true)}>{t('profile.actions.change_password')}</button>
+                        <button className={styles.profileButtonDanger} onClick={handleLogout}>{t('profile.logout')}</button>
                     </div>
                 </>
             )}
 
-            {/* Réservations */}
             <div className={styles.bookingsSection}>
-                <h2 className={styles.bookingsTitle}>Mes réservations</h2>
-
+                <h2 className={styles.bookingsTitle}>{t('profile.bookings.title')}</h2>
                 {bookingsLoading ? (
-                    <div>Chargement des réservations...</div>
+                    <div>{t('profile.bookings.loading')}</div>
                 ) : bookingsError ? (
                     <div className={styles.errorMsg}>{bookingsError}</div>
                 ) : bookings.length === 0 ? (
-                    <div className={styles.bookingsEmpty}>
-                        Vous n'avez pas encore créé de réservation.
-                    </div>
+                    <div className={styles.bookingsEmpty}>{t('profile.bookings.empty')}</div>
                 ) : (
-                    <>
-                        {deleteError && (
-                            <div className={styles.errorMsg}>{deleteError}</div>
-                        )}
-                        <table className={styles.bookingsTable}>
-                            <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Heure</th>
-                                <th>Type</th>
-                                <th>Places</th>
-                                <th>Statut</th>
-                                <th></th>
+                    <table className={styles.bookingsTable}>
+                        <thead>
+                        <tr>
+                            <th>{t('profile.bookings.table.date')}</th>
+                            <th>{t('profile.bookings.table.time')}</th>
+                            <th>{t('profile.bookings.table.type')}</th>
+                            <th>{t('profile.bookings.table.slots')}</th>
+                            <th>{t('profile.bookings.table.status')}</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {bookings.map((b) => (
+                            <tr key={b.id}>
+                                <td>{formatShortDate(b.date)}</td>
+                                <td>{b.start_time}</td>
+                                <td className={styles.bookingsType}>{b.type === 'classic' ? 'Classique' : 'VR'}</td>
+                                <td>{b.nb_places}</td>
+                                <td><span className={styles[STATUS_STYLES[b.status]] || styles.statusBadge}>{t(`profile.status.${b.status}`)}</span></td>
+                                <td>{isCancellable(b) && <button className={styles.deleteBtn} onClick={() => setConfirmDelete(b.id)} disabled={deleteLoading}>{t('profile.actions.delete')}</button>}</td>
                             </tr>
-                            </thead>
-                            <tbody>
-                            {bookings.map((b) => (
-                                <tr key={b.id}>
-                                    <td>{formatShortDateFr(b.date)}</td>
-                                    <td>{b.start_time}</td>
-                                    <td className={styles.bookingsType}>
-                                        {b.type === 'classic' ? 'Classique' : 'VR'}
-                                    </td>
-                                    <td>{b.nb_places}</td>
-                                    <td>
-                      <span className={styles[STATUS_STYLES[b.status]] || styles.statusBadge}>
-                        {STATUS_LABELS[b.status] || b.status}
-                      </span>
-                                    </td>
-                                    <td>
-                                        {isCancellable(b) && (
-                                            <button
-                                                className={styles.deleteBtn}
-                                                onClick={() => {
-                                                    setDeleteError('');
-                                                    setConfirmDelete(b.id);
-                                                }}
-                                                disabled={deleteLoading}
-                                            >
-                                                Annuler
-                                            </button>
-                                        )}
-                                    </td>
-                                </tr>
-                            ))}
-                            </tbody>
-                        </table>
-                    </>
+                        ))}
+                        </tbody>
+                    </table>
                 )}
             </div>
 
-            {/* Modal de confirmation */}
             {confirmDelete !== null && (
                 <div className={styles.modalOverlay} onClick={() => !deleteLoading && setConfirmDelete(null)}>
                     <div className={styles.modalBox} onClick={(e) => e.stopPropagation()}>
-                        <div className={styles.modalTitle}>Annuler la réservation</div>
-                        <p>
-                            Cette action est irréversible. Les places seront libérées et
-                            disponibles pour d'autres visiteurs.
-                        </p>
-                        {deleteError && (
-                            <div className={styles.errorMsg}>{deleteError}</div>
-                        )}
+                        <div className={styles.modalTitle}>{t('profile.actions.delete')}</div>
+                        <p>{t('profile.bookings.modal_text')}</p>
                         <div className={styles.modalActions}>
-                            <button
-                                className={styles.profileButtonDanger}
-                                onClick={() => handleDeleteBooking(confirmDelete)}
-                                disabled={deleteLoading}
-                            >
-                                {deleteLoading ? 'Suppression...' : 'Confirmer'}
-                            </button>
-                            <button
-                                className={styles.profileButton}
-                                onClick={() => {
-                                    setConfirmDelete(null);
-                                    setDeleteError('');
-                                }}
-                                disabled={deleteLoading}
-                            >
-                                Retour
-                            </button>
+                            <button className={styles.profileButtonDanger} onClick={() => handleDeleteBooking(confirmDelete)} disabled={deleteLoading}>{deleteLoading ? '...' : t('profile.actions.confirm')}</button>
+                            <button className={styles.profileButton} onClick={() => setConfirmDelete(null)} disabled={deleteLoading}>{t('profile.actions.back')}</button>
                         </div>
                     </div>
                 </div>
