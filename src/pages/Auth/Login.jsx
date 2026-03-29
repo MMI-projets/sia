@@ -24,7 +24,7 @@ export default function Login() {
 
   useEffect(() => {
     if (isStoredTokenValid()) {
-      navigate("/experience", { replace: true });
+      navigate("/auth/profile", { replace: true });
       return;
     }
 
@@ -52,7 +52,7 @@ export default function Login() {
 
     try {
       await loginAndStoreSession({ email, password });
-      navigate("/experience");
+      navigate("/auth/profile");
     } catch (err) {
       console.error("Login request failed", err);
       const message = err instanceof Error ? err.message : "Echec de connexion. Veuillez reessayer.";

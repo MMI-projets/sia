@@ -9,6 +9,12 @@ h1, h2, h3, h4, h5, h6, p, span, a {
     white-space: pre-wrap;
 }
 
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'RousseauDeco', serif;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
 #root {
     min-height: 100vh;
 }

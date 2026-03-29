@@ -89,6 +89,7 @@ const HomeHero = ({ children }) => {
         sunMesh.position.set(8, 6, -50);
         scene.add(sunMesh);
 
+        // --- SABLE ---
         const sandGeometry = new THREE.PlaneGeometry(220, 320, 180, 220);
         const sandPos = sandGeometry.attributes.position;
         for (let i = 0; i < sandPos.count; i++) {
@@ -111,7 +112,29 @@ const HomeHero = ({ children }) => {
         sand.receiveShadow = true;
         scene.add(sand);
 
+        // --- PYRAMIDE ABÎMÉE ---
         const pyramidGeometry = new THREE.ConeGeometry(4, 3.5, 4, 28);
+
+        // Déformation géométrique pour l'aspect érodé
+        const pyramidPos = pyramidGeometry.attributes.position;
+        for (let i = 0; i < pyramidPos.count; i++) {
+            const x = pyramidPos.getX(i);
+            const y = pyramidPos.getY(i);
+            const z = pyramidPos.getZ(i);
+
+            // On épargne légèrement la pointe de la pyramide
+            const isTop = y > 1.2;
+            const damageForce = isTop ? 0.015 : 0.06; // Moins de dégâts en haut, plus à la base
+
+            // Ajout d'un bruit aléatoire sur les axes X, Y et Z pour bosseler la structure
+            const distX = (Math.random() - 0.5) * damageForce;
+            const distY = (Math.random() - 0.5) * (damageForce / 2);
+            const distZ = (Math.random() - 0.5) * damageForce;
+
+            pyramidPos.setXYZ(i, x + distX, y + distY, z + distZ);
+        }
+        pyramidGeometry.computeVertexNormals(); // Indispensable après avoir bougé les points
+
         const textureLoader = new THREE.TextureLoader();
         const pyramidTexture = textureLoader.load("/assets/img/textures/pyramid.jpg", markDirty);
         pyramidTexture.colorSpace = THREE.SRGBColorSpace;
@@ -121,8 +144,10 @@ const HomeHero = ({ children }) => {
 
         const pyramidMaterial = new THREE.MeshStandardMaterial({
             map: pyramidTexture,
-            roughness: 0.6,
-            metalness: 0.04,
+            bumpMap: pyramidTexture, // Utilisation de la texture comme carte de relief
+            bumpScale: 0.05,         // Intensité des micro-creux
+            roughness: 0.85,         // Rendu plus poreux et mat
+            metalness: 0.02,
         });
 
         const pyramid = new THREE.Mesh(pyramidGeometry, pyramidMaterial);
@@ -132,6 +157,7 @@ const HomeHero = ({ children }) => {
         pyramid.receiveShadow = true;
         scene.add(pyramid);
 
+        // --- CHARGEMENT GLTF (CHAT) ---
         const gltfLoader = new GLTFLoader();
         const dracoLoader = new DRACOLoader();
         dracoLoader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");

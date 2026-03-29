@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { initGame } from './game';
 import './game.css';
 import SiteNavbar from '../../components/nav-bar/SiteNavbar';
+import { useTranslation } from "react-i18next";
 
 const PROMO_STORAGE_KEY = 'sia_promo_code';
 const PROMO_UNLOCK_KEY = 'sia_promo_unlocked_by_game';
@@ -16,7 +17,8 @@ const NEUTRAL_TOUCH_CONTROLS = {
     lookDown: false,
 };
 
-function App() {
+const App = () => {
+    const t = useTranslation().t;
     const canvasRef = useRef(null);
     const wrapperRef = useRef(null);
     const [hasStarted, setHasStarted] = useState(false);

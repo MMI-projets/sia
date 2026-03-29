@@ -33,6 +33,62 @@
     "closedToday": "Fermé aujourd'hui",
     "openTomorrow": "Ouvre demain à 9h30",
     "description": "Bienvenue dans SIA.\nIci, votre perception va évoluer à travers de nouveaux récits. Notre exposition a pour objectif de revisiter certaines BD classiques comme Blake et Mortimer ou Tintin, et de questionner les visions très occidentales qu’elles véhiculaient à l’époque. Nous sommes ici pour raconter ces histoires autrement, en donnant une voix et un point de vue différents, pour offrir une lecture plus inclusive et nuancée des récits que nous aimons.",
-    "cta": "Réserver"
+    "trailerLabel": "Trailer de l'exposition",
+    "cta": "Réserver",
+    "immersion": "L'Immersion",
+    "planche": "Les Planches",
+    "miroir": "Le Miroir",
+    "décodage": "Le Décodage",
+    "heritage": "L'Héritage",
+    "trailerText": "L'exposition propose une relecture analytique des classiques de la bande dessinée (Tintin : Les Cigares du Pharaon, Blake & Mortimer : Le Mystère de la Grande Pyramide) en confrontant l'imaginaire des auteurs aux réalités culturelles et archéologiques."
+  },
+  "experience": {
+    "intro": {
+      "title": "MINI-JEU",
+      "subtitle": "Mini-Jeu",
+      "button": "Jouer",
+      "description": "Ce jeu a été conçu comme une courte expérience interactive, permettant de prolonger l'univers d'exploration et de mystère présent sur le site. Prenez le temps d'observer les détails, testez les objets que vous trouvez et essayez de comprendre quels mécanismes activer pour réussir à vous échapper.",
+      "signoff": "Bonne exploration... et bon jeu !"
+    },
+    "topbar": {
+      "kicker": "Expérience Escape",
+      "timer": "Chrono",
+      "showInfo": "Afficher infos (H)",
+      "hideInfo": "Masquer infos (H)",
+      "fullscreen": "Plein écran",
+      "exitFullscreen": "Quitter plein écran",
+      "restart": "Recommencer"
+    },
+    "hud": {
+      "briefing": "Briefing",
+      "objective": "Objectif",
+      "howToPlay": "Comment jouer",
+      "status": "État",
+      "progress": "Progression",
+      "finalTime": "Temps final :",
+      "stars": "Étoiles :",
+      "promoLabel": "Code promo exclusif joueur :",
+      "copy": "Copier"
+    },
+    "messages": {
+      "victory": "Victoire",
+      "copySuccess": "Code promo copié",
+      "copyError": "Copie impossible sur ce navigateur",
+      "fullscreenError": "Le plein écran est bloqué par le navigateur.",
+      "engineError": "Erreur de chargement du moteur 3D.",
+      "goTicketing": "Aller vers la billetterie"
+    },
+    "controls": {
+      "move": "Déplacement",
+      "look": "Caméra",
+      "forward": "Avancer",
+      "backward": "Reculer",
+      "left": "Gauche",
+      "right": "Droite",
+      "turnLeft": "Tourner à gauche",
+      "turnRight": "Tourner à droite",
+      "lookUp": "Regarder en haut",
+      "lookDown": "Regarder en bas"
+    }
   }
 }

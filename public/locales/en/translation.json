@@ -32,6 +32,62 @@
     "closedToday": "Closed today",
     "openTomorrow": "Opens tomorrow at 9:30 AM",
     "description": "Welcome to SIA.\nHere, your perspective will evolve through new stories. Our exhibition aims to revisit classic comics like Blake and Mortimer or Tintin and question the very Western-focused views they promoted at the time. We are here to tell these stories differently, by sharing new voices and points of view to offer a more inclusive and nuanced look at the stories we love.",
-    "cta": "Book now"
+    "cta": "Book now",
+    "immersion": "The Immersion",
+    "planche": "The Comic Pages",
+    "miroir": "The Mirror",
+    "décodage": "The Decoding",
+    "heritage": "The Heritage",
+    "trailerText": "The exhibition offers an analytical look at comic book classics (Tintin: Cigars of the Pharaoh, Blake & Mortimer: The Mystery of the Great Pyramid) by comparing the authors' imagination with cultural and archaeological realities.",
+    "trailerLabel": "Exhibition trailer"
+  },
+  "experience": {
+    "intro": {
+      "title": "MINI-GAME",
+      "subtitle": "Mini-Game",
+      "button": "Play",
+      "description": "This game was designed as a short interactive experience to extend the world of exploration and mystery found on this site. Take your time to observe the details, test the objects you find, and try to understand which mechanisms to activate to make your escape.",
+      "signoff": "Happy exploring... and enjoy the game!"
+    },
+    "topbar": {
+      "kicker": "Escape Experience",
+      "timer": "Timer",
+      "showInfo": "Show info (H)",
+      "hideInfo": "Hide info (H)",
+      "fullscreen": "Fullscreen",
+      "exitFullscreen": "Exit fullscreen",
+      "restart": "Restart"
+    },
+    "hud": {
+      "briefing": "Briefing",
+      "objective": "Objective",
+      "howToPlay": "How to play",
+      "status": "Status",
+      "progress": "Progress",
+      "finalTime": "Final time:",
+      "stars": "Stars:",
+      "promoLabel": "Exclusive player promo code:",
+      "copy": "Copy"
+    },
+    "messages": {
+      "victory": "Victory",
+      "copySuccess": "Promo code copied",
+      "copyError": "Copy failed on this browser",
+      "fullscreenError": "Fullscreen is blocked by your browser.",
+      "engineError": "Error loading the 3D engine.",
+      "goTicketing": "Go to tickets"
+    },
+    "controls": {
+      "move": "Movement",
+      "look": "Camera",
+      "forward": "Move forward",
+      "backward": "Move backward",
+      "left": "Move left",
+      "right": "Move right",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right",
+      "lookUp": "Look up",
+      "lookDown": "Look down"
+    }
   }
 }
