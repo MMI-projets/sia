@@ -4,19 +4,18 @@ import "../../styles/section.css";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 import AvecVr from "../../assets/image/avec-vr.png";
 import SansVr from "../../assets/image/sans-vr.png";
-import Planche01 from "../../assets/image/planches/planche01.png";
-import Planche02 from "../../assets/image/planches/planche02.png";
-import Planche03 from "../../assets/image/planches/planche03.png";
-import Planche04 from "../../assets/image/planches/planche04.png";
-import Planche05 from "../../assets/image/planches/planche05.png";
-import Planche06 from "../../assets/image/planches/planche06.png";
-import Planche07 from "../../assets/image/planches/planche07.png";
-import Planche08 from "../../assets/image/planches/planche08.png";
-import Planche09 from "../../assets/image/planches/planche09.png";
-import Planche10 from "../../assets/image/planches/planche10.png";
-import Planche11 from "../../assets/image/planches/planche11.png";
+import Planche01 from "../../assets/image/planches/planche-01.png";
+import Planche02 from "../../assets/image/planches/planche-02.png";
+import Planche03 from "../../assets/image/planches/planche-03.png";
+import Planche04 from "../../assets/image/planches/planche-04.png";
+import Planche05 from "../../assets/image/planches/planche-05.png";
+import Planche06 from "../../assets/image/planches/planche-06.png";
+import Planche07 from "../../assets/image/planches/planche-07.png";
+import Planche08 from "../../assets/image/planches/planche-08.png";
+
 import TintinCongo from "../../assets/image/tintin-congo.png";
 import TintinPharaon from "../../assets/image/tintin-pharaon.png";
+import Miroir from "../../assets/image/miroir.png";
 
 
 export default function Immersion() {
@@ -231,17 +230,15 @@ export default function Immersion() {
         <div className="imx-shell imx-reveal">
           <h2 className="imx-panel-title">LES PLANCHES</h2>
           <div className="planches-gallery">
-            <img src={Planche01} alt="Planche de la Bande dessinée 1" />
-            <img src={Planche02} alt="Planche de la Bande dessinée 2" />
-            <img src={Planche03} alt="Planche de la Bande dessinée 3" />
-            <img src={Planche04} alt="Planche de la Bande dessinée 4" />
-            <img src={Planche05} alt="Planche de la Bande dessinée 5" />
-            <img src={Planche06} alt="Planche de la Bande dessinée 6" />
-            <img src={Planche07} alt="Planche de la Bande dessinée 7" />
-            <img src={Planche08} alt="Planche de la Bande dessinée 8" />
-            <img src={Planche09} alt="Planche de la Bande dessinée 9" />
-            <img src={Planche10} alt="Planche de la Bande dessinée 10" />
-            <img src={Planche11} alt="Planche de la Bande dessinée 11" />
+            <img src={Planche01} alt="Planche de Tintin : Les Cigares du Pharaons " />
+            <img src={Planche02} alt="Planche de Tintin : Les Cigares du Pharaons" />
+            <img src={Planche03} alt="Planche de Tintin : Les Cigares du Pharaons" />
+            <img src={Planche04} alt="Planche de Tintin : Les Cigares du Pharaons" />
+            <img src={Planche05} alt="Planche de Blake et Mortimer : Les Mystères de la Grande Pyramides" />
+            <img src={Planche06} alt="Planche de Blake et Mortimer : Les Mystères de la Grande Pyramides" />
+            <img src={Planche07} alt="Planche de Blake et Mortimer : Les Mystères de la Grande Pyramides" />
+            <img src={Planche08} alt="Planche de Blake et Mortimer : Les Mystères de la Grande Pyramides" />
+            
           </div>
         </div>
       </section>
@@ -250,8 +247,8 @@ export default function Immersion() {
         <div className="imx-shell imx-reveal">
           <h2 className="imx-panel-title">LE MIROIR</h2>
 
-          <div className="imx-media-placeholder imx-media-placeholder--hero">
-            PLACEHOLDER IMAGE COMPARATIVE
+          <div className="miroir-intro">
+            <img src={Miroir} alt="Image de la comparaison entre la réalité et la fiction" className="imx-miroir-image" />
           </div>
 
           <div className="imx-text-columns">
