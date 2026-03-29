@@ -594,7 +594,7 @@ html {
 .imx-vr-kicker {
   margin: 0 0 24px;
   font-family: 'RousseauDeco', serif;
-  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  font-size: clamp(1.25rem, 2.5vw, 1.60rem) ;
   color: #e8dcc8;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -642,13 +642,6 @@ html {
   animation: imx-float 3.6s ease-in-out infinite;
 }
 
-.imx-headset-orb span {
-  font-family: 'RousseauDeco', serif;
-  font-size: 0.9rem;
-  color: #f5d78e;
-  letter-spacing: 0.08em;
-  text-align: center;
-}
 
 @keyframes imx-float {
 
@@ -858,7 +851,7 @@ html {
   font-size: clamp(1.8rem, 3.5vw, 2.8rem);
   letter-spacing: 0.05em;
   color: #eadfb8;
-  margin-bottom: 30 px;
+  margin-bottom: 40px;
 }
 
 .imx-panel-title::after {

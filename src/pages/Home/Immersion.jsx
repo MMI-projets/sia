@@ -15,6 +15,7 @@ import Planche08 from "../../assets/image/planches/planche-08.png";
 import TintinCongo from "../../assets/image/tintin-congo.png";
 import TintinPharaon from "../../assets/image/tintin-pharaon.png";
 import Miroir from "../../assets/image/miroir.png";
+import CasqueVr from "../../assets/image/apple-vision-pro.png";
 
 export default function Immersion() {
   const location = useLocation();
@@ -34,14 +35,54 @@ export default function Immersion() {
   const [activeId, setActiveId] = useState(sections[0].id);
 
   const planchesData = [
-    { id: 1, src: Planche01, title: "Les Cigares du Pharaon", desc: "Détails sur la composition de cette planche et le contexte historique." },
-    { id: 2, src: Planche02, title: "Les Cigares du Pharaon", desc: "Analyse des décors et de la précision architecturale voulue par Hergé." },
-    { id: 3, src: Planche03, title: "Les Cigares du Pharaon", desc: "Évolution du trait et de la ligne claire dans cette séquence." },
-    { id: 4, src: Planche04, title: "Les Cigares du Pharaon", desc: "L'orientalisme illustré à travers le choix des couleurs et des costumes." },
-    { id: 5, src: Planche05, title: "Le Mystère de la Grande Pyramide", desc: "La rigueur scientifique d'Edgar P. Jacobs dans la reproduction des hiéroglyphes." },
-    { id: 6, src: Planche06, title: "Le Mystère de la Grande Pyramide", desc: "L'utilisation de la lumière et du mystère dans les souterrains." },
-    { id: 7, src: Planche07, title: "Le Mystère de la Grande Pyramide", desc: "Confrontation entre le mythe archéologique et le récit d'aventure." },
-    { id: 8, src: Planche08, title: "Le Mystère de la Grande Pyramide", desc: "Le découpage théâtral typique des aventures de Blake et Mortimer." },
+    {
+      id: 1,
+      src: Planche01,
+      title: "Les Cigares du Pharaon",
+      desc: "Tintin et Milou découvrent le mystérieux symbole de Kih-Oskh sur des cigares, point de départ d'une aventure haletante à travers l'Orient."
+    },
+    {
+      id: 2,
+      src: Planche02,
+      title: "Les Cigares du Pharaon",
+      desc: "Après un crash spectaculaire en avion, Tintin se retrouve au cœur de la jungle, illustrant parfaitement la maîtrise de la 'ligne claire' d'Hergé."
+    },
+    {
+      id: 3,
+      src: Planche03,
+      title: "Les Cigares du Pharaon",
+      desc: "Une séquence dynamique montrant Tintin aux prises avec des ennemis dans un hôpital psychiatrique, mêlant suspense et humour visuel."
+    },
+    {
+      id: 4,
+      src: Planche04,
+      title: "Les Cigares du Pharaon",
+      desc: "Poursuite effrénée à travers les fourrés où Milou seconde son maître avec courage, une planche riche en mouvement et en décors naturels."
+    },
+    {
+      id: 5,
+      src: Planche05,
+      title: "Le Mystère de la Grande Pyramide",
+      desc: "Blake et Mortimer explorent les bas-fonds du Caire, entre complots archéologiques et ambiance nocturne mystérieuse signée Edgar P. Jacobs."
+    },
+    {
+      id: 6,
+      src: Planche06,
+      title: "Le Mystère de la Grande Pyramide",
+      desc: "Une confrontation tendue dans un entrepôt où le Capitaine Blake fait face au redoutable Olrik, soulignant le réalisme détaillé des décors."
+    },
+    {
+      id: 7,
+      src: Planche07,
+      title: "Le Mystère de la Grande Pyramide",
+      desc: "Une planche iconique dominée par la majesté de la pyramide de Khéops, capturant l'immensité du désert et la quête des secrets enfouis."
+    },
+    {
+      id: 8,
+      src: Planche08,
+      title: "Le Mystère de la Grande Pyramide",
+      desc: "L'enquête s'intensifie sous le soleil brûlant de l'Égypte, entre interrogatoires et découvertes archéologiques majeures au pied des monuments."
+    },
   ];
 
   useEffect(() => {
@@ -183,7 +224,7 @@ export default function Immersion() {
 
           <div className="imx-vr-layout imx-reveal">
             <div className="imx-vr-copy">
-              <p className="imx-vr-kicker">L'EXPERIENCE VR : "LE MYTHE A L'EPREUVE DU RÉEL"</p>
+              <h2 className="imx-vr-kicker">L'EXPERIENCE VR : "LE MYTHE A L'EPREUVE DU RÉEL"</h2>
 
               <div className="imx-vr-block">
                 <h3>Le concept</h3>
@@ -212,8 +253,8 @@ export default function Immersion() {
 
             <div className="imx-vr-visual" aria-hidden="true">
               <div className="imx-headset-orb">
+                <img src={CasqueVr} alt="Image du casque de réalité virtuelle Apple Vision Pro" className="imx-headset-image" />
               </div>
-              <span className="imx-360">360°</span>
             </div>
           </div>
 
@@ -241,8 +282,8 @@ export default function Immersion() {
           <h2 className="imx-panel-title imx-reveal">LES PLANCHES</h2>
           <div className="planches-gallery">
             {planchesData.map((planche, index) => (
-              <button 
-                key={planche.id} 
+              <button
+                key={planche.id}
                 className="planche-thumb-btn imx-reveal"
                 style={{ transitionDelay: `${index * 0.1}s` }}
                 onClick={() => setSelectedPlanche(planche)}
@@ -259,7 +300,7 @@ export default function Immersion() {
         <div className="imx-shell imx-reveal">
           <h2 className="imx-panel-title">LE MIROIR</h2>
 
-            <img src={Miroir} alt="Image de la comparaison entre la réalité et la fiction" className="imx-miroir-image" />
+          <img src={Miroir} alt="Image de la comparaison entre la réalité et la fiction" className="imx-miroir-image" />
 
           <div className="imx-text-columns">
             <article>
@@ -301,7 +342,7 @@ export default function Immersion() {
           <div className="imx-decodage-row imx-decodage-row--reverse">
             <div className="media-bd">
               <img src={TintinCongo} alt="Tintin au Congo" />
-              
+
             </div>
             <article className="imx-decodage-copy">
               <h3>Tintin au Congo</h3>
@@ -318,7 +359,7 @@ export default function Immersion() {
         <div className="imx-lightbox-overlay" onClick={() => setSelectedPlanche(null)}>
           <div className="imx-lightbox-content" onClick={(e) => e.stopPropagation()}>
             <button className="imx-lightbox-close" onClick={() => setSelectedPlanche(null)}>✕</button>
-            
+
             <figure className="imx-lightbox-figure">
               <div className="imx-lightbox-img-wrapper">
                 <img src={selectedPlanche.src} alt={selectedPlanche.title} />
