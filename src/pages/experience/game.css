@@ -109,12 +109,7 @@
 	color: #fff;
 }
 
-.mini-preview-overlay h2 {
-	margin: 0;
-	font-size: clamp(2rem, 4vw, 3.1rem);
-	font-family: 'RousseauDeco', sans-serif;
-	letter-spacing: 0.03em;
-}
+
 
 .mini-preview-overlay button {
 	border: 1px solid rgba(255, 255, 255, 0.88);

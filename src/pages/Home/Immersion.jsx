@@ -12,14 +12,14 @@ import Planche05 from "../../assets/image/planches/planche-05.png";
 import Planche06 from "../../assets/image/planches/planche-06.png";
 import Planche07 from "../../assets/image/planches/planche-07.png";
 import Planche08 from "../../assets/image/planches/planche-08.png";
-
 import TintinCongo from "../../assets/image/tintin-congo.png";
 import TintinPharaon from "../../assets/image/tintin-pharaon.png";
 import Miroir from "../../assets/image/miroir.png";
 
-
 export default function Immersion() {
   const location = useLocation();
+  const [selectedPlanche, setSelectedPlanche] = useState(null);
+
   const sections = useMemo(
     () => [
       { id: "imx-s1", label: "Les dispositifs de l'agence" },
@@ -32,6 +32,17 @@ export default function Immersion() {
 
   const [showNav, setShowNav] = useState(false);
   const [activeId, setActiveId] = useState(sections[0].id);
+
+  const planchesData = [
+    { id: 1, src: Planche01, title: "Les Cigares du Pharaon", desc: "Détails sur la composition de cette planche et le contexte historique." },
+    { id: 2, src: Planche02, title: "Les Cigares du Pharaon", desc: "Analyse des décors et de la précision architecturale voulue par Hergé." },
+    { id: 3, src: Planche03, title: "Les Cigares du Pharaon", desc: "Évolution du trait et de la ligne claire dans cette séquence." },
+    { id: 4, src: Planche04, title: "Les Cigares du Pharaon", desc: "L'orientalisme illustré à travers le choix des couleurs et des costumes." },
+    { id: 5, src: Planche05, title: "Le Mystère de la Grande Pyramide", desc: "La rigueur scientifique d'Edgar P. Jacobs dans la reproduction des hiéroglyphes." },
+    { id: 6, src: Planche06, title: "Le Mystère de la Grande Pyramide", desc: "L'utilisation de la lumière et du mystère dans les souterrains." },
+    { id: 7, src: Planche07, title: "Le Mystère de la Grande Pyramide", desc: "Confrontation entre le mythe archéologique et le récit d'aventure." },
+    { id: 8, src: Planche08, title: "Le Mystère de la Grande Pyramide", desc: "Le découpage théâtral typique des aventures de Blake et Mortimer." },
+  ];
 
   useEffect(() => {
     const routeToSection = {
@@ -162,7 +173,6 @@ export default function Immersion() {
         <span className="imx-side-line" aria-hidden="true" />
       </nav>
 
-
       <section className="imx-panel imx-panel--devices" id="imx-s1" aria-label="Les dispositifs de l'agence">
         <div className="imx-shell">
           <div className="imx-intro-bridge imx-reveal">
@@ -227,18 +237,20 @@ export default function Immersion() {
       </section>
 
       <section className="imx-panel imx-panel--planches" id="imx-s2" aria-label="Section les planches">
-        <div className="imx-shell imx-reveal">
-          <h2 className="imx-panel-title">LES PLANCHES</h2>
+        <div className="imx-shell">
+          <h2 className="imx-panel-title imx-reveal">LES PLANCHES</h2>
           <div className="planches-gallery">
-            <img src={Planche01} alt="Planche de Tintin : Les Cigares du Pharaons " />
-            <img src={Planche02} alt="Planche de Tintin : Les Cigares du Pharaons" />
-            <img src={Planche03} alt="Planche de Tintin : Les Cigares du Pharaons" />
-            <img src={Planche04} alt="Planche de Tintin : Les Cigares du Pharaons" />
-            <img src={Planche05} alt="Planche de Blake et Mortimer : Les Mystères de la Grande Pyramides" />
-            <img src={Planche06} alt="Planche de Blake et Mortimer : Les Mystères de la Grande Pyramides" />
-            <img src={Planche07} alt="Planche de Blake et Mortimer : Les Mystères de la Grande Pyramides" />
-            <img src={Planche08} alt="Planche de Blake et Mortimer : Les Mystères de la Grande Pyramides" />
-            
+            {planchesData.map((planche, index) => (
+              <button 
+                key={planche.id} 
+                className="planche-thumb-btn imx-reveal"
+                style={{ transitionDelay: `${index * 0.1}s` }}
+                onClick={() => setSelectedPlanche(planche)}
+                aria-label={`Agrandir la planche ${planche.title}`}
+              >
+                <img src={planche.src} alt={`Planche de ${planche.title}`} />
+              </button>
+            ))}
           </div>
         </div>
       </section>
@@ -247,9 +259,7 @@ export default function Immersion() {
         <div className="imx-shell imx-reveal">
           <h2 className="imx-panel-title">LE MIROIR</h2>
 
-          <div className="miroir-intro">
             <img src={Miroir} alt="Image de la comparaison entre la réalité et la fiction" className="imx-miroir-image" />
-          </div>
 
           <div className="imx-text-columns">
             <article>
@@ -303,6 +313,24 @@ export default function Immersion() {
         </div>
       </section>
 
+      {/* MODALE POUR PLANCHES */}
+      {selectedPlanche && (
+        <div className="imx-lightbox-overlay" onClick={() => setSelectedPlanche(null)}>
+          <div className="imx-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <button className="imx-lightbox-close" onClick={() => setSelectedPlanche(null)}>✕</button>
+            
+            <figure className="imx-lightbox-figure">
+              <div className="imx-lightbox-img-wrapper">
+                <img src={selectedPlanche.src} alt={selectedPlanche.title} />
+              </div>
+              <figcaption className="imx-lightbox-text">
+                <h3>{selectedPlanche.title}</h3>
+                <p>{selectedPlanche.desc}</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      )}
 
     </main>
   );

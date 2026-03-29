@@ -127,7 +127,7 @@ function App() {
                         <div className="mini-preview-card">
                             <div className="mini-preview-visual" />
                             <div className="mini-preview-overlay">
-                                <h2>Mini-Jeu</h2>
+                                
                                 <button
                                     onClick={() => {
                                         setHasStarted(true);
@@ -143,8 +143,9 @@ function App() {
                         <p className="mini-intro-copy">
                             Ce jeu a été conçu comme une courte expérience interactive, permettant de prolonger l’univers d’exploration et de mystère présenté sur le site. Prenez le temps d’observer les détails, testez les objets que vous trouvez et essayez de comprendre quels mécanismes activer pour réussir à vous échapper.                        </p>
 
-                        <p className="mini-intro-signoff">
-                            Bonne exploration… et bon jeu !</p>
+                        <h3 className="mini-intro-signoff">
+                            Bonne exploration… et bon jeu !
+                        </h3>
                     </section>
                 </main>
             </>
