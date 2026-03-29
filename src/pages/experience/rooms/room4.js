@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 
-export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
+export const createRoom4 = (scene, camera, onWin, onProgress = () => { }) => {
 	const room4Group = new THREE.Group();
 	room4Group.position.set(0, 0, -34);
 	scene.add(room4Group);
@@ -396,6 +396,29 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => {}) => {
 		uvGlow.material.opacity = Math.max(uvGlow.material.opacity - deltaSeconds * 1.2, 0);
 		plaqueHidden.material.opacity = Math.max(plaqueHidden.material.opacity - deltaSeconds * 0.25, revealProgress * 0.85);
 	};
+	// =========================
+	// UI HUD (touches affichées)
+	// =========================
+	const createRoom4HUD = () => {
+		const hud = document.createElement('div');
+		hud.className = 'room4-key-hud';
+
+		hud.innerHTML = `
+		<div class="room4-key-hud-content">
+			<h4>Commandes UV</h4>
+			<ul>
+				<li>Activer lampe <b>F</b></li>
+				<li>Observer <b>Souris</b></li>
+				<li>Se déplacer <b>ZQSD</b></li>
+			</ul>
+		</div>
+	`;
+
+		const container = document.getElementById('game-canvas-container');
+		if (container) container.appendChild(hud);
+	};
+
+	createRoom4HUD();
 
 	return { group: room4Group, toggleUvLamp, update };
 };

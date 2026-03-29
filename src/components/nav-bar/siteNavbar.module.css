@@ -10,7 +10,6 @@
   box-sizing: border-box;
 }
 
-/* Homepage nav: force all text to black and remove underline/line */
 .siteNav.homepage,
 .siteNav.homepage * {
   --site-nav-link-color: #111 !important;
@@ -26,7 +25,7 @@
   justify-content: center;
   justify-self: center;
   margin-top: 15px;
-  padding: 5 15px;
+  padding: 5px 15px;
 }
 
 .siteLogo {
@@ -56,10 +55,10 @@
 .siteLogoMarkOnDark {
   border-radius: 999px;
   background:
-    radial-gradient(circle, rgba(245, 215, 142, 0.22) 0%, rgba(245, 215, 142, 0.08) 48%, rgba(245, 215, 142, 0) 72%);
+          radial-gradient(circle, rgba(245, 215, 142, 0.22) 0%, rgba(245, 215, 142, 0.08) 48%, rgba(245, 215, 142, 0) 72%);
   box-shadow:
-    0 0 0 1px rgba(245, 215, 142, 0.22),
-    0 0 30px rgba(245, 215, 142, 0.18);
+          0 0 0 1px rgba(245, 215, 142, 0.22),
+          0 0 30px rgba(245, 215, 142, 0.18);
 }
 
 .siteLogoMarkOnDark img {
@@ -130,7 +129,6 @@
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-
 .siteNavSelect {
   position: relative;
 }
@@ -149,7 +147,6 @@
   font-size: 0.8em;
   line-height: 1;
 }
-
 
 .siteSelectMenu {
   position: absolute;
@@ -220,8 +217,10 @@
 }
 
 .homepage .siteCta {
-  background: transparent;
-  box-shadow: none;
+  background: #111;
+  color: #f5d78e !important;
+  border-color: #f5d78e;
+  box-shadow: 0 2px 8px 0 rgba(245,215,142,0.10);
 }
 
 .siteCta:hover,
@@ -395,4 +394,8 @@
   .siteLangBtn {
     font-size: 0.72rem;
   }
+}
+
+.site-navbar {
+  background-color: #F5F5F5 !important;
 }

@@ -1,5 +1,5 @@
 :root {
-    --font-title: 'RousseauDeco', serif;
+  --font-title: 'RousseauDeco', serif;
   --font-copy: 'ITC Benguiat Std', serif;
   --font-copy-alt: 'RousseauDeco', serif;
   --color-bg: #F5F5F5;
@@ -18,40 +18,42 @@
   --step-active-gradient: radial-gradient(circle at 30% 30%, #2f92d0 0%, #0d3e6b 84%);
   --ticketing-title-fallback: #3d7e84;
   --color-gradient: linear-gradient(90deg,
-      #2f6f77 0%,
-      #4e8798 34%,
-      #78a4be 50%,
-      #4e8798 66%,
-      #2f6f77 100%);
+  #2f6f77 0%,
+  #4e8798 34%,
+  #78a4be 50%,
+  #4e8798 66%,
+  #2f6f77 100%);
 }
- 
 
 .container {
   max-width: 1000px;
   margin: 0 auto;
   padding: 40px 20px;
-  font-family: 'RousseauDeco', serif;
+  font-family: 'RousseauDeco', 'Cinzel Decorative', serif;
   color: var(--color-text);
+  background-color: var(--color-bg);
 }
 
 .header h1 {
   text-align: center;
-  font-size: 3rem;
-  color: var(--color-primary);
+  font-size: 4rem;
+  background: var(--color-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   letter-spacing: 5px;
-  margin-bottom: 60px;
+  margin-bottom: 65px;
   border-bottom: 2px solid #eee;
   padding-bottom: 20px;
 }
 
 .section {
+  background-color: var(--color-bg);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 40px;
   margin-bottom: 80px;
 }
 
-/* Permet d'inverser l'ordre image/texte pour la première section */
 .section-reverse {
   flex-direction: row;
 }
@@ -61,9 +63,11 @@
   font-size: 6rem;
   font-style: normal;
   line-height: normal;
-  color: #3D7E84;
   margin: 0 0 20px 0;
   font-weight: bold;
+  background: var(--color-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .text-content {
@@ -72,6 +76,7 @@
   text-align: justify;
   font-size: 0.95rem;
   font-family: 'ITC Benguiat Std', serif;
+  color: var(--color-text);
 }
 
 .image-container {
@@ -80,7 +85,7 @@
 }
 
 .comic-cover {
-  width: 100%;
+  width: 75%;
   height: auto;
   box-shadow: 0 15px 35px rgba(0,0,0,0.2);
   border-radius: 4px;
@@ -94,15 +99,13 @@
   letter-spacing: 1px;
 }
 
-/* Responsive pour mobile */
 @media (max-width: 768px) {
   .section, .section-reverse {
     flex-direction: column;
     align-items: center;
   }
-  
   .image-container {
-    order: -1; /* Met l'image au dessus du texte sur mobile */
+    order: -1;
     flex: 0 0 auto;
     width: 80%;
   }

@@ -3,7 +3,6 @@ export const SUMMARY_ITEMS = [
   { id: "planches", label: "Planches", to: "/planches" },
   { id: "miroir", label: "Le miroir", to: "/miroir" },
   { id: "decodage", label: "Le décodage", to: "/decodage" },
-  { id: "heritage", label: "L'héritage", to: "/heritage" },
 ];
 
 const SUMMARY_PATHS = SUMMARY_ITEMS.map((item) => item.to);

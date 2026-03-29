@@ -4,11 +4,10 @@ import react from '@vitejs/plugin-react'
 import { cwd } from 'node:process'
 
 export default defineConfig(({ mode }) => {
-    // Charge les variables d'environnement (ex: VITE_API_PROXY_TARGET)
     const env = loadEnv(mode, cwd(), '')
-    const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://api.localhost'
+    const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://api.sia-exposition.fr'
 
-            const forwardAuthHeaders = (proxy) => {
+    const forwardAuthHeaders = (proxy) => {
         proxy.on('proxyReq', (proxyReq, req) => {
             const authorization = req.headers['authorization']
 
