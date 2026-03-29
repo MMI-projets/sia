@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
-import { Link } from "react-router";
+import {useRef, useState} from "react";
+import {Link} from "react-router";
 import "../../styles/homepage.css";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 import HomeHero from "./3d/hero";
-import { useTranslation } from "react-i18next";
+import {useTranslation} from "react-i18next";
+import Podcast from "../../assets/podcast.mp3";
 
 // Configuration des thèmes avec leurs styles spécifiques
 const themeItems = [
@@ -42,7 +43,7 @@ const themeItems = [
 ];
 
 const Home = () => {
-    const { t } = useTranslation();
+    const {t} = useTranslation();
     const [hoveredItem, setHoveredItem] = useState(null);
     const videoRef = useRef(null);
     const [isPlaying, setIsPlaying] = useState(false);
@@ -72,6 +73,18 @@ const Home = () => {
         return status.includes("openTo") ? "#4caf50" : "#f44336";
     };
 
+    const audioRef = useRef(null);
+
+    const toggleAudio = () => {
+        if (!audioRef.current) return;
+
+        if (isPlaying) {
+            audioRef.current.pause();
+        } else {
+            audioRef.current.play();
+        }
+    };
+
     return (
         <div className="hp-root">
             <SiteNavbar
@@ -91,7 +104,7 @@ const Home = () => {
                 <footer className="hp-footer">
                     <div className="hp-open-bar">
                         <div className="hp-dot-container">
-                            <span className="hp-open-dot" style={{ backgroundColor: dotColor() }} />
+                            <span className="hp-open-dot" style={{backgroundColor: dotColor()}}/>
                             <span className="hp-open-text">{t(openOrClosed())}</span>
                         </div>
                         <Link to="/billetterie" className="hp-cta">{t("homepage.ticketing")}</Link>
@@ -152,15 +165,40 @@ const Home = () => {
                                 onPause={() => setIsPlaying(false)}
                                 onEnded={() => setIsPlaying(false)}
                             >
-                                <source src="/trailer/teaser_sia_web.webm" type="video/webm" />
-                                <source src="/trailer/teaser_sia_web.mp4" type="video/mp4" />
+                                <source src="/trailer/teaser_sia_web.webm" type="video/webm"/>
+                                <source src="/trailer/teaser_sia_web.mp4" type="video/mp4"/>
                             </video>
                             {!isPlaying && (
                                 <button className="hp-trailer-overlay" onClick={handlePlay}>
-                                    <span className="hp-trailer-play" />
+                                    <span className="hp-trailer-play"/>
                                     <span className="hp-trailer-label">{t("homepage.trailerLabel") || "Trailer"}</span>
                                 </button>
                             )}
+                        </div>
+                    </div>
+                    <div className="hp-extended-row hp-extended-row--podcast">
+                        <div className="hp-podcast-player-container">
+                            <button
+                                className={`hp-podcast-play ${isPlaying ? "is-playing" : ""}`}
+                                onClick={toggleAudio}
+                                aria-label={isPlaying ? "Pause podcast" : "Play podcast"}
+                            />
+                            <audio
+                                ref={audioRef}
+                                src={Podcast}
+                                className="hp-audio-element"
+                                controls
+                                onPlay={() => setIsPlaying(true)}
+                                onPause={() => setIsPlaying(false)}
+                                onEnded={() => setIsPlaying(false)}
+                            />
+                            <span className="hp-podcast-label">Between the Lines</span>
+                        </div>
+                        <div className="hp-extended-podcast">
+                            <p>
+                                Notre équipe a également réalisé un podcast en anglais pour accompagner l'exposition, afin de vous
+                                permettre d'en apprendre davantage sur les thématiques abordées.
+                            </p>
                         </div>
                     </div>
                 </div>
