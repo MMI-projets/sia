@@ -215,7 +215,6 @@
   font-size: 0.74rem;
   letter-spacing: 0.11em;
   color: var(--site-nav-active-color, #000000);
-  background: #fff;
   box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
   transition: background 0.32s cubic-bezier(.4,0,.2,1), color 0.32s cubic-bezier(.4,0,.2,1), box-shadow 0.32s cubic-bezier(.4,0,.2,1), border-color 0.32s cubic-bezier(.4,0,.2,1), transform 0.22s cubic-bezier(.4,0,.2,1);
 }

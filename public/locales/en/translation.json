@@ -22,5 +22,16 @@
     "section.title": "Who are we?",
     "section.p": "The exhibition 'Sia: Between Two Shores' is an original creation by the Kaleido agency. Just like a kaleidoscope that offers many perspectives, Kaleido creates cultural journeys that invite you to see things differently. Through accessible and nuanced storytelling, the agency explores how art is represented to show that the world is much broader than the stories we tell.",
     "section.cta": "Visit the agency"
+  },
+  "homepage": {
+    "title": "Sia: Between Two Shores",
+    "slogan": "Visions of the East and Perspectives of the West.",
+    "subtitle": "See your favorite comics in a whole new light",
+    "openFrom": "Opens at 9:30 AM",
+    "openTo": "Open until 6:00 PM",
+    "closedToday": "Closed today",
+    "openTomorrow": "Opens tomorrow at 9:30 AM",
+    "description": "Welcome to SIA.\nHere, your perspective will evolve through new stories. Our exhibition aims to revisit classic comics like Blake and Mortimer or Tintin and question the very Western-focused views they promoted at the time. We are here to tell these stories differently, by sharing new voices and points of view to offer a more inclusive and nuanced look at the stories we love.",
+    "cta": "Book now"
   }
 }

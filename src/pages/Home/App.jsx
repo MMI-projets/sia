@@ -3,6 +3,7 @@ import "../../styles/homepage.css";
 import caseBdAccueilImg from "../../assets/image/case-bd-accueil.png";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 import HomeHero from "./3d/hero";
+import { useTranslation } from "react-i18next";
 
 const themeItems = [
   { label: "L'immersion", to: "/immersion" },
@@ -13,10 +14,31 @@ const themeItems = [
 ];
 
 export default function Home() {
+  const t = useTranslation().t;
+
+  const openOrClosed = () => {
+        const now = new Date();
+        const day = now.getDay();
+        const hour = now.getHours();
+        const minute = now.getMinutes();
+
+        if (day === 0) {
+            return "homepage.closedToday"; // Fermé le dimanche
+        } else if (hour < 9 || (hour === 9 && minute < 30)) {
+            return "homepage.openFrom"; // Ouvre à 9h30
+        } else if (hour < 18 || (hour === 18 && minute === 0)) {
+            return "homepage.openTo"; // Ouvert jusqu'à 18h00
+        } else {
+            return "homepage.openTomorrow"; // Ouvre demain à 9h30
+        }
+  }
+
+  const dotColor = () => {
+    return openOrClosed() === "homepage.closedToday" || openOrClosed() === "homepage.openTomorrow" ? "#f44336" : "#4caf50";
+  }
+
   return (
       <div className="hp-root">
-
-        {/* === Barre de navigation (Toujours visible en haut) === */}
         <SiteNavbar
             className="hp-nav homepage"
             backgroundColor="transparent"
@@ -25,40 +47,36 @@ export default function Home() {
             langColor="#eee"
         />
 
-        {/* === Scène 3D avec le contenu HTML superposé === */}
         <HomeHero>
-          <section className="hp-hero" aria-label="Présentation de l'exposition">
+          <section className="hp-hero">
             <div className="hp-hero-copy">
-              <h1 className="hp-hero-title">SIA&nbsp;: ENTRE DEUX RIVES</h1>
-              <p className="hp-hero-subtitle">Visions d'Orient et regards d'Occident.</p>
+              <h1 className="hp-hero-title">{t("homepage.title")}</h1>
+              <p className="hp-hero-subtitle">{t("homepage.slogan")}</p>
             </div>
           </section>
 
-          {/* Le footer est maintenant enfant de HomeHero et sera animé avec le titre ! */}
           <footer className="hp-footer">
             <div className="hp-open-bar">
               <span className="hp-open-dot" aria-hidden="true" />
-              <span className="hp-open-text">Ouvert aujourd'hui de 9h30 à 18h00</span>
-              <Link to="/billetterie" className="hp-cta">BILLETTERIE</Link>
+              <span className="hp-open-text">{t(openOrClosed())}</span>
+              <Link to="/billetterie" className="hp-cta">{t("homepage.ticketing")}</Link>
             </div>
           </footer>
         </HomeHero>
 
         <section className="hp-extended" aria-label="Suite de la page d'accueil">
           <div className="hp-extended-shell">
-            <h2 className="hp-extended-title">RETOUVEZ VOS BD COMME VOUS LES AVEZ JAMAIS CONNUS</h2>
+            <h2 className="hp-extended-title">{t("homepage.subtitle")}</h2>
             <p className="hp-extended-intro">
-              <strong>Bienvenue dans SIA</strong>
-              <br />
-              Ici, votre perception peut évoluer à travers de nouveaux récits...
+                {t("homepage.description")}
             </p>
 
             <div className="hp-extended-row hp-extended-row--themes">
               <figure className="hp-comic-spotlight">
-                <img src={caseBdAccueilImg} alt="Case de bande dessinee mise en avant" />
+                <img src={caseBdAccueilImg} alt="" />
               </figure>
 
-              <ol className="hp-theme-list" aria-label="Parcours en cinq étapes">
+              <ol className="hp-theme-list" aria-label="Un Parcours en cinq étapes">
                 {themeItems.map((item, index) => (
                     <li key={item.label}>
                       <Link to={item.to} className="hp-theme-item" aria-label={`Aller vers ${item.label}`}>

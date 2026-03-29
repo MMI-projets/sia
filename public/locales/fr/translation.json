@@ -1,5 +1,5 @@
 {
-  "tintin" : "Tintin",
+  "tintin": "Tintin",
   "tintin.bdTitle": "Les Aventures de Tintin : Les Cigares du pharaon",
   "blakeMortimer": "Blake & Mortimer",
   "blakeMortimer.bdTitle": "Blake & Mortimer : Le Mystère de la Grande Pyramide",
@@ -17,10 +17,22 @@
   "univers.tintin.p1": "Les Aventures de Tintin est une célèbre série de bande dessinée créée par le belge Hergé, dont le jeune reporter apparaît pour la première fois en 1929 dans Le Petit Vingtième. Suivant Tintin et son chien Milou dans des enquêtes à travers le monde, la série mêle mystère, aventure et humour dans un style « ligne claire » qui en a fait l'une des BD les plus influentes du XXᵉ siècle.",
   "univers.tintin.p2": "Parmi ces aventures, Les Cigares du pharaon (feuilleton 1932-1934, puis album) débute en Égypte, où Tintin découvre un tombeau mystérieux qui l'entraîne dans une enquête internationale sur un réseau de trafic d'opium. De l'Égypte à l'Inde, l'histoire enchaîne sociétés secrètes, poursuites et énigmes antiques.",
   "univers.tintin.p3": "L'album introduit également les célèbres détectives Dupond et Dupont. En 1955, Hergé redessine et met en couleur l'intégralité de l'histoire pour l'adapter au format moderne des éditions Casterman. Cette version remaniée, plus courte et graphiquement cohérente avec les albums d'après-guerre, est aujourd'hui la plus connue.",
-  "agency" : {
+  "agency": {
     "name": "L'Agence",
     "section.title": "Qui sommes-nous ?",
-    "section.p" : "L'exposition Sia : Entre Deux Rives est une création originale de l'agence Kaleido. À l'image d'un kaléidoscope qui multiplie les points de vue, Kaleido conçoit des parcours culturels qui invitent à décaler le regard. À travers une médiation accessible et nuancée, l'agence interroge les représentations dans l'art pour révéler que le monde est plus vaste que son récit.",
+    "section.p": "L'exposition Sia : Entre Deux Rives est une création originale de l'agence Kaleido. À l'image d'un kaléidoscope qui multiplie les points de vue, Kaleido conçoit des parcours culturels qui invitent à décaler le regard. À travers une médiation accessible et nuancée, l'agence interroge les représentations dans l'art pour révéler que le monde est plus vaste que son récit.",
     "section.cta": "Voir l'agence"
+  },
+  "homepage": {
+    "title": "Sia : Entre Deux Rives",
+    "ticketing": "Billetterie",
+    "slogan": "Visions d'Orient et regards d'Occident.",
+    "subtitle": "(Re)découvrez vos BD comme vous ne les avez jamais connues",
+    "openFrom": "Ouvre à 9h30",
+    "openTo": "Ouvert jusqu'à 18h00",
+    "closedToday": "Fermé aujourd'hui",
+    "openTomorrow": "Ouvre demain à 9h30",
+    "description": "Bienvenue dans SIA.\nIci, votre perception va évoluer à travers de nouveaux récits. Notre exposition a pour objectif de revisiter certaines BD classiques comme Blake et Mortimer ou Tintin, et de questionner les visions très occidentales qu’elles véhiculaient à l’époque. Nous sommes ici pour raconter ces histoires autrement, en donnant une voix et un point de vue différents, pour offrir une lecture plus inclusive et nuancée des récits que nous aimons.",
+    "cta": "Réserver"
   }
 }

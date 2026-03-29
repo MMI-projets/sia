@@ -2,7 +2,7 @@ import React from 'react';
 import BackOfficeLayout from "../../components/backoffice/BackOfficeLayout.jsx";
 import {Outlet} from "react-router";
 
-function BackOfficeHome() {
+const BackOfficeHome = () => {
     return (
         <>
             <BackOfficeLayout>
