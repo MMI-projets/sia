@@ -108,7 +108,7 @@ export async function generateTicketsPdf({
     doc.addImage(qrCodeDataUrl, "PNG", 146, 54, 36, 36);
     doc.addImage(barcodeDataUrl, "PNG", 136, 95, 52, 16);
     doc.setFontSize(8);
-    doc.text("QR code de controle", 153, 93, { align: "center" });
+    doc.text("QR code de contrôle", 153, 93, { align: "center" });
     doc.text(ticketCode, 162, 114, { align: "center" });
 
     doc.setFont("helvetica", "bold");
@@ -129,7 +129,7 @@ export async function generateTicketsPdf({
     doc.setFontSize(9);
     doc.setTextColor(95, 100, 112);
     doc.text(
-      "Presentez ce billet PDF a l'entree avec une piece d'identite si un justificatif est requis.",
+      "Présentez ce billet PDF a l'entrée avec une pièce d'identité si un justificatif est requis.",
       20,
       230,
       { maxWidth: 170 }

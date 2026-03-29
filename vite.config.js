@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, new URL('.', import.meta.url).pathname, '')
-  const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://api.localhost'
+  const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://api.sia-exposition.fr'
 
   return {
   plugins: [react()],
