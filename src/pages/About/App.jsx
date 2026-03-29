@@ -10,14 +10,12 @@ export default function AboutPage() {
     <main className={styles["about-page"]} aria-label="Qui sommes nous">
       <SiteNavbar backgroundColor="transparent" />
 
-      {/* ── Hero ────────────────────────────────────────────── */}
       <section className={styles["about-hero"]}>
         <div className={styles["about-shell"]}>
           <h1 className={styles["about-title"]}>L'Agence</h1>
         </div>
       </section>
 
-      {/* ── Content ─────────────────────────────────────────── */}
       <section className={styles["about-content"]} aria-label="Notre mission">
 
         {/* left — logo illustration */}
@@ -29,7 +27,6 @@ export default function AboutPage() {
           />
         </div>
 
-        {/* right — text */}
         <div className={styles["about-text-col"]}>
           <h2>Qui sommes-nous ?</h2>
 
