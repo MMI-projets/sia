@@ -33,13 +33,19 @@ const LOGIN_ENDPOINTS = buildApiEndpoints([
   "/api/auth/login",
   "/api/login",
 ]);
+// NOUVEAU : Endpoints pour l'inscription
+const REGISTER_ENDPOINTS = buildApiEndpoints([
+  import.meta.env.VITE_REGISTER_PATH,
+  "/api/auth/register",
+  "/api/register",
+]);
 
 function normalizeLoginError(status, data) {
   if (status === 400) return data?.error || data?.message || "Requete invalide. Verifiez les champs saisis.";
   if (status === 401) return data?.error || data?.message || "Email ou mot de passe incorrect.";
-  if (status === 405) return data?.error || data?.message || "Methode non autorisee sur l'endpoint de connexion.";
-  if (status >= 500) return data?.error || data?.message || "Echec de connexion. Le serveur est temporairement indisponible.";
-  return data?.error || data?.message || "Echec de connexion. Veuillez reessayer.";
+  if (status === 405) return data?.error || data?.message || "Methode non autorisee sur l'endpoint.";
+  if (status >= 500) return data?.error || data?.message || "Echec de l'operation. Le serveur est temporairement indisponible.";
+  return data?.error || data?.message || "Echec de l'operation. Veuillez reessayer.";
 }
 
 function clampClassicQuantities(quantities, maxClassicTickets) {
@@ -94,8 +100,16 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
   const [premiumOptionQty, setPremiumOptionQtyState] = useState(0);
   const [showRecap, setShowRecap] = useState(false);
   const [checkoutStage, setCheckoutStage] = useState("selection");
+  
+  // NOUVEAU : États pour gérer l'identification (Connexion vs Inscription)
+  const [isLoginMode, setIsLoginMode] = useState(true);
+  const [identificationFirstName, setIdentificationFirstName] = useState("");
+  const [identificationLastName, setIdentificationLastName] = useState("");
   const [identificationEmail, setIdentificationEmail] = useState("");
   const [identificationPassword, setIdentificationPassword] = useState("");
+  const [identificationError, setIdentificationError] = useState("");
+  const [isAuthenticating, setIsAuthenticating] = useState(false);
+
   const [savedPromoCode, setSavedPromoCode] = useState("");
   const [paymentTimestamp, setPaymentTimestamp] = useState("");
   const [isPaying, setIsPaying] = useState(false);
@@ -111,8 +125,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
   const [myBookingsError, setMyBookingsError] = useState("");
   const [isLoadingMyBookings, setIsLoadingMyBookings] = useState(false);
   const [activeBookingActionId, setActiveBookingActionId] = useState("");
-  const [identificationError, setIdentificationError] = useState("");
-  const [isAuthenticating, setIsAuthenticating] = useState(false);
 
   const monthBase = useMemo(() => new Date(2026, 2 + monthOffset, 1), [monthOffset]);
   const monthGrid = useMemo(() => buildMonthGrid(monthBase), [monthBase]);
@@ -350,6 +362,63 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     }
   }, [identificationEmail, identificationPassword, refreshReservations]);
 
+  // NOUVEAU : Fonction pour gérer l'inscription et la connexion automatique
+  const handleRegisterSubmit = useCallback(async () => {
+    setIdentificationError("");
+    setIsAuthenticating(true);
+
+    const payload = {
+      firstname: identificationFirstName.trim(),
+      lastname: identificationLastName.trim(),
+      email: identificationEmail.trim().toLowerCase(),
+      password: identificationPassword,
+    };
+
+    if (!payload.email || !payload.password || !payload.firstname || !payload.lastname) {
+      setIdentificationError("Veuillez remplir tous les champs obligatoires.");
+      setIsAuthenticating(false);
+      return;
+    }
+
+    try {
+      const { response, data, allNotFound } = await postJsonWithFallback(REGISTER_ENDPOINTS, payload);
+
+      if (allNotFound) {
+        setIdentificationError("L'API d'inscription n'a pas été trouvée sur le serveur.");
+        return;
+      }
+
+      if (!response.ok) {
+        setIdentificationError(normalizeLoginError(response.status, data));
+        return;
+      }
+
+      // Si l'API renvoie directement un token (pratique courante)
+      if (data?.token) {
+        saveAuthSession({ token: data.token, account: data?.account });
+        setCheckoutStage("payment");
+        await refreshReservations();
+      } else {
+        // Sinon, on connecte l'utilisateur en arrière-plan avec les identifiants qu'il vient de créer
+        const loginPayload = { email: payload.email, password: payload.password };
+        const { response: loginRes, data: loginData } = await postJsonWithFallback(LOGIN_ENDPOINTS, loginPayload);
+        
+        if (loginRes.ok && loginData?.token) {
+          saveAuthSession({ token: loginData.token, account: loginData?.account });
+          setCheckoutStage("payment");
+          await refreshReservations();
+        } else {
+          setIdentificationError("Inscription réussie, mais la connexion automatique a échoué. Veuillez vous connecter.");
+          setIsLoginMode(true);
+        }
+      }
+    } catch {
+      setIdentificationError("Echec de l'inscription. Impossible de joindre le serveur.");
+    } finally {
+      setIsAuthenticating(false);
+    }
+  }, [identificationFirstName, identificationLastName, identificationEmail, identificationPassword, refreshReservations]);
+
   const handleProceedToIdentification = useCallback(() => {
     setIdentificationError("");
 
@@ -413,7 +482,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         .filter(Boolean);
 
       if (createdBookings.length > 0) {
-        // Show pending bookings immediately, then reconcile with server data.
         setMyBookings((prev) => {
           const next = [...createdBookings, ...prev];
           const seen = new Set();
@@ -430,7 +498,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         });
       }
 
-      // Payment validated: move newly created pending bookings to confirmed.
       if (createdBookingIds.length > 0) {
         const confirmedBookings = await Promise.all(
           createdBookingIds.map((id_booking) => confirmBooking(id_booking))
@@ -455,7 +522,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         try {
           await Promise.all(createdBookingIds.map((id_booking) => cancelBooking(id_booking)));
         } catch {
-          // Best effort rollback to keep booking state consistent when payment/confirm fails.
         }
       }
 
@@ -722,7 +788,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       try {
         window.localStorage.removeItem(PROMO_STORAGE_KEY);
       } catch {
-        // Keep UI-only state when storage is unavailable.
       }
 
       setSavedPromoCode("");
@@ -739,7 +804,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     try {
       window.localStorage.setItem(PROMO_STORAGE_KEY, nextPromoCode);
     } catch {
-      // Keep UI-only state when storage is unavailable.
     }
   }, [locationSearch]);
 
@@ -815,6 +879,14 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     setShowRecap,
     setCheckoutStage,
     handleProceedToIdentification,
+    
+    // NOUVEAUX EXPORTS (Identification et Inscription)
+    isLoginMode,
+    setIsLoginMode,
+    identificationFirstName,
+    setIdentificationFirstName,
+    identificationLastName,
+    setIdentificationLastName,
     identificationEmail,
     setIdentificationEmail,
     identificationPassword,
@@ -822,6 +894,8 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     identificationError,
     isAuthenticating,
     handleIdentificationSubmit,
+    handleRegisterSubmit, // <-- Fonction d'inscription exportée ici
+    
     setPaymentTimestamp,
     setPdfDownloadError,
     handlePaymentSubmit,

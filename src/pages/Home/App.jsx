@@ -1,7 +1,9 @@
-import { Link } from "react-router";
+import React, { useRef, useState } from "react";
+import { Link } from "react-router"; // (ou "react-router-dom" selon ta version)
 import "../../styles/homepage.css";
 import caseBdAccueilImg from "../../assets/image/case-bd-accueil.png";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
+import Podcast from "../../assets/podcast.mp3";
 
 const themeItems = [
   { label: "L'immersion", to: "/immersion" },
@@ -11,9 +13,22 @@ const themeItems = [
 ];
 
 export default function Home() {
+  // Déplacement de la logique du podcast directement dans le composant Home
+  const audioRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const toggleAudio = () => {
+    if (!audioRef.current) return;
+
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play();
+    }
+  };
+
   return (
     <div className="hp-root">
-
       {/* === Placeholder scène 3D (sera remplacé par Three.js) === */}
       <div className="hp-scene-placeholder" aria-hidden="true">
         <span className="hp-scene-hint">Scène 3D · à intégrer</span>
@@ -44,13 +59,15 @@ export default function Home() {
         <div className="hp-open-bar">
           <span className="hp-open-dot" aria-hidden="true" />
           <span className="hp-open-text">Ouvert aujourd'hui de 9h30 à 18h00</span>
-          <Link to="/billetterie" className="hp-cta">BILLETTERIE</Link>
+          <Link to="/billetterie" className="hp-cta">
+            BILLETTERIE
+          </Link>
         </div>
       </footer>
 
       <section className="hp-extended" aria-label="Suite de la page d'accueil">
         <div className="hp-extended-shell">
-          <h2 className="hp-extended-title">RETOUVREZ VOS BD COMME VOUS LES AVEZ JAMAIS CONNUS</h2>
+          <h2 className="hp-extended-title">RETROUVEZ VOS BD COMME VOUS NE LES AVEZ JAMAIS CONNUES</h2>
           <p className="hp-extended-intro">
             <strong>Bienvenue dans SIA</strong>
             <br />
@@ -90,12 +107,44 @@ export default function Home() {
               <span className="hp-trailer-label">TRAILER VIDÉO : NOM DU TRAILER</span>
             </a>
           </div>
+
+          {/* SECTION PODCAST (Désormais bien intégrée avec le < manquant) */}
+          <div className="hp-extended-row hp-extended-row--podcast">
+            {/* PLAYER GAUCHE */}
+            <div className="hp-podcast-player-container">
+              {/* BOUTON PLAY */}
+              <button
+                className={`hp-podcast-play ${isPlaying ? "is-playing" : ""}`}
+                onClick={toggleAudio}
+                aria-label={isPlaying ? "Pause podcast" : "Play podcast"}
+              />
+
+              {/* AUDIO */}
+              <audio
+                ref={audioRef}
+                src={Podcast}
+                className="hp-audio-element"
+                controls
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                onEnded={() => setIsPlaying(false)}
+              />
+
+              {/* LABEL */}
+              <span className="hp-podcast-label">Between the Lines</span>
+            </div>
+
+            {/* TEXTE DROITE */}
+            <div className="hp-extended-podcast">
+              <p>
+                Notre équipe a également réalisé un podcast en anglais pour accompagner l'exposition, afin de vous
+                permettre d'en apprendre davantage sur les thématiques abordées.
+              </p>
+            </div>
+          </div>
+          
         </div>
       </section>
-
-      
-
-
     </div>
   );
 }
