@@ -1,17 +1,17 @@
-import {useEffect, useRef, useState} from "react";
-import {Link, NavLink} from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink } from "react-router";
 import NavStyles from "./siteNavbar.module.css";
 import logoSia from "../../assets/image/logo-sia-transparent.png";
-import {useTranslation} from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 const NAV_LINKS = [
-    {to: "/", labelKey: "nav.accueil", end: true},
-    {to: "/experience", labelKey: "nav.minijeu"},
+    { to: "/", labelKey: "nav.accueil", end: true },
+    { to: "/experience", labelKey: "nav.minijeu" },
 ];
 
 const WORKS_LINKS = [
-    {to: "/nos-univers", labelKey: "nav.univers"},
-    {to: "/qui-sommes-nous", labelKey: "nav.about"},
+    { to: "/nos-univers", labelKey: "nav.univers" },
+    { to: "/qui-sommes-nous", labelKey: "nav.about" },
 ];
 
 
@@ -33,16 +33,16 @@ const THEMES = {
 };
 
 export default function SiteNavbar({
-                                       /** "light" | "dark"  — ou surcharge manuelle via les autres props */
-                                       theme = "light",
-                                       className = "",
-                                       /* surcharges manuelles (optionnelles) */
-                                       backgroundColor,
-                                       linkColor,
-                                       activeColor,
-                                       langColor,
-                                       logoOnDark,
-                                   }) {
+    /** "light" | "dark"  — ou surcharge manuelle via les autres props */
+    theme = "light",
+    className = "",
+    /* surcharges manuelles (optionnelles) */
+    backgroundColor,
+    linkColor,
+    activeColor,
+    langColor,
+    logoOnDark,
+}) {
     const preset = THEMES[theme] ?? THEMES.light;
 
     /* Les props manuelles écrasent le preset si fournies */
@@ -57,7 +57,7 @@ export default function SiteNavbar({
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isWorksOpen, setIsWorksOpen] = useState(false);
     const worksRef = useRef(null);
-    const {t, i18n} = useTranslation();
+    const { t, i18n } = useTranslation();
 
     useEffect(() => {
         const onOutside = (e) => {
@@ -86,20 +86,25 @@ export default function SiteNavbar({
         "--site-nav-lang-color": resolved.langColor,
     };
 
+    // Ensure 'homepage' class is present on the nav DOM node if passed in className
+    const extraClasses = className.split(" ").filter(Boolean);
+    const homepageClass = extraClasses.includes("homepage") ? "homepage" : "";
+    const navClassName = [NavStyles.siteNav, homepageClass, ...extraClasses.filter(c => c !== "homepage")].join(" ").trim();
+
     return (
         <header
-            className={`${NavStyles.siteNav} ${className}`.trim()}
+            className={navClassName}
             role="banner"
             style={cssVars}
         >
             {/* ── Logo ───────────────────────────────────────────── */}
             <Link to="/" className={NavStyles.siteLogo} aria-label={t("nav.ariaHome")} onClick={closeAll}>
-        <span
-            className={`${NavStyles.siteLogoMark}${resolved.logoOnDark ? ` ${NavStyles.siteLogoMarkOnDark}` : ""}`}
-            aria-hidden="true"
-        >
-          <img src={logoSia} alt=""/>
-        </span>
+                <span
+                    className={`${NavStyles.siteLogoMark}${resolved.logoOnDark ? ` ${NavStyles.siteLogoMarkOnDark}` : ""}`}
+                    aria-hidden="true"
+                >
+                    <img src={logoSia} alt="" />
+                </span>
             </Link>
 
             <button
@@ -107,7 +112,10 @@ export default function SiteNavbar({
                 className={NavStyles.siteMenuBtn}
                 aria-expanded={isMenuOpen}
                 aria-controls="site-main-navigation"
-                onClick={() => setIsMenuOpen((o) => { if (o) setIsWorksOpen(false); return !o; })}
+                onClick={() => setIsMenuOpen((o) => {
+                    if (o) setIsWorksOpen(false);
+                    return !o;
+                })}
             >
                 {t("nav.menu")}
             </button>
@@ -124,7 +132,7 @@ export default function SiteNavbar({
                             <NavLink
                                 to={link.to}
                                 end={link.end}
-                                className={({isActive}) =>
+                                className={({ isActive }) =>
                                     `${NavStyles.siteNavLink}${isActive ? ` ${NavStyles.siteNavLinkActive}` : ""}`
                                 }
                                 onClick={closeAll}
@@ -158,7 +166,7 @@ export default function SiteNavbar({
                                 <NavLink
                                     key={link.to}
                                     to={link.to}
-                                    className={({isActive}) =>
+                                    className={({ isActive }) =>
                                         `${NavStyles.siteSelectOption}${isActive ? ` ${NavStyles.siteSelectOptionActive}` : ""}`
                                     }
                                     onClick={closeAll}

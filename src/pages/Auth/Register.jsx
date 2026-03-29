@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Authnavbar from "./Authnavbar";
 import AuthTextField from "../../components/auth/AuthTextField";
 import AuthPasswordField from "../../components/auth/AuthPasswordField";
@@ -14,7 +15,9 @@ const REGISTER_ENDPOINTS = buildApiEndpoints([
 ]);
 
 export default function Register() {
+    const { t } = useTranslation();
     const navigate = useNavigate();
+
     const [formData, setFormData] = useState({
         name: "",
         surname: "",
@@ -45,6 +48,21 @@ export default function Register() {
         const password = formData.password;
         const confirmPassword = formData.confirmPassword;
 
+        if (!firstName || !lastName || !username || !email || !password || !confirmPassword) {
+            setError(t('auth.register.errors.empty_fields'));
+            return;
+        }
+
+        if (password.length < 8) {
+            setError(t('auth.register.errors.password_short'));
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            setError(t('auth.register.errors.password_mismatch'));
+            return;
+        }
+
         const payload = {
             surname: lastName,
             name: firstName,
@@ -53,62 +71,42 @@ export default function Register() {
             password,
         };
 
-        if (!firstName || !lastName || !username || !email || !password || !confirmPassword) {
-            setError("Veuillez remplir tous les champs.");
-            return;
-        }
-
-        if (password.length < 8) {
-            setError("Le mot de passe doit contenir au moins 8 caracteres.");
-            return;
-        }
-
-        if (password !== confirmPassword) {
-            setError("Les mots de passe ne correspondent pas.");
-            return;
-        }
-
         try {
-            const { response: res, data, attemptedEndpoints, allNotFound } = await postJsonWithFallback(REGISTER_ENDPOINTS, payload);
+            const { response: res, data, allNotFound } = await postJsonWithFallback(REGISTER_ENDPOINTS, payload);
 
             if (allNotFound) {
-                console.error("Register endpoints not found", attemptedEndpoints);
-                setError("L'API d'inscription n'a pas ete trouvee sur le serveur.");
+                setError(t('auth.register.errors.api_not_found'));
                 return;
             }
 
             if (!res.ok) {
                 if (res.status === 400) {
-                    setError(data?.error || data?.message || "Requête invalide. Verifiez les champs saisis.");
+                    setError(data?.error || data?.message || t('auth.register.errors.invalid_request'));
                     return;
                 }
-
                 if (res.status === 409) {
-                    setError(data?.error || data?.message || "Cet email ou nom d'utilisateur est déjà utilisé.");
+                    setError(data?.error || data?.message || t('auth.register.errors.conflict'));
                     return;
                 }
-
                 if (res.status === 405) {
-                    setError(data?.error || data?.message || "Méthode non autorisée sur l'endpoint d'inscription.");
+                    setError(data?.error || data?.message || t('auth.register.errors.method_not_allowed'));
                     return;
                 }
-
                 if (res.status >= 500) {
-                    setError(data?.error || data?.message || "Erreur serveur. Veuillez réessayer plus tard.");
+                    setError(data?.error || data?.message || t('auth.register.errors.server_error'));
                     return;
                 }
-
-                setError(data?.error || data?.message || "Erreur lors de l'inscription. Veuillez reessayer.");
+                setError(data?.error || data?.message || t('auth.register.errors.default'));
                 return;
             }
 
-            setSuccess(data?.message || "Compte cree avec succes. Redirection...");
+            setSuccess(data?.message || t('auth.register.success'));
             setTimeout(() => {
                 navigate("/auth/login", { replace: true });
             }, 1500);
         } catch (err) {
             console.error("Register request failed", err);
-            setError("Impossible de joindre le serveur. Vérifiez votre connexion.");
+            setError(t('auth.register.errors.connection_failed'));
         }
     };
 
@@ -117,8 +115,8 @@ export default function Register() {
             <Authnavbar type="signup" />
 
             <header className="login-title">
-                <h1>Inscription</h1>
-                <p>Creez votre compte</p>
+                <h1>{t('auth.register.title')}</h1>
+                <p>{t('auth.register.subtitle')}</p>
             </header>
 
             <div className="login-card login-card--ornate login-card--login">
@@ -131,9 +129,9 @@ export default function Register() {
                     <AuthTextField
                         id="name"
                         name="name"
-                        label="Prénom"
+                        label={t('auth.register.fields.name')}
                         type="text"
-                        placeholder="Votre prénom"
+                        placeholder={t('auth.register.fields.name_placeholder')}
                         value={formData.name}
                         onChange={handleChange}
                         autoComplete="given-name"
@@ -143,9 +141,9 @@ export default function Register() {
                     <AuthTextField
                         id="surname"
                         name="surname"
-                        label="Nom"
+                        label={t('auth.register.fields.surname')}
                         type="text"
-                        placeholder="Votre nom"
+                        placeholder={t('auth.register.fields.surname_placeholder')}
                         value={formData.surname}
                         onChange={handleChange}
                         autoComplete="family-name"
@@ -155,9 +153,9 @@ export default function Register() {
                     <AuthTextField
                         id="username"
                         name="username"
-                        label="Nom d'utilisateur"
+                        label={t('auth.register.fields.username')}
                         type="text"
-                        placeholder="Votre nom d'utilisateur"
+                        placeholder={t('auth.register.fields.username_placeholder')}
                         value={formData.username}
                         onChange={handleChange}
                         autoComplete="username"
@@ -167,9 +165,9 @@ export default function Register() {
                     <AuthTextField
                         id="email"
                         name="email"
-                        label="E-mail"
+                        label={t('auth.register.fields.email')}
                         type="email"
-                        placeholder="Votre e-mail"
+                        placeholder={t('auth.register.fields.email_placeholder')}
                         value={formData.email}
                         onChange={handleChange}
                         autoComplete="email"
@@ -179,8 +177,8 @@ export default function Register() {
                     <AuthPasswordField
                         id="password"
                         name="password"
-                        label="Mot de passe"
-                        placeholder="Votre mot de passe"
+                        label={t('auth.register.fields.password')}
+                        placeholder={t('auth.register.fields.password_placeholder')}
                         value={formData.password}
                         onChange={handleChange}
                         autoComplete="new-password"
@@ -192,8 +190,8 @@ export default function Register() {
                     <AuthPasswordField
                         id="confirmPassword"
                         name="confirmPassword"
-                        label="Confirmer le mot de passe"
-                        placeholder="Confirmez votre mot de passe"
+                        label={t('auth.register.fields.confirm_password')}
+                        placeholder={t('auth.register.fields.confirm_password_placeholder')}
                         value={formData.confirmPassword}
                         onChange={handleChange}
                         autoComplete="new-password"
@@ -203,7 +201,7 @@ export default function Register() {
                     />
 
                     <button type="submit" className="submit-button">
-                        S'inscrire
+                        {t('auth.register.submit')}
                     </button>
 
                     {error ? <p className="form-error">{error}</p> : null}

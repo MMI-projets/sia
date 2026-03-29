@@ -1,7 +1,18 @@
 body {
-    font-family: "DXRigraf", serif;
+    font-family: 'ITC Benguiat Std', serif;
     font-weight: 400;
     line-height: 1;
+    background: var(--color-bg);
+}
+
+h1, h2, h3, h4, h5, h6, p, span, a {
+    white-space: pre-wrap;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'RousseauDeco', serif;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
 #root {
@@ -14,9 +25,9 @@ body {
     flex-direction: column;
 }
 
-.app-content {
+/*.app-content {
     flex: 1;
-}
+}*/
 
 .skip-link {
     position: absolute;
@@ -32,4 +43,12 @@ body {
 .skip-link:focus,
 .skip-link:active {
     top: 10px;
+}
+
+body, .main-bg, .default-bg {
+  background-color: #F5F5F5 !important;
+}
+
+.site-navbar {
+  background-color: #F5F5F5 !important;
 }

@@ -2,7 +2,7 @@ import React from 'react';
 import PageHeader from "../../components/backoffice/PageHeader/PageHeader.jsx";
 import BookingsTable from "../../components/backoffice/Bookings/BookingsTable.jsx";
 
-function Bookings() {
+const Bookings = () => {
     return (
         <>
             <PageHeader 

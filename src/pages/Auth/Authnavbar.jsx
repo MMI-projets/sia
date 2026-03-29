@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 
 function Authnavbar(props) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const isAuthenticated = Boolean(localStorage.getItem("token"));
 
@@ -10,34 +12,36 @@ function Authnavbar(props) {
   }
 
   return (
-    <nav className="auth-nav">
-      <h3 className="auth-nav-title">Connexion</h3>
-      {isAuthenticated ? (
-        <div className="auth-nav-links">
-          <Link to="/experience" className="link">
-            Experience
-          </Link>
-          <button type="button" onClick={handleLogout}>
-            Se déconnecter
-          </button>
-        </div>
-      ) : null}
-      {props.type === "signup" ? (
-        <div className="auth-nav-links">
-          Vous avez déjà un compte ?
-          <Link to="/auth/login" className="link">
-            Se connecter
-          </Link>
-        </div>
-      ) : props.type === "login" ? (
-        <div className="auth-nav-links">
-          Vous n'avez pas de compte ?
-          <Link to="/auth/register" className="link">
-            S'inscrire
-          </Link>
-        </div>
-      ) : null}
-    </nav>
+      <nav className="auth-nav">
+        <h3 className="auth-nav-title">{t('auth.navbar.title')}</h3>
+
+        {isAuthenticated ? (
+            <div className="auth-nav-links">
+              <Link to="/experience" className="link">
+                {t('auth.navbar.experience')}
+              </Link>
+              <button type="button" onClick={handleLogout}>
+                {t('auth.navbar.logout')}
+              </button>
+            </div>
+        ) : null}
+
+        {props.type === "signup" ? (
+            <div className="auth-nav-links">
+              {t('auth.navbar.has_account')}
+              <Link to="/auth/login" className="link">
+                {t('auth.navbar.login')}
+              </Link>
+            </div>
+        ) : props.type === "login" ? (
+            <div className="auth-nav-links">
+              {t('auth.navbar.no_account')}
+              <Link to="/auth/register" className="link">
+                {t('auth.navbar.register')}
+              </Link>
+            </div>
+        ) : null}
+      </nav>
   );
 }
 

@@ -1,4 +1,8 @@
 {
+  "tintin": "Tintin",
+  "tintin.bdTitle": "The Adventures of Tintin : The Cigars of the Pharaoh",
+  "blakeMortimer": "Blake & Mortimer",
+  "blakeMortimer.bdTitle": "Blake & Mortimer : The Mystery of the Great Pyramid",
   "nav.accueil": "Home",
   "nav.minijeu": "Mini-Game",
   "nav.univers": "Our Universes",
@@ -6,5 +10,452 @@
   "nav.ticketing": "Book now",
   "nav.menu": "Menu",
   "nav.ariaHome": "Back to Home",
-  "nav.ariaMainNav": "Main navigation"
+  "nav.ariaMainNav": "Main navigation",
+  "univers.title": "Our Universes",
+  "univers.b&mdesc_one": "Blake and Mortimer is a famous comic book series created in 1946 by Edgar P. Jacobs. Originally published in Tintin magazine, Jacobs wrote and illustrated the stories himself. The series follows two British heroes with very different personalities: Captain Francis Blake, a secret service officer, and Professor Philip Mortimer, a brilliant scientist and adventurer.\n\nTheir adventures combine mystery, science fiction, and history. The art style is inspired by the \"ligne claire\" (clear line) technique made famous by Hergé, but Jacobs’ plots are often more complex and deeply researched.\n\nThe Mystery of the Great Pyramid\n\n",
+  "univers.b&mdesc_two": "One of their most iconic adventures is The Mystery of the Great Pyramid, first published in the early 1950s. The story takes Professor Mortimer to Egypt, where he discovers a mysterious papyrus linked to the Pharaoh Akhenaten.\n\nWhat begins as a simple archaeological study quickly turns into a dangerous investigation. A secret organization is trying to find an ancient secret hidden for thousands of years. From ancient riddles and hidden passages to chases across the desert and the tunnels of Giza, Blake and Mortimer must solve the mystery of the Great Pyramid of Cheops before it falls into the wrong hands.",
+  "univers.tintin.p1": "The Adventures of Tintin is a world-famous comic book series created by the Belgian artist Hergé. The young reporter first appeared in 1929 in Le Petit Vingtième. Following Tintin and his dog Snowy through investigations around the globe, the series mixes mystery, adventure, and humor. Its 'ligne claire' (clear line) style made it one of the most influential comics of the 20th century.",
+  "univers.tintin.p2": "Among these adventures, Cigars of the Pharaoh (serialized 1932-1934, then published as an album) begins in Egypt. There, Tintin discovers a mysterious tomb that leads him into an international investigation of an opium trafficking network. From Egypt to India, the story features secret societies, chases, and ancient riddles.",
+  "univers.tintin.p3": "The album also introduces the famous detectives Thomson and Thompson. In 1955, Hergé redrew and colored the entire story to fit the modern format of Casterman editions. This updated version, which is shorter and visually consistent with the post-war albums, is the most famous version today.",
+  "agency": {
+    "name": "The Agency",
+    "section.title": "Who are we?",
+    "section.p": "The exhibition 'Sia: Between Two Shores' is an original creation by the Kaleido agency. Just like a kaleidoscope that offers many perspectives, Kaleido creates cultural journeys that invite you to see things differently. Through accessible and nuanced storytelling, the agency explores how art is represented to show that the world is much broader than the stories we tell.",
+    "section.cta": "Visit the agency"
+  },
+  "homepage": {
+    "title": "Sia: Between Two Shores",
+    "slogan": "Visions of the East and Perspectives of the West.",
+    "subtitle": "See your favorite comics in a whole new light",
+    "openFrom": "Opens at 9:30 AM",
+    "openTo": "Open until 6:00 PM",
+    "closedToday": "Closed today",
+    "openTomorrow": "Opens tomorrow at 9:30 AM",
+    "description": "Welcome to SIA.\nHere, your perspective will evolve through new stories. Our exhibition aims to revisit classic comics like Blake and Mortimer or Tintin and question the very Western-focused views they promoted at the time. We are here to tell these stories differently, by sharing new voices and points of view to offer a more inclusive and nuanced look at the stories we love.",
+    "cta": "Book now",
+    "immersion": "The Immersion",
+    "planche": "The Comic Pages",
+    "miroir": "The Mirror",
+    "décodage": "The Decoding",
+    "heritage": "The Heritage",
+    "trailerText": "The exhibition offers an analytical look at comic book classics (Tintin: Cigars of the Pharaoh, Blake & Mortimer: The Mystery of the Great Pyramid) by comparing the authors' imagination with cultural and archaeological realities.",
+    "trailerLabel": "Exhibition trailer",
+    "podcast": "Our team also created an English podcast to accompany the exhibition, allowing you to learn more about the themes covered."
+  },
+  "experience": {
+    "intro": {
+      "title": "MINI-GAME",
+      "subtitle": "Mini-Game",
+      "button": "Start Adventure",
+      "description": "This game is a short interactive experience designed to expand the mysterious world of our comic series. Take a moment to examine every panel and detail, test the artifacts you discover, and figure out which ancient mechanisms to trigger to make your escape.",
+      "signoff": "Happy exploring... and enjoy the quest!"
+    },
+    "topbar": {
+      "kicker": "Escape Experience",
+      "timer": "Timer",
+      "showInfo": "Show info (H)",
+      "hideInfo": "Hide info (H)",
+      "fullscreen": "Full Screen",
+      "exitFullscreen": "Exit Full Screen",
+      "restart": "Restart"
+    },
+    "hud": {
+      "briefing": "Briefing",
+      "objective": "Objective",
+      "howToPlay": "How to play",
+      "status": "Status",
+      "progress": "Progress",
+      "finalTime": "Final time:",
+      "stars": "Stars:",
+      "promoLabel": "Exclusive player code:",
+      "copy": "Copy"
+    },
+    "messages": {
+      "victory": "Victory",
+      "copySuccess": "Promo code copied",
+      "copyError": "Copy failed on this browser",
+      "fullscreenError": "Fullscreen blocked by browser.",
+      "engineError": "3D engine loading error.",
+      "goTicketing": "Get your tickets",
+      "understand": "Got it"
+    },
+    "controls": {
+      "move": "Movement",
+      "look": "Camera",
+      "forward": "Forward",
+      "backward": "Backward",
+      "left": "Left",
+      "right": "Right",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right",
+      "lookUp": "Look up",
+      "lookDown": "Look down"
+    }
+  },
+  "immersion": {
+    "sections": {
+      "devices": "Agency Devices",
+      "planches": "Comic Panels",
+      "mirror": "The Mirror",
+      "decoding": "The Decoding"
+    },
+    "hero": {
+      "title": "IMMERSION",
+      "bridge": "Step beyond the clear line to explore what lies behind the scenery."
+    },
+    "vr_experience": {
+      "kicker": "THE VR EXPERIENCE: \"MYTH VS. REALITY\"",
+      "concept": {
+        "title": "The Concept",
+        "text": "Equipped with a headset, visitors begin their journey inside a legendary comic panel before transitioning into a 3D reconstruction inspired by a real archaeological site."
+      },
+      "switch": {
+        "title": "The Shift Effect",
+        "text": "With a simple click of the controller, the 'clear line' environment transforms into an accurate historical space. This shift highlights the gap between fiction and scientific reality."
+      },
+      "value": {
+        "title": "Added Value",
+        "text": "By comparing drawn corridors with documented data, the experience places the imaginary world into a more accurate cultural context."
+      },
+      "with_vr": "WITH VR HEADSET",
+      "without_vr": "WITHOUT VR HEADSET"
+    },
+    "planches": {
+      "title": "COMIC PANELS",
+      "items": {
+        "cigares_1": {
+          "title": "Cigars of the Pharaoh",
+          "desc": "Tintin and Snowy discover the mysterious Kih-Oskh symbol on cigars, the starting point of a thrilling adventure through the Orient."
+        },
+        "cigares_2": {
+          "title": "Cigars of the Pharaoh",
+          "desc": "After a spectacular plane crash, Tintin finds himself in the heart of the jungle, perfectly illustrating Hergé's mastery of the 'clear line' style."
+        },
+        "cigares_3": {
+          "title": "Cigars of the Pharaoh",
+          "desc": "A dynamic sequence showing Tintin struggling with enemies in a psychiatric hospital, blending suspense and visual humor."
+        },
+        "cigares_4": {
+          "title": "Cigars of the Pharaoh",
+          "desc": "A frantic chase through the thickets where Snowy bravely assists his master, a panel rich in movement and natural scenery."
+        },
+        "pyramide_1": {
+          "title": "The Mystery of the Great Pyramid",
+          "desc": "Blake and Mortimer explore the backstreets of Cairo, between archaeological conspiracies and a mysterious nocturnal atmosphere by Edgar P. Jacobs."
+        },
+        "pyramide_2": {
+          "title": "The Mystery of the Great Pyramid",
+          "desc": "A tense confrontation in a warehouse where Captain Blake faces the formidable Olrik, highlighting the detailed realism of the backgrounds."
+        },
+        "pyramide_3": {
+          "title": "The Mystery of the Great Pyramid",
+          "desc": "An iconic panel dominated by the majesty of the Pyramid of Khufu, capturing the vastness of the desert and the quest for buried secrets."
+        },
+        "pyramide_4": {
+          "title": "The Mystery of the Great Pyramid",
+          "desc": "The investigation intensifies under the scorching sun of Egypt, between interrogations and major archaeological discoveries at the foot of the monuments."
+        }
+      }
+    },
+    "mirror": {
+      "title": "THE MIRROR",
+      "col1_title": "Cross the clear line to explore behind the scenes",
+      "col1_text": "Here, the precision of drawing meets the rigor of science. While Hergé and Jacobs copied temples down to the millimeter, their stories often twisted reality. While Tintin and Mortimer venture into a fantasized Egypt, real archaeology faces the slow passage of time.",
+      "col2_title": "The 'Cliché' under the lens",
+      "col2_text": "We place the speech bubbles under the spotlight: observing how colonial fantasies of the era slipped into the adventure. The exhibition decodes these biases without censoring them, to understand how our collective imagination was shaped."
+    },
+    "decoding": {
+      "title": "THE DECODING",
+      "cigares_title": "Tintin and the Cigars of the Pharaoh",
+      "cigares_text": "This adventure illustrates typical colonial Orientalism. Egypt serves as an exotic backdrop for a white hero, while Egyptians are reduced to stereotyped roles. This Western gaze transforms a thousand-year-old civilization into a picturesque mystery, reflecting the cultural appropriation of the time.",
+      "congo_title": "Tintin in the Congo",
+      "congo_text": "Published in 1930, this album reflects Belgian colonial propaganda. The Congolese people are caricatured and infantilized. This representation conveys racist stereotypes that normalized colonial hierarchy and justified the exploitation of the country."
+    }
+  },
+  "ticketing": {
+    "hero": {
+      "title": "Ticketing",
+      "subtitle": "Ready to step through the frame? Select your gateway.",
+      "offer_selected": "{{offer}} Offer selected."
+    },
+    "promo": {
+      "banner": "Promo code automatically applied: "
+    },
+    "offers": {
+      "cta": "Book a ticket",
+      "selected": "Offer selected",
+      "includes": "What's included:",
+      "profile": "Recommended profile: "
+    },
+    "steps": {
+      "reference": "Choose an offer to access its dedicated booking page.",
+      "back": "Back",
+      "title": "Your Reservation",
+      "date_trigger": "When would you like to visit?",
+      "time_aria": "Time slot selection",
+      "checking": "Checking availability...",
+      "tickets_trigger": "SELECT YOUR TICKETS",
+      "basket_names": "Enter ticket names",
+      "remaining": "Remaining for this slot - Classic: {{classic}} / 10, VR: {{vr}} / 10",
+      "footer_selection": "Selection: {{offer}} {{date}} {{time}}",
+      "next": "Next",
+      "progress_label": "Booking progress"
+    },
+    "premium": {
+      "label": "ADD-ONS",
+      "title": "ENHANCE YOUR EXPERIENCE",
+      "option_title": "PREMIUM ACCESS: VIRTUAL REALITY OPTION",
+      "description": "Add a Virtual Reality session to your quest for a truly unique immersion.",
+      "adds_label": "What this option adds:",
+      "adds": [
+        "A VR session",
+        "Priority access",
+        "Digital souvenirs"
+      ],
+      "includes_label": "Your current ticket includes:",
+      "includes": [
+        "Full access to all 5 panels",
+        "Interactive 'Decoder' audio guide",
+        "Comparison Gallery access"
+      ],
+      "remaining_vr": "VR remaining for this slot: {{vr}} / 10",
+      "option_vr": "VIRTUAL REALITY OPTION",
+      "option_qty": "{{qty}} option",
+      "total": "TOTAL: "
+    },
+    "recap": {
+      "label": "Summary",
+      "title": "SUMMARY",
+      "order_title": "YOUR ORDER SUMMARY",
+      "ticket_access": "{{offer}} Access Ticket",
+      "option_vr": "Virtual Reality Option",
+      "promo_label": "Promo code ({{code}})"
+    },
+    "identification": {
+      "label": "LOGIN",
+      "title": "IDENTIFICATION",
+      "reference": "ENTER YOUR CREDENTIALS",
+      "email": "Username",
+      "password": "Password",
+      "show_pw": "Show password",
+      "hide_pw": "Hide password",
+      "submit": "Login",
+      "loading": "Connecting..."
+    },
+    "payment": {
+      "label": "PAYMENT",
+      "title": "Order Validation",
+      "order_recap": "Your order summary",
+      "standard_ticket": "Standard Access Ticket",
+      "ar_option": "Augmented Reality Option",
+      "pay": "Pay Now",
+      "paying": "Processing payment..."
+    },
+    "success": {
+      "title": "THANK YOU FOR YOUR ORDER!",
+      "copy": "You will receive a confirmation email with your tickets. They are also available in your 'My Account' journal.",
+      "note": "Click the button below to download your tickets as a PDF.",
+      "generating": "Generating PDF...",
+      "download": "Download tickets as PDF",
+      "preparing": "Preparing...",
+      "home": "Back to Home",
+      "account": "Go to My Account"
+    },
+    "popup": {
+      "title": "TICKET INFORMATION",
+      "desc": "Please provide a first and last name for each artifact... I mean, ticket ({{total}} total).",
+      "first_name": "First Name*",
+      "last_name": "Last Name*",
+      "cancel": "Cancel",
+      "continue": "Continue"
+    },
+    "data": {
+      "months": [
+        "JAN",
+        "FEB",
+        "MAR",
+        "APR",
+        "MAY",
+        "JUN",
+        "JUL",
+        "AUG",
+        "SEP",
+        "OCT",
+        "NOV",
+        "DEC"
+      ],
+      "weekdays": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "groups": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "night": "Night"
+      },
+      "tariffs": {
+        "outsideEee": {
+          "title": "NON-EEA VISITORS",
+          "desc": "Visitors residing outside the European Economic Area"
+        },
+        "insideEee": {
+          "title": "EEA VISITORS",
+          "desc": "Residents or citizens of the European Economic Area"
+        },
+        "under18": {
+          "title": "UNDER 18 (ALL NATIONALITIES)",
+          "desc": "Free admission upon presentation of a valid ID"
+        }
+      },
+      "offers": {
+        "standard": {
+          "name": "STANDARD ACCESS",
+          "intro": "A visual immersion into the heart of Franco-Belgian comics. Step through the panels, from Hergé’s Africa to Jacobs’ Orient, and compare them with the Agency's historical archives.",
+          "profile": "For those who want to explore behind the scenes and the evolution of the Western gaze.",
+          "points": [
+            "Full access to the 5 exhibition zones.",
+            "Interactive 'Decoder' audio guide on smartphone.",
+            "Access to the Comparison Gallery (Real/Fiction digital sliders)."
+          ]
+        },
+        "premium": {
+          "name": "PREMIUM ACCESS",
+          "intro": "Don't just analyze the image—break the frame. This ticket opens the doors to our tech lab for a world-first Virtual Reality experience.",
+          "profile": "For tomorrow's explorers seeking the collision of paper and pixels.",
+          "points": [
+            "All Standard Access content included.",
+            "VR Session 'The Total Panel' (20 min): A 360° journey between drawing and photogrammetry.",
+            "Priority Access: Skip the lines for interactive devices.",
+            "Digital Souvenir: Your 'pixelated' portrait in the style of your favorite author."
+          ]
+        }
+      }
+    }
+  },
+  "auth": {
+    "navbar": {
+      "title": "Login",
+      "experience": "Experience",
+      "logout": "Log out",
+      "has_account": "Already have an account?",
+      "no_account": "Don't have an account yet?",
+      "login": "Sign in",
+      "register": "Join the Agency"
+    },
+    "forgot_password": {
+      "title": "Forgot Password",
+      "subtitle": "Receive a recovery link",
+      "email_label": "Email",
+      "email_placeholder": "Your email address",
+      "submit": "Send recovery link",
+      "loading": "Transmission...",
+      "success": "If an account matches this email, a reset link has been dispatched.",
+      "errors": {
+        "api_not_found": "The password recovery API could not be reached on the server.",
+        "invalid_request": "Invalid request. Please check your email address.",
+        "server_unavailable": "The server is temporarily offline. Please try again later.",
+        "connection_failed": "Connection failed. Please check your network and try again."
+      }
+    },
+    "login": {
+      "title": "Sign In",
+      "subtitle": "Access your personal journal",
+      "email_label": "Email",
+      "email_placeholder": "Your username",
+      "password_label": "Password",
+      "password_placeholder": "Your secret code",
+      "submit": "Enter the Agency",
+      "loading": "Authenticating...",
+      "forgot_password": "Forgot your password?",
+      "errors": {
+        "default": "Login failed. Please verify your credentials."
+      }
+    },
+    "register": {
+      "title": "Join the Agency",
+      "subtitle": "Create your agent profile",
+      "fields": {
+        "name": "First Name",
+        "name_placeholder": "Your first name",
+        "surname": "Last Name",
+        "surname_placeholder": "Your last name",
+        "username": "Agent Identity",
+        "username_placeholder": "Choose a username",
+        "email": "Email",
+        "email_placeholder": "Your email address",
+        "password": "Password",
+        "password_placeholder": "Choose a secure password",
+        "confirm_password": "Confirm Password",
+        "confirm_password_placeholder": "Repeat your password"
+      },
+      "submit": "Enlist Now",
+      "success": "Account created successfully. Redirecting...",
+      "errors": {
+        "empty_fields": "Please fill in all required fields.",
+        "password_short": "The password must be at least 8 characters long.",
+        "password_mismatch": "Passwords do not match.",
+        "api_not_found": "The registration API could not be located on the server.",
+        "invalid_request": "Invalid request. Please check the entered information.",
+        "conflict": "This email or username is already in use.",
+        "method_not_allowed": "Method not allowed on the registration endpoint.",
+        "server_error": "Server error. Please try again later.",
+        "default": "An error occurred during registration. Please try again.",
+        "connection_failed": "Unable to reach the server. Please check your connection."
+      }
+    }
+  },
+  "profile": {
+    "loading": "Loading Agent profile...",
+    "logout": "Leave the Agency",
+    "labels": {
+      "username": "Agent Identity",
+      "role": "Clearance Level",
+      "created": "Enlisted on",
+      "updated": "Last briefing",
+      "email": "Email",
+      "surname": "Last Name",
+      "name": "First Name"
+    },
+    "actions": {
+      "edit": "Update profile",
+      "change_password": "Update secret code",
+      "save": "Save changes",
+      "cancel": "Abort",
+      "confirm": "Confirm",
+      "back": "Go back",
+      "delete": "Cancel mission"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "pending": "Pending",
+      "cancelled": "Cancelled",
+      "passed": "Passed"
+    },
+    "bookings": {
+      "title": "Field Missions",
+      "empty": "No missions recorded in your journal.",
+      "loading": "Retrieving bookings...",
+      "table": {
+        "date": "Date",
+        "time": "Time",
+        "type": "Type",
+        "slots": "Artifacts",
+        "status": "Status"
+      },
+      "modal_text": "This action cannot be undone. Your slots will be released for other explorers."
+    },
+    "messages": {
+      "update_success": "Agent information updated successfully",
+      "password_success": "Secret code updated successfully",
+      "session_expired": "Clearance expired or unauthorized.",
+      "not_found": "Agent not found.",
+      "error_load": "Error during data retrieval.",
+      "network_error": "Connection to the Agency failed."
+    }
+  }
 }

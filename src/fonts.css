@@ -1,36 +1,3 @@
-/* --- DXRigraf Family --- */
-
-@font-face {
-    font-family: 'DXRigraf';
-    src: url('/assets/fonts/DXRigraf-SemiBold.woff2') format('woff2'),
-    url('/assets/fonts/DXRigraf-SemiBold.woff') format('woff');
-    font-weight: 600;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'DXRigraf';
-    src: url('/assets/fonts/DXRigraf-SemiBoldItalic.woff2') format('woff2'),
-    url('/assets/fonts/DXRigraf-SemiBoldItalic.woff') format('woff');
-    font-weight: 600;
-    font-style: italic;
-}
-
-@font-face {
-    font-family: 'DXRigraf-Expanded';
-    src: url('/assets/fonts/DXRigraf-SemiBoldExpanded.woff2') format('woff2'),
-    url('/assets/fonts/DXRigraf-SemiBoldExpanded.woff') format('woff');
-    font-weight: 600;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'DXRigraf-Expanded';
-    src: url('/assets/fonts/DXRigraf-SemBdExpIta.woff2') format('woff2'),
-    url('/assets/fonts/DXRigraf-SemBdExpIta.woff') format('woff');
-    font-weight: 600;
-    font-style: italic;
-}
 
 /* --- ITCBenguiatStd Family (Condensed) --- */
 

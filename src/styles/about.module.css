@@ -12,10 +12,6 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-.about-page {
-  background: var(--white);
-  min-height: 100vh;
-}
 
 .about-hero {
   display: flex;
@@ -66,7 +62,7 @@
 }
 
 .about-text-col h2 {
-  font-family: 'Cinzel', serif;
+  font-family: 'RousseauDeco', serif;
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: 0.03em;
@@ -129,4 +125,8 @@
   .about-text-col p {
     max-width: 100%;
   }
+}
+
+body, .main-bg, .default-bg {
+  background-color: #F5F5F5 !important;
 }

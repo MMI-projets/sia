@@ -1,4 +1,8 @@
 {
+  "tintin": "Tintin",
+  "tintin.bdTitle": "Les Aventures de Tintin : Les Cigares du pharaon",
+  "blakeMortimer": "Blake & Mortimer",
+  "blakeMortimer.bdTitle": "Blake & Mortimer : Le Mystère de la Grande Pyramide",
   "nav.accueil": "Accueil",
   "nav.minijeu": "Mini-Jeu",
   "nav.univers": "Nos Univers",
@@ -6,5 +10,453 @@
   "nav.ticketing": "Réserver",
   "nav.menu": "Menu",
   "nav.ariaHome": "Retourner à l'accueil",
-  "nav.ariaMainNav": "Navigation principale"
+  "nav.ariaMainNav": "Navigation principale",
+  "univers.title": "Nos Univers",
+  "univers.b&mdesc_one": "Blake et Mortimer est une célèbre série de bande dessinée franco-belge créée en 1946 par Edgar P. Jacobs et publiée pour la première fois dans le Journal de Tintin. Jacobs en est à la fois le scénariste et le dessinateur. La série met en scène deux héros britanniques aux profils complémentaires : le capitaine Francis Blake, officier des services secrets, et le professeur Philip Mortimer, scientifique brillant et aventurier. Les histoires mêlent enquête, science-fiction, histoire et exploration, dans un style graphique proche de la « ligne claire », popularisée par Hergé, mais avec des intrigues souvent plus denses et très documentées.",
+  "univers.b&mdesc_two": "Parmi les aventures les plus marquantes figure Le Mystère de la Grande Pyramide, publiée en épisodes entre 1950 et 1954 avant de paraître en album. L’histoire entraîne le professeur Mortimer en Égypte, où il découvre un mystérieux papyrus lié au pharaon Akhenaton. Ce qui semble d’abord être une simple étude archéologique se transforme rapidement en enquête périlleuse : une organisation secrète cherche à mettre la main sur un ancien secret enfoui depuis des millénaires. Entre énigmes antiques, passages cachés et poursuites à travers le désert et les souterrains de Gizeh, Blake et Mortimer doivent percer le mystère caché au cœur de la grande pyramide de Khéops avant qu’il ne tombe entre de mauvaises mains.",
+  "univers.tintin.p1": "Les Aventures de Tintin est une célèbre série de bande dessinée créée par le belge Hergé, dont le jeune reporter apparaît pour la première fois en 1929 dans Le Petit Vingtième. Suivant Tintin et son chien Milou dans des enquêtes à travers le monde, la série mêle mystère, aventure et humour dans un style « ligne claire » qui en a fait l'une des BD les plus influentes du XXᵉ siècle.",
+  "univers.tintin.p2": "Parmi ces aventures, Les Cigares du pharaon (feuilleton 1932-1934, puis album) débute en Égypte, où Tintin découvre un tombeau mystérieux qui l'entraîne dans une enquête internationale sur un réseau de trafic d'opium. De l'Égypte à l'Inde, l'histoire enchaîne sociétés secrètes, poursuites et énigmes antiques.",
+  "univers.tintin.p3": "L'album introduit également les célèbres détectives Dupond et Dupont. En 1955, Hergé redessine et met en couleur l'intégralité de l'histoire pour l'adapter au format moderne des éditions Casterman. Cette version remaniée, plus courte et graphiquement cohérente avec les albums d'après-guerre, est aujourd'hui la plus connue.",
+  "agency": {
+    "name": "L'Agence",
+    "section.title": "Qui sommes-nous ?",
+    "section.p": "L'exposition Sia : Entre Deux Rives est une création originale de l'agence Kaleido. À l'image d'un kaléidoscope qui multiplie les points de vue, Kaleido conçoit des parcours culturels qui invitent à décaler le regard. À travers une médiation accessible et nuancée, l'agence interroge les représentations dans l'art pour révéler que le monde est plus vaste que son récit.",
+    "section.cta": "Voir l'agence"
+  },
+  "homepage": {
+    "title": "Sia : Entre Deux Rives",
+    "ticketing": "Billetterie",
+    "slogan": "Visions d'Orient et regards d'Occident.",
+    "subtitle": "(Re)découvrez vos BD comme vous ne les avez jamais connues",
+    "openFrom": "Ouvre à 9h30",
+    "openTo": "Ouvert jusqu'à 18h00",
+    "closedToday": "Fermé aujourd'hui",
+    "openTomorrow": "Ouvre demain à 9h30",
+    "description": "Bienvenue dans SIA.\nIci, votre perception va évoluer à travers de nouveaux récits. Notre exposition a pour objectif de revisiter certaines BD classiques comme Blake et Mortimer ou Tintin, et de questionner les visions très occidentales qu’elles véhiculaient à l’époque. Nous sommes ici pour raconter ces histoires autrement, en donnant une voix et un point de vue différents, pour offrir une lecture plus inclusive et nuancée des récits que nous aimons.",
+    "trailerLabel": "Trailer de l'exposition",
+    "cta": "Réserver",
+    "immersion": "L'Immersion",
+    "planche": "Les Planches",
+    "miroir": "Le Miroir",
+    "décodage": "Le Décodage",
+    "heritage": "L'Héritage",
+    "trailerText": "L'exposition propose une relecture analytique des classiques de la bande dessinée (Tintin : Les Cigares du Pharaon, Blake & Mortimer : Le Mystère de la Grande Pyramide) en confrontant l'imaginaire des auteurs aux réalités culturelles et archéologiques.",
+    "podcast": "Notre équipe a également réalisé un podcast en anglais pour accompagner l'exposition, afin de vous permettre d'en apprendre davantage sur les thématiques abordées."
+  },
+  "experience": {
+    "intro": {
+      "title": "MINI-JEU",
+      "subtitle": "Mini-Jeu",
+      "button": "Jouer",
+      "description": "Ce jeu a été conçu comme une courte expérience interactive, permettant de prolonger l'univers d'exploration et de mystère présent sur le site. Prenez le temps d'observer les détails, testez les objets que vous trouvez et essayez de comprendre quels mécanismes activer pour réussir à vous échapper.",
+      "signoff": "Bonne exploration... et bon jeu !"
+    },
+    "topbar": {
+      "kicker": "Expérience Escape",
+      "timer": "Chrono",
+      "showInfo": "Afficher infos (H)",
+      "hideInfo": "Masquer infos (H)",
+      "fullscreen": "Plein écran",
+      "exitFullscreen": "Quitter plein écran",
+      "restart": "Recommencer"
+    },
+    "hud": {
+      "briefing": "Briefing",
+      "objective": "Objectif",
+      "howToPlay": "Comment jouer",
+      "status": "État",
+      "progress": "Progression",
+      "finalTime": "Temps final :",
+      "stars": "Étoiles :",
+      "promoLabel": "Code promo exclusif joueur :",
+      "copy": "Copier"
+    },
+    "messages": {
+      "victory": "Victoire",
+      "copySuccess": "Code promo copié",
+      "copyError": "Copie impossible sur ce navigateur",
+      "fullscreenError": "Le plein écran est bloqué par le navigateur.",
+      "engineError": "Erreur de chargement du moteur 3D.",
+      "goTicketing": "Aller vers la billetterie",
+      "understand": "J'ai compris"
+    },
+    "controls": {
+      "move": "Déplacement",
+      "look": "Caméra",
+      "forward": "Avancer",
+      "backward": "Reculer",
+      "left": "Gauche",
+      "right": "Droite",
+      "turnLeft": "Tourner à gauche",
+      "turnRight": "Tourner à droite",
+      "lookUp": "Regarder en haut",
+      "lookDown": "Regarder en bas"
+    }
+  },
+  "immersion": {
+    "sections": {
+      "devices": "Les dispositifs de l'agence",
+      "planches": "Les planches",
+      "mirror": "Le miroir",
+      "decoding": "Le décodage"
+    },
+    "hero": {
+      "title": "L'IMMERSION",
+      "bridge": "Franchissez la ligne claire pour explorer l'envers du décor."
+    },
+    "vr_experience": {
+      "kicker": "L'EXPÉRIENCE VR : \"LE MYTHE À L'ÉPREUVE DU RÉEL\"",
+      "concept": {
+        "title": "Le concept",
+        "text": "Équipé d'un casque, le visiteur commence l'aventure dans une case mythique puis poursuit l'exploration dans une numérisation 3D inspirée d'un site archéologique réel."
+      },
+      "switch": {
+        "title": "L'effet de bascule",
+        "text": "D'un simple clic sur la manette, le décor de ligne claire se transforme en espace historisé. Le passage souligne l'écart entre fiction et réalité scientifique."
+      },
+      "value": {
+        "title": "La valeur ajoutée",
+        "text": "En confrontant les couloirs dessinés et les données documentées, l'expérience replace l'imaginaire dans un contexte culturel plus juste."
+      },
+      "with_vr": "AVEC CASQUE VR",
+      "without_vr": "SANS CASQUE VR"
+    },
+    "planches": {
+      "title": "LES PLANCHES",
+      "items": {
+        "cigares_1": {
+          "title": "Les Cigares du Pharaon",
+          "desc": "Tintin et Milou découvrent le mystérieux symbole de Kih-Oskh sur des cigares, point de départ d'une aventure haletante à travers l'Orient."
+        },
+        "cigares_2": {
+          "title": "Les Cigares du Pharaon",
+          "desc": "Après un crash spectaculaire en avion, Tintin se retrouve au cœur de la jungle, illustrant parfaitement la maîtrise de la 'ligne claire' d'Hergé."
+        },
+        "cigares_3": {
+          "title": "Les Cigares du Pharaon",
+          "desc": "Une séquence dynamique montrant Tintin aux prises avec des ennemis dans un hôpital psychiatrique, mêlant suspense et humour visuel."
+        },
+        "cigares_4": {
+          "title": "Les Cigares du Pharaon",
+          "desc": "Poursuite effrénée à travers les fourrés où Milou seconde son maître avec courage, une planche riche en mouvement et en décors naturels."
+        },
+        "pyramide_1": {
+          "title": "Le Mystère de la Grande Pyramide",
+          "desc": "Blake et Mortimer explorent les bas-fonds du Caire, entre complots archéologiques et ambiance nocturne mystérieuse signée Edgar P. Jacobs."
+        },
+        "pyramide_2": {
+          "title": "Le Mystère de la Grande Pyramide",
+          "desc": "Une confrontation tendue dans un entrepôt où le Capitaine Blake fait face au redoutable Olrik, soulignant le réalisme détaillé des décors."
+        },
+        "pyramide_3": {
+          "title": "Le Mystère de la Grande Pyramide",
+          "desc": "Une planche iconique dominée par la majesté de la pyramide de Khéops, capturant l'immensité du désert et la quête des secrets enfouis."
+        },
+        "pyramide_4": {
+          "title": "Le Mystère de la Grande Pyramide",
+          "desc": "L'enquête s'intensifie sous le soleil brûlant de l'Égypte, entre interrogatoires et découvertes archéologiques majeures au pied des monuments."
+        }
+      }
+    },
+    "mirror": {
+      "title": "LE MIROIR",
+      "col1_title": "Franchissez la ligne claire pour explorer l'envers du décor",
+      "col1_text": "Ici, la précision du dessin affronte la rigueur de la science. Si Hergé et Jacobs ont copié les temples au millimètre près, leur récit tord souvent la réalité. Tandis que Tintin et Mortimer s'aventurent dans une Égypte de fantasmes, l'archéologie réelle se heurte au temps long.",
+      "col2_title": "Le « cliché » sous la loupe",
+      "col2_text": "Nous passons les bulles au révélateur : comment les fantasmes coloniaux de l'époque se sont glissés dans l'aventure. L'exposition décode ces biais sans les censurer, pour comprendre comment s'est forgé notre imaginaire collectif."
+    },
+    "decoding": {
+      "title": "LE DÉCODAGE",
+      "cigares_title": "Tintin et les Cigares du Pharaon",
+      "cigares_text": "Cette aventure illustre un orientalisme colonial typique. L'Égypte sert de décor exotique à un héros blanc, tandis que les Égyptiens sont réduits à des rôles stéréotypés. Ce regard occidental transforme une civilisation millénaire en mystère pittoresque, reflétant l'appropriation culturelle de l'époque.",
+      "congo_title": "Tintin au Congo",
+      "congo_text": "Publié en 1930, cet album reflète la propagande coloniale belge. Les Congolais y sont caricaturés et infantilisés. Cette représentation véhicule des stéréotypes racistes qui ont normalisé la hiérarchie coloniale et justifié l'exploitation du pays."
+    }
+  },
+  "ticketing": {
+    "hero": {
+      "title": "La Billetterie",
+      "subtitle": "Prêt à franchir le cadre ? Sélectionnez votre porte d'entrée.",
+      "offer_selected": "Offre {{offer}} sélectionnée."
+    },
+    "promo": {
+      "banner": "Code promo importé automatiquement : "
+    },
+    "offers": {
+      "cta": "Réserver un billet",
+      "selected": "Offre sélectionnée",
+      "includes": "Ce qui est inclus :",
+      "profile": "Profil recommandé : "
+    },
+    "steps": {
+      "reference": "Choisissez une offre pour accéder à sa page dédiée de réservation.",
+      "back": "Retour",
+      "title": "Votre Réservation",
+      "date_trigger": "Quand souhaitez-vous venir ?",
+      "time_aria": "Choix horaire",
+      "checking": "Vérification des disponibilités...",
+      "tickets_trigger": "SÉLECTIONNER VOS BILLETS",
+      "basket_names": "Renseigner les noms",
+      "remaining": "Restant sur ce créneau - Classique: {{classic}} / 10, VR: {{vr}} / 10",
+      "footer_selection": "Sélection : {{offer}} {{date}} {{time}}",
+      "next": "Suivant"
+    },
+    "premium": {
+      "label": "EN COMPLÉMENT",
+      "title": "ENRICHISSEZ VOTRE EXPÉRIENCE",
+      "option_title": "ACCÈS PREMIUM : OPTION RÉALITÉ VIRTUELLE",
+      "description": "Vous pouvez ajouter une option réalité virtuelle à votre visite. Celle-ci vous permettra une expérience unique.",
+      "adds_label": "Ce que cette option ajoute :",
+      "adds": [
+        "Une session VR",
+        "Un accès prioritaire",
+        "Des souvenirs numériques"
+      ],
+      "includes_label": "Votre billet comprend actuellement :",
+      "includes": [
+        "Accès complet aux 5 zones d'exposition",
+        "Audioguide interactif \"Le Décodeur\"",
+        "Accès à la Galerie des Comparaisons"
+      ],
+      "remaining_vr": "VR restant sur ce créneau : {{vr}} / 10",
+      "option_vr": "OPTION RÉALITÉ VIRTUELLE",
+      "option_qty": "{{qty}} option",
+      "total": "TOTAL : ",
+      "progress_label": "Progression de la réservation"
+    },
+    "recap": {
+      "label": "Récapitulatif",
+      "title": "RÉCAPITULATIF",
+      "order_title": "VOTRE RÉCAPITULATIF DE COMMANDE",
+      "ticket_access": "Billet accès {{offer}}",
+      "option_vr": "Option réalité virtuelle",
+      "promo_label": "Code promo ({{code}})"
+    },
+    "identification": {
+      "label": "IDENTIFICATION",
+      "title": "IDENTIFICATION",
+      "reference": "SAISISSEZ VOS IDENTIFIANTS",
+      "email": "Identifiant",
+      "password": "Mot de passe",
+      "show_pw": "Afficher le mot de passe",
+      "hide_pw": "Masquer le mot de passe",
+      "submit": "Se connecter",
+      "loading": "Connexion..."
+    },
+    "payment": {
+      "label": "PAIEMENT",
+      "title": "Validation de commande",
+      "order_recap": "Votre récapitulatif de commande",
+      "standard_ticket": "Billet Accès Standard",
+      "ar_option": "Option Réalité Augmentée",
+      "pay": "Payer",
+      "paying": "Paiement en cours..."
+    },
+    "success": {
+      "title": "MERCI POUR VOTRE COMMANDE !",
+      "copy": "Vous allez recevoir un email de confirmation avec vos billets. Vos billets sont également disponibles depuis votre espace « Mon compte ».",
+      "note": "Cliquez sur le bouton ci-dessous pour télécharger vos billets en PDF.",
+      "generating": "Génération du PDF en cours...",
+      "download": "Télécharger mes billets en PDF",
+      "preparing": "Préparation...",
+      "home": "Retour à l'accueil",
+      "account": "Accéder à mon compte"
+    },
+    "popup": {
+      "title": "INFORMATIONS DES BILLETS",
+      "desc": "Renseignez prénom et nom pour chaque billet sélectionné ({{total}} au total).",
+      "first_name": "Prénom*",
+      "last_name": "Nom*",
+      "cancel": "Annuler",
+      "continue": "Continuer"
+    },
+    "data": {
+      "months": [
+        "JAN",
+        "FEV",
+        "MARS",
+        "AVR",
+        "MAI",
+        "JUIN",
+        "JUIL",
+        "AOUT",
+        "SEP",
+        "OCT",
+        "NOV",
+        "DEC"
+      ],
+      "weekdays": [
+        "Lun",
+        "Mar",
+        "Mer",
+        "Jeu",
+        "Ven",
+        "Sam",
+        "Dim"
+      ],
+      "groups": {
+        "morning": "Matin",
+        "afternoon": "Après-midi",
+        "night": "Nocturne"
+      },
+      "tariffs": {
+        "outsideEee": {
+          "title": "TARIF VISITEURS HORS EEE",
+          "desc": "Visiteurs non résidents et/ou non ressortissants des pays de l'Espace Économique Européen"
+        },
+        "insideEee": {
+          "title": "TARIF VISITEURS EEE",
+          "desc": "Visiteurs résidents et/ou ressortissants d'un pays de l'Espace Économique Européen"
+        },
+        "under18": {
+          "title": "MOINS DE 18 ANS",
+          "desc": "Gratuité d'accès sur présentation d'un justificatif en cours de validité"
+        }
+      },
+      "offers": {
+        "standard": {
+          "name": "ACCÈS STANDARD",
+          "intro": "Une immersion visuelle au cœur de la bande dessinée franco-belge. Traversez les planches, de l'Afrique d'Hergé à l'Orient de Jacobs, et confrontez-les aux archives historiques de l'Agence.",
+          "profile": "Pour ceux qui veulent comprendre l'envers du décor.",
+          "points": [
+            "Accès complet aux 5 zones d'exposition.",
+            "Audioguide interactif \"Le Décodeur\".",
+            "Accès à la Galerie des Comparaisons."
+          ]
+        },
+        "premium": {
+          "name": "ACCÈS PREMIUM",
+          "intro": "Ne vous contentez pas d'analyser l'image, brisez le cadre. Ce billet vous ouvre les portes de notre laboratoire pour une expérience VR unique au monde.",
+          "profile": "Pour les explorateurs de demain : collision entre le papier et le pixel.",
+          "points": [
+            "Tout le contenu du billet Standard.",
+            "Session VR \"La Case Totale\" (20 min).",
+            "Accès Prioritaire aux dispositifs.",
+            "Souvenir Numérique personnalisé."
+          ]
+        }
+      }
+    }
+  },
+  "auth": {
+    "navbar": {
+      "title": "Connexion",
+      "experience": "Expérience",
+      "logout": "Se déconnecter",
+      "has_account": "Vous avez déjà un compte ?",
+      "no_account": "Vous n'avez pas de compte ?",
+      "login": "Se connecter",
+      "register": "S'inscrire"
+    },
+    "forgot_password": {
+      "title": "Mot de passe oublié",
+      "subtitle": "Recevez un lien de réinitialisation",
+      "email_label": "E-mail",
+      "email_placeholder": "Votre e-mail",
+      "submit": "Envoyer le lien",
+      "loading": "Envoi...",
+      "success": "Si un compte existe avec cet e-mail, un lien de réinitialisation a été envoyé.",
+      "errors": {
+        "api_not_found": "L'API de mot de passe oublié n'a pas été trouvée sur le serveur.",
+        "invalid_request": "Requête invalide. Vérifiez votre e-mail.",
+        "server_unavailable": "Le serveur est temporairement indisponible. Veuillez réessayer.",
+        "connection_failed": "Impossible de joindre le serveur. Veuillez réessayer."
+      }
+    },
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Accédez à votre espace",
+      "email_label": "E-mail",
+      "email_placeholder": "Votre identifiant",
+      "password_label": "Mot de passe",
+      "password_placeholder": "Votre mot de passe",
+      "submit": "Se connecter",
+      "loading": "Connexion...",
+      "forgot_password": "Mot de passe oublié ?",
+      "errors": {
+        "default": "Échec de connexion. Veuillez réessayer."
+      }
+    },
+    "register": {
+      "title": "Inscription",
+      "subtitle": "Créez votre compte",
+      "fields": {
+        "name": "Prénom",
+        "name_placeholder": "Votre prénom",
+        "surname": "Nom",
+        "surname_placeholder": "Votre nom",
+        "username": "Nom d'utilisateur",
+        "username_placeholder": "Votre nom d'utilisateur",
+        "email": "E-mail",
+        "email_placeholder": "Votre e-mail",
+        "password": "Mot de passe",
+        "password_placeholder": "Votre mot de passe",
+        "confirm_password": "Confirmer le mot de passe",
+        "confirm_password_placeholder": "Confirmez votre mot de passe"
+      },
+      "submit": "S'inscrire",
+      "success": "Compte créé avec succès. Redirection...",
+      "errors": {
+        "empty_fields": "Veuillez remplir tous les champs.",
+        "password_short": "Le mot de passe doit contenir au moins 8 caractères.",
+        "password_mismatch": "Les mots de passe ne correspondent pas.",
+        "api_not_found": "L'API d'inscription n'a pas été trouvée sur le serveur.",
+        "invalid_request": "Requête invalide. Vérifiez les champs saisis.",
+        "conflict": "Cet email ou nom d'utilisateur est déjà utilisé.",
+        "method_not_allowed": "Méthode non autorisée sur l'endpoint d'inscription.",
+        "server_error": "Erreur serveur. Veuillez réessayer plus tard.",
+        "default": "Erreur lors de l'inscription. Veuillez réessayer.",
+        "connection_failed": "Impossible de joindre le serveur. Vérifiez votre connexion."
+      }
+    }
+  },
+  "profile": {
+    "loading": "Chargement du profil...",
+    "logout": "Se déconnecter",
+    "labels": {
+      "username": "Nom d'utilisateur",
+      "role": "Rôle",
+      "created": "Créé le",
+      "updated": "Modifié le",
+      "email": "Email",
+      "surname": "Nom",
+      "name": "Prénom"
+    },
+    "actions": {
+      "edit": "Modifier le profil",
+      "change_password": "Changer le mot de passe",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "confirm": "Confirmer",
+      "back": "Retour",
+      "delete": "Annuler la réservation"
+    },
+    "status": {
+      "confirmed": "Confirmée",
+      "pending": "En attente",
+      "cancelled": "Annulée",
+      "passed": "Passée"
+    },
+    "bookings": {
+      "title": "Mes réservations",
+      "empty": "Vous n'avez pas encore créé de réservation.",
+      "loading": "Chargement des réservations...",
+      "table": {
+        "date": "Date",
+        "time": "Heure",
+        "type": "Type",
+        "slots": "Places",
+        "status": "Statut"
+      },
+      "modal_text": "Cette action est irréversible. Les places seront libérées et disponibles pour d'autres visiteurs."
+    },
+    "messages": {
+      "update_success": "Informations mises à jour avec succès",
+      "password_success": "Mot de passe mis à jour avec succès",
+      "session_expired": "Session expirée ou non autorisée.",
+      "not_found": "Compte non trouvé.",
+      "error_load": "Erreur lors du chargement.",
+      "network_error": "Erreur réseau ou serveur."
+    }
+  }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 import Authnavbar from "./Authnavbar";
 import BeamOverlay from "./BeamOverlay";
 import AuthTextField from "../../components/auth/AuthTextField";
@@ -11,6 +11,9 @@ import { isStoredTokenValid, clearAuthSession } from "../../utils/authSession";
 import "../../styles/auth.css";
 
 export default function Login() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -18,16 +21,15 @@ export default function Login() {
   const [beamTarget, setBeamTarget] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
   const cardRef = useRef(null);
   const eyeRef = useRef(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (isStoredTokenValid()) {
-      navigate("/experience", { replace: true });
+      navigate("/auth/profile", { replace: true });
       return;
     }
-
     clearAuthSession();
   }, [navigate]);
 
@@ -52,10 +54,10 @@ export default function Login() {
 
     try {
       await loginAndStoreSession({ email, password });
-      navigate("/experience");
+      navigate("/auth/profile");
     } catch (err) {
       console.error("Login request failed", err);
-      const message = err instanceof Error ? err.message : "Echec de connexion. Veuillez reessayer.";
+      const message = err instanceof Error ? err.message : t('auth.login.errors.default');
       setError(message);
     } finally {
       setLoading(false);
@@ -66,74 +68,79 @@ export default function Login() {
     if (!showPassword || !cardRef.current) {
       return;
     }
-
     const rect = cardRef.current.getBoundingClientRect();
     const y = e.clientY - rect.top;
     setBeamTarget(Math.max(0, Math.min(rect.height, y)));
   }
 
   return (
-    <div className="login-shell">
-      <Authnavbar type="login" />
+      <div className="login-shell">
+        <Authnavbar type="login" />
 
-      <header className="login-title">
-        <h1>Connexion</h1>
-        <p>Accedez a votre espace</p>
-      </header>
+        <header className="login-title">
+          <h1>{t('auth.login.title')}</h1>
+          <p>{t('auth.login.subtitle')}</p>
+        </header>
 
-      <div
-        ref={cardRef}
-        className="login-card login-card--ornate login-card--login"
-        onMouseMove={handleMouseMove}
-      >
-        {showPassword ? <BeamOverlay originX={beamOrigin.x} originY={beamOrigin.y} targetY={beamTarget} /> : null}
+        <div
+            ref={cardRef}
+            className="login-card login-card--ornate login-card--login"
+            onMouseMove={handleMouseMove}
+        >
+          {showPassword ? (
+              <BeamOverlay
+                  originX={beamOrigin.x}
+                  originY={beamOrigin.y}
+                  targetY={beamTarget}
+              />
+          ) : null}
 
-        <div className="login-art" aria-hidden="true">
-          <img src={pharaonImg} alt="" className="login-pharaon" />
-        </div>
-
-        <form className="login-form" onSubmit={handleSubmit}>
-          <AuthTextField
-            id="email"
-            name="email"
-            label="E-mail"
-            type="text"
-            placeholder="Votre identifiant"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="off"
-            required
-            hideLabel
-          />
-
-          <AuthPasswordField
-            id="password"
-            name="password"
-            label="Mot de passe"
-            placeholder="Votre mot de passe"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="off"
-            required
-            showPassword={showPassword}
-            onTogglePassword={() => setShowPassword((prev) => !prev)}
-            buttonRef={eyeRef}
-            hideLabel
-          />
-
-          <button type="submit" disabled={loading} className="submit-button">
-            {loading ? "Connexion..." : "Se connecter"}
-          </button>
-
-          <div className="form-helper-links">
-            <Link to="/auth/forgot-password" className="form-helper-link">
-              Mot de passe oublié ?
-            </Link>
+          <div className="login-art" aria-hidden="true">
+            <img src={pharaonImg} alt="" className="login-pharaon" />
           </div>
 
-          {error ? <p className="form-error">{error}</p> : null}
-        </form>
+          <form className="login-form" onSubmit={handleSubmit}>
+            <AuthTextField
+                id="email"
+                name="email"
+                label={t('auth.login.email_label')}
+                type="text"
+                placeholder={t('auth.login.email_placeholder')}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="off"
+                required
+                hideLabel
+            />
+
+            <AuthPasswordField
+                id="password"
+                name="password"
+                label={t('auth.login.password_label')}
+                placeholder={t('auth.login.password_placeholder')}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="off"
+                required
+                showPassword={showPassword}
+                onTogglePassword={() => setShowPassword((prev) => !prev)}
+                buttonRef={eyeRef}
+                hideLabel
+            />
+
+            <button type="submit" disabled={loading} className="submit-button">
+              {loading ? t('auth.login.loading') : t('auth.login.submit')}
+            </button>
+
+            <div className="form-helper-links">
+              <Link to="/auth/forgot-password" className="form-helper-link">
+                {t('auth.login.forgot_password')}
+              </Link>
+            </div>
+
+            {error ? <p className="form-error">{error}</p> : null}
+          </form>
+        </div>
       </div>
-    </div>
   );
 }

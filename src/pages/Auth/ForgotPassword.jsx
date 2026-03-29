@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Authnavbar from "./Authnavbar";
 import AuthTextField from "../../components/auth/AuthTextField";
 import pharaonImg from "../../assets/image/pharaon.png";
@@ -13,6 +14,7 @@ const FORGOT_PASSWORD_ENDPOINTS = buildApiEndpoints([
 ]);
 
 export default function ForgotPassword() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -30,67 +32,66 @@ export default function ForgotPassword() {
       });
 
       if (allNotFound) {
-        setError("L'API de mot de passe oublie n'a pas ete trouvee sur le serveur.");
+        setError(t('auth.forgot_password.errors.api_not_found'));
         return;
       }
 
       if (res.status >= 400 && res.status < 500 && res.status !== 404) {
-        setError(data?.error || data?.message || "Requete invalide. Verifiez votre e-mail.");
+        setError(data?.error || data?.message || t('auth.forgot_password.errors.invalid_request'));
         return;
       }
 
       if (!res.ok && res.status >= 500) {
-        setError("Le serveur est temporairement indisponible. Veuillez réessayer.");
+        setError(t('auth.forgot_password.errors.server_unavailable'));
         return;
       }
 
-      // Keep response generic for account privacy.
-      setSuccess("Si un compte existe avec cet e-mail, un lien de reinitialisation a été envoyé.");
+      setSuccess(t('auth.forgot_password.success'));
       setEmail("");
     } catch (err) {
       console.error("Forgot password request failed", err);
-      setError("Impossible de joindre le serveur. Veuillez reessayer.");
+      setError(t('auth.forgot_password.errors.connection_failed'));
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="login-shell">
-      <Authnavbar type="login" />
+      <div className="login-shell">
+        <Authnavbar type="login" />
 
-      <header className="login-title">
-        <h1>Mot de passe oublie</h1>
-        <p>Recevez un lien de réinitialisation</p>
-      </header>
+        <header className="login-title">
+          <h1>{t('auth.forgot_password.title')}</h1>
+          <p>{t('auth.forgot_password.subtitle')}</p>
+        </header>
 
-      <div className="login-card login-card--ornate">
-        <div className="login-art" aria-hidden="true">
-          <span className="login-orb" />
-          <img src={pharaonImg} alt="" className="login-pharaon" />
+        <div className="login-card login-card--ornate">
+          <div className="login-art" aria-hidden="true">
+            <span className="login-orb" />
+            <img src={pharaonImg} alt="" className="login-pharaon" />
+          </div>
+
+          <form className="login-form" onSubmit={handleSubmit} noValidate>
+            <AuthTextField
+                id="email"
+                name="email"
+                label={t('auth.forgot_password.email_label')}
+                type="email"
+                placeholder={t('auth.forgot_password.email_placeholder')}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+                required
+            />
+
+            <button type="submit" disabled={loading} className="submit-button">
+              {loading ? t('auth.forgot_password.loading') : t('auth.forgot_password.submit')}
+            </button>
+
+            {error ? <p className="form-error">{error}</p> : null}
+            {success ? <p className="form-success">{success}</p> : null}
+          </form>
         </div>
-
-        <form className="login-form" onSubmit={handleSubmit} noValidate>
-          <AuthTextField
-            id="email"
-            name="email"
-            label="E-mail"
-            type="email"
-            placeholder="Votre e-mail"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email"
-            required
-          />
-
-          <button type="submit" disabled={loading} className="submit-button">
-            {loading ? "Envoi..." : "Envoyer le lien"}
-          </button>
-
-          {error ? <p className="form-error">{error}</p> : null}
-          {success ? <p className="form-success">{success}</p> : null}
-        </form>
       </div>
-    </div>
   );
 }
