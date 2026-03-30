@@ -40,7 +40,10 @@
     "heritage": "The Heritage",
     "trailerText": "The exhibition offers an analytical look at comic book classics (Tintin: Cigars of the Pharaoh, Blake & Mortimer: The Mystery of the Great Pyramid) by comparing the authors' imagination with cultural and archaeological realities.",
     "trailerLabel": "Exhibition trailer",
-    "podcast": "Our team also created an English podcast to accompany the exhibition, allowing you to learn more about the themes covered."
+    "podcast": "Our team also created an English podcast to accompany the exhibition, allowing you to learn more about the themes covered.",
+    "locationTitle": "Where to find us",
+    "informationTitle": "Practical Information", 
+    "transportTitle": "Access & Transportation"
   },
   "experience": {
     "intro": {
@@ -495,8 +498,8 @@
       "error_load": "Error during data retrieval.",
       "network_error": "Connection to the Agency failed."
     }
-  }, 
-  "nav.profile": "My Account", 
+  },
+  "nav.profile": "My Account",
   "nav.login": "Login"
-
+  
 }

@@ -8,6 +8,7 @@
   column-gap: 28px;
   padding: 22px 44px;
   box-sizing: border-box;
+  margin-bottom: 20px;
 }
 
 .siteNav.homepage,
@@ -214,13 +215,25 @@
   color: var(--site-nav-active-color, #000000);
   box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
   transition: background 0.32s cubic-bezier(.4,0,.2,1), color 0.32s cubic-bezier(.4,0,.2,1), box-shadow 0.32s cubic-bezier(.4,0,.2,1), border-color 0.32s cubic-bezier(.4,0,.2,1), transform 0.22s cubic-bezier(.4,0,.2,1);
+
 }
 
-.homepage .siteCta {
-  background: #111;
-  color: #f5d78e !important;
+/* Contraste amélioré : boutons blancs, texte noir sur la nav homepage */
+.homepage .siteCta,
+.homepage [class*="siteCta"] {
+  background: #fff;
+  color: #111 !important;
+  border-color: #fff;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.10);
+}
+
+.homepage .siteCta:hover,
+.homepage .siteCta:focus-visible,
+.homepage [class*="siteCta"]:hover,
+.homepage [class*="siteCta"]:focus-visible {
+  background: #f5d78e;
+  color: #111 !important;
   border-color: #f5d78e;
-  box-shadow: 0 2px 8px 0 rgba(245,215,142,0.10);
 }
 
 .siteCta:hover,
