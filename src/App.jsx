@@ -1,6 +1,7 @@
 import {Navigate, Route, Routes} from "react-router";
 import {lazy, Suspense} from "react";
 
+// Imports des pages existantes
 import Home from "./pages/Home/App";
 import NosUnivers from "./pages/Home/Univers.jsx";
 import Immersion from "./pages/Home/Immersion";
@@ -15,6 +16,8 @@ import Register from "./pages/Auth/Register";
 import ForgotPassword from "./pages/Auth/ForgotPassword";
 import Profile from "./pages/Auth/Profile/Profile";
 
+import MentionsLegales from "./components/footer/MentionsLegal"; 
+import ConditionsGenerales from "./components/footer/ConditionsGenerales";
 
 import BackOfficeLayout from "./components/backoffice/BackOfficeLayout.jsx";
 import BackOfficeDashboard from "./components/backoffice/BackOfficeDashboard.jsx";
@@ -33,80 +36,76 @@ import "./styles/pageTransitions.css";
 function isTokenValid(token) {
     if (!token) return false;
     try {
-        const payload = JSON.parse(atob(token.split(".")[1]));
-        if (payload.exp && Date.now() / 1000 > payload.exp) {
-            localStorage.removeItem("token");
-            localStorage.removeItem("account");
-            localStorage.removeItem("role");
-            return false;
-        }
-        return true;
-    } catch {
-        localStorage.removeItem("token");
-        localStorage.removeItem("account");
-        localStorage.removeItem("role");
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        return payload.exp > Date.now() / 1000;
+    } catch (e) {
         return false;
     }
 }
 
-function AdminRoute({children}) {
-    const token = localStorage.getItem("token");
-    const role = (() => {
-        const explicitRole = localStorage.getItem("role");
-        if (explicitRole) return explicitRole;
-
-        try {
-            const account = JSON.parse(localStorage.getItem("account") || "{}");
-            return account?.role || "";
-        } catch {
-            return "";
-        }
-    })();
-
+const ProtectedRoute = ({children}) => {
+    const token = localStorage.getItem('token');
     if (!isTokenValid(token)) {
-        return <Navigate to="/auth/login" replace/>;
+        return <Navigate to="/login" replace/>;
     }
+    return children;
+};
 
-    if (role !== "admin") {
+const AdminRoute = ({children}) => {
+    const token = localStorage.getItem('token');
+    if (!isTokenValid(token)) {
+        return <Navigate to="/login" replace/>;
+    }
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    if (payload.role !== 'admin') {
         return <Navigate to="/" replace/>;
     }
-
     return children;
-}
+};
 
 function App() {
     return (
-        <Suspense fallback={null}>
-            <div className="app">
-                <main className="app-content">
+        <Suspense fallback={<div>Loading...</div>}>
+            <div className="app-container">
+                <main className="content">
                     <Routes>
+                        {/* Routes principales */}
                         <Route path="/" element={<Home/>}/>
+                        <Route path="/univers" element={<NosUnivers/>}/>
                         <Route path="/immersion" element={<Immersion/>}/>
-                        <Route path="/planches" element={<Immersion/>}/>
-                        <Route path="/miroir" element={<Immersion/>}/>
-                        <Route path="/decodage" element={<Immersion/>}/>
-                        <Route path="/heritage" element={<Immersion/>}/>
-                        <Route path="/qui-sommes-nous" element={<AboutPage/>}/>
-                        <Route path="/nos-univers" element={<NosUnivers/>}/>
+                        <Route path="/a-propos" element={<AboutPage/>}/>
 
-                        {/* Auth */}
-                        <Route path="/auth" element={<AuthApp/>}>
-                            <Route index element={<Navigate to="login" replace/>}/>
-                            <Route path="login" element={<Login/>}/>
-                            <Route path="logout" element={<Logout/>}/>
-                            <Route path="register" element={<Register/>}/>
-                            <Route path="forgot-password" element={<ForgotPassword/>}/>
-                            <Route path={"profile"} element={<Profile/>}/>
-                        </Route>
+                        {/* --- NOUVELLES ROUTES LÉGALES --- */}
+                        <Route path="/mentions-legales" element={<MentionsLegales />} />
+                        <Route path="/conditions-generales" element={<ConditionsGenerales />} />
+                        {/* --------------------------------- */}
 
-                        {/* Redirects for old paths */}
-                        <Route path="/login" element={<Navigate to="/auth/login" replace/>}/>
-                        <Route path="/register" element={<Navigate to="/auth/register" replace/>}/>
-                        <Route path="/forgot-password" element={<Navigate to="/auth/forgot-password" replace/>}/>
-                        <Route path="/logout" element={<Navigate to="/auth/logout" replace/>}/>
+                        {/* Authentification */}
+                        <Route path="/login" element={<Login/>}/>
+                        <Route path="/register" element={<Register/>}/>
+                        <Route path="/logout" element={<Logout/>}/>
+                        <Route path="/forgot-password" element={<ForgotPassword/>}/>
+                        
+                        <Route
+                            path="/profile"
+                            element={
+                                <ProtectedRoute>
+                                    <Profile/>
+                                </ProtectedRoute>
+                            }
+                        />
 
-                        <Route path="/experience" element={<Experience/>}/>
+                        {/* Expérience Interactive */}
+                        <Route
+                            path="/experience"
+                            element={
+                                <ProtectedRoute>
+                                    <Experience/>
+                                </ProtectedRoute>
+                            }
+                        />
 
+                        {/* Billetterie (toutes les variantes de chemin) */}
                         <Route path="/billetterie" element={<TicketingV2/>}/>
                         <Route path="/billetterie/:offerType" element={<TicketingV2/>}/>
                         <Route path="/v2/billeterie" element={<TicketingV2/>}/>
@@ -129,7 +128,7 @@ function App() {
                             <Route path="experience" element={<BackOfficeHome/>}/>
                         </Route>
 
-                        {/* 404 */}
+                        {/* 404 - Doit rester à la fin */}
                         <Route path="*" element={<NotFound/>}/>
                     </Routes>
                 </main>
