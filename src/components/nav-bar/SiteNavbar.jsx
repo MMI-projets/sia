@@ -10,8 +10,8 @@ const NAV_LINKS = [
 ];
 
 const WORKS_LINKS = [
-    { to: "/nos-univers", labelKey: "nav.univers" },
-    { to: "/qui-sommes-nous", labelKey: "nav.about" },
+    { to: "/univers", labelKey: "nav.univers" },
+    { to: "/a-propos", labelKey: "nav.about" },
 ];
 
 
