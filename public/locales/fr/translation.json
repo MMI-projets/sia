@@ -661,5 +661,7 @@
       "error_load": "Erreur lors du chargement.",
       "network_error": "Erreur réseau ou serveur."
     }
-  }
+  }, 
+  "nav.profile": "Mon compte", 
+  "nav.login": "Se connecter"
 }

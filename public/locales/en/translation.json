@@ -660,5 +660,8 @@
       "error_load": "Error during data retrieval.",
       "network_error": "Connection to the Agency failed."
     }
-  }
+  }, 
+  "nav.profile": "My Account", 
+  "nav.login": "Login"
+
 }

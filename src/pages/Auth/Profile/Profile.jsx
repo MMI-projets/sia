@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { buildApiEndpoints } from '../../../utils/apiEndpoint.js';
 import { buildAuthHeaders, getAuthToken } from '../../../utils/backoffice.js';
 import styles from './Profile.module.css';
+import SiteNavbar from "../../../components/nav-bar/SiteNavbar";
+
 
 const defaultAvatar = '/assets/img/pfp-default.webp';
 
@@ -210,6 +212,8 @@ const Profile = () => {
     if (error) return <div className={styles.profileContainer}><div className={styles.errorMsg}>{error}</div></div>;
 
     return (
+
+        <><SiteNavbar backgroundColor="transparent"/>
         <div className={styles.profileContainer}>
             <img src={user.avatar || defaultAvatar} alt="Avatar" className={styles.profileAvatar} />
             <div className={styles.profileName}>{user.name} {user.surname}</div>
@@ -318,6 +322,7 @@ const Profile = () => {
                 </div>
             )}
         </div>
+        </>
     );
 };
 

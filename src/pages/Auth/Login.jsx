@@ -9,6 +9,8 @@ import pharaonImg from "../../assets/image/pharaon.png";
 import { loginAndStoreSession } from "../../utils/authLogin";
 import { isStoredTokenValid, clearAuthSession } from "../../utils/authSession";
 import "../../styles/auth.css";
+import SiteNavbar from "../../components/nav-bar/SiteNavbar";
+
 
 export default function Login() {
   const { t } = useTranslation();
@@ -74,6 +76,9 @@ export default function Login() {
   }
 
   return (
+    <>
+      <SiteNavbar backgroundColor="transparent" />
+
       <div className="login-shell">
         <Authnavbar type="login" />
 
@@ -83,16 +88,16 @@ export default function Login() {
         </header>
 
         <div
-            ref={cardRef}
-            className="login-card login-card--ornate login-card--login"
-            onMouseMove={handleMouseMove}
+          ref={cardRef}
+          className="login-card login-card--ornate login-card--login"
+          onMouseMove={handleMouseMove}
         >
           {showPassword ? (
-              <BeamOverlay
-                  originX={beamOrigin.x}
-                  originY={beamOrigin.y}
-                  targetY={beamTarget}
-              />
+            <BeamOverlay
+              originX={beamOrigin.x}
+              originY={beamOrigin.y}
+              targetY={beamTarget}
+            />
           ) : null}
 
           <div className="login-art" aria-hidden="true">
@@ -101,31 +106,31 @@ export default function Login() {
 
           <form className="login-form" onSubmit={handleSubmit}>
             <AuthTextField
-                id="email"
-                name="email"
-                label={t('auth.login.email_label')}
-                type="text"
-                placeholder={t('auth.login.email_placeholder')}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="off"
-                required
-                hideLabel
+              id="email"
+              name="email"
+              label={t('auth.login.email_label')}
+              type="text"
+              placeholder={t('auth.login.email_placeholder')}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="off"
+              required
+              hideLabel
             />
 
             <AuthPasswordField
-                id="password"
-                name="password"
-                label={t('auth.login.password_label')}
-                placeholder={t('auth.login.password_placeholder')}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="off"
-                required
-                showPassword={showPassword}
-                onTogglePassword={() => setShowPassword((prev) => !prev)}
-                buttonRef={eyeRef}
-                hideLabel
+              id="password"
+              name="password"
+              label={t('auth.login.password_label')}
+              placeholder={t('auth.login.password_placeholder')}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="off"
+              required
+              showPassword={showPassword}
+              onTogglePassword={() => setShowPassword((prev) => !prev)}
+              buttonRef={eyeRef}
+              hideLabel
             />
 
             <button type="submit" disabled={loading} className="submit-button">
@@ -142,5 +147,6 @@ export default function Login() {
           </form>
         </div>
       </div>
+    </>
   );
 }
