@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   TARIFFS,
   TICKET_OFFERS,
@@ -40,12 +41,12 @@ const REGISTER_ENDPOINTS = buildApiEndpoints([
   "/api/register",
 ]);
 
-function normalizeLoginError(status, data) {
-  if (status === 400) return data?.error || data?.message || "Requete invalide. Verifiez les champs saisis.";
-  if (status === 401) return data?.error || data?.message || "Email ou mot de passe incorrect.";
-  if (status === 405) return data?.error || data?.message || "Methode non autorisee sur l'endpoint.";
-  if (status >= 500) return data?.error || data?.message || "Echec de l'operation. Le serveur est temporairement indisponible.";
-  return data?.error || data?.message || "Echec de l'operation. Veuillez reessayer.";
+function normalizeLoginError(status, data, t) {
+  if (status === 400) return data?.error || data?.message || t("ticketing.error.invalidRequest");
+  if (status === 401) return data?.error || data?.message || t("ticketing.error.wrongCredentials");
+  if (status === 405) return data?.error || data?.message || t("ticketing.error.methodNotAllowed");
+  if (status >= 500) return data?.error || data?.message || t("ticketing.error.serverUnavailable");
+  return data?.error || data?.message || t("ticketing.error.generic");
 }
 
 function clampClassicQuantities(quantities, maxClassicTickets) {
@@ -79,6 +80,7 @@ function clampClassicQuantities(quantities, maxClassicTickets) {
 }
 
 export function useTicketingController({ offerType, isOfferPage, locationSearch, navigate, basePath }) {
+  const { t } = useTranslation();
   const [orderReference] = useState(() => createOrderReference());
   const [selectedOffer, setSelectedOffer] = useState("standard");
   const [selectedDate, setSelectedDate] = useState(null);
@@ -131,8 +133,10 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
   const totalTickets = quantities.outsideEee + quantities.insideEee + quantities.under18;
   const totalPrice = quantities.outsideEee * 32 + quantities.insideEee * 22;
 
-  const firstSelectedTariff =
-    TARIFFS.find((item) => quantities[item.key] > 0)?.title || "BILLET ACCES STANDARD";
+  const firstSelectedTariff = (() => {
+    const tariff = TARIFFS.find((item) => quantities[item.key] > 0);
+    return tariff ? t(tariff.titleKey) : t("ticketing.pdf.offerStandard");
+  })();
   const isPremiumComplement =
     isOfferPage && selectedOffer === "premium" && showPremiumComplement && !showRecap;
   const isRecapPage = isOfferPage && showRecap && checkoutStage === "selection";
@@ -184,7 +188,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         list.push({
           id: `${tariff.key}-${index}`,
           tariffKey: tariff.key,
-          tariffTitle: tariff.title,
+          tariffTitle: t(tariff.titleKey),
           index,
         });
       }
@@ -244,9 +248,10 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         finalTotalPrice,
         formatDate,
         formatPrice,
+        t,
       });
     } catch {
-      setPdfDownloadError("Impossible de generer le PDF pour le moment.");
+      setPdfDownloadError(t("ticketing.error.cannotGeneratePdf"));
     } finally {
       setIsGeneratingPdf(false);
     }
@@ -285,7 +290,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         setSlotAvailabilityByTime(availability);
       }
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Impossible de verifier les disponibilites.";
+      const message = error instanceof Error ? error.message : t("ticketing.error.cannotCheckAvailability");
       setCapacityError(message);
     } finally {
       setIsLoadingAvailability(false);
@@ -306,7 +311,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       const bookings = await fetchMyBookings();
       setMyBookings(bookings);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Impossible de charger les reservations.";
+      const message = error instanceof Error ? error.message : t("ticketing.error.cannotLoadBookings");
       setMyBookingsError(message);
     } finally {
       setIsLoadingMyBookings(false);
@@ -329,7 +334,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     };
 
     if (!payload.email || !payload.password) {
-      setIdentificationError("Veuillez renseigner l'email et le mot de passe.");
+      setIdentificationError(t("ticketing.error.emailPasswordRequired"));
       setIsAuthenticating(false);
       return;
     }
@@ -338,17 +343,17 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       const { response, data, allNotFound } = await postJsonWithFallback(LOGIN_ENDPOINTS, payload);
 
       if (allNotFound) {
-        setIdentificationError("L'API de connexion n'a pas ete trouvee sur le serveur.");
+        setIdentificationError(t("ticketing.error.loginApiNotFound"));
         return;
       }
 
       if (!response.ok) {
-        setIdentificationError(normalizeLoginError(response.status, data));
+        setIdentificationError(normalizeLoginError(response.status, data, t));
         return;
       }
 
       if (!data?.token) {
-        setIdentificationError("Echec de connexion. Token manquant dans la reponse.");
+        setIdentificationError(t("ticketing.error.missingToken"));
         return;
       }
 
@@ -356,7 +361,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       setCheckoutStage("payment");
       await refreshReservations();
     } catch {
-      setIdentificationError("Echec de connexion. Impossible de joindre le serveur.");
+      setIdentificationError(t("ticketing.error.cannotReachServer"));
     } finally {
       setIsAuthenticating(false);
     }
@@ -375,7 +380,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     };
 
     if (!payload.email || !payload.password || !payload.firstname || !payload.lastname) {
-      setIdentificationError("Veuillez remplir tous les champs obligatoires.");
+      setIdentificationError(t("ticketing.error.allFieldsRequired"));
       setIsAuthenticating(false);
       return;
     }
@@ -384,12 +389,12 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       const { response, data, allNotFound } = await postJsonWithFallback(REGISTER_ENDPOINTS, payload);
 
       if (allNotFound) {
-        setIdentificationError("L'API d'inscription n'a pas été trouvée sur le serveur.");
+        setIdentificationError(t("ticketing.error.registerApiNotFound"));
         return;
       }
 
       if (!response.ok) {
-        setIdentificationError(normalizeLoginError(response.status, data));
+        setIdentificationError(normalizeLoginError(response.status, data, t));
         return;
       }
 
@@ -402,18 +407,18 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         // Sinon, on connecte l'utilisateur en arrière-plan avec les identifiants qu'il vient de créer
         const loginPayload = { email: payload.email, password: payload.password };
         const { response: loginRes, data: loginData } = await postJsonWithFallback(LOGIN_ENDPOINTS, loginPayload);
-        
+
         if (loginRes.ok && loginData?.token) {
           saveAuthSession({ token: loginData.token, account: loginData?.account });
           setCheckoutStage("payment");
           await refreshReservations();
         } else {
-          setIdentificationError("Inscription réussie, mais la connexion automatique a échoué. Veuillez vous connecter.");
+          setIdentificationError(t("ticketing.error.autoLoginFailed"));
           setIsLoginMode(true);
         }
       }
     } catch {
-      setIdentificationError("Echec de l'inscription. Impossible de joindre le serveur.");
+      setIdentificationError(t("ticketing.error.registerFailed"));
     } finally {
       setIsAuthenticating(false);
     }
@@ -439,30 +444,30 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     setPaymentError("");
 
     if (!isStoredTokenValid()) {
-      setPaymentError("Vous devez etre connecte pour finaliser la reservation.");
+      setPaymentError(t("ticketing.error.mustBeSignedIn"));
       setIsPaying(false);
       return;
     }
 
     if (isSelectionUnavailable) {
       const message = totalTickets > classicRemainingSeats
-        ? `Il ne reste que ${classicRemainingSeats} place(s) classique sur ce creneau.`
+        ? t("ticketing.error.classicSpotsLeft", { count: classicRemainingSeats })
         : premiumOptionQty > vrRemainingSeats
-          ? `Il ne reste que ${vrRemainingSeats} place(s) VR sur ce creneau.`
-          : "Selection indisponible sur ce creneau.";
+          ? t("ticketing.error.vrSpotsLeft", { count: vrRemainingSeats })
+          : t("ticketing.error.selectionUnavailable");
       setPaymentError(message);
       setIsPaying(false);
       return;
     }
 
     if (totalTickets > classicRemainingSeats) {
-      setPaymentError(`Il ne reste que ${classicRemainingSeats} place(s) classique sur ce creneau.`);
+      setPaymentError(t("ticketing.error.classicSpotsLeft", { count: classicRemainingSeats }));
       setIsPaying(false);
       return;
     }
 
     if (premiumOptionQty > vrRemainingSeats) {
-      setPaymentError(`Il ne reste que ${vrRemainingSeats} place(s) VR sur ce creneau.`);
+      setPaymentError(t("ticketing.error.vrSpotsLeft", { count: vrRemainingSeats }));
       setIsPaying(false);
       return;
     }
@@ -525,7 +530,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         }
       }
 
-      const message = error instanceof Error ? error.message : "Paiement impossible.";
+      const message = error instanceof Error ? error.message : t("ticketing.error.paymentFailed");
       setPaymentError(message);
     } finally {
       setIsPaying(false);
@@ -548,7 +553,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     }
 
     if (!isStoredTokenValid()) {
-      setMyBookingsError("Vous devez etre connecte pour confirmer une reservation.");
+      setMyBookingsError(t("ticketing.error.mustBeSignedInConfirm"));
       return;
     }
 
@@ -563,7 +568,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       );
       await Promise.all([refreshAvailability(selectedDate), refreshReservations()]);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Confirmation impossible.";
+      const message = error instanceof Error ? error.message : t("ticketing.error.cannotConfirm");
       setMyBookingsError(message);
     } finally {
       setActiveBookingActionId("");
@@ -576,7 +581,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     }
 
     if (!isStoredTokenValid()) {
-      setMyBookingsError("Vous devez etre connecte pour annuler une reservation.");
+      setMyBookingsError(t("ticketing.error.mustBeSignedInCancel"));
       return;
     }
 
@@ -591,7 +596,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       );
       await Promise.all([refreshAvailability(selectedDate), refreshReservations()]);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Annulation impossible.";
+      const message = error instanceof Error ? error.message : t("ticketing.error.cannotCancel");
       setMyBookingsError(message);
     } finally {
       setActiveBookingActionId("");
@@ -616,7 +621,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       const currentTotal = prev.outsideEee + prev.insideEee + prev.under18;
       if (direction === "plus" && currentTotal >= maxClassicTickets) {
         setCapacityError(
-          `Maximum atteint: ${maxClassicTickets} place(s) classique disponible(s) pour ce creneau.`
+          t("ticketing.error.classicMaxReached", { count: maxClassicTickets })
         );
         return prev;
       }
@@ -640,7 +645,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         }
 
         setCapacityError(
-          `Maximum atteint: ${maxPremiumOptions} option(s) VR disponible(s) pour ce creneau.`
+          t("ticketing.error.vrMaxReached", { count: maxPremiumOptions })
         );
         return maxPremiumOptions;
       });
@@ -743,7 +748,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
 
     if (slotAvailability.classicRemaining <= 0) {
       setSelectedTime("");
-      setCapacityError("Ce creneau est complet pour les billets classiques.");
+      setCapacityError(t("ticketing.error.slotFull"));
       return;
     }
 

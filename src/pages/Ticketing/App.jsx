@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
+import { useTranslation } from "react-i18next";
 import "../../styles/ticketing.css";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 import TicketingView from "./TicketingView";
@@ -19,6 +20,7 @@ import {
 } from "./ticketingData";
 
 export default function Ticketing() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const { offerType } = useParams();
@@ -61,8 +63,10 @@ export default function Ticketing() {
   const totalTickets = quantities.outsideEee + quantities.insideEee + quantities.under18;
   const totalPrice = quantities.outsideEee * 32 + quantities.insideEee * 22;
 
-  const firstSelectedTariff =
-    TARIFFS.find((item) => quantities[item.key] > 0)?.title || "BILLET ACCES STANDARD";
+  const firstSelectedTariff = (() => {
+    const tariff = TARIFFS.find((item) => quantities[item.key] > 0);
+    return tariff ? t(tariff.titleKey) : t("ticketing.pdf.offerStandard");
+  })();
   const isPremiumComplement = isOfferPage && selectedOffer === "premium" && showPremiumComplement && !showRecap;
   const isRecapPage = isOfferPage && showRecap && checkoutStage === "selection";
   const isIdentificationPage = isOfferPage && checkoutStage === "identification";
@@ -100,7 +104,7 @@ export default function Ticketing() {
         list.push({
           id: `${tariff.key}-${index}`,
           tariffKey: tariff.key,
-          tariffTitle: tariff.title,
+          tariffTitle: t(tariff.titleKey),
           index,
         });
       }
@@ -143,18 +147,18 @@ export default function Ticketing() {
       const QRCode = qrCodeModule.default;
       const JsBarcode = jsBarcodeModule.default;
       const doc = new jsPDF({ unit: "mm", format: "a4" });
-      const visitDate = selectedDate ? formatDate(selectedDate) : "Date à confirmer";
-      const visitTime = selectedTime || "Horaire à confirmer";
-      const issueTimestamp = paymentTimestamp || new Date().toLocaleString("fr-FR");
-      const offerLabel = selectedOffer === "premium" ? "Accès premium" : "Accès standard";
+      const visitDate = selectedDate ? formatDate(selectedDate) : t("ticketing.pdf.dateUnknown");
+      const visitTime = selectedTime || t("ticketing.pdf.timeUnknown");
+      const issueTimestamp = paymentTimestamp || new Date().toLocaleString();
+      const offerLabel = selectedOffer === "premium" ? t("ticketing.pdf.offerPremium") : t("ticketing.pdf.offerStandard");
       const premiumLabel =
         selectedOffer === "premium" && premiumOptionQty > 0
-          ? `${premiumOptionQty} option(s) réalité virtuelle`
-          : "Aucune option réalité virtuelle";
+          ? t("ticketing.pdf.vrCount", { count: premiumOptionQty })
+          : t("ticketing.pdf.noVr");
       const promoLabel = hasPromoDiscount
         ? `${savedPromoCode} (-${formatPrice(promoDiscountAmount)} EUR)`
-        : "Aucun code promo";
-      const buyerEmail = identificationEmail.trim() || "Non renseigné";
+        : t("ticketing.pdf.noPromo");
+      const buyerEmail = identificationEmail.trim() || t("ticketing.pdf.noEmail");
 
       for (const [index, ticket] of ticketDownloadData.entries()) {
         const ticketCode = buildTicketCode(orderReference, index);
@@ -199,9 +203,9 @@ export default function Ticketing() {
         doc.setTextColor(255, 255, 255);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(22);
-        doc.text("Billet SIA", 20, 24);
+        doc.text(t("ticketing.pdf.title"), 20, 24);
         doc.setFontSize(10);
-        doc.text("Exposition immersive - accès validé a l'entrée", 20, 31);
+        doc.text(t("ticketing.pdf.subtitle"), 20, 31);
 
         doc.setTextColor(32, 33, 39);
         doc.setDrawColor(214, 216, 221);
@@ -215,39 +219,39 @@ export default function Ticketing() {
         doc.text(ticket.tariffTitle, 20, 71);
 
         doc.setFont("helvetica", "bold");
-        doc.text("Informations de visite", 20, 86);
+        doc.text(t("ticketing.pdf.visitInfo"), 20, 86);
         doc.setFont("helvetica", "normal");
-        doc.text(`Offre : ${offerLabel}`, 20, 95);
-        doc.text(`Date : ${visitDate}`, 20, 103);
-        doc.text(`Heure : ${visitTime}`, 20, 111);
-        doc.text(`Billet : ${ticket.index}/${totalTickets}`, 20, 119);
-        doc.text(`Code billet : ${ticketCode}`, 20, 127);
+        doc.text(`${t("ticketing.pdf.offer")} ${offerLabel}`, 20, 95);
+        doc.text(`${t("ticketing.pdf.date")} ${visitDate}`, 20, 103);
+        doc.text(`${t("ticketing.pdf.time")} ${visitTime}`, 20, 111);
+        doc.text(`${t("ticketing.pdf.ticketNum")} ${ticket.index}/${totalTickets}`, 20, 119);
+        doc.text(`${t("ticketing.pdf.ticketCode")} ${ticketCode}`, 20, 127);
 
         doc.addImage(qrCodeDataUrl, "PNG", 146, 54, 36, 36);
         doc.addImage(barcodeDataUrl, "PNG", 136, 95, 52, 16);
         doc.setFontSize(8);
-        doc.text("QR code de controle", 153, 93, { align: "center" });
+        doc.text(t("ticketing.pdf.qrLabel"), 153, 93, { align: "center" });
         doc.text(ticketCode, 162, 114, { align: "center" });
 
         doc.setFont("helvetica", "bold");
-        doc.text("Commande", 20, 136);
+        doc.text(t("ticketing.pdf.order"), 20, 136);
         doc.setFont("helvetica", "normal");
-        doc.text(`Reference : ${orderReference}`, 20, 145);
-        doc.text(`Code billet : ${ticketCode}`, 20, 153);
-        doc.text(`Emission : ${issueTimestamp}`, 20, 161);
-        doc.text(`Contact : ${buyerEmail}`, 20, 169);
+        doc.text(`${t("ticketing.pdf.reference")} ${orderReference}`, 20, 145);
+        doc.text(`${t("ticketing.pdf.ticketCode")} ${ticketCode}`, 20, 153);
+        doc.text(`${t("ticketing.pdf.issued")} ${issueTimestamp}`, 20, 161);
+        doc.text(`${t("ticketing.pdf.contact")} ${buyerEmail}`, 20, 169);
 
         doc.setFont("helvetica", "bold");
-        doc.text("Complement", 20, 186);
+        doc.text(t("ticketing.pdf.addons"), 20, 186);
         doc.setFont("helvetica", "normal");
-        doc.text(`Option VR : ${premiumLabel}`, 20, 195);
-        doc.text(`Code promo : ${promoLabel}`, 20, 203);
-        doc.text(`Montant total commande : ${formatPrice(finalTotalPrice)} EUR`, 20, 211);
+        doc.text(`${t("ticketing.pdf.vrOption")} ${premiumLabel}`, 20, 195);
+        doc.text(`${t("ticketing.pdf.promoCode")} ${promoLabel}`, 20, 203);
+        doc.text(`${t("ticketing.pdf.total")} ${formatPrice(finalTotalPrice)} EUR`, 20, 211);
 
         doc.setFontSize(9);
         doc.setTextColor(95, 100, 112);
         doc.text(
-          "Présentez ce billet PDF a l'entrée avec une pièce d'identité si un justificatif est requis.",
+          t("ticketing.pdf.footer"),
           20,
           230,
           { maxWidth: 170 }
@@ -256,11 +260,12 @@ export default function Ticketing() {
 
       doc.save(buildPdfFileName(orderReference));
     } catch {
-      setPdfDownloadError("Impossible de générer le PDF pour le moment.");
+      setPdfDownloadError(t("ticketing.error.cannotGeneratePdf"));
     } finally {
       setIsGeneratingPdf(false);
     }
   }, [
+    t,
     totalTickets,
     isGeneratingPdf,
     selectedDate,
@@ -299,7 +304,7 @@ export default function Ticketing() {
       const currentTotal = prev.outsideEee + prev.insideEee + prev.under18;
 
       if (direction === "plus" && currentTotal >= MAX) {
-        setCapacityError(`Maximum ${MAX} billets classiques par creneau.`);
+        setCapacityError(t("ticketing.error.maxTickets"));
         return prev;
       }
 

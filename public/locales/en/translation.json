@@ -42,6 +42,209 @@
     "trailerLabel": "Exhibition trailer",
     "podcast": "Our team also created an English podcast to accompany the exhibition, allowing you to learn more about the themes covered."
   },
+  "ticketing": {
+    "page": {
+      "title": "Ticketing",
+      "subtitle": "Ready to step in? Choose your entry pass.",
+      "offerSelected": "{{offer}} pass selected.",
+      "chooseOffer": "Choose a pass to access its dedicated booking page."
+    },
+    "nav": {
+      "back": "Back",
+      "next": "Next",
+      "cancel": "Cancel",
+      "continue": "Continue"
+    },
+    "promo": {
+      "importedBanner": "Promo code applied automatically:"
+    },
+    "offer": {
+      "included": "What's included:",
+      "bestFor": "Best for:",
+      "select": "Book a ticket",
+      "selected": "Pass selected",
+      "standard": {
+        "name": "STANDARD PASS",
+        "intro": "A visual journey through Franco-Belgian comics. Walk through the pages, from Hergé's Africa to Jacobs' Orient, and compare them with the Agency's historical archives.",
+        "point1": "Full access to all 5 exhibition zones (from Origins to Heritage).",
+        "point2": "Interactive audio guide \"The Decoder\" on your smartphone (analysis by historians and comic artists).",
+        "point3": "Access to the Comparison Gallery (digital Real/Fiction slider displays).",
+        "profile": "For those who want to understand the bigger picture and how the Western perspective has evolved."
+      },
+      "premium": {
+        "name": "PREMIUM PASS",
+        "intro": "Don't just analyse the image — break the frame. This ticket opens the doors to our technology lab for a one-of-a-kind virtual reality experience.",
+        "point1": "Everything included in the Standard Pass.",
+        "point2": "VR session \"The Full Panel\" (20 min): a 360° journey where you instantly move from the drawing to real photogrammetry of archaeological sites.",
+        "point3": "Priority access: skip the queue for interactive displays.",
+        "point4": "Digital memory: your portrait in the style of your favourite author, sent by email.",
+        "profile": "For tomorrow's explorers who want to experience the collision between paper and pixel."
+      }
+    },
+    "step": {
+      "progressAria": "Booking progress",
+      "booking": "Your Booking",
+      "addons": "ADD-ONS",
+      "addonsTitle": "ENHANCE YOUR EXPERIENCE",
+      "summary": "Summary",
+      "summaryTitle": "SUMMARY",
+      "summaryOrder": "YOUR ORDER SUMMARY",
+      "signin": "SIGN IN",
+      "signinSubtitle": "ENTER YOUR DETAILS",
+      "payment": "PAYMENT",
+      "paymentTitle": "Order confirmation",
+      "paymentSummary": "Your order summary"
+    },
+    "calendar": {
+      "question": "When would you like to visit?"
+    },
+    "timeGroup": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
+    "slot": {
+      "ariaLabel": "Time slot selection",
+      "full": "Full",
+      "spotsLeft": "{{count}} spot(s) left",
+      "checkingAvailability": "Checking availability..."
+    },
+    "tickets": {
+      "selectTitle": "SELECT YOUR TICKETS",
+      "addHolders": "Add ticket holders",
+      "count": "{{count}} ticket(s)",
+      "capacityHint": "Remaining on this slot — Classic: {{classic}} / 10, VR: {{vr}} / 10"
+    },
+    "cart": {
+      "title": "YOUR CART",
+      "ticket": "ticket",
+      "tickets": "tickets",
+      "vrOption": "VR OPTION",
+      "promoDiscount": "Promo discount (-10%):",
+      "total": "TOTAL:",
+      "selection": "Selection:"
+    },
+    "premium": {
+      "title": "PREMIUM PASS: VIRTUAL REALITY OPTION",
+      "description": "You can add a virtual reality session to your visit for a unique experience.",
+      "optionAdds": "What this option includes:",
+      "vrSession": "A VR session",
+      "priorityAccess": "Priority access",
+      "digitalMemory": "Digital memories",
+      "currentTicket": "Your ticket currently includes:"
+    },
+    "recap": {
+      "ticketLabel": "{{offer}} access ticket",
+      "deleteAria": "Remove",
+      "editAria": "Edit",
+      "vrOption": "VR option",
+      "option": "option",
+      "promoCode": "Promo code ({{code}})"
+    },
+    "identification": {
+      "emailLabel": "Email",
+      "emailPlaceholder": "Email",
+      "passwordLabel": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "signingIn": "Signing in...",
+      "submit": "Sign in"
+    },
+    "payment": {
+      "processing": "Processing payment...",
+      "pay": "Pay"
+    },
+    "success": {
+      "title": "THANK YOU FOR YOUR ORDER!",
+      "copy": "You will receive a confirmation email with your tickets. Your tickets are also available in your account.",
+      "generatingPdf": "Generating your PDF...",
+      "downloadHint": "Click the button below to download your tickets as a PDF.",
+      "preparing": "Getting ready...",
+      "downloadBtn": "Download tickets as PDF",
+      "backHome": "Back to home",
+      "myAccount": "Go to my account"
+    },
+    "holders": {
+      "ariaLabel": "Ticket information",
+      "title": "TICKET INFORMATION",
+      "instruction": "Enter first and last name for each ticket ({{count}} in total).",
+      "firstName": "First name*",
+      "lastName": "Last name*"
+    },
+    "tariff": {
+      "outsideEee": {
+        "title": "NON-EEA VISITOR RATE",
+        "description": "Non-residents and/or non-nationals of EEA countries"
+      },
+      "insideEee": {
+        "title": "EEA VISITOR RATE",
+        "description": "Residents and/or nationals of an EEA country"
+      },
+      "under18": {
+        "title": "UNDER 18 — ALL NATIONALITIES",
+        "description": "Free entry with a valid proof of age"
+      }
+    },
+    "error": {
+      "invalidRequest": "Invalid request. Please check the fields.",
+      "wrongCredentials": "Incorrect email or password.",
+      "methodNotAllowed": "This action is not allowed.",
+      "serverUnavailable": "Action failed. The server is temporarily unavailable.",
+      "generic": "Action failed. Please try again.",
+      "emailPasswordRequired": "Please enter your email and password.",
+      "allFieldsRequired": "Please fill in all required fields.",
+      "loginApiNotFound": "The sign-in service was not found on the server.",
+      "registerApiNotFound": "The sign-up service was not found on the server.",
+      "missingToken": "Sign-in failed. No token in the response.",
+      "cannotReachServer": "Sign-in failed. Could not reach the server.",
+      "registerFailed": "Sign-up failed. Could not reach the server.",
+      "autoLoginFailed": "Sign-up successful, but automatic sign-in failed. Please sign in.",
+      "mustBeSignedIn": "You must be signed in to complete your booking.",
+      "mustBeSignedInConfirm": "You must be signed in to confirm a booking.",
+      "mustBeSignedInCancel": "You must be signed in to cancel a booking.",
+      "classicSpotsLeft": "Only {{count}} classic spot(s) left on this time slot.",
+      "vrSpotsLeft": "Only {{count}} VR spot(s) left on this time slot.",
+      "selectionUnavailable": "Selection not available on this time slot.",
+      "classicMaxReached": "Maximum reached: {{count}} classic spot(s) available for this time slot.",
+      "vrMaxReached": "Maximum reached: {{count}} VR option(s) available for this time slot.",
+      "slotFull": "This time slot is full for classic tickets.",
+      "cannotCheckAvailability": "Could not check availability.",
+      "cannotLoadBookings": "Could not load your bookings.",
+      "cannotConfirm": "Could not confirm this booking.",
+      "cannotCancel": "Could not cancel this booking.",
+      "cannotGeneratePdf": "Could not generate the PDF at this time.",
+      "paymentFailed": "Payment could not be processed.",
+      "maxTickets": "Maximum 10 classic tickets per time slot."
+    },
+    "pdf": {
+      "title": "SIA Ticket",
+      "subtitle": "Immersive exhibition - entry validated at the door",
+      "visitInfo": "Visit information",
+      "offer": "Pass:",
+      "date": "Date:",
+      "time": "Time:",
+      "ticketNum": "Ticket:",
+      "ticketCode": "Ticket code:",
+      "qrLabel": "Entry QR code",
+      "order": "Order",
+      "reference": "Reference:",
+      "issued": "Issued on:",
+      "contact": "Contact:",
+      "addons": "Add-ons",
+      "vrOption": "VR option:",
+      "promoCode": "Promo code:",
+      "total": "Total amount:",
+      "footer": "Please show this PDF ticket at the entrance with a valid ID if required.",
+      "dateUnknown": "Date to be confirmed",
+      "timeUnknown": "Time to be confirmed",
+      "offerPremium": "Premium pass",
+      "offerStandard": "Standard pass",
+      "vrCount": "{{count}} VR option(s)",
+      "noVr": "No VR option",
+      "noPromo": "No promo code",
+      "noEmail": "Not provided"
+    }
+  },
   "experience": {
     "intro": {
       "title": "MINI-GAME",

@@ -43,6 +43,209 @@
     "trailerText": "L'exposition propose une relecture analytique des classiques de la bande dessinée (Tintin : Les Cigares du Pharaon, Blake & Mortimer : Le Mystère de la Grande Pyramide) en confrontant l'imaginaire des auteurs aux réalités culturelles et archéologiques.",
     "podcast": "Notre équipe a également réalisé un podcast en anglais pour accompagner l'exposition, afin de vous permettre d'en apprendre davantage sur les thématiques abordées."
   },
+  "ticketing": {
+    "page": {
+      "title": "La Billetterie",
+      "subtitle": "Prêt à franchir le cadre ? Sélectionnez votre porte d'entrée.",
+      "offerSelected": "Offre {{offer}} sélectionnée.",
+      "chooseOffer": "Choisissez une offre pour accéder à sa page dédiée de réservation."
+    },
+    "nav": {
+      "back": "Retour",
+      "next": "Suivant",
+      "cancel": "Annuler",
+      "continue": "Continuer"
+    },
+    "promo": {
+      "importedBanner": "Code promo importé automatiquement :"
+    },
+    "offer": {
+      "included": "Ce qui est inclus :",
+      "bestFor": "Profil recommandé :",
+      "select": "Réserver un billet",
+      "selected": "Offre sélectionnée",
+      "standard": {
+        "name": "ACCÈS STANDARD",
+        "intro": "Une immersion visuelle au cœur de la bande dessinée franco-belge. Traversez les planches, de l'Afrique d'Hergé à l'Orient de Jacobs, et confrontez-les aux archives historiques de l'Agence.",
+        "point1": "Accès complet aux 5 zones d'exposition (de la Genèse à l'Héritage).",
+        "point2": "Audioguide interactif \"Le Décodeur\" sur smartphone (analyses d'historiens et de bédéastes).",
+        "point3": "Accès à la Galerie des Comparaisons (dispositifs de sliders numériques Réel/Fiction).",
+        "profile": "Pour ceux qui veulent comprendre l'envers du décor et l'évolution du regard occidental."
+      },
+      "premium": {
+        "name": "ACCÈS PREMIUM",
+        "intro": "Ne vous contentez pas d'analyser l'image, brisez le cadre. Ce billet vous ouvre les portes de notre laboratoire technologique pour une expérience de réalité virtuelle unique au monde.",
+        "point1": "Tout le contenu du billet \"L'Observateur\".",
+        "point2": "Session VR \"La Case Totale\" (20 min) : Un voyage à 360° où vous passez instantanément du dessin à la photogrammétrie réelle des sites archéologiques.",
+        "point3": "Accès Prioritaire : Évitez les files d'attente pour les dispositifs interactifs.",
+        "point4": "Souvenir Numérique : Votre portrait \"pixellisé\" dans le style de votre auteur préféré, envoyé par mail.",
+        "profile": "Pour les explorateurs de demain qui veulent vivre la collision entre le papier et le pixel."
+      }
+    },
+    "step": {
+      "progressAria": "Progression réservation",
+      "booking": "Votre Réservation",
+      "addons": "EN COMPLÉMENT",
+      "addonsTitle": "ENRICHISSEZ VOTRE EXPÉRIENCE",
+      "summary": "Récapitulatif",
+      "summaryTitle": "RÉCAPITULATIF",
+      "summaryOrder": "VOTRE RÉCAPITULATIF DE COMMANDE",
+      "signin": "IDENTIFICATION",
+      "signinSubtitle": "SAISISSEZ VOS IDENTIFIANTS",
+      "payment": "PAIEMENT",
+      "paymentTitle": "Validation de commande",
+      "paymentSummary": "Votre récapitulatif de commande"
+    },
+    "calendar": {
+      "question": "Quand souhaitez-vous venir ?"
+    },
+    "timeGroup": {
+      "morning": "Matin",
+      "afternoon": "Après-midi",
+      "evening": "Nocturne"
+    },
+    "slot": {
+      "ariaLabel": "Choix horaire",
+      "full": "Complet",
+      "spotsLeft": "{{count}} place(s) restante(s)",
+      "checkingAvailability": "Vérification des disponibilités..."
+    },
+    "tickets": {
+      "selectTitle": "SÉLECTIONNER VOS BILLETS",
+      "addHolders": "Renseigner les noms",
+      "count": "{{count}} billet(s)",
+      "capacityHint": "Restant sur ce créneau — Classique : {{classic}} / 10, VR : {{vr}} / 10"
+    },
+    "cart": {
+      "title": "VOTRE PANIER",
+      "ticket": "billet",
+      "tickets": "billets",
+      "vrOption": "OPTION RÉALITÉ VIRTUELLE",
+      "promoDiscount": "Remise promo (-10%) :",
+      "total": "TOTAL :",
+      "selection": "Sélection :"
+    },
+    "premium": {
+      "title": "ACCÈS PREMIUM : OPTION RÉALITÉ VIRTUELLE",
+      "description": "Vous pouvez ajouter une option réalité virtuelle à votre visite. Celle-ci vous permettra une expérience unique.",
+      "optionAdds": "Ce que cette option ajoute :",
+      "vrSession": "Une session VR",
+      "priorityAccess": "Un accès prioritaire",
+      "digitalMemory": "Des souvenirs numériques",
+      "currentTicket": "Votre billet comprend actuellement :"
+    },
+    "recap": {
+      "ticketLabel": "Billet accès {{offer}}",
+      "deleteAria": "Supprimer",
+      "editAria": "Modifier",
+      "vrOption": "Option réalité virtuelle",
+      "option": "option",
+      "promoCode": "Code promo ({{code}})"
+    },
+    "identification": {
+      "emailLabel": "Identifiant",
+      "emailPlaceholder": "Identifiant",
+      "passwordLabel": "Mot de passe",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "signingIn": "Connexion...",
+      "submit": "Se connecter"
+    },
+    "payment": {
+      "processing": "Paiement en cours...",
+      "pay": "Payer"
+    },
+    "success": {
+      "title": "MERCI POUR VOTRE COMMANDE !",
+      "copy": "Vous allez recevoir un email de confirmation avec vos billets. Vos billets sont également disponibles depuis votre espace « Mon compte ».",
+      "generatingPdf": "Génération du PDF en cours...",
+      "downloadHint": "Cliquez sur le bouton ci-dessous pour télécharger vos billets en PDF.",
+      "preparing": "Préparation...",
+      "downloadBtn": "Télécharger mes billets en PDF",
+      "backHome": "Retour à l'accueil",
+      "myAccount": "Accéder à mon compte"
+    },
+    "holders": {
+      "ariaLabel": "Informations des billets",
+      "title": "INFORMATIONS DES BILLETS",
+      "instruction": "Renseignez prénom et nom pour chaque billet sélectionné ({{count}} au total).",
+      "firstName": "Prénom*",
+      "lastName": "Nom*"
+    },
+    "tariff": {
+      "outsideEee": {
+        "title": "TARIF VISITEURS HORS EEE",
+        "description": "Visiteurs non résidents et/ou non ressortissants des pays de l'Espace Économique Européen"
+      },
+      "insideEee": {
+        "title": "TARIF VISITEURS EEE",
+        "description": "Visiteurs résidents et/ou ressortissants d'un pays de l'Espace Économique Européen"
+      },
+      "under18": {
+        "title": "JEUNES DE MOINS DE 18 ANS TOUTES NATIONALITÉS",
+        "description": "Gratuité d'accès sur présentation d'un justificatif en cours de validité"
+      }
+    },
+    "error": {
+      "invalidRequest": "Requête invalide. Vérifiez les champs saisis.",
+      "wrongCredentials": "Email ou mot de passe incorrect.",
+      "methodNotAllowed": "Méthode non autorisée sur l'endpoint.",
+      "serverUnavailable": "Échec de l'opération. Le serveur est temporairement indisponible.",
+      "generic": "Échec de l'opération. Veuillez réessayer.",
+      "emailPasswordRequired": "Veuillez renseigner l'email et le mot de passe.",
+      "allFieldsRequired": "Veuillez remplir tous les champs obligatoires.",
+      "loginApiNotFound": "L'API de connexion n'a pas été trouvée sur le serveur.",
+      "registerApiNotFound": "L'API d'inscription n'a pas été trouvée sur le serveur.",
+      "missingToken": "Échec de connexion. Token manquant dans la réponse.",
+      "cannotReachServer": "Échec de connexion. Impossible de joindre le serveur.",
+      "registerFailed": "Échec de l'inscription. Impossible de joindre le serveur.",
+      "autoLoginFailed": "Inscription réussie, mais la connexion automatique a échoué. Veuillez vous connecter.",
+      "mustBeSignedIn": "Vous devez être connecté pour finaliser la réservation.",
+      "mustBeSignedInConfirm": "Vous devez être connecté pour confirmer une réservation.",
+      "mustBeSignedInCancel": "Vous devez être connecté pour annuler une réservation.",
+      "classicSpotsLeft": "Il ne reste que {{count}} place(s) classique sur ce créneau.",
+      "vrSpotsLeft": "Il ne reste que {{count}} place(s) VR sur ce créneau.",
+      "selectionUnavailable": "Sélection indisponible sur ce créneau.",
+      "classicMaxReached": "Maximum atteint : {{count}} place(s) classique disponible(s) pour ce créneau.",
+      "vrMaxReached": "Maximum atteint : {{count}} option(s) VR disponible(s) pour ce créneau.",
+      "slotFull": "Ce créneau est complet pour les billets classiques.",
+      "cannotCheckAvailability": "Impossible de vérifier les disponibilités.",
+      "cannotLoadBookings": "Impossible de charger les réservations.",
+      "cannotConfirm": "Confirmation impossible.",
+      "cannotCancel": "Annulation impossible.",
+      "cannotGeneratePdf": "Impossible de générer le PDF pour le moment.",
+      "paymentFailed": "Paiement impossible.",
+      "maxTickets": "Maximum 10 billets classiques par créneau."
+    },
+    "pdf": {
+      "title": "Billet SIA",
+      "subtitle": "Exposition immersive - accès validé à l'entrée",
+      "visitInfo": "Informations de visite",
+      "offer": "Offre :",
+      "date": "Date :",
+      "time": "Heure :",
+      "ticketNum": "Billet :",
+      "ticketCode": "Code billet :",
+      "qrLabel": "QR code de contrôle",
+      "order": "Commande",
+      "reference": "Référence :",
+      "issued": "Émission :",
+      "contact": "Contact :",
+      "addons": "Complément",
+      "vrOption": "Option VR :",
+      "promoCode": "Code promo :",
+      "total": "Montant total commande :",
+      "footer": "Présentez ce billet PDF à l'entrée avec une pièce d'identité si un justificatif est requis.",
+      "dateUnknown": "Date à confirmer",
+      "timeUnknown": "Horaire à confirmer",
+      "offerPremium": "Accès premium",
+      "offerStandard": "Accès standard",
+      "vrCount": "{{count}} option(s) réalité virtuelle",
+      "noVr": "Aucune option réalité virtuelle",
+      "noPromo": "Aucun code promo",
+      "noEmail": "Non renseigné"
+    }
+  },
   "experience": {
     "intro": {
       "title": "MINI-JEU",

@@ -1,7 +1,8 @@
+import {useTranslation} from "react-i18next";
 import "./basketCard.css";
 
 export default function BasketCard({
-  title = "VOTRE PANIER",
+  title,
   className = "",
   children,
   actionLabel,
@@ -9,11 +10,13 @@ export default function BasketCard({
   actionType = "button",
   actionDisabled = false,
 }) {
+  const {t} = useTranslation();
   const cardClassName = ["basket-card", "ticketing-basket-card", className].filter(Boolean).join(" ");
+  const resolvedTitle = title ?? t("ticketing.cart.title");
 
   return (
     <article className={cardClassName}>
-      <h4>{title}</h4>
+      <h4>{resolvedTitle}</h4>
       {children}
       {actionLabel ? (
         <button type={actionType} onClick={onAction} disabled={actionDisabled}>
