@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
+
 function Authnavbar(props) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -12,6 +13,7 @@ function Authnavbar(props) {
   }
 
   return (
+
       <nav className="auth-nav">
         <h3 className="auth-nav-title">{t('auth.navbar.title')}</h3>
 

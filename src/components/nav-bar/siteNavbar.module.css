@@ -265,6 +265,40 @@
   color: var(--site-nav-active-color, #000);
 }
 
+.siteLoginBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--site-nav-active-color, #000000);
+  color: var(--site-nav-active-color, #000000);
+  text-decoration: none;
+  transition: background 0.32s cubic-bezier(.4,0,.2,1), color 0.32s cubic-bezier(.4,0,.2,1), transform 0.22s cubic-bezier(.4,0,.2,1), box-shadow 0.32s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
+}
+
+.homepage .siteLoginBtn {
+  border-color: #f5d78e;
+  color: #f5d78e;
+}
+
+.siteLoginBtn:hover,
+.siteLoginBtn:focus-visible {
+  background: var(--site-nav-active-color, #000000);
+  color: #fff;
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 4px 12px 0 rgba(0,0,0,0.08);
+}
+
+.homepage .siteLoginBtn:hover,
+.homepage .siteLoginBtn:focus-visible {
+  background: #f5d78e;
+  color: #111;
+}
+
 @media (max-width: 1024px) {
   .siteNav {
     grid-template-columns: auto auto;
@@ -393,6 +427,16 @@
 
   .siteLangBtn {
     font-size: 0.72rem;
+  }
+
+  .siteLoginBtn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .siteLoginBtn svg {
+    width: 18px;
+    height: 18px;
   }
 }
 

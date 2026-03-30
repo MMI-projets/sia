@@ -56,8 +56,32 @@ export default function SiteNavbar({
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isWorksOpen, setIsWorksOpen] = useState(false);
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
     const worksRef = useRef(null);
     const { t, i18n } = useTranslation();
+
+    // Vérifier si l'utilisateur est connecté
+    useEffect(() => {
+        const checkAuth = () => {
+            const token = localStorage.getItem('token');
+            if (token) {
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    setIsLoggedIn(payload.exp > Date.now() / 1000);
+                } catch (e) {
+                    setIsLoggedIn(false);
+                }
+            } else {
+                setIsLoggedIn(false);
+            }
+        };
+        
+        checkAuth();
+        // Vérifier régulièrement si le token est toujours valide
+        const interval = setInterval(checkAuth, 60000); // Toutes les minutes
+        
+        return () => clearInterval(interval);
+    }, []);
 
     useEffect(() => {
         const onOutside = (e) => {
@@ -185,6 +209,26 @@ export default function SiteNavbar({
             <div className={NavStyles.siteActions}>
                 <Link to="/billetterie" className={NavStyles.siteCta} onClick={closeAll}>
                     {t("nav.ticketing")}
+                </Link>
+                <Link 
+                    to={isLoggedIn ? "/profile" : "/login"}
+                    className={NavStyles.siteLoginBtn}
+                    aria-label={isLoggedIn ? (t("nav.profile") || "Profil") : (t("nav.login") || "Connexion")}
+                    onClick={closeAll}
+                >
+                    <svg 
+                        width="20" 
+                        height="20" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        strokeWidth="2" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                    >
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
                 </Link>
                 <button
                     type="button"
