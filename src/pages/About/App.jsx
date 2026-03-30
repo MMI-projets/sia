@@ -9,8 +9,10 @@ export default function AboutPage() {
     const {t} = useTranslation();
 
     return (
+      <>
+      <SiteNavbar backgroundColor="transparent"/>
         <main className={styles["about-page"]} aria-label="Qui sommes nous">
-            <SiteNavbar backgroundColor="transparent"/>
+            
 
             <section className={styles["about-hero"]}>
                 <div className={styles["about-shell"]}>
@@ -42,5 +44,6 @@ export default function AboutPage() {
 
             </section>
         </main>
+      </> 
     );
 }

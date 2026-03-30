@@ -35,7 +35,7 @@
 
 .header h1 {
   text-align: center;
-  font-size: 4rem;
+  font-size: 5rem;
   background: var(--color-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

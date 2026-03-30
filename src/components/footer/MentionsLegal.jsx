@@ -44,10 +44,10 @@ const MentionsLegales = () => {
             <ul>
               <li><strong>Léo Lesimple :</strong> Développeur Fullstack & Administrateur serveur</li>
               <li><strong>Alex Fiol :</strong> Développeur Front-end & Game Designer/Developer</li>
-              <li><strong>Nene-Mariam Sarr :</strong> Designeuse</li>
-              <li><strong>Mariam Zoukrou :</strong> Designeuse</li>
-              <li><strong>Ines Tahi :</strong> Designeuse</li>
-              <li><strong>Thelma Tabury :</strong> Designeuse</li>
+              <li><strong>Nene-Mariam Sarr :</strong> UX / UI Designeuse & Graphiste</li>
+              <li><strong>Mariam Zoukrou :</strong> UX / UI Designeuse & Graphiste</li>
+              <li><strong>Ines Tahi :</strong> UX / UI Designeuse & Graphiste</li>
+              <li><strong>Thelma Tabury :</strong> UX / UI Designeuse & Graphiste</li>
             </ul>
           </section>
 

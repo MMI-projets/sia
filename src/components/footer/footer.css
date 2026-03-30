@@ -1,3 +1,13 @@
+/* Fixe le footer en bas de la page même si le contenu est court */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+}
 .footer {
   margin-top: 0;
   padding: 18px 24px;

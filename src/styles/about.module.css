@@ -23,7 +23,7 @@
 
 .about-title {
   font-family: 'RousseauDeco', serif;
-  font-size: clamp(3.5rem, 10vw, 6.5rem);
+  font-size: 5rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -32,6 +32,7 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   line-height: 1.1;
+  margin-bottom: 20px;
 }
 
 .about-lead {
@@ -42,7 +43,7 @@
   display: grid;
   grid-template-columns: 260px 1fr;
   align-items: start;
-  gap: 48px;
+  gap: 10px;
   max-width: 920px;
   margin: 40px auto 80px;
   padding: 0 32px;

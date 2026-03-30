@@ -29,7 +29,7 @@ export default function Login() {
 
   useEffect(() => {
     if (isStoredTokenValid()) {
-      navigate("/auth/profile", { replace: true });
+      navigate("/profile", { replace: true });
       return;
     }
     clearAuthSession();
@@ -56,7 +56,7 @@ export default function Login() {
 
     try {
       await loginAndStoreSession({ email, password });
-      navigate("/auth/profile");
+      navigate("/profile");
     } catch (err) {
       console.error("Login request failed", err);
       const message = err instanceof Error ? err.message : t('auth.login.errors.default');
