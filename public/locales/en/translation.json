@@ -42,6 +42,136 @@
     "trailerLabel": "Exhibition trailer",
     "podcast": "Our team also created an English podcast to accompany the exhibition, allowing you to learn more about the themes covered."
   },
+  "experience": {
+    "intro": {
+      "title": "MINI-GAME",
+      "subtitle": "Mini-Game",
+      "button": "Start Adventure",
+      "description": "This game is a short interactive experience designed to expand the mysterious world of our comic series. Take a moment to examine every panel and detail, test the artifacts you discover, and figure out which ancient mechanisms to trigger to make your escape.",
+      "signoff": "Happy exploring... and enjoy the quest!"
+    },
+    "topbar": {
+      "kicker": "Escape Experience",
+      "timer": "Timer",
+      "showInfo": "Show info (H)",
+      "hideInfo": "Hide info (H)",
+      "fullscreen": "Full Screen",
+      "exitFullscreen": "Exit Full Screen",
+      "restart": "Restart"
+    },
+    "hud": {
+      "briefing": "Briefing",
+      "objective": "Objective",
+      "howToPlay": "How to play",
+      "status": "Status",
+      "progress": "Progress",
+      "finalTime": "Final time:",
+      "stars": "Stars:",
+      "promoLabel": "Exclusive player code:",
+      "copy": "Copy"
+    },
+    "messages": {
+      "victory": "Victory",
+      "copySuccess": "Promo code copied",
+      "copyError": "Copy failed on this browser",
+      "fullscreenError": "Fullscreen blocked by browser.",
+      "engineError": "3D engine loading error.",
+      "goTicketing": "Get your tickets",
+      "understand": "Got it"
+    },
+    "controls": {
+      "move": "Movement",
+      "look": "Camera",
+      "forward": "Forward",
+      "backward": "Backward",
+      "left": "Left",
+      "right": "Right",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right",
+      "lookUp": "Look up",
+      "lookDown": "Look down"
+    }
+  },
+  "immersion": {
+    "sections": {
+      "devices": "Agency Devices",
+      "planches": "Comic Panels",
+      "mirror": "The Mirror",
+      "decoding": "The Decoding"
+    },
+    "hero": {
+      "title": "IMMERSION",
+      "bridge": "Step beyond the clear line to explore what lies behind the scenery."
+    },
+    "vr_experience": {
+      "kicker": "THE VR EXPERIENCE: \"MYTH VS. REALITY\"",
+      "concept": {
+        "title": "The Concept",
+        "text": "Equipped with a headset, visitors begin their journey inside a legendary comic panel before transitioning into a 3D reconstruction inspired by a real archaeological site."
+      },
+      "switch": {
+        "title": "The Shift Effect",
+        "text": "With a simple click of the controller, the 'clear line' environment transforms into an accurate historical space. This shift highlights the gap between fiction and scientific reality."
+      },
+      "value": {
+        "title": "Added Value",
+        "text": "By comparing drawn corridors with documented data, the experience places the imaginary world into a more accurate cultural context."
+      },
+      "with_vr": "WITH VR HEADSET",
+      "without_vr": "WITHOUT VR HEADSET"
+    },
+    "planches": {
+      "title": "COMIC PANELS",
+      "items": {
+        "cigares_1": {
+          "title": "Cigars of the Pharaoh",
+          "desc": "Tintin and Snowy discover the mysterious Kih-Oskh symbol on cigars, the starting point of a thrilling adventure through the Orient."
+        },
+        "cigares_2": {
+          "title": "Cigars of the Pharaoh",
+          "desc": "After a spectacular plane crash, Tintin finds himself in the heart of the jungle, perfectly illustrating Hergé's mastery of the 'clear line' style."
+        },
+        "cigares_3": {
+          "title": "Cigars of the Pharaoh",
+          "desc": "A dynamic sequence showing Tintin struggling with enemies in a psychiatric hospital, blending suspense and visual humor."
+        },
+        "cigares_4": {
+          "title": "Cigars of the Pharaoh",
+          "desc": "A frantic chase through the thickets where Snowy bravely assists his master, a panel rich in movement and natural scenery."
+        },
+        "pyramide_1": {
+          "title": "The Mystery of the Great Pyramid",
+          "desc": "Blake and Mortimer explore the backstreets of Cairo, between archaeological conspiracies and a mysterious nocturnal atmosphere by Edgar P. Jacobs."
+        },
+        "pyramide_2": {
+          "title": "The Mystery of the Great Pyramid",
+          "desc": "A tense confrontation in a warehouse where Captain Blake faces the formidable Olrik, highlighting the detailed realism of the backgrounds."
+        },
+        "pyramide_3": {
+          "title": "The Mystery of the Great Pyramid",
+          "desc": "An iconic panel dominated by the majesty of the Pyramid of Khufu, capturing the vastness of the desert and the quest for buried secrets."
+        },
+        "pyramide_4": {
+          "title": "The Mystery of the Great Pyramid",
+          "desc": "The investigation intensifies under the scorching sun of Egypt, between interrogations and major archaeological discoveries at the foot of the monuments."
+        }
+      }
+    },
+    "mirror": {
+      "title": "THE MIRROR",
+      "col1_title": "Cross the clear line to explore behind the scenes",
+      "col1_text": "Here, the precision of drawing meets the rigor of science. While Hergé and Jacobs copied temples down to the millimeter, their stories often twisted reality. While Tintin and Mortimer venture into a fantasized Egypt, real archaeology faces the slow passage of time.",
+      "col2_title": "The 'Cliché' under the lens",
+      "col2_text": "We place the speech bubbles under the spotlight: observing how colonial fantasies of the era slipped into the adventure. The exhibition decodes these biases without censoring them, to understand how our collective imagination was shaped."
+    },
+    "decoding": {
+      "title": "THE DECODING",
+      "cigares_title": "Tintin and the Cigars of the Pharaoh",
+      "cigares_text": "This adventure illustrates typical colonial Orientalism. Egypt serves as an exotic backdrop for a white hero, while Egyptians are reduced to stereotyped roles. This Western gaze transforms a thousand-year-old civilization into a picturesque mystery, reflecting the cultural appropriation of the time.",
+      "congo_title": "Tintin in the Congo",
+      "congo_text": "Published in 1930, this album reflects Belgian colonial propaganda. The Congolese people are caricatured and infantilized. This representation conveys racist stereotypes that normalized colonial hierarchy and justified the exploitation of the country."
+    }
+  },
   "ticketing": {
     "page": {
       "title": "Ticketing",
@@ -243,301 +373,6 @@
       "noVr": "No VR option",
       "noPromo": "No promo code",
       "noEmail": "Not provided"
-    }
-  },
-  "experience": {
-    "intro": {
-      "title": "MINI-GAME",
-      "subtitle": "Mini-Game",
-      "button": "Start Adventure",
-      "description": "This game is a short interactive experience designed to expand the mysterious world of our comic series. Take a moment to examine every panel and detail, test the artifacts you discover, and figure out which ancient mechanisms to trigger to make your escape.",
-      "signoff": "Happy exploring... and enjoy the quest!"
-    },
-    "topbar": {
-      "kicker": "Escape Experience",
-      "timer": "Timer",
-      "showInfo": "Show info (H)",
-      "hideInfo": "Hide info (H)",
-      "fullscreen": "Full Screen",
-      "exitFullscreen": "Exit Full Screen",
-      "restart": "Restart"
-    },
-    "hud": {
-      "briefing": "Briefing",
-      "objective": "Objective",
-      "howToPlay": "How to play",
-      "status": "Status",
-      "progress": "Progress",
-      "finalTime": "Final time:",
-      "stars": "Stars:",
-      "promoLabel": "Exclusive player code:",
-      "copy": "Copy"
-    },
-    "messages": {
-      "victory": "Victory",
-      "copySuccess": "Promo code copied",
-      "copyError": "Copy failed on this browser",
-      "fullscreenError": "Fullscreen blocked by browser.",
-      "engineError": "3D engine loading error.",
-      "goTicketing": "Get your tickets",
-      "understand": "Got it"
-    },
-    "controls": {
-      "move": "Movement",
-      "look": "Camera",
-      "forward": "Forward",
-      "backward": "Backward",
-      "left": "Left",
-      "right": "Right",
-      "turnLeft": "Turn left",
-      "turnRight": "Turn right",
-      "lookUp": "Look up",
-      "lookDown": "Look down"
-    }
-  },
-  "immersion": {
-    "sections": {
-      "devices": "Agency Devices",
-      "planches": "Comic Panels",
-      "mirror": "The Mirror",
-      "decoding": "The Decoding"
-    },
-    "hero": {
-      "title": "IMMERSION",
-      "bridge": "Step beyond the clear line to explore what lies behind the scenery."
-    },
-    "vr_experience": {
-      "kicker": "THE VR EXPERIENCE: \"MYTH VS. REALITY\"",
-      "concept": {
-        "title": "The Concept",
-        "text": "Equipped with a headset, visitors begin their journey inside a legendary comic panel before transitioning into a 3D reconstruction inspired by a real archaeological site."
-      },
-      "switch": {
-        "title": "The Shift Effect",
-        "text": "With a simple click of the controller, the 'clear line' environment transforms into an accurate historical space. This shift highlights the gap between fiction and scientific reality."
-      },
-      "value": {
-        "title": "Added Value",
-        "text": "By comparing drawn corridors with documented data, the experience places the imaginary world into a more accurate cultural context."
-      },
-      "with_vr": "WITH VR HEADSET",
-      "without_vr": "WITHOUT VR HEADSET"
-    },
-    "planches": {
-      "title": "COMIC PANELS",
-      "items": {
-        "cigares_1": {
-          "title": "Cigars of the Pharaoh",
-          "desc": "Tintin and Snowy discover the mysterious Kih-Oskh symbol on cigars, the starting point of a thrilling adventure through the Orient."
-        },
-        "cigares_2": {
-          "title": "Cigars of the Pharaoh",
-          "desc": "After a spectacular plane crash, Tintin finds himself in the heart of the jungle, perfectly illustrating Hergé's mastery of the 'clear line' style."
-        },
-        "cigares_3": {
-          "title": "Cigars of the Pharaoh",
-          "desc": "A dynamic sequence showing Tintin struggling with enemies in a psychiatric hospital, blending suspense and visual humor."
-        },
-        "cigares_4": {
-          "title": "Cigars of the Pharaoh",
-          "desc": "A frantic chase through the thickets where Snowy bravely assists his master, a panel rich in movement and natural scenery."
-        },
-        "pyramide_1": {
-          "title": "The Mystery of the Great Pyramid",
-          "desc": "Blake and Mortimer explore the backstreets of Cairo, between archaeological conspiracies and a mysterious nocturnal atmosphere by Edgar P. Jacobs."
-        },
-        "pyramide_2": {
-          "title": "The Mystery of the Great Pyramid",
-          "desc": "A tense confrontation in a warehouse where Captain Blake faces the formidable Olrik, highlighting the detailed realism of the backgrounds."
-        },
-        "pyramide_3": {
-          "title": "The Mystery of the Great Pyramid",
-          "desc": "An iconic panel dominated by the majesty of the Pyramid of Khufu, capturing the vastness of the desert and the quest for buried secrets."
-        },
-        "pyramide_4": {
-          "title": "The Mystery of the Great Pyramid",
-          "desc": "The investigation intensifies under the scorching sun of Egypt, between interrogations and major archaeological discoveries at the foot of the monuments."
-        }
-      }
-    },
-    "mirror": {
-      "title": "THE MIRROR",
-      "col1_title": "Cross the clear line to explore behind the scenes",
-      "col1_text": "Here, the precision of drawing meets the rigor of science. While Hergé and Jacobs copied temples down to the millimeter, their stories often twisted reality. While Tintin and Mortimer venture into a fantasized Egypt, real archaeology faces the slow passage of time.",
-      "col2_title": "The 'Cliché' under the lens",
-      "col2_text": "We place the speech bubbles under the spotlight: observing how colonial fantasies of the era slipped into the adventure. The exhibition decodes these biases without censoring them, to understand how our collective imagination was shaped."
-    },
-    "decoding": {
-      "title": "THE DECODING",
-      "cigares_title": "Tintin and the Cigars of the Pharaoh",
-      "cigares_text": "This adventure illustrates typical colonial Orientalism. Egypt serves as an exotic backdrop for a white hero, while Egyptians are reduced to stereotyped roles. This Western gaze transforms a thousand-year-old civilization into a picturesque mystery, reflecting the cultural appropriation of the time.",
-      "congo_title": "Tintin in the Congo",
-      "congo_text": "Published in 1930, this album reflects Belgian colonial propaganda. The Congolese people are caricatured and infantilized. This representation conveys racist stereotypes that normalized colonial hierarchy and justified the exploitation of the country."
-    }
-  },
-  "ticketing": {
-    "hero": {
-      "title": "Ticketing",
-      "subtitle": "Ready to step through the frame? Select your gateway.",
-      "offer_selected": "{{offer}} Offer selected."
-    },
-    "promo": {
-      "banner": "Promo code automatically applied: "
-    },
-    "offers": {
-      "cta": "Book a ticket",
-      "selected": "Offer selected",
-      "includes": "What's included:",
-      "profile": "Recommended profile: "
-    },
-    "steps": {
-      "reference": "Choose an offer to access its dedicated booking page.",
-      "back": "Back",
-      "title": "Your Reservation",
-      "date_trigger": "When would you like to visit?",
-      "time_aria": "Time slot selection",
-      "checking": "Checking availability...",
-      "tickets_trigger": "SELECT YOUR TICKETS",
-      "basket_names": "Enter ticket names",
-      "remaining": "Remaining for this slot - Classic: {{classic}} / 10, VR: {{vr}} / 10",
-      "footer_selection": "Selection: {{offer}} {{date}} {{time}}",
-      "next": "Next",
-      "progress_label": "Booking progress"
-    },
-    "premium": {
-      "label": "ADD-ONS",
-      "title": "ENHANCE YOUR EXPERIENCE",
-      "option_title": "PREMIUM ACCESS: VIRTUAL REALITY OPTION",
-      "description": "Add a Virtual Reality session to your quest for a truly unique immersion.",
-      "adds_label": "What this option adds:",
-      "adds": [
-        "A VR session",
-        "Priority access",
-        "Digital souvenirs"
-      ],
-      "includes_label": "Your current ticket includes:",
-      "includes": [
-        "Full access to all 5 panels",
-        "Interactive 'Decoder' audio guide",
-        "Comparison Gallery access"
-      ],
-      "remaining_vr": "VR remaining for this slot: {{vr}} / 10",
-      "option_vr": "VIRTUAL REALITY OPTION",
-      "option_qty": "{{qty}} option",
-      "total": "TOTAL: "
-    },
-    "recap": {
-      "label": "Summary",
-      "title": "SUMMARY",
-      "order_title": "YOUR ORDER SUMMARY",
-      "ticket_access": "{{offer}} Access Ticket",
-      "option_vr": "Virtual Reality Option",
-      "promo_label": "Promo code ({{code}})"
-    },
-    "identification": {
-      "label": "LOGIN",
-      "title": "IDENTIFICATION",
-      "reference": "ENTER YOUR CREDENTIALS",
-      "email": "Username",
-      "password": "Password",
-      "show_pw": "Show password",
-      "hide_pw": "Hide password",
-      "submit": "Login",
-      "loading": "Connecting..."
-    },
-    "payment": {
-      "label": "PAYMENT",
-      "title": "Order Validation",
-      "order_recap": "Your order summary",
-      "standard_ticket": "Standard Access Ticket",
-      "ar_option": "Augmented Reality Option",
-      "pay": "Pay Now",
-      "paying": "Processing payment..."
-    },
-    "success": {
-      "title": "THANK YOU FOR YOUR ORDER!",
-      "copy": "You will receive a confirmation email with your tickets. They are also available in your 'My Account' journal.",
-      "note": "Click the button below to download your tickets as a PDF.",
-      "generating": "Generating PDF...",
-      "download": "Download tickets as PDF",
-      "preparing": "Preparing...",
-      "home": "Back to Home",
-      "account": "Go to My Account"
-    },
-    "popup": {
-      "title": "TICKET INFORMATION",
-      "desc": "Please provide a first and last name for each artifact... I mean, ticket ({{total}} total).",
-      "first_name": "First Name*",
-      "last_name": "Last Name*",
-      "cancel": "Cancel",
-      "continue": "Continue"
-    },
-    "data": {
-      "months": [
-        "JAN",
-        "FEB",
-        "MAR",
-        "APR",
-        "MAY",
-        "JUN",
-        "JUL",
-        "AUG",
-        "SEP",
-        "OCT",
-        "NOV",
-        "DEC"
-      ],
-      "weekdays": [
-        "Mon",
-        "Tue",
-        "Wed",
-        "Thu",
-        "Fri",
-        "Sat",
-        "Sun"
-      ],
-      "groups": {
-        "morning": "Morning",
-        "afternoon": "Afternoon",
-        "night": "Night"
-      },
-      "tariffs": {
-        "outsideEee": {
-          "title": "NON-EEA VISITORS",
-          "desc": "Visitors residing outside the European Economic Area"
-        },
-        "insideEee": {
-          "title": "EEA VISITORS",
-          "desc": "Residents or citizens of the European Economic Area"
-        },
-        "under18": {
-          "title": "UNDER 18 (ALL NATIONALITIES)",
-          "desc": "Free admission upon presentation of a valid ID"
-        }
-      },
-      "offers": {
-        "standard": {
-          "name": "STANDARD ACCESS",
-          "intro": "A visual immersion into the heart of Franco-Belgian comics. Step through the panels, from Hergé’s Africa to Jacobs’ Orient, and compare them with the Agency's historical archives.",
-          "profile": "For those who want to explore behind the scenes and the evolution of the Western gaze.",
-          "points": [
-            "Full access to the 5 exhibition zones.",
-            "Interactive 'Decoder' audio guide on smartphone.",
-            "Access to the Comparison Gallery (Real/Fiction digital sliders)."
-          ]
-        },
-        "premium": {
-          "name": "PREMIUM ACCESS",
-          "intro": "Don't just analyze the image—break the frame. This ticket opens the doors to our tech lab for a world-first Virtual Reality experience.",
-          "profile": "For tomorrow's explorers seeking the collision of paper and pixels.",
-          "points": [
-            "All Standard Access content included.",
-            "VR Session 'The Total Panel' (20 min): A 360° journey between drawing and photogrammetry.",
-            "Priority Access: Skip the lines for interactive devices.",
-            "Digital Souvenir: Your 'pixelated' portrait in the style of your favorite author."
-          ]
-        }
-      }
     }
   },
   "auth": {

@@ -213,7 +213,8 @@ const Profile = () => {
 
     return (
 
-        <><SiteNavbar backgroundColor="transparent"/>
+        <>
+            <SiteNavbar backgroundColor="transparent"/>
         <div className={styles.profileContainer}>
             <img src={user.avatar || defaultAvatar} alt="Avatar" className={styles.profileAvatar} />
             <div className={styles.profileName}>{user.name} {user.surname}</div>
