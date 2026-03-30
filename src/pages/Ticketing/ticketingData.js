@@ -1,31 +1,14 @@
-export const MONTH_NAME = [
-  "JAN",
-  "FEV",
-  "MARS",
-  "AVR",
-  "MAI",
-  "JUIN",
-  "JUIL",
-  "AOUT",
-  "SEP",
-  "OCT",
-  "NOV",
-  "DEC",
-];
-
-export const WEEKDAY = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
-
 export const TIME_GROUPS = [
   {
-    label: "Matin",
+    labelKey: "ticketing.timeGroup.morning",
     slots: ["09h00", "09h30", "10h00", "10h30", "11h00", "11h30", "12h00", "12h30"],
   },
   {
-    label: "Apres-midi",
+    labelKey: "ticketing.timeGroup.afternoon",
     slots: ["13h00", "13h30", "14h00", "14h30", "15h00", "15h30", "16h00", "16h30", "17h00", "17h30"],
   },
   {
-    label: "Nocturne",
+    labelKey: "ticketing.timeGroup.evening",
     slots: ["18h00", "18h30", "19h00", "19h30"],
   },
 ];
@@ -33,20 +16,20 @@ export const TIME_GROUPS = [
 export const TARIFFS = [
   {
     key: "outsideEee",
-    title: "TARIF VISITEURS HORS EEE",
-    description: "Visiteurs non résidents et/ou non ressortissants des pays de l'Espace Economique Europeen",
+    titleKey: "ticketing.tariff.outsideEee.title",
+    descriptionKey: "ticketing.tariff.outsideEee.description",
     price: 32,
   },
   {
     key: "insideEee",
-    title: "TARIF VISITEURS EEE",
-    description: "Visiteurs residents et/ou ressortissants d'un pays de l'Espace Economique Europeen",
+    titleKey: "ticketing.tariff.insideEee.title",
+    descriptionKey: "ticketing.tariff.insideEee.description",
     price: 22,
   },
   {
     key: "under18",
-    title: "JEUNES DE MOINS DE 18 ANS TOUTES NATIONALITES",
-    description: "Gratuite d'acces sur presentation d'un justificatif en cours de validite",
+    titleKey: "ticketing.tariff.under18.title",
+    descriptionKey: "ticketing.tariff.under18.description",
     price: 0,
   },
 ];
@@ -54,26 +37,26 @@ export const TARIFFS = [
 export const TICKET_OFFERS = [
   {
     key: "standard",
-    name: "ACCÈS STANDARD",
-    intro: "Une immersion visuelle au cœur de la bande dessinée franco-belge. Traversez les planches, de l'Afrique d'Hergé à l'Orient de Jacobs, et confrontez-les aux archives historiques de l'Agence.",
-    points: [
-      "Accès complet aux 5 zones d'exposition (de la Genèse à l'Héritage).",
-      "Audioguide interactif \"Le Décodeur\" sur smartphone (analyses d'historiens et de bédéastes).",
-      "Accès à la Galerie des Comparaisons (dispositifs de sliders numériques Réel/Fiction).",
+    nameKey: "ticketing.offer.standard.name",
+    introKey: "ticketing.offer.standard.intro",
+    pointKeys: [
+      "ticketing.offer.standard.point1",
+      "ticketing.offer.standard.point2",
+      "ticketing.offer.standard.point3",
     ],
-    profile: "Pour ceux qui veulent comprendre l'envers du décor et l'évolution du regard occidental.",
+    profileKey: "ticketing.offer.standard.profile",
   },
   {
     key: "premium",
-    name: "ACCÈS PREMIUM",
-    intro: "Ne vous contentez pas d'analyser l'image, brisez le cadre. Ce billet vous ouvre les portes de notre laboratoire technologique pour une expérience de réalité virtuelle unique au monde.",
-    points: [
-      "Tout le contenu du billet \"L'Observateur\".",
-      "Session VR \"La Case Totale\" (20 min) : Un voyage à 360° où vous passez instantanément du dessin à la photogrammétrie réelle des sites archéologiques.",
-      "Accès Prioritaire : Évitez les files d'attente pour les dispositifs interactifs.",
-      "Souvenir Numérique : Votre portrait \"pixellisé\" dans le style de votre auteur préféré, envoyé par mail.",
+    nameKey: "ticketing.offer.premium.name",
+    introKey: "ticketing.offer.premium.intro",
+    pointKeys: [
+      "ticketing.offer.premium.point1",
+      "ticketing.offer.premium.point2",
+      "ticketing.offer.premium.point3",
+      "ticketing.offer.premium.point4",
     ],
-    profile: "Pour les explorateurs de demain qui veulent vivre la collision entre le papier et le pixel.",
+    profileKey: "ticketing.offer.premium.profile",
   },
 ];
 

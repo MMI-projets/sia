@@ -1,3 +1,4 @@
+import {useTranslation} from "react-i18next";
 import "./stepIndicator.css";
 
 export default function StepIndicator({
@@ -7,11 +8,13 @@ export default function StepIndicator({
   className = "",
   showInactiveAfterLabel = false,
 }) {
+  const {t} = useTranslation();
   const rootClassName = ["step-indicator", "ticketing-step-indicator", className].filter(Boolean).join(" ");
+  const progressAria = t("ticketing.step.progressAria");
 
   if (!label) {
     return (
-      <div className={rootClassName} aria-label="Progression reservation">
+      <div className={rootClassName} aria-label={progressAria}>
         {steps.map((step) => (
           <span
             key={step}
@@ -26,7 +29,7 @@ export default function StepIndicator({
 
   if (!showInactiveAfterLabel) {
     return (
-      <div className={rootClassName} aria-label="Progression reservation">
+      <div className={rootClassName} aria-label={progressAria}>
         {steps.map((step) => (
           <span
             key={step}
@@ -44,7 +47,7 @@ export default function StepIndicator({
   const after = steps.filter((step) => step > activeStep);
 
   return (
-    <div className={rootClassName} aria-label="Progression reservation">
+    <div className={rootClassName} aria-label={progressAria}>
       {before.map((step) => (
         <span
           key={step}
