@@ -41,7 +41,10 @@
     "décodage": "Le Décodage",
     "heritage": "L'Héritage",
     "trailerText": "L'exposition propose une relecture analytique des classiques de la bande dessinée (Tintin : Les Cigares du Pharaon, Blake & Mortimer : Le Mystère de la Grande Pyramide) en confrontant l'imaginaire des auteurs aux réalités culturelles et archéologiques.",
-    "podcast": "Notre équipe a également réalisé un podcast en anglais pour accompagner l'exposition, afin de vous permettre d'en apprendre davantage sur les thématiques abordées."
+    "podcast": "Notre équipe a également réalisé un podcast en anglais pour accompagner l'exposition, afin de vous permettre d'en apprendre davantage sur les thématiques abordées.", 
+    "locationTitle": "Où nous trouver",
+    "informationTitle": "Informations Pratiques", 
+    "transportTitle": "Accès & Transports"
   },
   "ticketing": {
     "page": {

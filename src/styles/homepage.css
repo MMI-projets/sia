@@ -284,6 +284,7 @@
     line-height: 1.15;
     letter-spacing: 0.06em;
     color: #e5d6b0;
+    margin-bottom: 15px;
 }
 
 .hp-extended-intro {
@@ -705,6 +706,147 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: rgba(232, 222, 196, 0.75);
+}
+/* =========================================
+   LOCATION / PRACTICAL INFO CARD
+========================================= */
+
+.hp-extended-row--location {
+    margin-top: 72px;
+}
+
+.hp-location-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 40px;
+    border-radius: 26px;
+    
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.hp-location-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hp-location-title {
+    font-family: 'RousseauDeco', sans-serif;
+    font-size: 1.8rem;
+    color: #e5d6b0;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.06em;
+}
+
+.hp-location-venue {
+    font-family: 'ITC Benguiat Std', serif;
+    font-size: 1.4rem;
+    color: #fff;
+    margin: 0 0 8px 0;
+}
+
+.hp-location-address {
+    font-family: 'ITC Benguiat Std', serif;
+    font-size: 1.1rem;
+    color: rgba(241, 241, 241, 0.7);
+    margin: 0 0 32px 0;
+}
+
+.hp-transport-title {
+    font-family: 'RousseauDeco', sans-serif;
+    font-size: 1.2rem;
+    color: #e5d6b0;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.hp-transport-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: 'ITC Benguiat Std', serif;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: rgba(241, 241, 241, 0.9);
+}
+
+.hp-transport-list li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.hp-transport-list strong {
+    color: #fff;
+    min-width: 65px;
+}
+
+.hp-location-visual {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(8, 10, 14, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+}
+
+.hp-map-placeholder {
+    font-family: 'RousseauDeco', sans-serif;
+    font-size: 1.4rem;
+    color: rgba(232, 222, 196, 0.6);
+    letter-spacing: 0.05em;
+}
+
+/* --- Media Queries pour la carte Location --- */
+
+@media (max-width: 992px) {
+    .hp-extended-row--location {
+        margin-top: 56px;
+    }
+    .hp-location-card {
+        gap: 24px;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hp-location-card {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+    
+    .hp-location-visual {
+        min-height: 200px;
+    }
+}
+
+@media (max-width: 640px) {
+    .hp-location-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+    
+    .hp-location-title {
+        font-size: 1.5rem;
+    }
+    
+    .hp-location-venue {
+        font-size: 1.25rem;
+    }
+    
+    .hp-transport-list {
+        font-size: 1rem;
+    }
+    
+    .hp-transport-list li {
+        flex-direction: column;
+        gap: 2px;
+    }
 }
 
 @media (max-width: 992px) {
