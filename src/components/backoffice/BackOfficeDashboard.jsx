@@ -8,7 +8,6 @@ const BackOfficeDashboard = () => {
     return (
         <>
             <PageHeader title="Dashboard" description="Overview of recent activity" />
-            <Alert type="error" message="De nombreux bugs subsistent sur le site, ils sont en cours de corrections. Merci de votre compréhension. 🥹" />
 
             <BackOfficeSection title="Utilisateurs récents" description="Aperçu des derniers inscrits sur la plateforme.">
                 <RecentUsersTable />
