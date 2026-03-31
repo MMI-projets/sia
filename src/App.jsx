@@ -9,7 +9,6 @@ import AboutPage from "./pages/About/App";
 import NotFound from "./pages/NotFound/App";
 import TicketingV2 from "./pages/TicketV2/App";
 
-import AuthApp from "./pages/Auth/App";
 import Login from "./pages/Auth/Login";
 import Logout from "./pages/Auth/Logout";
 import Register from "./pages/Auth/Register";
@@ -38,7 +37,7 @@ function isTokenValid(token) {
     try {
         const payload = JSON.parse(atob(token.split('.')[1]));
         return payload.exp > Date.now() / 1000;
-    } catch (e) {
+    } catch {
         return false;
     }
 }
@@ -101,11 +100,7 @@ function App() {
                         {/* Expérience Interactive */}
                         <Route
                             path="/experience"
-                            element={
-                                <ProtectedRoute>
-                                    <Experience/>
-                                </ProtectedRoute>
-                            }
+                            element={<Experience/>}
                         />
 
                         {/* Billetterie (toutes les variantes de chemin) */}
