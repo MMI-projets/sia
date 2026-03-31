@@ -31,14 +31,14 @@ function Authnavbar(props) {
         {props.type === "signup" ? (
             <div className="auth-nav-links">
               {t('auth.navbar.has_account')}
-              <Link to="/auth/login" className="link">
+              <Link to="/login" className="link">
                 {t('auth.navbar.login')}
               </Link>
             </div>
         ) : props.type === "login" ? (
             <div className="auth-nav-links">
               {t('auth.navbar.no_account')}
-              <Link to="/auth/register" className="link">
+              <Link to="/register" className="link">
                 {t('auth.navbar.register')}
               </Link>
             </div>
