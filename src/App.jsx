@@ -73,6 +73,9 @@ function App() {
                         <Route path="/" element={<Home/>}/>
                         <Route path="/univers" element={<NosUnivers/>}/>
                         <Route path="/immersion" element={<Immersion/>}/>
+                        <Route path="/planches" element={<Immersion/>}/>
+                        <Route path="/miroir" element={<Immersion/>}/>
+                        <Route path="/decodage" element={<Immersion/>}/>
                         <Route path="/a-propos" element={<AboutPage/>}/>
 
                         {/* --- NOUVELLES ROUTES LÉGALES --- */}

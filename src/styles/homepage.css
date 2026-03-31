@@ -721,8 +721,6 @@
     gap: 40px;
     padding: 40px;
     border-radius: 26px;
-    
-    -webkit-backdrop-filter: blur(10px);
 }
 
 .hp-location-content {

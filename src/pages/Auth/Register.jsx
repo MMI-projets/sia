@@ -103,7 +103,7 @@ export default function Register() {
 
             setSuccess(data?.message || t('auth.register.success'));
             setTimeout(() => {
-                navigate("/auth/login", { replace: true });
+                navigate("/login", { replace: true });
             }, 1500);
         } catch (err) {
             console.error("Register request failed", err);
