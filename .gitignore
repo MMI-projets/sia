@@ -32,3 +32,5 @@ dist-ssr
 .gitignore
 .env.development
 .npm
+public/assets/img/pfp-default-old.webp
+public/assets/img/pfp-default.jpg
