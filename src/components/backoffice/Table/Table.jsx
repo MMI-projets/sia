@@ -1,8 +1,8 @@
 import TableStyles from './Table.module.css';
 
 const Table = ({ columns, data, loading, error, onEdit, onDelete }) => {
-    if (loading) return <div className={TableStyles.loading}>Loading...</div>;
-    if (error) return <div className={TableStyles.error}>Error: {error}</div>;
+    if (loading) return <div className={TableStyles.loading}>Chargement...</div>;
+    if (error) return <div className={TableStyles.error}>Erreur : {error}</div>;
 
     return (
         <div className={TableStyles.tableContainer}>
@@ -19,7 +19,7 @@ const Table = ({ columns, data, loading, error, onEdit, onDelete }) => {
                 {data.length === 0 ? (
                     <tr>
                         <td colSpan={columns.length + 1} className={TableStyles.noData}>
-                            No data found
+                            Aucune donnée
                         </td>
                     </tr>
                 ) : (
@@ -36,18 +36,18 @@ const Table = ({ columns, data, loading, error, onEdit, onDelete }) => {
                                         <button
                                             className={TableStyles.btnEdit}
                                             onClick={() => onEdit(row.id)}
-                                            title="Edit"
+                                            title="Modifier"
                                         >
-                                            Edit
+                                            Modifier
                                         </button>
                                     )}
                                     {onDelete && (
                                         <button
                                             className={TableStyles.btnDelete}
                                             onClick={() => onDelete(row.id)}
-                                            title="Delete"
+                                            title="Supprimer"
                                         >
-                                            Delete
+                                            Supprimer
                                         </button>
                                     )}
                                 </td>

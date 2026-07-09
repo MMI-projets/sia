@@ -41,9 +41,9 @@
     "décodage": "Le Décodage",
     "heritage": "L'Héritage",
     "trailerText": "L'exposition propose une relecture analytique des classiques de la bande dessinée (Tintin : Les Cigares du Pharaon, Blake & Mortimer : Le Mystère de la Grande Pyramide) en confrontant l'imaginaire des auteurs aux réalités culturelles et archéologiques.",
-    "podcast": "Notre équipe a également réalisé un podcast en anglais pour accompagner l'exposition, afin de vous permettre d'en apprendre davantage sur les thématiques abordées.", 
+    "podcast": "Notre équipe a également réalisé un podcast en anglais pour accompagner l'exposition, afin de vous permettre d'en apprendre davantage sur les thématiques abordées.",
     "locationTitle": "Où nous trouver",
-    "informationTitle": "Informations Pratiques", 
+    "informationTitle": "Informations Pratiques",
     "transportTitle": "Accès & Transports"
   },
   "ticketing": {
@@ -297,6 +297,94 @@
       "turnRight": "Tourner à droite",
       "lookUp": "Regarder en haut",
       "lookDown": "Regarder en bas"
+    },
+    "game": {
+      "progress": {
+        "count": "Progression : {{found}}/{{total}}",
+        "levers": "Progression : {{found}}/{{total}} leviers",
+        "reveal": "Progression : {{percent}}% message révélé",
+        "roomCleared": "Progression : salle {{room}} validée",
+        "roomInProgress": "Progression : salle {{room}} en cours",
+        "allRooms": "Progression : {{done}}/{{total}} salles"
+      },
+      "room1": {
+        "title": "Salle 1 : les symboles",
+        "objective": "Active les hiéroglyphes dans le bon ordre (Indice : regarde la frise dorée en haut).",
+        "controls": "Clic gauche sur un symbole pour l'activer.",
+        "status": "Observe les symboles.",
+        "wrongOrder": "Mauvais ordre ! Indice : Regarde la frise dorée (Soleil, Pyramide, Sceptre, Temple).",
+        "solved": "Séquence déchiffrée. La porte cède.",
+        "symbolValid": "{{label}} valide ({{found}}/{{total}}).",
+        "symbols": {
+          "sun": "Soleil",
+          "pyramid": "Pyramide",
+          "sceptre": "Sceptre",
+          "temple": "Temple"
+        }
+      },
+      "room2": {
+        "title": "Salle 2 : disques alignés",
+        "objective": "Aligne les repères des 3 disques vers la flèche.",
+        "controls": "Contrôle : clique puis glisse gauche/droite pour tourner.",
+        "status": "Un disque aligné devient vert.",
+        "incorrect": "Incorrect"
+      },
+      "room3": {
+        "title": "Salle 3 : Sarcophage mécanique",
+        "objective": "Trouve les 3 vrais leviers devant le sarcophage.",
+        "controls": "Observe et clique directement sur les leviers. (Déplacements désactivés pour cette salle).",
+        "status": "Certains leviers sont faux. Observe et teste.",
+        "fakeLever": "Faux levier ! Réinitialisation...",
+        "leverOk": "Mécanisme OK ({{found}}/{{total}})"
+      },
+      "room4": {
+        "title": "Salle 4 : Chambre UV",
+        "objective": "Révèle le message caché avec la lampe UV.",
+        "controls": "Clavier : ZQSD/WASD + flèches (gauche/droite pivoter, haut/bas regarder) + F, ou pad tactile mobile avec bouton UV.",
+        "status": "Active la lampe UV puis vise les murs.",
+        "uvOn": "Lampe UV activée. Balaye les murs pour révéler le message.",
+        "uvOff": "Lampe UV désactivée.",
+        "hintClose": "Indice UV : très proche d'une trace.",
+        "hintWarm": "Indice UV : tu chauffes, continue.",
+        "hintCold": "Indice UV : zone froide, balaie ailleurs.",
+        "revealed": "Message totalement révélé !",
+        "wallText": "RENDEZ-VOUS À L'EXPOSITION",
+        "wallThanks": "MERCI D'AVOIR JOUÉ"
+      },
+      "transition": {
+        "toRoom2": {
+          "title": "Transition vers la salle 2",
+          "objective": "Prépare-toi pour les disques.",
+          "controls": "Patiente pendant l'animation.",
+          "status": "La porte s'ouvre..."
+        },
+        "toRoom3": {
+          "title": "Transition vers la salle 3",
+          "objective": "Prochaine énigme : sarcophage mécanique.",
+          "controls": "Patiente pendant le déplacement.",
+          "status": "Le mécanisme s'ouvre vers la salle 3..."
+        },
+        "toRoom4": {
+          "title": "Transition vers la salle 4",
+          "objective": "Dernière épreuve : chambre UV.",
+          "controls": "Patiente pendant le déplacement.",
+          "status": "Le sarcophage révèle la voie vers la chambre UV..."
+        }
+      },
+      "victory": {
+        "title": "Victoire",
+        "objective": "Les 4 salles sont terminées.",
+        "controls": "Aucune action requise.",
+        "status": "Bravo, tu as terminé le jeu ! Voici ton code promo exclusif."
+      }
+    },
+    "keyOverlay": {
+      "title": "Rappel des touches",
+      "move": "Déplacement",
+      "action": "Action / Interagir",
+      "uv": "Activer/Désactiver la lampe UV",
+      "quit": "Quitter / Menu",
+      "close": "Appuyez sur n'importe quelle touche pour fermer"
     }
   },
   "immersion": {
@@ -499,7 +587,18 @@
       "error_load": "Erreur lors du chargement.",
       "network_error": "Erreur réseau ou serveur."
     }
-  }, 
-  "nav.profile": "Mon compte", 
-  "nav.login": "Se connecter"
+  },
+  "nav.profile": "Mon compte",
+  "nav.login": "Se connecter",
+  "meta": {
+    "title": "SIA — L'exposition qui fait sortir la bande dessinée de sa case",
+    "description": "SIA plonge Tintin et Blake & Mortimer dans une exposition immersive : planches originales, réalité virtuelle et escape game. Réservez votre visite."
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "legal": "Mentions Légales",
+    "terms": "Conditions Générales",
+    "contact": "Contact",
+    "nav": "Liens de bas de page"
+  }
 }

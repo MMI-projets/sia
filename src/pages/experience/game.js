@@ -10,6 +10,10 @@ import { createRoom4 } from './rooms/room4';
 import { transitionToRoom2, transitionToRoom3, transitionToRoom4 } from './controls';
 
 export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
+    // Traducteur injecté par le composant React. Sans lui, on retombe sur la clé
+    // brute plutôt que de planter (utile si le jeu est monté hors i18n, en test).
+    const t = typeof options.t === 'function' ? options.t : (key) => key;
+
     const ROOMS = {
         ROOM1: 'room1',
         ROOM2: 'room2',
@@ -62,11 +66,11 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
 
     // UI state
     let uiState = {
-        title: 'Salle 1 : les symboles',
-        objective: 'Active les hiéroglyphes dans le bon ordre (Indice : regarde la frise dorée en haut).',
-        controls: 'Clic gauche sur un symbole pour l\'activer.',
-        progress: 'Progression : 0/4',
-        status: 'Observe les symboles.',
+        title: t('experience.game.room1.title'),
+        objective: t('experience.game.room1.objective'),
+        controls: t('experience.game.room1.controls'),
+        progress: t('experience.game.progress.count', { found: 0, total: 4 }),
+        status: t('experience.game.room1.status'),
         timerLabel: '00:00',
         stars: 0,
         promoCode: '',
@@ -75,6 +79,10 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
         ticketingUrl: '/billetterie',
         centerMessage: '',
         keyboardHints: [],
+        // Distingue une salle d'une animation de transition. Le composant React
+        // s'en sert pour n'ouvrir l'encart d'instructions que sur les vraies salles ;
+        // tester le titre ne marcherait pas d'une langue à l'autre.
+        isTransition: false,
     };
 
     const setUiState = (partialState) => {
@@ -263,11 +271,12 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
             isTransitioning = true;
             currentRoom = ROOMS.TRANSITION;
             setUiState({
-                title: 'Transition vers la salle 2',
-                objective: 'Prépare-toi pour les disques.',
-                controls: 'Patiente pendant l’animation.',
-                progress: 'Progression : salle 1 validée',
-                status: 'La porte s’ouvre...',
+                title: t('experience.game.transition.toRoom2.title'),
+                objective: t('experience.game.transition.toRoom2.objective'),
+                controls: t('experience.game.transition.toRoom2.controls'),
+                progress: t('experience.game.progress.roomCleared', { room: 1 }),
+                status: t('experience.game.transition.toRoom2.status'),
+                isTransition: true,
                 centerMessage: '',
                 keyboardHints: [],
             });
@@ -282,11 +291,12 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
                     canvas.style.cursor = 'default';
 
                     setUiState({
-                        title: 'Transition vers la salle 3',
-                        objective: 'Prochaine énigme : sarcophage mécanique.',
-                        controls: 'Patiente pendant le déplacement.',
-                        progress: 'Progression : salle 2 validée',
-                        status: 'Le mécanisme s’ouvre vers la salle 3...',
+                        title: t('experience.game.transition.toRoom3.title'),
+                        objective: t('experience.game.transition.toRoom3.objective'),
+                        controls: t('experience.game.transition.toRoom3.controls'),
+                        progress: t('experience.game.progress.roomCleared', { room: 2 }),
+                        status: t('experience.game.transition.toRoom3.status'),
+                        isTransition: true,
                         keyboardHints: [],
                     });
 
@@ -305,11 +315,12 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
                                 canvas.style.cursor = 'default';
 
                                 setUiState({
-                                    title: 'Transition vers la salle 4',
-                                    objective: 'Dernière épreuve: chambre UV.',
-                                    controls: 'Patiente pendant le déplacement.',
-                                    progress: 'Progression : salle 3 validée',
-                                    status: 'Le sarcophage révèle la voie vers la chambre UV...',
+                                    title: t('experience.game.transition.toRoom4.title'),
+                                    objective: t('experience.game.transition.toRoom4.objective'),
+                                    controls: t('experience.game.transition.toRoom4.controls'),
+                                    progress: t('experience.game.progress.roomCleared', { room: 3 }),
+                                    status: t('experience.game.transition.toRoom4.status'),
+                                    isTransition: true,
                                     keyboardHints: [],
                                 });
 
@@ -329,11 +340,12 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
                                             const finalTimeLabel = formatElapsedTime(totalSeconds);
 
                                             setUiState({
-                                                title: 'Victoire',
-                                                objective: 'Les 4 salles sont terminées.',
-                                                controls: 'Aucune action requise.',
-                                                progress: 'Progression : 4/4 salles',
-                                                status: 'Bravo, tu as terminé le jeu ! Voici ton code promo exclusif.',
+                                                title: t('experience.game.victory.title'),
+                                                objective: t('experience.game.victory.objective'),
+                                                controls: t('experience.game.victory.controls'),
+                                                progress: t('experience.game.progress.allRooms', { done: 4, total: 4 }),
+                                                status: t('experience.game.victory.status'),
+                                                isTransition: false,
                                                 timerLabel: finalTimeLabel,
                                                 stars,
                                                 promoCode,
@@ -352,18 +364,20 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
                                             }
 
                                             setUiState({
-                                                progress: `Progression : ${Math.floor(event.reveal * 100)}% message révélé`,
+                                                progress: t('experience.game.progress.reveal', { percent: Math.floor(event.reveal * 100) }),
                                                 status: event.message,
                                             });
-                                        }
+                                        },
+                                        t
                                     );
 
                                     setUiState({
-                                        title: 'Salle 4 : Chambre UV',
-                                        objective: 'Révèle le message caché avec la lampe UV.',
-                                        controls: 'Clavier: ZQSD/WASD + flèches (gauche/droite pivoter, haut/bas regarder) + F, ou pad tactile mobile avec bouton UV.',
-                                        progress: 'Progression : 0% message révélé',
-                                        status: 'Active la lampe UV puis vise les murs.',
+                                        title: t('experience.game.room4.title'),
+                                        objective: t('experience.game.room4.objective'),
+                                        controls: t('experience.game.room4.controls'),
+                                        progress: t('experience.game.progress.reveal', { percent: 0 }),
+                                        status: t('experience.game.room4.status'),
+                                        isTransition: false,
                                         keyboardHints: ['MOVE', 'LOOK', '←', '→', 'F'],
                                     });
                                 });
@@ -371,7 +385,7 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
                             (event) => {
                                 if (event.status === 'fake') {
                                     setUiState({
-                                        progress: `Progression : ${event.found}/${event.total} leviers`,
+                                        progress: t('experience.game.progress.levers', { found: event.found, total: event.total }),
                                         status: event.message,
                                         centerMessage: event.message,
                                     });
@@ -379,19 +393,21 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
                                 }
 
                                 setUiState({
-                                    progress: `Progression : ${event.found}/${event.total} leviers`,
+                                    progress: t('experience.game.progress.levers', { found: event.found, total: event.total }),
                                     status: event.message,
                                     centerMessage: '',
                                 });
-                            }
+                            },
+                            t
                         );
 
                         setUiState({
-                            title: 'Salle 3 : Sarcophage mécanique',
-                            objective: 'Trouve les 3 vrais leviers devant le sarcophage.',
-                            controls: 'Observe et clique directement sur les leviers. (Déplacements désactivés pour cette salle).',
-                            progress: 'Progression : 0/3 leviers',
-                            status: 'Certains leviers sont faux. Observe et teste.',
+                            title: t('experience.game.room3.title'),
+                            objective: t('experience.game.room3.objective'),
+                            controls: t('experience.game.room3.controls'),
+                            progress: t('experience.game.progress.levers', { found: 0, total: 3 }),
+                            status: t('experience.game.room3.status'),
+                            isTransition: false,
                             keyboardHints: [], // Plus de touches de déplacement affichées
                         });
                     });
@@ -400,11 +416,12 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
                 isTransitioning = false;
                 updateRoomVisibility(ROOMS.ROOM2);
                 setUiState({
-                    title: 'Salle 2 : disques alignés',
-                    objective: 'Aligne les repères des 3 disques vers la flèche.',
-                    controls: 'Contrôle : clique puis glisse gauche/droite pour tourner.',
-                    progress: 'Progression : salle 2 en cours',
-                    status: 'Un disque aligné devient vert.',
+                    title: t('experience.game.room2.title'),
+                    objective: t('experience.game.room2.objective'),
+                    controls: t('experience.game.room2.controls'),
+                    progress: t('experience.game.progress.roomInProgress', { room: 2 }),
+                    status: t('experience.game.room2.status'),
+                    isTransition: false,
                     keyboardHints: [],
                 });
             });
@@ -412,19 +429,20 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
         (event) => {
             if (event.type === 'error') {
                 setUiState({
-                    progress: `Progression : ${event.found}/${event.total}`,
+                    progress: t('experience.game.progress.count', { found: event.found, total: event.total }),
                     status: event.message,
-                    centerMessage: 'Incorrect',
+                    centerMessage: t('experience.game.room2.incorrect'),
                 });
                 return;
             }
 
             setUiState({
-                progress: `Progression : ${event.found}/${event.total}`,
+                progress: t('experience.game.progress.count', { found: event.found, total: event.total }),
                 status: event.message,
                 centerMessage: '',
             });
-        }
+        },
+        t
     );
 
     updateRoomVisibility(ROOMS.ROOM1);

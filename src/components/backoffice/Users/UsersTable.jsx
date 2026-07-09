@@ -22,9 +22,9 @@ function formatApiDate(value) {
 
 const COLUMNS = [
     {key: 'id', label: 'ID'},
-    {key: 'username', label: 'Username'},
+    {key: 'username', label: "Nom d'utilisateur"},
     {key: 'name', label: 'Name'},
-    {key: 'surname', label: 'Surname'},
+    {key: 'surname', label: 'Prénom'},
     {key: 'email', label: 'Email'},
     {
         key: 'role',
@@ -233,7 +233,7 @@ const UsersTable = () => {
                     )}
                     <form className={usersStyles.modalForm} onSubmit={handleSubmit}>
                         <div className={usersStyles.modalFormField}>
-                            <label htmlFor='username'>Username</label>
+                            <label htmlFor='username'>Nom d'utilisateur</label>
                             <input
                                 id='username'
                                 name='username'
@@ -254,7 +254,7 @@ const UsersTable = () => {
                             />
                         </div>
                         <div className={usersStyles.modalFormField}>
-                            <label htmlFor='surname'>Surname</label>
+                            <label htmlFor='surname'>Prénom</label>
                             <input
                                 id='surname'
                                 name='surname'
@@ -283,7 +283,7 @@ const UsersTable = () => {
                                 required
                                 className={usersStyles.roleSelect}
                             >
-                                <option value=''>Select a role</option>
+                                <option value=''>Choisir un rôle</option>
                                 <option value='admin'>admin</option>
                                 <option value='user'>user</option>
                                 <option value='staff'>staff</option>

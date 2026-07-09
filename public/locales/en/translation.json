@@ -25,6 +25,7 @@
   },
   "homepage": {
     "title": "Sia: Between Two Shores",
+    "ticketing": "Tickets",
     "slogan": "Visions of the East and Perspectives of the West.",
     "subtitle": "See your favorite comics in a whole new light",
     "openFrom": "Opens at 9:30 AM",
@@ -42,7 +43,7 @@
     "trailerLabel": "Exhibition trailer",
     "podcast": "Our team also created an English podcast to accompany the exhibition, allowing you to learn more about the themes covered.",
     "locationTitle": "Where to find us",
-    "informationTitle": "Practical Information", 
+    "informationTitle": "Practical Information",
     "transportTitle": "Access & Transportation"
   },
   "experience": {
@@ -93,6 +94,94 @@
       "turnRight": "Turn right",
       "lookUp": "Look up",
       "lookDown": "Look down"
+    },
+    "game": {
+      "progress": {
+        "count": "Progress: {{found}}/{{total}}",
+        "levers": "Progress: {{found}}/{{total}} levers",
+        "reveal": "Progress: {{percent}}% of the message revealed",
+        "roomCleared": "Progress: room {{room}} cleared",
+        "roomInProgress": "Progress: room {{room}} in progress",
+        "allRooms": "Progress: {{done}}/{{total}} rooms"
+      },
+      "room1": {
+        "title": "Room 1: the symbols",
+        "objective": "Activate the hieroglyphs in the right order (hint: look at the golden frieze above).",
+        "controls": "Left-click a symbol to activate it.",
+        "status": "Study the symbols.",
+        "wrongOrder": "Wrong order! Hint: look at the golden frieze (Sun, Pyramid, Sceptre, Temple).",
+        "solved": "Sequence deciphered. The door gives way.",
+        "symbolValid": "{{label}} accepted ({{found}}/{{total}}).",
+        "symbols": {
+          "sun": "Sun",
+          "pyramid": "Pyramid",
+          "sceptre": "Sceptre",
+          "temple": "Temple"
+        }
+      },
+      "room2": {
+        "title": "Room 2: aligned discs",
+        "objective": "Line up the markers on the 3 discs with the arrow.",
+        "controls": "Control: click then drag left/right to rotate.",
+        "status": "An aligned disc turns green.",
+        "incorrect": "Incorrect"
+      },
+      "room3": {
+        "title": "Room 3: mechanical sarcophagus",
+        "objective": "Find the 3 real levers in front of the sarcophagus.",
+        "controls": "Look carefully and click the levers directly. (Movement is disabled in this room.)",
+        "status": "Some levers are decoys. Observe and test.",
+        "fakeLever": "Decoy lever! Resetting...",
+        "leverOk": "Mechanism OK ({{found}}/{{total}})"
+      },
+      "room4": {
+        "title": "Room 4: UV chamber",
+        "objective": "Reveal the hidden message with the UV lamp.",
+        "controls": "Keyboard: WASD/ZQSD + arrows (left/right to turn, up/down to look) + F, or the mobile touch pad with its UV button.",
+        "status": "Switch on the UV lamp, then aim at the walls.",
+        "uvOn": "UV lamp on. Sweep the walls to reveal the message.",
+        "uvOff": "UV lamp off.",
+        "hintClose": "UV hint: very close to a trace.",
+        "hintWarm": "UV hint: getting warmer, keep going.",
+        "hintCold": "UV hint: cold spot, sweep elsewhere.",
+        "revealed": "Message fully revealed!",
+        "wallText": "SEE YOU AT THE EXHIBITION",
+        "wallThanks": "THANKS FOR PLAYING"
+      },
+      "transition": {
+        "toRoom2": {
+          "title": "Moving to room 2",
+          "objective": "Get ready for the discs.",
+          "controls": "Wait for the animation.",
+          "status": "The door opens..."
+        },
+        "toRoom3": {
+          "title": "Moving to room 3",
+          "objective": "Next puzzle: the mechanical sarcophagus.",
+          "controls": "Wait while the camera moves.",
+          "status": "The mechanism opens onto room 3..."
+        },
+        "toRoom4": {
+          "title": "Moving to room 4",
+          "objective": "Final trial: the UV chamber.",
+          "controls": "Wait while the camera moves.",
+          "status": "The sarcophagus reveals the way to the UV chamber..."
+        }
+      },
+      "victory": {
+        "title": "Victory",
+        "objective": "All 4 rooms are complete.",
+        "controls": "No action required.",
+        "status": "Well done, you finished the game! Here is your exclusive promo code."
+      }
+    },
+    "keyOverlay": {
+      "title": "Key reminder",
+      "move": "Movement",
+      "action": "Action / Interact",
+      "uv": "Toggle the UV lamp",
+      "quit": "Quit / Menu",
+      "close": "Press any key to close"
     }
   },
   "immersion": {
@@ -500,6 +589,16 @@
     }
   },
   "nav.profile": "My Account",
-  "nav.login": "Login"
-  
+  "nav.login": "Login",
+  "meta": {
+    "title": "SIA — The exhibition that lifts comics out of the panel",
+    "description": "SIA brings Tintin and Blake & Mortimer into an immersive exhibition: original artwork, virtual reality and an escape game. Book your visit."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "legal": "Legal Notice",
+    "terms": "Terms and Conditions",
+    "contact": "Contact",
+    "nav": "Footer links"
+  }
 }

@@ -1,20 +1,20 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 
-export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
+export const creatRoom1 = (scene, onWin, onProgress = () => { }, t = (key) => key) => {
     const symbols = [];
     const hieroglyphLogic = [
-        { id: 0, label: 'Soleil', order: 1 },
-        { id: 2, label: 'Pyramide', order: 2 },
-        { id: 1, label: 'Sceptre', order: 3 },
-        { id: 3, label: 'Temple', order: 4 },
+        { id: 0, labelKey: 'experience.game.room1.symbols.sun', order: 1 },
+        { id: 2, labelKey: 'experience.game.room1.symbols.pyramid', order: 2 },
+        { id: 1, labelKey: 'experience.game.room1.symbols.sceptre', order: 3 },
+        { id: 3, labelKey: 'experience.game.room1.symbols.temple', order: 4 },
     ];
     const correctSequence = hieroglyphLogic
         .slice()
         .sort((left, right) => left.order - right.order)
         .map((entry) => entry.id);
     const labelById = hieroglyphLogic.reduce((accumulator, entry) => {
-        accumulator[entry.id] = entry.label;
+        accumulator[entry.id] = t(entry.labelKey);
         return accumulator;
     }, {});
     let playerInput = [];
@@ -390,7 +390,7 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
                 type: 'error',
                 found: 0,
                 total: correctSequence.length,
-                message: 'Mauvais ordre ! Indice : Regarde la frise dorée (Soleil, Pyramide, Sceptre, Temple).',
+                message: t('experience.game.room1.wrongOrder'),
             });
 
             symbols.forEach(s => {
@@ -411,7 +411,11 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
             type: 'progress',
             found: playerInput.length,
             total: correctSequence.length,
-            message: `${clickedObject.userData.label} valide (${playerInput.length}/${correctSequence.length}).`,
+            message: t('experience.game.room1.symbolValid', {
+                label: clickedObject.userData.label,
+                found: playerInput.length,
+                total: correctSequence.length,
+            }),
         });
 
         if (playerInput.length === correctSequence.length) {
@@ -427,7 +431,7 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }) => {
                 type: 'success',
                 found: correctSequence.length,
                 total: correctSequence.length,
-                message: 'Sequence dechiffree. La porte cede.',
+                message: t('experience.game.room1.solved'),
             });
             onWin();
         }

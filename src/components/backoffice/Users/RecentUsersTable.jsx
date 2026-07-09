@@ -53,7 +53,7 @@ const RecentUsersTable = () => {
     }, []);
 
     const COLUMNS = [
-        { key: 'username', label: 'Username' },
+        { key: 'username', label: "Nom d'utilisateur" },
         { key: 'name', label: 'Name' },
         { key: 'email', label: 'Email' },
         {
@@ -78,9 +78,9 @@ const RecentUsersTable = () => {
         },
     ];
 
-    if (loading) return <div style={{ padding: '1.5rem', textAlign: 'center', color: '#666' }}>Loading users...</div>;
+    if (loading) return <div style={{ padding: '1.5rem', textAlign: 'center', color: '#666' }}>Chargement des utilisateurs...</div>;
     if (error) return <div style={{ padding: '1.5rem', color: '#991b1b', backgroundColor: '#fef2f2' }}>Error: {error}</div>;
-    if (users.length === 0) return <div style={{ padding: '1.5rem', textAlign: 'center', color: '#666' }}>No users found.</div>;
+    if (users.length === 0) return <div style={{ padding: '1.5rem', textAlign: 'center', color: '#666' }}>Aucun utilisateur.</div>;
 
     return (
         <Table

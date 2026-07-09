@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 
-export const createRoom4 = (scene, camera, onWin, onProgress = () => { }) => {
+export const createRoom4 = (scene, camera, onWin, onProgress = () => { }, t = (key) => key) => {
 	const room4Group = new THREE.Group();
 	room4Group.position.set(0, 0, -34);
 	scene.add(room4Group);
@@ -164,11 +164,11 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => { }) => {
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
 		ctx.font = 'bold 86px Arial';
-		ctx.fillText('MERCI D\'AVOIR JOUÉ', canvas.width / 2, canvas.height / 2 - 38);
+		ctx.fillText(t('experience.game.room4.wallThanks'), canvas.width / 2, canvas.height / 2 - 38);
 
 		ctx.font = 'bold 58px Arial';
 		ctx.fillStyle = '#c67cff';
-		ctx.fillText('RENDEZ-VOUS À L\'EXPOSITION', canvas.width / 2, canvas.height / 2 + 52);
+		ctx.fillText(t('experience.game.room4.wallText'), canvas.width / 2, canvas.height / 2 + 52);
 
 		return new THREE.CanvasTexture(canvas);
 	};
@@ -263,7 +263,7 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => { }) => {
 			status: 'uv',
 			uvActive,
 			reveal: revealProgress,
-			message: uvActive ? 'Lampe UV activée. Balaye les murs pour révéler le message.' : 'Lampe UV désactivée.',
+			message: uvActive ? t('experience.game.room4.uvOn') : t('experience.game.room4.uvOff'),
 		});
 	};
 
@@ -349,10 +349,10 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => { }) => {
 					reveal: revealProgress,
 					message:
 						heatHint === 'hot'
-							? 'Indice UV: très proche d’une trace.'
+							? t('experience.game.room4.hintClose')
 							: heatHint === 'warm'
-								? 'Indice UV: tu chauffes, continue.'
-								: 'Indice UV: zone froide, balaie ailleurs.',
+								? t('experience.game.room4.hintWarm')
+								: t('experience.game.room4.hintCold'),
 				});
 			}
 
@@ -386,7 +386,7 @@ export const createRoom4 = (scene, camera, onWin, onProgress = () => { }) => {
 				onProgress({
 					status: 'completed',
 					reveal: 1,
-					message: 'Message totalement révélé !',
+					message: t('experience.game.room4.revealed'),
 				});
 				onWin();
 			}

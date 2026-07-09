@@ -12,6 +12,12 @@ const App = () => {
     const { t } = useTranslation();
     const canvasRef = useRef(null);
     const wrapperRef = useRef(null);
+    const translateRef = useRef(t);
+    const lastRoomTitleRef = useRef(null);
+
+    useEffect(() => {
+        translateRef.current = t;
+    }, [t]);
 
     const [hasStarted, setHasStarted] = useState(false);
     const [showInstructions, setShowInstructions] = useState(false);
@@ -67,19 +73,23 @@ const App = () => {
     useEffect(() => {
         if (!hasStarted || !canvasRef.current) return;
 
-        const cleanupGame = initGame(canvasRef.current, (newState) => {
-            setUiState(prev => {
-                if (
-                    newState.title &&
-                    newState.title !== prev.title &&
-                    !newState.title.toLowerCase().includes("transition")
-                ) {
+        const cleanupGame = initGame(
+            canvasRef.current,
+            (newState) => {
+                // Effets de bord hors de l'updater de setUiState : celui-ci est
+                // rejoué deux fois en StrictMode.
+                if (newState.title && !newState.isTransition && newState.title !== lastRoomTitleRef.current) {
+                    lastRoomTitleRef.current = newState.title;
                     setShowInstructions(true);
                     setInstructionMode("room");
                 }
-                return { ...prev, ...newState };
-            });
-        });
+
+                setUiState(prev => ({ ...prev, ...newState }));
+            },
+            // On lit t via une ref : le passer directement relancerait la partie
+            // à chaque changement de langue.
+            { t: (...args) => translateRef.current(...args) }
+        );
 
         return () => cleanupGame && cleanupGame();
     }, [hasStarted]);

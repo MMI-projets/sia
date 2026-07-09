@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 
-export const createRoom3 = (scene, onWin, onProgress = () => { }) => {
+export const createRoom3 = (scene, onWin, onProgress = () => { }, t = (key) => key) => {
+    const TOTAL_REAL_LEVERS = 3;
     const room3Group = new THREE.Group();
     room3Group.position.set(0, 0, -22);
     scene.add(room3Group);
@@ -198,16 +199,27 @@ export const createRoom3 = (scene, onWin, onProgress = () => { }) => {
         if (data.isReal) {
             activatedRealLevers++;
             gsap.fromTo(signalOrb.material.emissive, { r: 0, g: 1, b: 0 }, { r: 0.56, g: 0.37, b: 0.18, duration: 0.8 });
-            onProgress({ status: 'ok', message: `Mécanisme OK (${activatedRealLevers}/3)` });
+            onProgress({
+                status: 'ok',
+                found: activatedRealLevers,
+                total: TOTAL_REAL_LEVERS,
+                message: t('experience.game.room3.leverOk', { found: activatedRealLevers, total: TOTAL_REAL_LEVERS }),
+            });
 
-            if (activatedRealLevers === 3) {
+            if (activatedRealLevers === TOTAL_REAL_LEVERS) {
                 isResetting = true;
                 gsap.to(sarcophagusLid.position, { y: 1.95, duration: 1, ease: 'power2.inOut' });
                 gsap.to(sarcophagusLid.rotation, { x: -0.22, duration: 1, ease: 'power2.inOut' });
                 onWin();
             }
         } else {
-            onProgress({ status: 'fake', message: 'Faux levier ! Réinitialisation...' });
+            // resetLevers() remet activatedRealLevers à 0 : le HUD doit repartir de zéro.
+            onProgress({
+                status: 'fake',
+                found: 0,
+                total: TOTAL_REAL_LEVERS,
+                message: t('experience.game.room3.fakeLever'),
+            });
             resetLevers();
         }
     };
