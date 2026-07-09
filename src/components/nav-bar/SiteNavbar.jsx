@@ -15,6 +15,9 @@ const WORKS_LINKS = [
     { to: "/a-propos", labelKey: "nav.about" },
 ];
 
+// Doit rester aligné sur la media query de siteNavbar.module.css.
+const COLLAPSED_NAV_QUERY = "(max-width: 1024px)";
+
 
 const THEMES = {
     light: {
@@ -58,8 +61,19 @@ export default function SiteNavbar({
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isWorksOpen, setIsWorksOpen] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
+    // Sous 1024px le menu est repliable ; au-dessus il est toujours déployé.
+    const [isCollapsible, setIsCollapsible] = useState(
+        () => typeof window !== "undefined" && window.matchMedia(COLLAPSED_NAV_QUERY).matches
+    );
     const worksRef = useRef(null);
     const { t, i18n } = useTranslation();
+
+    useEffect(() => {
+        const mql = window.matchMedia(COLLAPSED_NAV_QUERY);
+        const sync = (event) => setIsCollapsible(event.matches);
+        mql.addEventListener("change", sync);
+        return () => mql.removeEventListener("change", sync);
+    }, []);
 
     // Vérifier si l'utilisateur est connecté
     useEffect(() => {
@@ -137,6 +151,9 @@ export default function SiteNavbar({
                 id="site-main-navigation"
                 className={`${NavStyles.siteNavInner}${isMenuOpen ? ` ${NavStyles.siteNavInnerOpen}` : ""}`}
                 aria-label={t("nav.ariaMainNav")}
+                // Replié, le menu reste dans le DOM pour pouvoir s'animer : inert
+                // le retire du parcours clavier et des lecteurs d'écran.
+                inert={isCollapsible && !isMenuOpen}
             >
                 <ul className={NavStyles.siteNavList}>
 

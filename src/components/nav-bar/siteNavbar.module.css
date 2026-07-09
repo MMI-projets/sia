@@ -1,6 +1,10 @@
 .siteNav {
-  position: relative;
-  z-index: 10;
+  /* La barre reste visible au défilement et repose sur le fond de page, que
+     App.css force à #F5F5F5. Les deux contextes qui la superposent à un visuel
+     (la home et le parcours immersion) redéfinissent position et background. */
+  position: sticky;
+  top: 0;
+  z-index: 50;
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -9,16 +13,8 @@
   padding: 22px 44px;
   box-sizing: border-box;
   margin-bottom: 20px;
-}
-
-.siteNav.homepage,
-.siteNav.homepage * {
-  --site-nav-link-color: #111 !important;
-  --site-nav-active-color: #111 !important;
-  --site-nav-lang-color: #111 !important;
-  color: #111 !important;
-  box-shadow: none !important;
-  border: none !important;
+  background: #f5f5f5;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .siteNavInner {
@@ -314,14 +310,16 @@
 
 @media (max-width: 1024px) {
   .siteNav {
-    grid-template-columns: auto auto;
+    /* Une seule rangée : logo à gauche, actions poussées à droite, bascule du
+       menu à l'extrémité. La rangée "menu" reste à hauteur nulle tant qu'il est
+       fermé, d'où row-gap: 0 et une marge portée par l'état ouvert. */
+    grid-template-columns: auto 1fr auto;
     grid-template-areas:
-      "logo toggle"
-      "menu menu"
-      "actions actions";
-    row-gap: 14px;
-    padding: 14px 20px;
+      "logo actions toggle"
+      "menu menu menu";
+    row-gap: 0;
     column-gap: 12px;
+    padding: 10px 16px;
   }
 
   .siteLogo {
@@ -338,17 +336,59 @@
   .siteNavInner {
     grid-area: menu;
     justify-self: stretch;
-    display: none;
     width: 100%;
+    margin-top: 0;
     justify-content: flex-start;
     background: color-mix(in srgb, var(--site-nav-page-bg, #f5f5f5) 92%, #000 8%);
     border: 1px solid color-mix(in srgb, var(--site-nav-link-color, rgba(0, 0, 0, 0.76)) 15%, transparent);
     border-radius: 14px;
-    padding: 14px;
+
+    /* Ouverture animée : on interpole la piste de grille de 0fr à 1fr, ce qui
+       permet une transition de hauteur sans connaître celle du contenu.
+       display:none l'interdirait. Le retrait du parcours clavier est assuré par
+       l'attribut inert posé sur le <nav> quand il est fermé, pas par visibility :
+       transitionner visibility empêche l'animation de démarrer. */
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    pointer-events: none;
+    padding: 0 14px;
+    border-color: transparent;
+    overflow: hidden;
+    transition:
+      grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.2s ease,
+      padding 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+      margin-top 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.28s ease;
   }
 
   .siteNavInnerOpen {
-    display: flex;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    pointer-events: auto;
+    margin-top: 12px;
+    padding: 14px;
+    border-color: color-mix(in srgb, var(--site-nav-link-color, rgba(0, 0, 0, 0.76)) 15%, transparent);
+  }
+
+  /* Indispensable : sans min-height, la piste 0fr ne comprime pas le contenu. */
+  .siteNavInner > .siteNavList {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Sur la home, le menu se déplie par-dessus le hero 3D, dont la luminosité
+     change au défilement. Un panneau translucide y rendait les liens illisibles
+     (1.97:1 selon la zone). :global est nécessaire : la classe "homepage" est
+     posée en littéral par le JSX, elle n'est donc pas hashée par CSS Modules. */
+  :global(.homepage) .siteNavInner {
+    background: rgba(16, 16, 18, 0.96);
+    backdrop-filter: blur(6px);
+  }
+
+  :global(.homepage) .siteNavInnerOpen {
+    border-color: rgba(245, 215, 142, 0.28);
   }
 
   .siteNavList {
@@ -404,8 +444,9 @@
 
   .siteActions {
     grid-area: actions;
-    width: 100%;
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: 12px;
+    min-width: 0;
   }
 
   .siteCta {
@@ -413,8 +454,15 @@
   }
 
   .siteLogoMark {
-    width: 70px;
-    height: 70px;
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* L'animation d'ouverture est une préférence, pas une information. */
+@media (prefers-reduced-motion: reduce) {
+  .siteNavInner {
+    transition: none;
   }
 }
 
@@ -451,8 +499,4 @@
     width: 18px;
     height: 18px;
   }
-}
-
-.site-navbar {
-  background-color: #F5F5F5 !important;
 }

@@ -7,7 +7,7 @@ import Alert from "./Alert/Alert.jsx";
 const BackOfficeDashboard = () => {
     return (
         <>
-            <PageHeader title="Dashboard" description="Overview of recent activity" />
+            <PageHeader title="Tableau de bord" description="Aperçu de l'activité récente" />
 
             <BackOfficeSection title="Utilisateurs récents" description="Aperçu des derniers inscrits sur la plateforme.">
                 <RecentUsersTable />

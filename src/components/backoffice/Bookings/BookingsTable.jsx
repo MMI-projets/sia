@@ -34,7 +34,7 @@ const BookingsTable = () => {
 
                 const token = getAuthToken();
                 if (!token) {
-                    setError('Missing auth token. Please log in again.');
+                    setError('Jeton d\'authentification manquant. Reconnectez-vous.');
                     return;
                 }
 
@@ -46,7 +46,7 @@ const BookingsTable = () => {
                 });
 
                 if (!response.ok) {
-                    const details = await readErrorMessage(response, response.statusText || 'Unable to fetch bookings.');
+                    const details = await readErrorMessage(response, response.statusText || 'Impossible de charger les réservations.');
                     setError(details);
                     return;
                 }
@@ -54,7 +54,7 @@ const BookingsTable = () => {
                 const data = await response.json();
                 setBookings(Array.isArray(data) ? data : []);
             } catch (err) {
-                setError(err instanceof Error ? err.message : 'Unable to fetch bookings.');
+                setError(err instanceof Error ? err.message : 'Impossible de charger les réservations.');
             } finally {
                 setLoading(false);
             }
@@ -70,7 +70,7 @@ const BookingsTable = () => {
 
             const token = getAuthToken();
             if (!token) {
-                const message = 'Missing auth token. Please log in again.';
+                const message = 'Jeton d\'authentification manquant. Reconnectez-vous.';
                 setActionError(message);
                 return;
             }
@@ -86,7 +86,7 @@ const BookingsTable = () => {
             });
 
             if (!response.ok) {
-                const details = await readErrorMessage(response, response.statusText || 'Unable to cancel booking.');
+                const details = await readErrorMessage(response, response.statusText || 'Impossible d\'annuler la réservation.');
                 setActionError(details);
                 return;
             }
@@ -97,7 +97,7 @@ const BookingsTable = () => {
                     : booking
             )));
         } catch (err) {
-            setActionError(err instanceof Error ? err.message : 'Unable to cancel booking.');
+            setActionError(err instanceof Error ? err.message : 'Impossible d\'annuler la réservation.');
         } finally {
             setBookingActionId(null);
         }

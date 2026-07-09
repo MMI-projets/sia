@@ -49,9 +49,6 @@ body, .main-bg, .default-bg {
   background-color: #F5F5F5 !important;
 }
 
-.site-navbar {
-  background-color: #F5F5F5 !important;
-}
 /* Affiché pendant le chargement d'une route en lazy-loading. */
 .route-fallback {
   display: flex;

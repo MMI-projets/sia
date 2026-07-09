@@ -446,12 +446,16 @@ html {
     overflow-x: clip;
 }
 
-.imx-navbar {
+/* header.imx-navbar : la spécificité doit dépasser celle de .siteNav (module),
+   qui est collante et opaque par défaut. Ici la barre se superpose au hero sombre. */
+header.imx-navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 30;
+    margin-bottom: 0;
+    border-bottom: none;
     backdrop-filter: blur(4px);
     background: linear-gradient(180deg, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.18) 100%);
 }

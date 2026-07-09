@@ -118,6 +118,10 @@ const Home = () => {
                 className="hp-nav homepage"
                 backgroundColor="transparent"
                 linkColor="#eee"
+                // Sans cette prop, le lien actif retombait sur le noir par défaut,
+                // illisible sur les zones sombres du hero.
+                activeColor="#f5d78e"
+                langColor="#eee"
             />
 
             {/* Le fallback reprend la structure du hero sans le canvas : le titre et

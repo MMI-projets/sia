@@ -26,6 +26,10 @@
   font-family: 'ITC Benguiat Std', serif;
   padding: 28px 14px;
   box-sizing: border-box;
+  /* Item flex de main.content : sans min-width, il refuse de descendre sous la
+     largeur de son contenu et déborde de quelques pixels sous 400 px. */
+  width: 100%;
+  min-width: 0;
   transition: color 0.45s ease;
   color: var(--auth-text);
   position: relative;

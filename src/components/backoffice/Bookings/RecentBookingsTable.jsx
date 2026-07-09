@@ -26,7 +26,7 @@ const RecentBookingsTable = () => {
 
                 const token = getAuthToken();
                 if (!token) {
-                    setError('Missing auth token. Please log in again.');
+                    setError('Jeton d\'authentification manquant. Reconnectez-vous.');
                     return;
                 }
 
@@ -38,7 +38,7 @@ const RecentBookingsTable = () => {
                 });
 
                 if (!response.ok) {
-                    const details = await readErrorMessage(response, response.statusText || 'Unable to fetch bookings.');
+                    const details = await readErrorMessage(response, response.statusText || 'Impossible de charger les réservations.');
                     setError(details);
                     return;
                 }
@@ -46,7 +46,7 @@ const RecentBookingsTable = () => {
                 const data = await response.json();
                 setBookings(Array.isArray(data) ? data : []);
             } catch (err) {
-                setError(err instanceof Error ? err.message : 'Unable to fetch bookings.');
+                setError(err instanceof Error ? err.message : 'Impossible de charger les réservations.');
             } finally {
                 setLoading(false);
             }

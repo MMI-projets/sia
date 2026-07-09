@@ -187,7 +187,8 @@ body {
     border: none;
     border-radius: 50em;
     background: var(--color-primary);
-    color: #f8fbfe;
+    /* #f8fbfe ne donnait que 4.47:1 sur le teal. Le blanc pur atteint 4.65:1. */
+    color: #ffffff;
     padding: 12px 22px;
     letter-spacing: 0.04em;
     font-weight: 700;

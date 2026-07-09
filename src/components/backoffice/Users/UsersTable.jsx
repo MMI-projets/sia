@@ -68,13 +68,13 @@ const UsersTable = () => {
 
             const role = localStorage.getItem('role');
             if (role && role !== 'admin') {
-                setError('Access denied: admin role required.');
+                setError('Accès refusé : rôle administrateur requis.');
                 return;
             }
 
             const token = getAuthToken();
             if (!token) {
-                setError('Missing auth token. Please log in again.');
+                setError('Jeton d\'authentification manquant. Reconnectez-vous.');
                 return;
             }
 
@@ -93,7 +93,7 @@ const UsersTable = () => {
             const data = await response.json();
             setUsers(Array.isArray(data) ? data : []);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Unable to fetch users.');
+            setError(err instanceof Error ? err.message : 'Impossible de charger les utilisateurs.');
             console.error('Error fetching users:', err);
         } finally {
             setLoading(false);
@@ -106,7 +106,7 @@ const UsersTable = () => {
         try {
             const token = getAuthToken();
             if (!token) {
-                alert('Missing auth token. Please log in again.');
+                alert('Jeton d\'authentification manquant. Reconnectez-vous.');
                 return;
             }
 
@@ -177,7 +177,7 @@ const UsersTable = () => {
         try {
             const token = getAuthToken();
             if (!token) {
-                setModalError('Missing auth token. Please log in again.');
+                setModalError('Jeton d\'authentification manquant. Reconnectez-vous.');
                 return;
             }
 
@@ -204,7 +204,7 @@ const UsersTable = () => {
             await fetchUsers();
             closeModal();
         } catch (err) {
-            setModalError(err instanceof Error ? err.message : 'Unable to update the user.');
+            setModalError(err instanceof Error ? err.message : 'Impossible de mettre à jour l\'utilisateur.');
             console.error('Error editing user:', err);
         } finally {
             setSubmitting(false);

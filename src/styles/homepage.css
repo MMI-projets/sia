@@ -79,36 +79,49 @@
     display: none;
 }
 
+/* La barre se superpose au hero 3D : pas de fond opaque, pas de bordure. */
 .hp-nav.homepage {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 100;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: 20px;
-    padding: 22px 44px;
+    margin-bottom: 0;
+    border-bottom: none;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, transparent 100%);
 }
 
-.hp-nav > nav {
-    display: flex;
-    justify-content: center;
-    justify-self: center;
-    position: relative;
-    padding-bottom: 12px;
-}
+/* Ces règles décrivaient la mise en page desktop mais s'appliquaient à toutes
+   les largeurs, écrasant la grille mobile du module. Pire, `.hp-nav > nav`
+   (0,1,1) l'emportait sur le `display: none` du module (0,1,0) : sur la home
+   mobile, le menu était donc déplié en permanence. */
+@media (min-width: 1025px) {
+    .hp-nav.homepage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 20px;
+        padding: 22px 44px;
+    }
 
-.hp-nav > nav::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: rgba(0, 0, 0, 0.78);
+    .hp-nav > nav {
+        display: flex;
+        justify-content: center;
+        justify-self: center;
+        position: relative;
+        padding-bottom: 12px;
+    }
+
+    /* Filet décoratif sous les liens : n'a de sens que sur la rangée desktop. */
+    .hp-nav > nav::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: rgba(0, 0, 0, 0.78);
+    }
 }
 
 .hp-logo {
