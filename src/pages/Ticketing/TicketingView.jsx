@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from "react";
 import {Link} from "react-router";
 import {useTranslation} from "react-i18next";
-import pharaonImage from "../../assets/image/pharaon.png";
+import pharaonImage from "../../assets/image/pharaon.webp";
 import BeamOverlay from "../Auth/BeamOverlay";
 import AuthTextField from "../../components/auth/AuthTextField";
 import AuthPasswordField from "../../components/auth/AuthPasswordField";

@@ -600,5 +600,8 @@
     "terms": "Terms and Conditions",
     "contact": "Contact",
     "nav": "Footer links"
+  },
+  "common": {
+    "loading": "Loading…"
   }
 }

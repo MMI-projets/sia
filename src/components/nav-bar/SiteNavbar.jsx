@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
 import NavStyles from "./siteNavbar.module.css";
-import logoSia from "../../assets/image/logo-sia-transparent.png";
+import logoSia from "../../assets/image/logo-sia-transparent.webp";
 import { useTranslation } from "react-i18next";
 import { isStoredTokenValid } from "../../utils/authSession";
 

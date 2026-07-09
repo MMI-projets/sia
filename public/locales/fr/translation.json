@@ -600,5 +600,8 @@
     "terms": "Conditions Générales",
     "contact": "Contact",
     "nav": "Liens de bas de page"
+  },
+  "common": {
+    "loading": "Chargement…"
   }
 }

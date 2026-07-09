@@ -47,6 +47,15 @@ export default defineConfig(({ mode }) => {
                 input: {
                     main: 'index.html',
                 },
+                output: {
+                    // Three.js et GSAP sont partagés entre le hero et le jeu.
+                    // Sans chunk dédié, Rollup les dupliquerait ou les remonterait
+                    // dans le chunk d'entrée.
+                    manualChunks: {
+                        three: ['three'],
+                        gsap: ['gsap'],
+                    },
+                },
             },
         },
     }

@@ -1,11 +1,16 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "../../styles/homepage.css";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
-import HomeHero from "./3d/hero";
 import { useTranslation } from "react-i18next";
-import Podcast from "../../assets/podcast.mp3";
 import PetitPalais from "../../assets/image/petit-palais.webp";
+
+// Le hero tire tout Three.js (~1 Mo). En import statique il partait dans le chunk
+// d'entrée, donc chargé même pour aller à la billetterie. En lazy, il a son chunk.
+const HomeHero = lazy(() => import("./3d/hero"));
+
+// Servi depuis public/ : 10 Mo n'ont rien à faire dans le graphe d'assets du bundle.
+const PODCAST_SRC = "/podcast/between-the-lines.mp3";
 
 const themeItems = [
     {
@@ -86,6 +91,27 @@ const Home = () => {
         return getStatusKey() === "homepage.openTo" ? "#4caf50" : "#f44336";
     };
 
+    const heroContent = (
+        <>
+            <section className="hp-hero">
+                <div className="hp-hero-copy">
+                    <h1 className="hp-hero-title">{t("homepage.title")}</h1>
+                    <p className="hp-hero-subtitle">{t("homepage.slogan")}</p>
+                </div>
+            </section>
+
+            <footer className="hp-footer">
+                <div className="hp-open-bar">
+                    <div className="hp-dot-container">
+                        <span className="hp-open-dot" style={{ backgroundColor: dotColor() }} />
+                        <span className="hp-open-text">{t(getStatusKey())}</span>
+                    </div>
+                    <Link to="/billetterie" className="hp-cta">{t("homepage.ticketing")}</Link>
+                </div>
+            </footer>
+        </>
+    );
+
     return (
         <div className="hp-root">
             <SiteNavbar
@@ -94,24 +120,18 @@ const Home = () => {
                 linkColor="#eee"
             />
 
-            <HomeHero>
-                <section className="hp-hero">
-                    <div className="hp-hero-copy">
-                        <h1 className="hp-hero-title">{t("homepage.title")}</h1>
-                        <p className="hp-hero-subtitle">{t("homepage.slogan")}</p>
+            {/* Le fallback reprend la structure du hero sans le canvas : le titre et
+                le CTA s'affichent sans attendre le chargement de Three.js. */}
+            <Suspense
+                fallback={
+                    <div className="hp-scene-pin">
+                        <div className="hp-scene-placeholder" aria-hidden="true" />
+                        <div className="hp-hero-overlay">{heroContent}</div>
                     </div>
-                </section>
-
-                <footer className="hp-footer">
-                    <div className="hp-open-bar">
-                        <div className="hp-dot-container">
-                            <span className="hp-open-dot" style={{ backgroundColor: dotColor() }} />
-                            <span className="hp-open-text">{t(getStatusKey())}</span>
-                        </div>
-                        <Link to="/billetterie" className="hp-cta">{t("homepage.ticketing")}</Link>
-                    </div>
-                </footer>
-            </HomeHero>
+                }
+            >
+                <HomeHero>{heroContent}</HomeHero>
+            </Suspense>
 
             <section className="hp-extended">
                 <div className="hp-extended-shell">
@@ -158,6 +178,10 @@ const Home = () => {
                                 ref={videoRef}
                                 className="hp-trailer-video"
                                 playsInline
+                                // 50 Mo de vidéo derrière un bouton de lecture : on ne
+                                // télécharge rien tant que l'utilisateur ne clique pas.
+                                preload="none"
+                                poster="/trailer/teaser_poster.webp"
                                 controls={isVideoPlaying}
                                 onPause={() => setIsVideoPlaying(false)}
                                 onEnded={() => setIsVideoPlaying(false)}
@@ -183,7 +207,8 @@ const Home = () => {
                             />
                             <audio
                                 ref={audioRef}
-                                src={Podcast}
+                                src={PODCAST_SRC}
+                                preload="none"
                                 className="hp-audio-element"
                                 onPlay={() => setIsAudioPlaying(true)}
                                 onPause={() => setIsAudioPlaying(false)}

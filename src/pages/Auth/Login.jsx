@@ -5,7 +5,7 @@ import Authnavbar from "./Authnavbar";
 import BeamOverlay from "./BeamOverlay";
 import AuthTextField from "../../components/auth/AuthTextField";
 import AuthPasswordField from "../../components/auth/AuthPasswordField";
-import pharaonImg from "../../assets/image/pharaon.png";
+import pharaonImg from "../../assets/image/pharaon.webp";
 import { loginAndStoreSession } from "../../utils/authLogin";
 import { isStoredTokenValid, clearAuthSession } from "../../utils/authSession";
 import "../../styles/auth.css";

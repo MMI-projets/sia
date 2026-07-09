@@ -52,3 +52,13 @@ body, .main-bg, .default-bg {
 .site-navbar {
   background-color: #F5F5F5 !important;
 }
+/* Affiché pendant le chargement d'une route en lazy-loading. */
+.route-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: rgba(0, 0, 0, 0.55);
+}

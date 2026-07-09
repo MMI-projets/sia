@@ -136,7 +136,7 @@ const HomeHero = ({ children }) => {
         pyramidGeometry.computeVertexNormals(); // Indispensable après avoir bougé les points
 
         const textureLoader = new THREE.TextureLoader();
-        const pyramidTexture = textureLoader.load("/assets/img/textures/pyramid.jpg", markDirty);
+        const pyramidTexture = textureLoader.load("/assets/img/textures/pyramid.webp", markDirty);
         pyramidTexture.colorSpace = THREE.SRGBColorSpace;
         pyramidTexture.wrapS = THREE.RepeatWrapping;
         pyramidTexture.wrapT = THREE.RepeatWrapping;
@@ -165,7 +165,7 @@ const HomeHero = ({ children }) => {
 
         let catScene = null;
 
-        const catTexture = textureLoader.load("/assets/img/textures/chat.jpg", markDirty);
+        const catTexture = textureLoader.load("/assets/img/textures/chat.webp", markDirty);
         catTexture.colorSpace = THREE.SRGBColorSpace;
         catTexture.flipY = false;
 

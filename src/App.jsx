@@ -1,31 +1,34 @@
 import {Navigate, Route, Routes} from "react-router";
 import {lazy, Suspense} from "react";
+import {useTranslation} from "react-i18next";
 import {getStoredRole, isStoredTokenValid} from "./utils/authSession";
 
-// Imports des pages existantes
+// La home est la page d'atterrissage : elle reste en import statique.
 import Home from "./pages/Home/App";
-import NosUnivers from "./pages/Home/Univers.jsx";
-import Immersion from "./pages/Home/Immersion";
-import AboutPage from "./pages/About/App";
 import NotFound from "./pages/NotFound/App";
-import TicketingV2 from "./pages/TicketV2/App";
-
-import Login from "./pages/Auth/Login";
-import Logout from "./pages/Auth/Logout";
-import Register from "./pages/Auth/Register";
-import ForgotPassword from "./pages/Auth/ForgotPassword";
-import Profile from "./pages/Auth/Profile/Profile";
-
-import MentionsLegales from "./components/footer/MentionsLegal"; 
-import ConditionsGenerales from "./components/footer/ConditionsGenerales";
-
-import BackOfficeLayout from "./components/backoffice/BackOfficeLayout.jsx";
-import BackOfficeDashboard from "./components/backoffice/BackOfficeDashboard.jsx";
-import Users from "./pages/BackOffice/Users.jsx";
-import Bookings from "./pages/BackOffice/Bookings.jsx";
 import Footer from "./components/footer/footer.jsx";
 
-// Game (lazy load)
+// Tout le reste est chargé à la demande. Sans cela, visiter /billetterie
+// téléchargeait aussi le code du jeu, du back-office et des pages légales.
+const NosUnivers = lazy(() => import("./pages/Home/Univers.jsx"));
+const Immersion = lazy(() => import("./pages/Home/Immersion"));
+const AboutPage = lazy(() => import("./pages/About/App"));
+const TicketingV2 = lazy(() => import("./pages/TicketV2/App"));
+
+const Login = lazy(() => import("./pages/Auth/Login"));
+const Logout = lazy(() => import("./pages/Auth/Logout"));
+const Register = lazy(() => import("./pages/Auth/Register"));
+const ForgotPassword = lazy(() => import("./pages/Auth/ForgotPassword"));
+const Profile = lazy(() => import("./pages/Auth/Profile/Profile"));
+
+const MentionsLegales = lazy(() => import("./components/footer/MentionsLegal"));
+const ConditionsGenerales = lazy(() => import("./components/footer/ConditionsGenerales"));
+
+const BackOfficeLayout = lazy(() => import("./components/backoffice/BackOfficeLayout.jsx"));
+const BackOfficeDashboard = lazy(() => import("./components/backoffice/BackOfficeDashboard.jsx"));
+const Users = lazy(() => import("./pages/BackOffice/Users.jsx"));
+const Bookings = lazy(() => import("./pages/BackOffice/Bookings.jsx"));
+
 const Experience = lazy(() => import("./pages/experience/App"));
 
 import "./App.css";
@@ -49,9 +52,14 @@ const AdminRoute = ({children}) => {
     return children;
 };
 
+function RouteFallback() {
+    const {t} = useTranslation();
+    return <div className="route-fallback" role="status">{t("common.loading")}</div>;
+}
+
 function App() {
     return (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<RouteFallback/>}>
             <div className="app-container">
                 <main className="content">
                     <Routes>

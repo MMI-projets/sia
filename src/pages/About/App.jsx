@@ -1,6 +1,6 @@
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 import styles from "../../styles/about.module.css";
-import kaleidoLogo from "../../assets/image/logo-agence-transparent.png";
+import kaleidoLogo from "../../assets/image/logo-agence-transparent.webp";
 import {Link} from "react-router";
 
 import {useTranslation} from "react-i18next";

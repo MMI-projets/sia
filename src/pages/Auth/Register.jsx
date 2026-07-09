@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import Authnavbar from "./Authnavbar";
 import AuthTextField from "../../components/auth/AuthTextField";
 import AuthPasswordField from "../../components/auth/AuthPasswordField";
-import pharaonImg from "../../assets/image/pharaon.png";
+import pharaonImg from "../../assets/image/pharaon.webp";
 import { buildApiEndpoints } from "../../utils/apiEndpoint";
 import { postJsonWithFallback } from "../../utils/postJsonWithFallback";
 import "../../styles/auth.css";
