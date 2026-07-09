@@ -210,6 +210,7 @@
     pointer-events: none;
 }
 
+
 .hp-hero {
     position: relative;
     display: flex;
@@ -248,8 +249,28 @@
 }
 
 .hp-hero-copy {
+    position: relative;
     max-width: 920px;
     text-align: center;
+}
+
+/* Le titre est blanc. Il ne posait pas de problème tant qu'il n'apparaissait
+   qu'au crépuscule ; visible dès l'arrivée, il retombe sur le sable (2,11:1) ou
+   le ciel (1,52:1), sous les 3:1 exigés même pour du grand texte. Ce halo, calé
+   sur le bloc de texte plutôt que sur tout le hero, porte le pire cas — le ciel —
+   au-delà des 4,5:1 que réclame le sous-titre. Il s'efface avant ses bords. */
+.hp-hero-copy::before {
+    content: '';
+    position: absolute;
+    inset: -48px -110px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.5) 42%,
+        rgba(0, 0, 0, 0) 74%
+    );
 }
 
 .hp-hero-title {

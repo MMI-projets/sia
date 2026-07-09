@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // public/draco : décodeur WASM généré, copié depuis three. Rien à y linter.
+  globalIgnores(['dist', 'public/draco']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

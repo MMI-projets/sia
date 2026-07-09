@@ -58,7 +58,9 @@ const HomeHero = ({ children }) => {
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        // PCFSoftShadowMap est déprécié : Three le remplace déjà silencieusement
+        // par PCFShadowMap et prévient à chaque montage. Rien ne change au rendu.
+        renderer.shadowMap.type = THREE.PCFShadowMap;
 
         const ambientLight = new THREE.AmbientLight(0xf7dca2, 0.75);
 
@@ -160,7 +162,12 @@ const HomeHero = ({ children }) => {
         // --- CHARGEMENT GLTF (CHAT) ---
         const gltfLoader = new GLTFLoader();
         const dracoLoader = new DRACOLoader();
-        dracoLoader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
+        // chat-v2.glb déclare KHR_draco_mesh_compression dans extensionsRequired :
+        // sans décodeur, pas de chat. Il était chargé depuis gstatic.com, ce qui
+        // plaçait Google sur le chemin critique de la home et lui envoyait l'IP de
+        // chaque visiteur. Les fichiers viennent maintenant de public/draco/,
+        // copiés depuis three/examples/jsm/libs/draco/gltf/.
+        dracoLoader.setDecoderPath("/draco/");
         gltfLoader.setDRACOLoader(dracoLoader);
 
         let catScene = null;
@@ -204,7 +211,9 @@ const HomeHero = ({ children }) => {
                 scrollTrigger: {
                     trigger: pinContainer,
                     start: "top top",
-                    end: "+=280%",
+                    // +=280% épinglait la section sur 3,8 hauteurs d'écran avant de
+                    // libérer la page. La mise en scène tient en 150%.
+                    end: "+=150%",
                     scrub: 1.6,
                     pin: pinContainer,
                     pinSpacing: true,
@@ -251,11 +260,16 @@ const HomeHero = ({ children }) => {
                 .to(keyLight.position, { y: -3, duration: 1 }, 0)
                 .to(ambientLight, { intensity: 0.3, duration: 1 }, 0)
                 .to(fillLight, { intensity: 0, duration: 1 }, 0)
+                // Le titre et le CTA étaient posés à opacity:0 dès la création de la
+                // timeline (fromTo, immediateRender) et n'apparaissaient qu'à 75% du
+                // défilement : à l'arrivée sur le site, le h1 et le bouton
+                // « Billetterie » étaient invisibles. Ils restent désormais lisibles
+                // en permanence ; seul un léger décalage vertical accompagne le scroll.
                 .fromTo(
                     overlayRef.current,
-                    { opacity: 0, y: 30 },
-                    { opacity: 1, y: 0, duration: 0.25, ease: "power1.out" },
-                    0.75
+                    { y: 24 },
+                    { y: 0, duration: 0.3, ease: "power1.out" },
+                    0
                 );
         }
 

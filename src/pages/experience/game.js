@@ -105,7 +105,9 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.45;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // PCFSoftShadowMap est déprécié : Three le remplace déjà silencieusement
+    // par PCFShadowMap et prévient à chaque montage. Rien ne change au rendu.
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const composer = new EffectComposer(renderer);
     const renderPass = new RenderPass(scene, camera);
