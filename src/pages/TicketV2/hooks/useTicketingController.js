@@ -195,7 +195,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     });
 
     return list;
-  }, [quantities]);
+  }, [quantities, t]);
 
   const ticketDownloadData = useMemo(
     () =>
@@ -272,6 +272,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     finalTotalPrice,
     formatDate,
     formatPrice,
+    t,
   ]);
 
   const refreshAvailability = useCallback(async (dateToCheck = selectedDate) => {
@@ -295,7 +296,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     } finally {
       setIsLoadingAvailability(false);
     }
-  }, [selectedDate]);
+  }, [selectedDate, t]);
 
   const refreshReservations = useCallback(async () => {
     if (!isStoredTokenValid()) {
@@ -316,7 +317,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     } finally {
       setIsLoadingMyBookings(false);
     }
-  }, []);
+  }, [t]);
 
   const handleIdentificationSubmit = useCallback(async () => {
     setIdentificationError("");
@@ -365,7 +366,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     } finally {
       setIsAuthenticating(false);
     }
-  }, [identificationEmail, identificationPassword, refreshReservations]);
+  }, [identificationEmail, identificationPassword, refreshReservations, t]);
 
   // NOUVEAU : Fonction pour gérer l'inscription et la connexion automatique
   const handleRegisterSubmit = useCallback(async () => {
@@ -422,7 +423,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     } finally {
       setIsAuthenticating(false);
     }
-  }, [identificationFirstName, identificationLastName, identificationEmail, identificationPassword, refreshReservations]);
+  }, [identificationFirstName, identificationLastName, identificationEmail, identificationPassword, refreshReservations, t]);
 
   const handleProceedToIdentification = useCallback(() => {
     setIdentificationError("");
@@ -527,6 +528,9 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         try {
           await Promise.all(createdBookingIds.map((id_booking) => cancelBooking(id_booking)));
         } catch {
+          // Le rollback a échoué : on remonte quand même l'erreur de paiement
+          // d'origine, plus utile à l'utilisateur. Les réservations orphelines
+          // restent annulables depuis /profile.
         }
       }
 
@@ -545,6 +549,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     isSelectionUnavailable,
     refreshAvailability,
     refreshReservations,
+    t,
   ]);
 
   const handleConfirmBooking = useCallback(async (id_booking) => {
@@ -573,7 +578,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     } finally {
       setActiveBookingActionId("");
     }
-  }, [refreshAvailability, refreshReservations, selectedDate]);
+  }, [refreshAvailability, refreshReservations, selectedDate, t]);
 
   const handleCancelBooking = useCallback(async (id_booking) => {
     if (!id_booking) {
@@ -601,7 +606,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     } finally {
       setActiveBookingActionId("");
     }
-  }, [refreshAvailability, refreshReservations, selectedDate]);
+  }, [refreshAvailability, refreshReservations, selectedDate, t]);
 
   const toggleSection = useCallback((section) => {
     setOpenSections((prev) => ({
@@ -630,7 +635,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       const nextValue = direction === "plus" ? prev[key] + 1 : Math.max(0, prev[key] - 1);
       return { ...prev, [key]: nextValue };
     });
-  }, [selectedDate, selectedTime, classicRemainingSeats]);
+  }, [selectedDate, selectedTime, classicRemainingSeats, t]);
 
   const setPremiumOptionQty = useCallback(
     (valueOrUpdater) => {
@@ -650,7 +655,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         return maxPremiumOptions;
       });
     },
-    [maxPremiumOptions]
+    [maxPremiumOptions, t]
   );
 
   const openHolderPopup = useCallback(() => {
@@ -754,7 +759,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
 
     setQuantities((prev) => clampClassicQuantities(prev, slotAvailability.classicRemaining));
     setPremiumOptionQtyState((prev) => Math.min(prev, slotAvailability.vrRemaining));
-  }, [selectedTime, slotAvailabilityByTime]);
+  }, [selectedTime, slotAvailabilityByTime, t]);
 
   useEffect(() => {
     setPremiumOptionQtyState((prev) => Math.min(prev, maxPremiumOptions));
@@ -793,6 +798,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
       try {
         window.localStorage.removeItem(PROMO_STORAGE_KEY);
       } catch {
+        // Storage indisponible (mode privé, quota) : l'état React fait foi.
       }
 
       setSavedPromoCode("");
@@ -809,6 +815,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     try {
       window.localStorage.setItem(PROMO_STORAGE_KEY, nextPromoCode);
     } catch {
+      // Storage indisponible (mode privé, quota) : l'état React fait foi.
     }
   }, [locationSearch]);
 

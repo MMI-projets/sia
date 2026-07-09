@@ -11,12 +11,15 @@ const Modal = ({isOpen, onClose, children}) => {
     const [shouldRender, setShouldRender] = useState(isOpen);
     const timelineRef = useRef(null);
 
+    // Monter le contenu dès l'ouverture, sans attendre un second rendu.
+    if (isOpen && !shouldRender) {
+        setShouldRender(true);
+    }
+
     useEffect(() => {
-        if (isOpen) {
-            const currentActive = document.activeElement;
-            lastFocusedElementRef.current = currentActive instanceof HTMLElement ? currentActive : null;
-            setShouldRender(true);
-        }
+        if (!isOpen) return;
+        const currentActive = document.activeElement;
+        lastFocusedElementRef.current = currentActive instanceof HTMLElement ? currentActive : null;
     }, [isOpen]);
 
     useEffect(() => {
@@ -51,9 +54,8 @@ const Modal = ({isOpen, onClose, children}) => {
             );
 
             timelineRef.current = tl;
-            if (isOpen) {
-                tl.play(0);
-            }
+            // shouldRender ne passe à true que lorsque isOpen l'est : on peut jouer directement.
+            tl.play(0);
         }, overlayRef);
 
         return () => {

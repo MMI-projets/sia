@@ -3,47 +3,17 @@
  * Shared helpers for backoffice components
  */
 
+import { getValidAuthToken } from "./authSession";
+
+export { buildAuthHeaders } from "./authSession";
+
 /**
- * Retrieves the authentication token from localStorage
+ * Retrieves the authentication token from localStorage.
+ * Returns '' when no usable (present, readable, unexpired) token exists, so
+ * callers can keep treating '' as "not logged in".
  * @returns {string} The auth token, or empty string if not found
  */
-export function getAuthToken() {
-    const storedToken = localStorage.getItem('token') || localStorage.getItem('access_token') || '';
-    let token = String(storedToken).trim();
-
-    // Handle tokens accidentally persisted as JSON strings.
-    if ((token.startsWith('"') && token.endsWith('"')) || (token.startsWith("'") && token.endsWith("'"))) {
-        token = token.slice(1, -1).trim();
-    }
-
-    // Keep only the raw token value for Authorization: Bearer <token>.
-    if (token.toLowerCase().startsWith('bearer ')) {
-        token = token.slice(7).trim();
-    }
-
-    if (!token) {
-        return '';
-    }
-
-    // Avoid API calls with an expired JWT (best-effort client-side check).
-    try {
-        const parts = token.split('.');
-        if (parts.length === 3) {
-            const payload = JSON.parse(atob(parts[1] || ''));
-            if (payload?.exp && Date.now() / 1000 > payload.exp) {
-                localStorage.removeItem('token');
-                localStorage.removeItem('access_token');
-                localStorage.removeItem('account');
-                localStorage.removeItem('role');
-                return '';
-            }
-        }
-    } catch {
-        // If token cannot be decoded, keep it and let server validation decide.
-    }
-
-    return token;
-}
+export const getAuthToken = getValidAuthToken;
 
 /**
  * Reads and parses error message from a fetch response
@@ -55,16 +25,6 @@ export async function readErrorMessage(response, fallbackMessage) {
     return response.text()
         .then((text) => text || fallbackMessage)
         .catch(() => fallbackMessage);
-}
-
-export function buildAuthHeaders(token = getAuthToken()) {
-    if (!token) {
-        return {};
-    }
-
-    return {
-        Authorization: `Bearer ${token}`,
-    };
 }
 
 /**
@@ -88,4 +48,3 @@ export function formatBookingTime(value) {
     if (!value) return '-';
     return value;
 }
-

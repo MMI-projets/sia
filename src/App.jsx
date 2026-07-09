@@ -1,5 +1,6 @@
 import {Navigate, Route, Routes} from "react-router";
 import {lazy, Suspense} from "react";
+import {getStoredRole, isStoredTokenValid} from "./utils/authSession";
 
 // Imports des pages existantes
 import Home from "./pages/Home/App";
@@ -22,7 +23,6 @@ import BackOfficeLayout from "./components/backoffice/BackOfficeLayout.jsx";
 import BackOfficeDashboard from "./components/backoffice/BackOfficeDashboard.jsx";
 import Users from "./pages/BackOffice/Users.jsx";
 import Bookings from "./pages/BackOffice/Bookings.jsx";
-import BackOfficeHome from "./pages/BackOffice/App.jsx";
 import Footer from "./components/footer/footer.jsx";
 
 // Game (lazy load)
@@ -30,33 +30,20 @@ const Experience = lazy(() => import("./pages/experience/App"));
 
 import "./App.css";
 import "./fonts.css";
-import "./styles/pageTransitions.css";
 
-function isTokenValid(token) {
-    if (!token) return false;
-    try {
-        const payload = JSON.parse(atob(token.split('.')[1]));
-        return payload.exp > Date.now() / 1000;
-    } catch {
-        return false;
-    }
-}
-
+// Gardes purement UI : la vraie autorisation est faite par l'API.
 const ProtectedRoute = ({children}) => {
-    const token = localStorage.getItem('token');
-    if (!isTokenValid(token)) {
+    if (!isStoredTokenValid()) {
         return <Navigate to="/login" replace/>;
     }
     return children;
 };
 
 const AdminRoute = ({children}) => {
-    const token = localStorage.getItem('token');
-    if (!isTokenValid(token)) {
+    if (!isStoredTokenValid()) {
         return <Navigate to="/login" replace/>;
     }
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    if (payload.role !== 'admin') {
+    if (getStoredRole() !== 'admin') {
         return <Navigate to="/" replace/>;
     }
     return children;
@@ -123,7 +110,6 @@ function App() {
                             <Route index element={<BackOfficeDashboard/>}/>
                             <Route path="users" element={<Users/>}/>
                             <Route path="bookings" element={<Bookings/>}/>
-                            <Route path="experience" element={<BackOfficeHome/>}/>
                         </Route>
 
                         {/* 404 - Doit rester à la fin */}

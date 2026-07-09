@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router";
 import NavStyles from "./siteNavbar.module.css";
 import logoSia from "../../assets/image/logo-sia-transparent.png";
 import { useTranslation } from "react-i18next";
+import { isStoredTokenValid } from "../../utils/authSession";
 
 const NAV_LINKS = [
     { to: "/", labelKey: "nav.accueil", end: true },
@@ -62,24 +63,12 @@ export default function SiteNavbar({
 
     // Vérifier si l'utilisateur est connecté
     useEffect(() => {
-        const checkAuth = () => {
-            const token = localStorage.getItem('token');
-            if (token) {
-                try {
-                    const payload = JSON.parse(atob(token.split('.')[1]));
-                    setIsLoggedIn(payload.exp > Date.now() / 1000);
-                } catch (e) {
-                    setIsLoggedIn(false);
-                }
-            } else {
-                setIsLoggedIn(false);
-            }
-        };
-        
+        const checkAuth = () => setIsLoggedIn(isStoredTokenValid());
+
         checkAuth();
         // Vérifier régulièrement si le token est toujours valide
         const interval = setInterval(checkAuth, 60000); // Toutes les minutes
-        
+
         return () => clearInterval(interval);
     }, []);
 

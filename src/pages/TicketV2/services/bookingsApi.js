@@ -1,5 +1,6 @@
 import { buildApiEndpoints } from "../../../utils/apiEndpoint";
 import { postJsonWithFallback } from "../../../utils/postJsonWithFallback";
+import { buildAuthHeaders, getValidAuthToken } from "../../../utils/authSession";
 import {
   MAX_PLACES_PER_SLOT_AND_TYPE,
   buildDefaultSlotAvailabilityMap,
@@ -61,19 +62,6 @@ function toIntOrFallback(value, fallback = MAX_PLACES_PER_SLOT_AND_TYPE) {
   }
 
   return Math.max(0, Math.min(MAX_PLACES_PER_SLOT_AND_TYPE, parsed));
-}
-
-function getAuthToken() {
-  return window.localStorage.getItem("token") || "";
-}
-
-function buildAuthHeaders() {
-  const token = getAuthToken();
-  return token
-    ? {
-        Authorization: `Bearer ${token}`,
-      }
-    : {};
 }
 
 function parseJsonSafely(text) {
@@ -388,7 +376,7 @@ export async function cancelBooking(id_booking) {
 }
 
 async function createBooking(payload) {
-  const token = getAuthToken();
+  const token = getValidAuthToken();
 
   if (!token) {
     throw new Error("Vous devez etre connecte pour finaliser la reservation API.");

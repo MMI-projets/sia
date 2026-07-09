@@ -18,7 +18,9 @@ const App = () => {
     const [instructionMode, setInstructionMode] = useState("global");
     const [isHudCompact, setIsHudCompact] = useState(false);
     const [isFullscreen, setIsFullscreen] = useState(false);
-    const [showRoom4Overlay, setShowRoom4Overlay] = useState(false);
+    // Mémorise le tableau d'indices déjà écarté, pour que l'overlay se réaffiche
+    // à chaque nouvelle entrée dans la salle 4 mais pas après un rappel du HUD.
+    const [dismissedHints, setDismissedHints] = useState(null);
 
     const [uiState, setUiState] = useState({
         title: '',
@@ -49,6 +51,18 @@ const App = () => {
     };
 
     const progressValue = parseProgress(uiState.progress);
+
+    // Seule la salle 4 renseigne keyboardHints : c'est ce qui déclenche le rappel des touches.
+    const keyboardHints = uiState.keyboardHints;
+    const showRoom4Overlay = keyboardHints?.length > 0 && dismissedHints !== keyboardHints;
+
+    useEffect(() => {
+        if (!showRoom4Overlay) return;
+
+        const dismiss = () => setDismissedHints(keyboardHints);
+        window.addEventListener('keydown', dismiss, { once: true });
+        return () => window.removeEventListener('keydown', dismiss);
+    }, [showRoom4Overlay, keyboardHints]);
 
     useEffect(() => {
         if (!hasStarted || !canvasRef.current) return;
@@ -106,7 +120,10 @@ const App = () => {
         try {
             localStorage.setItem(PROMO_STORAGE_KEY, uiState.promoCode);
             localStorage.setItem(PROMO_UNLOCK_KEY, '1');
-        } catch { }
+        } catch {
+            // Storage indisponible : le code reste affiché dans l'overlay de fin,
+            // mais la billetterie ne pourra pas le reconnaître.
+        }
     }, [uiState]);
 
     if (!hasStarted) {

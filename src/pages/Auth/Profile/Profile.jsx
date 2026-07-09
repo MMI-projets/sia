@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from "react-i18next";
 import { buildApiEndpoints } from '../../../utils/apiEndpoint.js';
-import { buildAuthHeaders, getAuthToken } from '../../../utils/backoffice.js';
+import { buildAuthHeaders, clearAuthSession, getValidAuthToken } from '../../../utils/authSession.js';
 import styles from './Profile.module.css';
 import SiteNavbar from "../../../components/nav-bar/SiteNavbar";
 
@@ -33,10 +33,10 @@ const Profile = () => {
     const [error, setError] = useState('');
     const [editMode, setEditMode] = useState(false);
     const [form, setForm] = useState({ username: '', email: '', surname: '', name: '' });
-    const [updateStatus, setUpdateStatus] = useState('');
+    const [updateStatus, setUpdateStatus] = useState(null);
     const [showPasswordForm, setShowPasswordForm] = useState(false);
     const [passwordForm, setPasswordForm] = useState({ current_password: '', new_password: '' });
-    const [passwordStatus, setPasswordStatus] = useState('');
+    const [passwordStatus, setPasswordStatus] = useState(null);
 
     const [confirmDelete, setConfirmDelete] = useState(null);
     const [deleteLoading, setDeleteLoading] = useState(false);
@@ -66,12 +66,10 @@ const Profile = () => {
         passed: 'statusPassed',
     };
 
-    function handleLogout() {
-        localStorage.removeItem('token');
-        localStorage.removeItem('account');
-        localStorage.removeItem('role');
+    const handleLogout = useCallback(() => {
+        clearAuthSession();
         navigate('/login');
-    }
+    }, [navigate]);
 
     function isCancellable(booking) {
         if (booking.status === 'cancelled' || booking.status === 'passed') return false;
@@ -83,7 +81,7 @@ const Profile = () => {
     }
 
     useEffect(() => {
-        const token = getAuthToken();
+        const token = getValidAuthToken();
         if (!token) {
             navigate('/login', { replace: true });
             return;
@@ -115,11 +113,11 @@ const Profile = () => {
                 setError(t('profile.messages.network_error'));
                 setLoading(false);
             });
-    }, [navigate, t]);
+    }, [navigate, t, handleLogout]);
 
     useEffect(() => {
         let isMounted = true;
-        const token = getAuthToken();
+        const token = getValidAuthToken();
         if (!token) return;
 
         fetch(BOOKINGS_URL, { method: 'GET', headers: buildAuthHeaders() })
@@ -167,7 +165,7 @@ const Profile = () => {
 
     async function handleUpdate(e) {
         e.preventDefault();
-        setUpdateStatus('');
+        setUpdateStatus(null);
         try {
             const response = await fetch(UPDATE_URL, {
                 method: 'PUT',
@@ -176,20 +174,20 @@ const Profile = () => {
             });
             const data = await response.json();
             if (!response.ok) {
-                setUpdateStatus(data.error || t('profile.messages.error_load'));
+                setUpdateStatus({ type: 'error', text: data.error || t('profile.messages.error_load') });
                 return;
             }
             setUser((u) => ({ ...u, ...form, ...data }));
             setEditMode(false);
-            setUpdateStatus(t('profile.messages.update_success'));
+            setUpdateStatus({ type: 'success', text: t('profile.messages.update_success') });
         } catch {
-            setUpdateStatus(t('profile.messages.network_error'));
+            setUpdateStatus({ type: 'error', text: t('profile.messages.network_error') });
         }
     }
 
     async function handlePasswordUpdate(e) {
         e.preventDefault();
-        setPasswordStatus('');
+        setPasswordStatus(null);
         try {
             const response = await fetch(PASSWORD_URL, {
                 method: 'PUT',
@@ -197,14 +195,14 @@ const Profile = () => {
                 body: JSON.stringify(passwordForm),
             });
             if (!response.ok) {
-                setPasswordStatus(t('profile.messages.error_load'));
+                setPasswordStatus({ type: 'error', text: t('profile.messages.error_load') });
                 return;
             }
-            setPasswordStatus(t('profile.messages.password_success'));
+            setPasswordStatus({ type: 'success', text: t('profile.messages.password_success') });
             setPasswordForm({ current_password: '', new_password: '' });
             setShowPasswordForm(false);
         } catch {
-            setPasswordStatus(t('profile.messages.network_error'));
+            setPasswordStatus({ type: 'error', text: t('profile.messages.network_error') });
         }
     }
 
@@ -249,10 +247,16 @@ const Profile = () => {
                         <button className={styles.profileButtonPrimary} type="submit">{t('profile.actions.save')}</button>
                         <button className={styles.profileButton} type="button" onClick={() => setEditMode(false)}>{t('profile.actions.cancel')}</button>
                     </div>
-                    {updateStatus && <div className={updateStatus.includes('succès') || updateStatus.includes('success') ? styles.successMsg : styles.errorMsg}>{updateStatus}</div>}
+                    {updateStatus && <div className={updateStatus.type === 'success' ? styles.successMsg : styles.errorMsg}>{updateStatus.text}</div>}
                 </form>
             ) : (
                 <>
+                    {updateStatus?.type === 'success' && <div className={styles.successMsg}>{updateStatus.text}</div>}
+                    {passwordStatus && (
+                        <div className={passwordStatus.type === 'success' ? styles.successMsg : styles.errorMsg} role="status">
+                            {passwordStatus.text}
+                        </div>
+                    )}
                     {showPasswordForm && (
                         <form onSubmit={handlePasswordUpdate} className={styles.profileForm}>
                             <div className={styles.formGroup}>
@@ -315,6 +319,7 @@ const Profile = () => {
                     <div className={styles.modalBox} onClick={(e) => e.stopPropagation()}>
                         <div className={styles.modalTitle}>{t('profile.actions.delete')}</div>
                         <p>{t('profile.bookings.modal_text')}</p>
+                        {deleteError && <div className={styles.errorMsg} role="alert">{deleteError}</div>}
                         <div className={styles.modalActions}>
                             <button className={styles.profileButtonDanger} onClick={() => handleDeleteBooking(confirmDelete)} disabled={deleteLoading}>{deleteLoading ? '...' : t('profile.actions.confirm')}</button>
                             <button className={styles.profileButton} onClick={() => setConfirmDelete(null)} disabled={deleteLoading}>{t('profile.actions.back')}</button>
