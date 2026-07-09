@@ -217,7 +217,14 @@ const App = () => {
                                 </span>
                             </div>
 
-                            <div className="progress-track">
+                            <div
+                                className="progress-track"
+                                role="progressbar"
+                                aria-valuenow={progressValue}
+                                aria-valuemin={0}
+                                aria-valuemax={100}
+                                aria-label={t('experience.a11y.liveRegion')}
+                            >
                                 <div
                                     className="progress-fill"
                                     style={{ width: `${progressValue}%` }}
@@ -225,7 +232,7 @@ const App = () => {
                             </div>
 
                             {uiState.status && (
-                                <p className="progress-strip-status">
+                                <p className="progress-strip-status" role="status" aria-live="polite">
                                     {uiState.status}
                                 </p>
                             )}
@@ -245,7 +252,11 @@ const App = () => {
                     )}
 
                     <div id="game-canvas-container">
-                        <canvas ref={canvasRef} />
+                        {/* Un canvas WebGL n'expose aucun contenu : on l'annonce, et on
+                            déclare franchement qu'il n'a pas d'équivalent accessible. */}
+                        <canvas ref={canvasRef} role="img" aria-label={t('experience.a11y.canvasLabel')}>
+                            {t('experience.a11y.canvasFallback')}
+                        </canvas>
 
                         {showInstructions && !uiState.showEndOverlay && (
                             <div className={

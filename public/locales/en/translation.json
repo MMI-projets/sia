@@ -182,6 +182,11 @@
       "uv": "Toggle the UV lamp",
       "quit": "Quit / Menu",
       "close": "Press any key to close"
+    },
+    "a11y": {
+      "canvasLabel": "3D escape game scene",
+      "canvasFallback": "This experience relies on mouse and keyboard 3D rendering and has no accessible equivalent. The game state is described in text above the game.",
+      "liveRegion": "Game state"
     }
   },
   "immersion": {
@@ -262,6 +267,12 @@
       "cigares_text": "This adventure illustrates typical colonial Orientalism. Egypt serves as an exotic backdrop for a white hero, while Egyptians are reduced to stereotyped roles. This Western gaze transforms a thousand-year-old civilization into a picturesque mystery, reflecting the cultural appropriation of the time.",
       "congo_title": "Tintin in the Congo",
       "congo_text": "Published in 1930, this album reflects Belgian colonial propaganda. The Congolese people are caricatured and infantilized. This representation conveys racist stereotypes that normalized colonial hierarchy and justified the exploitation of the country."
+    },
+    "a11y": {
+      "lightbox": "Enlarged comic page",
+      "close": "Close",
+      "congoAlt": "Page from Tintin in the Congo",
+      "pharaonAlt": "Page from Cigars of the Pharaoh"
     }
   },
   "ticketing": {
@@ -318,7 +329,9 @@
       "paymentSummary": "Your order summary"
     },
     "calendar": {
-      "question": "When would you like to visit?"
+      "question": "When would you like to visit?",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month"
     },
     "timeGroup": {
       "morning": "Morning",

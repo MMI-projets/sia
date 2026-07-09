@@ -7,6 +7,7 @@ import AuthTextField from "../../components/auth/AuthTextField";
 import AuthPasswordField from "../../components/auth/AuthPasswordField";
 import StepIndicator from "../../components/ticketing/StepIndicator";
 import BasketCard from "../../components/ticketing/BasketCard";
+import {useDialogA11y} from "../../utils/useDialogA11y";
 import {
     TIME_GROUPS,
     TARIFFS,
@@ -30,6 +31,7 @@ export default function TicketingView({
                                           setMonthOffset,
                                           monthBase,
                                           monthGrid,
+                                          canGoToPreviousMonth = false,
                                           selectedDate,
                                           setSelectedDate,
                                           setOpenSections,
@@ -91,6 +93,17 @@ export default function TicketingView({
     const WEEKDAYS = Array.from({length: 7}, (_, i) =>
         new Intl.DateTimeFormat(i18n.language, {weekday: "short"}).format(new Date(2000, 0, i + 1)).slice(0, 3)
     );
+
+    // Nom accessible des cellules du calendrier : « vendredi 12 juin 2026 ».
+    const fullDateFormatter = new Intl.DateTimeFormat(i18n.language, {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+    });
+    const formatFullDate = (date) => fullDateFormatter.format(date);
+
+    const holderDialogRef = useDialogA11y(isHolderPopupOpen, closeHolderPopup);
 
     const [showIdentificationPassword, setShowIdentificationPassword] = useState(false);
     const [beamOrigin, setBeamOrigin] = useState({x: 0, y: 0});
@@ -212,13 +225,16 @@ export default function TicketingView({
                                 <div className="calendar">
                                     <div className="calendar-head">
                                         <button type="button" className="calendar-nav"
-                                                onClick={() => setMonthOffset((prev) => prev - 1)}>
-                                            &#8249;
+                                                aria-label={t("ticketing.calendar.previousMonth")}
+                                                disabled={!canGoToPreviousMonth}
+                                                onClick={() => setMonthOffset((prev) => Math.max(0, prev - 1))}>
+                                            <span aria-hidden="true">&#8249;</span>
                                         </button>
                                         <strong>{`${MONTH_NAMES[monthBase.getMonth()]} ${monthBase.getFullYear()}`}</strong>
                                         <button type="button" className="calendar-nav"
+                                                aria-label={t("ticketing.calendar.nextMonth")}
                                                 onClick={() => setMonthOffset((prev) => prev + 1)}>
-                                            &#8250;
+                                            <span aria-hidden="true">&#8250;</span>
                                         </button>
                                     </div>
 
@@ -230,22 +246,35 @@ export default function TicketingView({
 
                                     <div className="calendar-grid">
                                         {monthGrid.map((cell, index) => {
+                                            // Les cellules de remplissage en début et fin de mois n'ont pas de
+                                            // date : en faire des <button> vides crée autant de contrôles sans
+                                            // nom accessible.
+                                            if (!cell.value) {
+                                                return (
+                                                    <div
+                                                        key={`empty-${index}`}
+                                                        className="calendar-cell calendar-cell--empty"
+                                                        aria-hidden="true"
+                                                    />
+                                                );
+                                            }
+
                                             const isSelected =
-                                                Boolean(cell.value) &&
                                                 Boolean(selectedDate) &&
                                                 cell.value.toDateString() === selectedDate.toDateString();
 
                                             return (
                                                 <button
-                                                    key={`${cell.label}-${index}`}
+                                                    key={cell.value.toISOString()}
                                                     type="button"
                                                     className={`calendar-cell${isSelected ? " selected" : ""}`}
                                                     disabled={cell.disabled}
+                                                    aria-pressed={isSelected}
+                                                    // « 12 » seul ne dit rien à un lecteur d'écran.
+                                                    aria-label={formatFullDate(cell.value)}
                                                     onClick={() => {
-                                                        if (cell.value) {
-                                                            setSelectedDate(cell.value);
-                                                            setOpenSections((prev) => ({...prev, time: true}));
-                                                        }
+                                                        setSelectedDate(cell.value);
+                                                        setOpenSections((prev) => ({...prev, time: true}));
                                                     }}
                                                 >
                                                     {cell.label}
@@ -847,7 +876,7 @@ export default function TicketingView({
                                     {t("ticketing.success.backHome")}
                                 </p>
                             </button>
-                            <button type="button" className="ghost-btn" onClick={() => navigate("/auth/profile")}>
+                            <button type="button" className="ghost-btn" onClick={() => navigate("/profile")}>
                                 {t("ticketing.success.myAccount")}
                             </button>
                         </div>
@@ -859,9 +888,11 @@ export default function TicketingView({
                 <div className="holder-popup-overlay" onClick={closeHolderPopup}>
                     <section
                         className="holder-popup"
+                        ref={holderDialogRef}
                         role="dialog"
                         aria-modal="true"
                         aria-label={t("ticketing.holders.ariaLabel")}
+                        tabIndex={-1}
                         onClick={(event) => event.stopPropagation()}
                     >
                         <header className="holder-popup-head">

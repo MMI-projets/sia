@@ -100,7 +100,9 @@
       "paymentSummary": "Votre récapitulatif de commande"
     },
     "calendar": {
-      "question": "Quand souhaitez-vous venir ?"
+      "question": "Quand souhaitez-vous venir ?",
+      "previousMonth": "Mois précédent",
+      "nextMonth": "Mois suivant"
     },
     "timeGroup": {
       "morning": "Matin",
@@ -385,6 +387,11 @@
       "uv": "Activer/Désactiver la lampe UV",
       "quit": "Quitter / Menu",
       "close": "Appuyez sur n'importe quelle touche pour fermer"
+    },
+    "a11y": {
+      "canvasLabel": "Scène 3D de l'escape game",
+      "canvasFallback": "Cette expérience repose sur un rendu 3D à la souris et au clavier, sans équivalent accessible. L'état de la partie est décrit en texte au-dessus du jeu.",
+      "liveRegion": "État de la partie"
     }
   },
   "immersion": {
@@ -465,6 +472,12 @@
       "cigares_text": "Cette aventure illustre un orientalisme colonial typique. L'Égypte sert de décor exotique à un héros blanc, tandis que les Égyptiens sont réduits à des rôles stéréotypés. Ce regard occidental transforme une civilisation millénaire en mystère pittoresque, reflétant l'appropriation culturelle de l'époque.",
       "congo_title": "Tintin au Congo",
       "congo_text": "Publié en 1930, cet album reflète la propagande coloniale belge. Les Congolais y sont caricaturés et infantilisés. Cette représentation véhicule des stéréotypes racistes qui ont normalisé la hiérarchie coloniale et justifié l'exploitation du pays."
+    },
+    "a11y": {
+      "lightbox": "Planche agrandie",
+      "close": "Fermer",
+      "congoAlt": "Planche de Tintin au Congo",
+      "pharaonAlt": "Planche des Cigares du Pharaon"
     }
   },
   "auth": {

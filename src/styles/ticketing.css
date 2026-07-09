@@ -219,7 +219,9 @@ body {
     min-height: 42px;
     border-radius: 50em;
     border: 1px solid var(--color-border-strong);
-    color: var(--color-primary);
+    /* --color-primary ne donne que 4.27:1 sur le fond clair, sous les 4.5:1
+       exigés pour ce texte de 15 px. --color-primary-deep atteint 5.26:1. */
+    color: var(--color-primary-deep);
     text-decoration: none;
     font-weight: 700;
 
@@ -426,6 +428,12 @@ body {
 .calendar-cell:disabled {
     opacity: 0.35;
     cursor: not-allowed;
+}
+
+/* Cellules de remplissage : rendues en <div>, elles n'héritent pas de :disabled. */
+.calendar-cell--empty {
+    opacity: 0.35;
+    cursor: default;
 }
 
 .slot-groups {
@@ -1123,6 +1131,12 @@ body {
     outline: none;
     border-color: var(--color-primary);
     background: rgba(255, 255, 255, 0.05);
+}
+
+/* Un simple changement de bordure ne suffit pas comme repère clavier. */
+.identification-form input:focus-visible {
+    outline: 2px solid var(--color-primary-deep);
+    outline-offset: 2px;
 }
 
 .identification-password-wrap {

@@ -2,25 +2,21 @@ import modalStyles from './Modal.module.css';
 import {XMarkIcon} from '@heroicons/react/24/solid'
 import {gsap} from 'gsap';
 import {useEffect, useRef, useState} from 'react';
+import {useDialogA11y} from '../../../utils/useDialogA11y';
 
 const Modal = ({isOpen, onClose, children}) => {
     const overlayRef = useRef(null);
     const contentRef = useRef(null);
-    const closeButtonRef = useRef(null);
-    const lastFocusedElementRef = useRef(null);
     const [shouldRender, setShouldRender] = useState(isOpen);
     const timelineRef = useRef(null);
+
+    // Échap, piège à focus et restitution du focus à l'élément déclencheur.
+    const dialogRef = useDialogA11y(isOpen, onClose);
 
     // Monter le contenu dès l'ouverture, sans attendre un second rendu.
     if (isOpen && !shouldRender) {
         setShouldRender(true);
     }
-
-    useEffect(() => {
-        if (!isOpen) return;
-        const currentActive = document.activeElement;
-        lastFocusedElementRef.current = currentActive instanceof HTMLElement ? currentActive : null;
-    }, [isOpen]);
 
     useEffect(() => {
         if (!shouldRender) return;
@@ -73,54 +69,28 @@ const Modal = ({isOpen, onClose, children}) => {
         }
     }, [isOpen]);
 
-    useEffect(() => {
-        if (isOpen && shouldRender) {
-            closeButtonRef.current?.focus();
-        }
-    }, [isOpen, shouldRender]);
-
-    useEffect(() => {
-        if (!isOpen && !shouldRender) {
-            lastFocusedElementRef.current?.focus?.();
-        }
-    }, [isOpen, shouldRender]);
-
-    useEffect(() => {
-        if (!shouldRender) return;
-
-        const handleEscape = (event) => {
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                onClose?.();
-            }
-        };
-
-        document.addEventListener('keydown', handleEscape);
-        return () => document.removeEventListener('keydown', handleEscape);
-    }, [shouldRender, onClose]);
-
     if (!shouldRender) return null;
+
+    const setContentRef = (node) => {
+        contentRef.current = node;
+        dialogRef.current = node;
+    };
 
     return (
         <div ref={overlayRef} className={modalStyles.modalOverlay} onClick={onClose}>
             <div
-                ref={contentRef}
+                ref={setContentRef}
                 className={modalStyles.modalContent}
                 onClick={(e) => e.stopPropagation()}
-                role='button'
-                tabIndex={0}
-                onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onClose?.();
-                    }
-                }}
+                role='dialog'
+                aria-modal='true'
+                aria-label='Fenêtre de dialogue'
+                tabIndex={-1}
             >
                 <button
-                    ref={closeButtonRef}
                     className={modalStyles.modalClose}
                     onClick={onClose}
-                    aria-label="Fermer la modal"
+                    aria-label='Fermer la fenêtre'
                 >
                     <XMarkIcon className={modalStyles.modalCloseIcon}/>
                 </button>

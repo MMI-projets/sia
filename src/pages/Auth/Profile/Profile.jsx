@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { useTranslation } from "react-i18next";
 import { buildApiEndpoints } from '../../../utils/apiEndpoint.js';
 import { buildAuthHeaders, clearAuthSession, getValidAuthToken } from '../../../utils/authSession.js';
+import { useDialogA11y } from '../../../utils/useDialogA11y.js';
 import styles from './Profile.module.css';
 import SiteNavbar from "../../../components/nav-bar/SiteNavbar";
 
@@ -43,6 +44,13 @@ const Profile = () => {
     const [deleteError, setDeleteError] = useState('');
 
     const navigate = useNavigate();
+
+    // Ne pas laisser fermer (clic extérieur ou Échap) pendant la suppression.
+    const closeDeleteDialog = useCallback(() => {
+        if (deleteLoading) return;
+        setConfirmDelete(null);
+    }, [deleteLoading]);
+    const deleteDialogRef = useDialogA11y(confirmDelete !== null, closeDeleteDialog);
 
     // Formatage dynamique selon la langue
     const formatDate = (dateString) => {
@@ -214,7 +222,8 @@ const Profile = () => {
         <>
             <SiteNavbar backgroundColor="transparent"/>
         <div className={styles.profileContainer}>
-            <img src={user.avatar || defaultAvatar} alt="Avatar" className={styles.profileAvatar} />
+            {/* Décoratif : le nom de l'utilisateur est annoncé juste à côté. */}
+            <img src={user.avatar || defaultAvatar} alt="" className={styles.profileAvatar} />
             <div className={styles.profileName}>{user.name} {user.surname}</div>
             <div className={styles.profileEmail}>{user.email}</div>
 
@@ -315,14 +324,22 @@ const Profile = () => {
             </div>
 
             {confirmDelete !== null && (
-                <div className={styles.modalOverlay} onClick={() => !deleteLoading && setConfirmDelete(null)}>
-                    <div className={styles.modalBox} onClick={(e) => e.stopPropagation()}>
-                        <div className={styles.modalTitle}>{t('profile.actions.delete')}</div>
+                <div className={styles.modalOverlay} onClick={closeDeleteDialog}>
+                    <div
+                        className={styles.modalBox}
+                        onClick={(e) => e.stopPropagation()}
+                        ref={deleteDialogRef}
+                        role="alertdialog"
+                        aria-modal="true"
+                        aria-labelledby="delete-booking-title"
+                        tabIndex={-1}
+                    >
+                        <div className={styles.modalTitle} id="delete-booking-title">{t('profile.actions.delete')}</div>
                         <p>{t('profile.bookings.modal_text')}</p>
                         {deleteError && <div className={styles.errorMsg} role="alert">{deleteError}</div>}
                         <div className={styles.modalActions}>
                             <button className={styles.profileButtonDanger} onClick={() => handleDeleteBooking(confirmDelete)} disabled={deleteLoading}>{deleteLoading ? '...' : t('profile.actions.confirm')}</button>
-                            <button className={styles.profileButton} onClick={() => setConfirmDelete(null)} disabled={deleteLoading}>{t('profile.actions.back')}</button>
+                            <button className={styles.profileButton} onClick={closeDeleteDialog} disabled={deleteLoading}>{t('profile.actions.back')}</button>
                         </div>
                     </div>
                 </div>

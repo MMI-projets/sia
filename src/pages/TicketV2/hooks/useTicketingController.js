@@ -29,6 +29,8 @@ import {
 } from "../../../utils/authSession";
 
 const TARIFF_KEYS = ["outsideEee", "insideEee", "under18"];
+// Mars 2026 : mois d'ouverture de l'exposition.
+const EXHIBITION_FIRST_MONTH = new Date(2026, 2, 1);
 const LOGIN_ENDPOINTS = buildApiEndpoints([
   import.meta.env.VITE_LOGIN_PATH,
   "/api/auth/login",
@@ -128,8 +130,18 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
   const [isLoadingMyBookings, setIsLoadingMyBookings] = useState(false);
   const [activeBookingActionId, setActiveBookingActionId] = useState("");
 
-  const monthBase = useMemo(() => new Date(2026, 2 + monthOffset, 1), [monthOffset]);
+  // Le calendrier démarrait sur mars 2026 en dur : passé cette date, il s'ouvrait
+  // sur un mois entièrement désactivé. On part du mois courant, sans jamais
+  // remonter avant l'ouverture de l'exposition.
+  const monthBase = useMemo(() => {
+    const today = new Date();
+    const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const firstMonth = currentMonth > EXHIBITION_FIRST_MONTH ? currentMonth : EXHIBITION_FIRST_MONTH;
+    return new Date(firstMonth.getFullYear(), firstMonth.getMonth() + monthOffset, 1);
+  }, [monthOffset]);
   const monthGrid = useMemo(() => buildMonthGrid(monthBase), [monthBase]);
+  // Rien à réserver avant le premier mois affiché : la flèche gauche n'a pas de sens.
+  const canGoToPreviousMonth = monthOffset > 0;
   const totalTickets = quantities.outsideEee + quantities.insideEee + quantities.under18;
   const totalPrice = quantities.outsideEee * 32 + quantities.insideEee * 22;
 
@@ -857,6 +869,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     setMonthOffset,
     monthBase,
     monthGrid,
+    canGoToPreviousMonth,
     selectedDate,
     setSelectedDate,
     setOpenSections,

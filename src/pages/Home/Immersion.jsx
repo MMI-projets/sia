@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
+import { useDialogA11y } from "../../utils/useDialogA11y";
 import "../../styles/section.css";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 import AvecVr from "../../assets/image/avec-vr.webp";
@@ -22,6 +23,9 @@ export default function Immersion() {
   const { t } = useTranslation();
   const location = useLocation();
   const [selectedPlanche, setSelectedPlanche] = useState(null);
+
+  const closeLightbox = useCallback(() => setSelectedPlanche(null), []);
+  const lightboxRef = useDialogA11y(Boolean(selectedPlanche), closeLightbox);
 
   const sections = useMemo(
       () => [
@@ -232,13 +236,13 @@ export default function Immersion() {
                 <p>{t("immersion.decoding.cigares_text")}</p>
               </article>
               <div className="media-bd">
-                <img src={TintinPharaon} alt="Cigars of the Pharaoh" />
+                <img src={TintinPharaon} alt={t("immersion.a11y.pharaonAlt")} />
               </div>
             </div>
 
             <div className="imx-decodage-row imx-decodage-row--reverse">
               <div className="media-bd">
-                <img src={TintinCongo} alt="Tintin in the Congo" />
+                <img src={TintinCongo} alt={t("immersion.a11y.congoAlt")} />
               </div>
               <article className="imx-decodage-copy">
                 <h3>{t("immersion.decoding.congo_title")}</h3>
@@ -250,9 +254,23 @@ export default function Immersion() {
 
         {/* MODALE */}
         {selectedPlanche && (
-            <div className="imx-lightbox-overlay" onClick={() => setSelectedPlanche(null)}>
-              <div className="imx-lightbox-content" onClick={(e) => e.stopPropagation()}>
-                <button className="imx-lightbox-close" onClick={() => setSelectedPlanche(null)}>✕</button>
+            <div className="imx-lightbox-overlay" onClick={closeLightbox}>
+              <div
+                  className="imx-lightbox-content"
+                  onClick={(e) => e.stopPropagation()}
+                  ref={lightboxRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={t("immersion.a11y.lightbox")}
+                  tabIndex={-1}
+              >
+                <button
+                    className="imx-lightbox-close"
+                    onClick={closeLightbox}
+                    aria-label={t("immersion.a11y.close")}
+                >
+                  <span aria-hidden="true">✕</span>
+                </button>
                 <figure className="imx-lightbox-figure">
                   <div className="imx-lightbox-img-wrapper">
                     <img src={selectedPlanche.src} alt={selectedPlanche.title} />
