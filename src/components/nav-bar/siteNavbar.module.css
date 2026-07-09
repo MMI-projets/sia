@@ -246,7 +246,9 @@
   justify-self: end;
   background: transparent;
   border: 1px solid color-mix(in srgb, var(--site-nav-active-color, #000000) 45%, transparent);
-  border-radius: 12px;
+  /* Les contrôles du site sont des pastilles (999px) ou des cercles (50%).
+     Carré de 44px + 999px = cercle, comme le bouton profil juste à côté. */
+  border-radius: 999px;
   /* 44px : taille de cible tactile recommandée. */
   width: 44px;
   height: 44px;
@@ -356,8 +358,8 @@
 }
 
 :global(.homepage) .siteLangBtn {
-  border-radius: 12px;
-  padding: 8px 12px;
+  border-radius: 999px;
+  padding: 8px 14px;
 }
 
 :global(.homepage) .siteLoginBtn:hover,
@@ -458,9 +460,9 @@
     top: 16px;
     right: 16px;
     min-height: 44px;
-    padding: 10px 14px;
+    padding: 10px 16px;
     border: 1px solid color-mix(in srgb, var(--site-nav-link-color, rgba(0, 0, 0, 0.76)) 25%, transparent);
-    border-radius: 12px;
+    border-radius: 999px;
     background: transparent;
     font-family: "RousseauDeco", "Times New Roman", serif;
     font-size: 0.72rem;
@@ -530,7 +532,8 @@
     transform: none;
     min-width: 100%;
     margin-top: 4px;
-    border-radius: 10px;
+    /* Même surface qu'en desktop, donc même rayon. */
+    border-radius: 12px;
     box-shadow: none;
     border-color: color-mix(in srgb, var(--site-nav-link-color, rgba(0, 0, 0, 0.76)) 25%, transparent);
     background: color-mix(in srgb, var(--site-nav-page-bg, #f5f5f5) 96%, #000 4%);
