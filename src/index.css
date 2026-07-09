@@ -351,3 +351,25 @@ template {
 [hidden] {
   display: none;
 }
+/* ============================================================
+   Recadrage optique du texte (text-box-trim)
+   ============================================================
+   Les polices d'affichage du site (RousseauDeco, ITC Benguiat) réservent
+   beaucoup d'espace au-dessus des capitales et sous la ligne de base. Dans une
+   boîte centrée — une pastille, un bouton, une cellule — le texte s'en trouve
+   posé trop bas. On rogne la boîte à la hauteur de capitale et à la ligne de
+   base : le centrage porte alors sur le dessin des lettres, pas sur leurs
+   métriques. Sans effet là où la propriété n'est pas supportée (Firefox).
+
+   Volontairement absent du texte courant : avec l'arête « alphabetic », les
+   jambages descendantes (g, p, y) sortent de la boîte — mesuré à 5,5 px de
+   débordement sur un paragraphe en 18 px — et viendraient chevaucher le bloc
+   suivant. Le gain n'existe que là où l'on centre. */
+h1, h2, h3, h4, h5, h6,
+button,
+label,
+legend,
+summary,
+th {
+  text-box: trim-both cap alphabetic;
+}

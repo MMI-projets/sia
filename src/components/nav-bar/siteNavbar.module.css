@@ -214,19 +214,19 @@
 
 }
 
-/* Contraste amélioré : boutons blancs, texte noir sur la nav homepage */
-.homepage .siteCta,
-.homepage [class*="siteCta"] {
+/* Contraste amélioré : bouton blanc, texte noir sur la nav homepage.
+   Ces règles existaient depuis l'origine mais ne s'appliquaient pas : CSS Modules
+   hashe `.homepage`, alors que le JSX pose la chaîne littérale. D'où le contour
+   doré à peine lisible sur le sable du hero. */
+:global(.homepage) .siteCta {
   background: #fff;
   color: #111 !important;
   border-color: #fff;
   box-shadow: 0 2px 8px 0 rgba(0,0,0,0.10);
 }
 
-.homepage .siteCta:hover,
-.homepage .siteCta:focus-visible,
-.homepage [class*="siteCta"]:hover,
-.homepage [class*="siteCta"]:focus-visible {
+:global(.homepage) .siteCta:hover,
+:global(.homepage) .siteCta:focus-visible {
   background: #f5d78e;
   color: #111 !important;
   border-color: #f5d78e;
@@ -246,14 +246,60 @@
   justify-self: end;
   background: transparent;
   border: 1px solid color-mix(in srgb, var(--site-nav-active-color, #000000) 45%, transparent);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-family: "RousseauDeco", "Times New Roman", serif;
-  font-size: 0.75rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  border-radius: 12px;
+  /* 44px : taille de cible tactile recommandée. */
+  width: 44px;
+  height: 44px;
+  padding: 0;
   color: var(--site-nav-link-color, rgba(0, 0, 0, 0.76));
   cursor: pointer;
+}
+
+/* Le voile et le bouton de fermeture n'existent que pour le tiroir mobile. */
+.siteNavScrim,
+.siteDrawerClose {
+  display: none;
+}
+
+/* Ces libellés sont en capitales dans des polices d'affichage à fort interlignage :
+   la demi-interligne les décentrait vers le bas dans leurs pastilles. On rogne la
+   boîte de texte à la hauteur de capitale et à la ligne de base, ce qui aligne le
+   dessin des lettres et non leurs métriques. Ignoré là où c'est non supporté. */
+.siteCta,
+.siteLangBtn,
+.siteNavLink,
+.siteSubLink,
+.siteSelectTrigger {
+  text-box: trim-both cap alphabetic;
+}
+
+.siteBurger {
+  display: grid;
+  gap: 5px;
+  width: 20px;
+  margin: 0 auto;
+}
+
+.siteBurger > span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.18s ease;
+}
+
+/* Les trois barres se replient en croix : la médiane s'efface, les deux autres
+   se rejoignent au centre (7px = hauteur + gap) puis pivotent. */
+.siteMenuBtnOpen .siteBurger > span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.siteMenuBtnOpen .siteBurger > span:nth-child(2) {
+  opacity: 0;
+}
+
+.siteMenuBtnOpen .siteBurger > span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .siteLangBtn {
@@ -289,11 +335,6 @@
   box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
 }
 
-.homepage .siteLoginBtn {
-  border-color: #f5d78e;
-  color: #f5d78e;
-}
-
 .siteLoginBtn:hover,
 .siteLoginBtn:focus-visible {
   background: var(--site-nav-active-color, #000000);
@@ -302,8 +343,27 @@
   box-shadow: 0 4px 12px 0 rgba(0,0,0,0.08);
 }
 
-.homepage .siteLoginBtn:hover,
-.homepage .siteLoginBtn:focus-visible {
+/* Sur la home, la barre flotte au-dessus du hero 3D : le disque solaire et le
+   sable clair passent derrière les contrôles. Les boutons sans fond plein
+   reçoivent un socle sombre translucide, constant quelle que soit la scène. */
+:global(.homepage) .siteLoginBtn,
+:global(.homepage) .siteLangBtn,
+:global(.homepage) .siteMenuBtn {
+  background: rgba(12, 12, 14, 0.58);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 215, 142, 0.5);
+  color: #f0e6cf;
+}
+
+:global(.homepage) .siteLangBtn {
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+:global(.homepage) .siteLoginBtn:hover,
+:global(.homepage) .siteLoginBtn:focus-visible,
+:global(.homepage) .siteMenuBtn:hover,
+:global(.homepage) .siteMenuBtn:focus-visible {
   background: #f5d78e;
   color: #111;
 }
@@ -333,69 +393,96 @@
     justify-content: center;
   }
 
-  .siteNavInner {
-    grid-area: menu;
-    justify-self: stretch;
-    width: 100%;
-    margin-top: 0;
-    justify-content: flex-start;
-    background: color-mix(in srgb, var(--site-nav-page-bg, #f5f5f5) 92%, #000 8%);
-    border: 1px solid color-mix(in srgb, var(--site-nav-link-color, rgba(0, 0, 0, 0.76)) 15%, transparent);
-    border-radius: 14px;
-
-    /* Ouverture animée : on interpole la piste de grille de 0fr à 1fr, ce qui
-       permet une transition de hauteur sans connaître celle du contenu.
-       display:none l'interdirait. Le retrait du parcours clavier est assuré par
-       l'attribut inert posé sur le <nav> quand il est fermé, pas par visibility :
-       transitionner visibility empêche l'animation de démarrer. */
-    display: grid;
-    grid-template-rows: 0fr;
+  /* Voile du tiroir. Fixé au viewport : il couvre la page, jamais la barre.
+     display doit être rétabli ici : la règle de base le masque pour le desktop. */
+  .siteNavScrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    /* Les actions de la barre suivent le tiroir dans le DOM : sans z-index
+       explicite, elles flotteraient par-dessus lui. */
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.55);
     opacity: 0;
     pointer-events: none;
-    padding: 0 14px;
-    border-color: transparent;
-    overflow: hidden;
-    transition:
-      grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.2s ease,
-      padding 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-      margin-top 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-      border-color 0.28s ease;
+    transition: opacity 0.28s ease;
+  }
+
+  .siteNavScrimOpen {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Tiroir latéral droit. Il reste dans le DOM hors écran pour pouvoir glisser ;
+     inert (posé par le JSX) le retire du parcours clavier quand il est fermé. */
+  .siteNavInner {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: min(320px, 86vw);
+    margin-top: 0;
+    padding: 76px 24px 32px;
+    box-sizing: border-box;
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #f5f5f5;
+    border-left: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.18);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .siteNavInnerOpen {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    pointer-events: auto;
-    margin-top: 12px;
-    padding: 14px;
-    border-color: color-mix(in srgb, var(--site-nav-link-color, rgba(0, 0, 0, 0.76)) 15%, transparent);
+    transform: translateX(0);
   }
 
-  /* Indispensable : sans min-height, la piste 0fr ne comprime pas le contenu. */
-  .siteNavInner > .siteNavList {
-    min-height: 0;
-    overflow: hidden;
+  /* Le tiroir se superpose au hero 3D sur la home, à la scène sombre sur le
+     parcours immersion : les liens y sont clairs, il lui faut un fond sombre.
+     :global est nécessaire — ces deux classes sont posées en littéral par le
+     JSX, elles ne sont donc pas hashées par CSS Modules. */
+  :global(.homepage) .siteNavInner,
+  :global(.imx-navbar) .siteNavInner {
+    background: #101012;
+    border-left-color: rgba(245, 215, 142, 0.22);
   }
 
-  /* Sur la home, le menu se déplie par-dessus le hero 3D, dont la luminosité
-     change au défilement. Un panneau translucide y rendait les liens illisibles
-     (1.97:1 selon la zone). :global est nécessaire : la classe "homepage" est
-     posée en littéral par le JSX, elle n'est donc pas hashée par CSS Modules. */
-  :global(.homepage) .siteNavInner {
-    background: rgba(16, 16, 18, 0.96);
-    backdrop-filter: blur(6px);
+  .siteDrawerClose {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid color-mix(in srgb, var(--site-nav-link-color, rgba(0, 0, 0, 0.76)) 25%, transparent);
+    border-radius: 12px;
+    background: transparent;
+    font-family: "RousseauDeco", "Times New Roman", serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--site-nav-link-color, rgba(0, 0, 0, 0.76));
+    cursor: pointer;
   }
 
-  :global(.homepage) .siteNavInnerOpen {
-    border-color: rgba(245, 215, 142, 0.28);
+  .siteDrawerClose > span {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .siteDrawerClose > svg {
+    flex-shrink: 0;
   }
 
   .siteNavList {
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 6px;
   }
 
   .siteNavItem {
@@ -410,12 +497,32 @@
   .siteSelectTrigger {
     width: 100%;
     justify-content: flex-start;
-    padding: 0;
+    padding: 12px 0;
   }
 
+  /* Cibles tactiles confortables : chaque lien occupe toute la largeur du tiroir.
+     Le retrait à gauche réserve la gouttière où se loge la pastille d'état. */
   .siteNavLink {
-    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 0 12px 18px;
+    font-size: 1.05rem;
     letter-spacing: 0.08em;
+  }
+
+  .siteSelectTrigger {
+    padding-left: 18px;
+  }
+
+  /* Empilée verticalement, la liste se lit mieux avec un marqueur à gauche du
+     libellé qu'avec une pastille sous lui. */
+  .siteNavLinkActive::after {
+    left: 0;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
   }
 
   .siteSelectMenu {
@@ -445,58 +552,66 @@
   .siteActions {
     grid-area: actions;
     justify-content: flex-end;
-    gap: 12px;
+    gap: 10px;
     min-width: 0;
   }
 
   .siteCta {
-    padding: 9px 16px;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+
+  .siteLoginBtn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .siteLangBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .siteLogoMark {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
   }
 }
 
 /* L'animation d'ouverture est une préférence, pas une information. */
 @media (prefers-reduced-motion: reduce) {
-  .siteNavInner {
+  .siteNavInner,
+  .siteNavScrim,
+  .siteBurger > span {
     transition: none;
   }
 }
 
+/* Sur les écrans étroits on resserre les espacements, jamais les cibles :
+   les contrôles restent à 44px, seuil de confort tactile. */
 @media (max-width: 480px) {
   .siteNav {
-    padding: 12px 14px;
-  }
-
-  .siteMenuBtn {
-    padding: 7px 12px;
-    font-size: 0.72rem;
+    padding: 10px 12px;
+    column-gap: 8px;
   }
 
   .siteActions {
-    gap: 10px;
+    gap: 8px;
   }
 
   .siteCta {
     font-size: 0.67rem;
     letter-spacing: 0.09em;
-    padding: 8px 12px;
+    padding: 10px 12px;
   }
 
   .siteLangBtn {
     font-size: 0.72rem;
   }
 
-  .siteLoginBtn {
-    width: 36px;
-    height: 36px;
-  }
-
-  .siteLoginBtn svg {
-    width: 18px;
-    height: 18px;
+  :global(.homepage) .siteLangBtn {
+    padding: 8px;
   }
 }

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
 import NavStyles from "./siteNavbar.module.css";
 import logoSia from "../../assets/image/logo-sia-transparent.webp";
 import { useTranslation } from "react-i18next";
 import { isStoredTokenValid } from "../../utils/authSession";
+import { useDialogA11y } from "../../utils/useDialogA11y";
 
 const NAV_LINKS = [
     { to: "/", labelKey: "nav.accueil", end: true },
@@ -70,7 +71,13 @@ export default function SiteNavbar({
 
     useEffect(() => {
         const mql = window.matchMedia(COLLAPSED_NAV_QUERY);
-        const sync = (event) => setIsCollapsible(event.matches);
+        const sync = (event) => {
+            setIsCollapsible(event.matches);
+            // Repasser en desktop pendant que le tiroir est ouvert le laisserait ouvert.
+            if (!event.matches) {
+                setIsMenuOpen(false);
+            }
+        };
         mql.addEventListener("change", sync);
         return () => mql.removeEventListener("change", sync);
     }, []);
@@ -106,6 +113,28 @@ export default function SiteNavbar({
         setIsMenuOpen(false);
     };
 
+    const closeMenu = useCallback(() => {
+        setIsWorksOpen(false);
+        setIsMenuOpen(false);
+    }, []);
+
+    // Échap, focus déplacé dans le tiroir, piégé dedans, puis rendu au burger.
+    // Inactif au-dessus de 1024px, où le menu n'est pas un dialogue.
+    const isDrawerOpen = isCollapsible && isMenuOpen;
+    const drawerRef = useDialogA11y(isDrawerOpen, closeMenu);
+
+    // Un tiroir ouvert ne doit pas laisser la page défiler derrière lui.
+    useEffect(() => {
+        if (!isDrawerOpen) return undefined;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [isDrawerOpen]);
+
+
     const cssVars = {
         "--site-nav-page-bg": resolved.backgroundColor,
         "--site-nav-link-color": resolved.linkColor,
@@ -136,25 +165,62 @@ export default function SiteNavbar({
 
             <button
                 type="button"
-                className={NavStyles.siteMenuBtn}
+                className={`${NavStyles.siteMenuBtn}${isMenuOpen ? ` ${NavStyles.siteMenuBtnOpen}` : ""}`}
                 aria-expanded={isMenuOpen}
                 aria-controls="site-main-navigation"
+                aria-label={isMenuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
                 onClick={() => setIsMenuOpen((o) => {
                     if (o) setIsWorksOpen(false);
                     return !o;
                 })}
             >
-                {t("nav.menu")}
+                <span className={NavStyles.siteBurger} aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                </span>
             </button>
+
+            {/* Voile du tiroir mobile. Redondant avec Échap et le bouton de
+                fermeture : purement décoratif pour les technologies d'assistance. */}
+            <div
+                className={`${NavStyles.siteNavScrim}${isMenuOpen ? ` ${NavStyles.siteNavScrimOpen}` : ""}`}
+                onClick={closeMenu}
+                aria-hidden="true"
+            />
 
             <nav
                 id="site-main-navigation"
+                ref={drawerRef}
                 className={`${NavStyles.siteNavInner}${isMenuOpen ? ` ${NavStyles.siteNavInnerOpen}` : ""}`}
                 aria-label={t("nav.ariaMainNav")}
-                // Replié, le menu reste dans le DOM pour pouvoir s'animer : inert
-                // le retire du parcours clavier et des lecteurs d'écran.
+                // Hors écran, le tiroir reste dans le DOM pour pouvoir glisser :
+                // inert le retire du parcours clavier et des lecteurs d'écran.
                 inert={isCollapsible && !isMenuOpen}
             >
+                <button
+                    type="button"
+                    className={NavStyles.siteDrawerClose}
+                    onClick={closeMenu}
+                    // Le nom accessible contient le libellé visible (WCAG 2.5.3).
+                    aria-label={t("nav.closeMenu")}
+                >
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                    <span>{t("nav.close")}</span>
+                </button>
+
                 <ul className={NavStyles.siteNavList}>
 
                     {NAV_LINKS.map((link) => (

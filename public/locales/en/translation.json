@@ -616,5 +616,8 @@
   },
   "common": {
     "loading": "Loading…"
-  }
+  },
+  "nav.closeMenu": "Close the menu",
+  "nav.openMenu": "Open the menu",
+  "nav.close": "Close"
 }

@@ -453,9 +453,23 @@ header.imx-navbar {
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 30;
+    /* Au-dessus de .imx-side-nav (40), sinon la navigation latérale passerait
+       devant le tiroir du menu mobile, qui vit dans la barre. */
+    z-index: 50;
     margin-bottom: 0;
     border-bottom: none;
+    background: transparent;
+}
+
+/* Le dégradé et le flou vivent sur un pseudo-élément, pas sur la barre :
+   un backdrop-filter crée un bloc conteneur pour les descendants position:fixed,
+   ce qui enfermait le tiroir du menu mobile dans la hauteur de la barre. */
+header.imx-navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     backdrop-filter: blur(4px);
     background: linear-gradient(180deg, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.18) 100%);
 }
