@@ -1,17 +1,18 @@
 # Rapport de finition — SIA
 
-Rédigé le 9 juillet 2026. Quatre chantiers sur quatre branches empilées, aucune poussée.
+Rédigé le 9 juillet 2026. Cinq chantiers sur cinq branches empilées, aucune poussée.
 
 ```
 main
  └── chore/dette-de-code        edd2170
       └── feat/finition-produit  23d3e3c
            └── perf/poids-et-bundle  5c6cc94
-                └── a11y/rgaa          cfb994e   ← branche courante
+                └── a11y/rgaa          cfb994e
+                     └── ui/navbar-polish  cc7394d   ← branche courante
 ```
 
-Les branches s'empilent : `a11y/rgaa` contient tout. Tu peux la merger seule, ou
-relire chantier par chantier en comparant chaque branche à sa parente.
+Les branches s'empilent : `ui/navbar-polish` contient tout. Tu peux la merger
+seule, ou relire chantier par chantier en comparant chaque branche à sa parente.
 
 ## Situation
 
@@ -25,7 +26,9 @@ relire chantier par chantier en comparant chaque branche à sa parente.
 | `dist/` | 100 Mo | 66 Mo |
 | `dist/` hors trailer et podcast | 15,3 Mo | 6,4 Mo |
 | Parité i18n | 366 / 367 clés | 446 / 446 |
-| Violations axe-core (8 pages) | non mesuré | 0 |
+| Violations axe-core | non mesuré | 0 sur 9 pages, en 380 px et 1280 px |
+| Hauteur navbar mobile | 158 px (297 px sur la home) | 79 px |
+| Débordement horizontal | `/a-propos` +116 px, `/login` +5 px | aucun |
 
 Le poids de la page d'accueil est mesuré sur le build de production, comparé à un
 build de `main` servi en parallèle. Ce n'est pas une estimation.
@@ -195,30 +198,90 @@ et saisie d'une espace dans un champ sans fermeture.
 
 ## Chantier 5 — UI / polish
 
-**Non commencé.** C'était l'ordre convenu : tu voulais reprendre l'UI en dernier.
+**Fait.** Toutes les décisions esthétiques ont été validées avant application.
 
-Ce que tu avais signalé :
+**Navbar mobile.** La rangée `"actions actions"` s'étendait sur les deux colonnes
+`auto` et gonflait leurs largeurs : le logo et MENU se retrouvaient mal placés, et
+RÉSERVER collé au bord gauche. Une rangée unique (logo | actions | MENU) la fait
+passer de 158 px à 79 px. Le menu se déplie avec une animation
+(`grid-template-rows` de `0fr` à `1fr`), neutralisée sous `prefers-reduced-motion` ;
+replié, il porte `inert` et sort du parcours clavier.
 
-- la navbar s'affiche mal en mobile ;
-- la nav desktop devrait avoir un fond.
+**Nav desktop.** `.siteNav` n'avait **aucun** `background`. La prop
+`backgroundColor`, passée par chaque page, n'alimentait que le fond du menu
+déroulant. La barre repose désormais sur le fond de page, gagne une bordure basse
+et devient collante. La home et le parcours immersion la superposent à un visuel :
+ils gardent leur fond propre.
 
-Je n'ai pas touché à l'apparence, sauf là où l'accessibilité l'imposait (anneaux
-de focus, couleur du bouton « Retour », cellules vides du calendrier — qui gardent
-leur opacité de 0,35 d'origine).
+**Bugs trouvés en parcourant le site :**
+
+- Sur la home mobile, le menu était **déplié en permanence**. `homepage.css`
+  redéfinissait `.hp-nav.homepage` en grille 3 colonnes sans media query, et
+  `.hp-nav > nav` (0,1,1) l'emportait sur le `display: none` du module (0,1,0).
+  La barre y faisait 297 px de haut.
+- Le menu mobile de la home reposait sur un panneau noir à 8 %, quasi transparent,
+  au-dessus du hero 3D. Selon la zone traversée, le lien actif (noir, faute
+  d'`activeColor`) **ou** les autres (`#eee`) tombaient à 1,97:1. Désormais
+  13,57:1 et 16,38:1 sur un panneau opaque.
+- `.siteNav.homepage` du module n'a **jamais** rien fait : CSS Modules hashe
+  `.homepage` alors que le JSX pose la chaîne littérale.
+- `/a-propos` défilait horizontalement (472 px de contenu pour 356 px) : titre
+  figé à `5rem` et logo à `440px`, jamais réinitialisés sous 680 px.
+- `/login` débordait de 5 px : `.login-shell` est un item flex de `main.content`
+  et, sans `min-width: 0`, refusait de descendre sous sa largeur de contenu.
+- `.ticket-cta` affichait `#f8fbfe` sur le teal, soit 4,47:1. Cette page,
+  `/billetterie`, n'avait jamais été auditée au chantier 4 — seule
+  `/billetterie/standard` l'avait été.
+- Le back-office gardait « Dashboard », « Overview of recent activity »,
+  « Error: », « Missing auth token… », et mélangeait `Error:` et `Erreur :`.
+
+**Effet de bord assumé :** passer `activeColor` à la home teinte aussi la bordure
+du bouton RÉSERVER et du cercle profil, du noir au doré. Sur le dégradé sombre de
+la barre, c'est plus lisible qu'avant. J'ai ajouté `langColor="#eee"` dans la
+foulée : le sélecteur de langue était noir sur ce même dégradé.
+
+### Reste à faire
+
+- **Aucun test sur un vrai téléphone.** Tout a été mesuré dans des `iframe` de
+  360 à 380 px, ce qui applique fidèlement les media queries mais ne reproduit ni
+  le pouce, ni la barre d'URL mobile, ni `100dvh` sur iOS.
+- **L'animation du menu n'a pas pu être observée en temps réel** : dans le Chrome
+  piloté, l'onglet est en arrière-plan et `requestAnimationFrame` ne s'exécute
+  jamais (0 frame en 600 ms). J'ai fait avancer les transitions à la main via
+  `getAnimations()` et relevé l'interpolation (2 → 30 → 92 → 114 → 118 px), donc
+  elle est correcte, mais **à regarder de tes yeux**.
+- `.hp-logo`, `.hp-logo-mark`, `.hp-nav-list`, `.hp-nav-link` dans `homepage.css`
+  ne ciblent aucun élément rendu : la navbar utilise des classes de module. Encore
+  du CSS mort, non supprimé faute de validation.
+- La navbar collante peut masquer une ancre visée par un lien interne. Aucun lien
+  d'ancrage n'existe aujourd'hui hors de `/planches` (qui a sa propre barre fixe
+  et son `scroll-margin`), mais `scroll-padding-top` serait à prévoir.
+- Le back-office est normalisé en français, toujours pas internationalisé.
 
 ---
 
-## Ce que je n'ai pas pu vérifier
+## Les blocages
 
-Par honnêteté, la liste des affirmations de ce rapport qui reposent sur la lecture
-du code et non sur une observation :
+Les six points de ce rapport qui reposent sur la lecture du code ou une mesure
+indirecte, et non sur une observation directe. Ce sont eux qu'il faut lever.
 
-1. La lecture du trailer (échoue dans mon navigateur piloté, identiquement sur `main`).
-2. L'overlay de rappel des touches de la salle 4 (nécessite de finir trois salles).
-3. La modale du back-office en conditions réelles (nécessite l'API, qui n'a pas
-   répondu depuis mon poste). Son comportement clavier est vérifié via la popup
-   des porteurs de billets, qui utilise le même hook.
-4. Le tunnel de paiement au-delà de la sélection des billets.
+1. **La lecture du trailer.** Échoue dans mon navigateur piloté (`readyState`
+   reste à 0), **mais identiquement sur `main`**. Codecs (VP9/Opus, H.264/AAC) et
+   requêtes `Range` corrects. Ce n'est donc pas une régression de `preload="none"`,
+   mais ça reste à confirmer à la main.
+2. **L'animation du menu mobile.** L'onglet piloté est en arrière-plan, donc
+   `requestAnimationFrame` ne tourne pas : les neuf transitions sont créées et
+   `running` mais gelées à `currentTime: 0`. Avancées manuellement, elles
+   interpolent correctement. À regarder en vrai.
+3. **L'overlay de rappel des touches de la salle 4.** Nécessite de finir les trois
+   premières salles du jeu.
+4. **La modale du back-office en conditions réelles.** L'API n'a pas répondu depuis
+   mon poste. Son comportement clavier est vérifié via la popup des porteurs de
+   billets, qui utilise le même hook.
+5. **Le tunnel de paiement au-delà de la sélection des billets** (identification,
+   paiement, confirmation) n'a reçu ni passage `axe`, ni test clavier.
+6. **Aucun test sur un appareil réel**, ni avec un lecteur d'écran (VoiceOver, NVDA).
+   `axe` couvre 30 à 40 % des critères RGAA.
 
 Tout le reste a été exercé dans un navigateur, sur le build de production quand la
 mesure l'exigeait.
