@@ -68,6 +68,7 @@ export default function SiteNavbar({
     const [isWorksOpen, setIsWorksOpen] = useState(false);
     const [isLangOpen, setIsLangOpen] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
     // Sous 1024px le menu est repliable ; au-dessus il est toujours déployé.
     const [isCollapsible, setIsCollapsible] = useState(
         () => typeof window !== "undefined" && window.matchMedia(COLLAPSED_NAV_QUERY).matches
@@ -90,6 +91,16 @@ export default function SiteNavbar({
         };
         mql.addEventListener("change", sync);
         return () => mql.removeEventListener("change", sync);
+    }, []);
+
+    // Sur la home la barre est transparente pour laisser voir le hero 3D. Dès que
+    // la page défile, le contenu passe dessous et les liens deviennent illisibles :
+    // on lui pose alors un fond opaque.
+    useEffect(() => {
+        const sync = () => setIsScrolled(window.scrollY > 24);
+        sync();
+        window.addEventListener("scroll", sync, { passive: true });
+        return () => window.removeEventListener("scroll", sync);
     }, []);
 
     // Vérifier si l'utilisateur est connecté
@@ -171,7 +182,14 @@ export default function SiteNavbar({
     // Ensure 'homepage' class is present on the nav DOM node if passed in className
     const extraClasses = className.split(" ").filter(Boolean);
     const homepageClass = extraClasses.includes("homepage") ? "homepage" : "";
-    const navClassName = [NavStyles.siteNav, homepageClass, ...extraClasses.filter(c => c !== "homepage")].join(" ").trim();
+    // `is-scrolled` est volontairement une classe globale et non une classe de
+    // module : homepage.css et section.css doivent pouvoir la cibler.
+    const navClassName = [
+        NavStyles.siteNav,
+        homepageClass,
+        isScrolled ? "is-scrolled" : "",
+        ...extraClasses.filter((c) => c !== "homepage"),
+    ].filter(Boolean).join(" ");
 
     return (
         <header

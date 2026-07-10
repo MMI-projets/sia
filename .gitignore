@@ -33,3 +33,6 @@ dist-ssr
 .npm
 public/assets/img/pfp-default-old.webp
 public/assets/img/pfp-default.jpg
+
+# Worktrees des sous-agents
+.claude/worktrees/

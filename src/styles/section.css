@@ -932,16 +932,10 @@ header.imx-navbar::before {
 }
 
 @media (max-width: 760px) {
-    .imx-side-nav {
-        right: 10px;
-    }
-
-    .imx-side-link {
-        width: 36px;
-        height: 36px;
-        font-size: 0.84rem;
-    }
-
+    /* Les surcharges .imx-side-nav / .imx-side-link qui vivaient ici étaient
+       mortes : un bloc de même spécificité, plus bas dans le fichier et hors
+       media query, les écrasait. La version mobile est désormais définie après
+       lui, dans la media query en fin de fichier. */
     .imx-shell {
         width: calc(100% - 34px);
     }
@@ -1061,6 +1055,12 @@ header.imx-navbar::before {
     height: 54px;
     font-size: 1.1rem;
     border-width: 1.5px;
+}
+
+/* Sur desktop, la pastille n'affiche que le numéro : le libellé est réservé à la
+   barre basse mobile, et l'infobulle au survol le rend via data-label. */
+.imx-side-label {
+    display: none;
 }
 
 .imx-side-line {
@@ -1222,6 +1222,92 @@ header.imx-navbar::before {
 }
 
 @media (max-width: 760px) {
+    /* Le sommaire vertical, centré à droite, mesurait plus de 400 px de haut avec
+       sa ligne : sur un téléphone il occupait tout le milieu de l'écran et
+       recouvrait le contenu. Il devient une barre d'onglets ancrée en bas.
+       Ces règles doivent rester APRÈS le bloc .imx-side-nav non-media plus haut
+       dans le fichier : à spécificité égale, c'est l'ordre qui tranche. */
+    .imx-side-nav {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-height: none;
+        transform: translateY(100%);
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 0;
+        padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+        background: rgba(9, 9, 9, 0.94);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-top: 1px solid rgba(201, 168, 76, 0.28);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .imx-side-nav.is-visible {
+        transform: translateY(0);
+    }
+
+    .imx-side-list {
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 4px;
+        width: 100%;
+    }
+
+    .imx-side-list li {
+        flex: 1;
+    }
+
+    .imx-side-link {
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 2px;
+        border-radius: 10px;
+        /* 44 px de cible tactile minimum (WCAG 2.5.5). */
+        min-height: 44px;
+    }
+
+    .imx-side-link.is-active {
+        width: 100%;
+        height: auto;
+        background: rgba(201, 168, 76, 0.12);
+    }
+
+    .imx-side-num {
+        font-size: 0.72rem;
+        opacity: 0.7;
+    }
+
+    .imx-side-label {
+        display: block;
+        font-family: 'RousseauDeco', serif;
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+        line-height: 1.15;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    /* L'infobulle de survol n'a plus de sens : le libellé est écrit sous l'icône. */
+    .imx-side-link::after {
+        content: none;
+    }
+
+    .imx-side-line {
+        display: none;
+    }
+
+    /* La barre couvre le bas de la fenêtre : le dernier panneau doit pouvoir
+       défiler au-dessus d'elle. */
+    .imx-page {
+        padding-bottom: 72px;
+    }
+
     .imx-panel {
         padding: 90px 0 80px;
     }
@@ -1304,12 +1390,17 @@ header.imx-navbar::before {
 .planches-gallery {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    /* Les vignettes n'ont pas toutes le même rapport ; sans cet alignement, les
+       lignes de la grille les étiraient et les bas de page devenaient irréguliers. */
+    align-items: start;
     gap: 20px;
     padding: 40px 0;
     max-width: 1200px;
     margin: 0 auto;
 }
 
+/* L'apparition est pilotée par GSAP (voir Immersion.jsx). Rien n'est masqué en
+   CSS : sans JavaScript, les huit planches restent visibles et cliquables. */
 .planche-thumb-btn {
     background: none;
     border: none;
@@ -1317,28 +1408,17 @@ header.imx-navbar::before {
     cursor: pointer;
     display: block;
     width: 100%;
-    opacity: 0;
-    transition:
-            opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-            transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.planche-thumb-btn:nth-child(odd) {
-    transform: translateY(80px) translateX(-30px) rotate(-3deg);
-}
-
-.planche-thumb-btn:nth-child(even) {
-    transform: translateY(-80px) translateX(30px) rotate(3deg);
-}
-
-.planche-thumb-btn.visible {
-    opacity: 1;
-    transform: translateY(0) translateX(0) rotate(0deg);
 }
 
 .planche-thumb-btn img {
+    display: block;
     width: 100%;
-    height: auto;
+    /* Les planches vont de 0,709 à 0,770 de rapport. Un cadre commun aligne la
+       grille et fige la hauteur avant décodage ; la lightbox montre la page
+       entière, la vignette peut se permettre de rogner le bas. */
+    aspect-ratio: 18 / 25;
+    object-fit: cover;
+    object-position: top center;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;

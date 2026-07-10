@@ -111,6 +111,42 @@
     margin-bottom: 0;
     border-bottom: none;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, transparent 100%);
+    transition: border-color 0.3s ease;
+}
+
+/* Le dégradé suffit tant que le hero est derrière la barre. Passé le pli, le
+   contenu de la page défile dessous et les liens deviennent illisibles.
+   La classe est posée par SiteNavbar au-delà de 24 px de défilement.
+
+   Le fond opaque est porté par ce pseudo-élément et non par le header : un
+   backdrop-filter sur le header ferait de lui le bloc conteneur du tiroir
+   mobile, qui est en position: fixed, et l'enfermerait dans la barre. */
+.hp-nav.homepage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: rgba(12, 12, 14, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease;
+}
+
+.hp-nav.homepage.is-scrolled::before {
+    opacity: 1;
+}
+
+.hp-nav.homepage.is-scrolled {
+    border-bottom: 1px solid rgba(245, 215, 142, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hp-nav.homepage,
+    .hp-nav.homepage::before {
+        transition: none;
+    }
 }
 
 /* Ces règles décrivaient la mise en page desktop mais s'appliquaient à toutes
