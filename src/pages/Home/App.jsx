@@ -26,28 +26,24 @@ const themeItems = [
         label: "immersion",
         to: "/immersion",
         image: "/assets/img/sommaire/immersion.webp",
-        shadow: "rgba(0, 180, 216, 0.6)",
         rotate: "2deg"
     },
     {
         label: "planche",
         to: "/planches",
         image: "/assets/img/sommaire/planches.webp",
-        shadow: "rgba(255, 159, 28, 0.5)",
         rotate: "-1.5deg"
     },
     {
         label: "miroir",
         to: "/miroir",
         image: "/assets/img/sommaire/miroir.webp",
-        shadow: "rgba(189, 178, 255, 0.6)",
         rotate: "1deg"
     },
     {
         label: "décodage",
         to: "/decodage",
         image: "/assets/img/sommaire/decodage.webp",
-        shadow: "rgba(202, 255, 191, 0.5)",
         rotate: "-2deg"
     }
 ];
@@ -166,18 +162,30 @@ const Home = () => {
                             image et la remplacer coupait le fondu net à chaque survol. */}
                         <figure className="hp-comic-spotlight">
                             {themeItems.map((item) => (
-                                <img
+                                <div
                                     key={item.label}
-                                    src={item.image}
-                                    alt=""
-                                    loading="lazy"
-                                    decoding="async"
-                                    className={`hp-comic-image${item.label === activeItem.label ? " is-visible" : ""}`}
-                                    style={{
-                                        "--theme-shadow": item.shadow,
-                                        "--theme-rotate": item.rotate,
-                                    }}
-                                />
+                                    className={`hp-comic-slide${item.label === activeItem.label ? " is-visible" : ""}`}
+                                    style={{ "--theme-rotate": item.rotate }}
+                                >
+                                    {/* Ambilight : une copie floutée de la planche, sous la
+                                        nette. Le flou étale ses propres couleurs en halo, qui
+                                        s'adapte donc à chaque image sans extraction. Décorative. */}
+                                    <img
+                                        src={item.image}
+                                        alt=""
+                                        aria-hidden="true"
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="hp-comic-glow"
+                                    />
+                                    <img
+                                        src={item.image}
+                                        alt=""
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="hp-comic-image"
+                                    />
+                                </div>
                             ))}
                         </figure>
 
