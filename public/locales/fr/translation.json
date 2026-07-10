@@ -56,8 +56,7 @@
     "nav": {
       "back": "Retour",
       "next": "Suivant",
-      "cancel": "Annuler",
-      "continue": "Continuer"
+      "cancel": "Annuler"
     },
     "promo": {
       "importedBanner": "Code promo importé automatiquement :"
@@ -88,6 +87,11 @@
     "step": {
       "progressAria": "Progression réservation",
       "booking": "Votre Réservation",
+      "date": "Date",
+      "time": "Horaire",
+      "timeTitle": "Choisissez un horaire",
+      "tickets": "Billets",
+      "holders": "Noms",
       "addons": "EN COMPLÉMENT",
       "addonsTitle": "ENRICHISSEZ VOTRE EXPÉRIENCE",
       "summary": "Récapitulatif",
@@ -117,7 +121,6 @@
     },
     "tickets": {
       "selectTitle": "SÉLECTIONNER VOS BILLETS",
-      "addHolders": "Renseigner les noms",
       "count": "{{count}} billet(s)",
       "capacityHint": "Restant sur ce créneau — Classique : {{classic}} / 10, VR : {{vr}} / 10",
       "decreaseAria": "Diminuer la quantité — {{title}}",
@@ -181,7 +184,6 @@
       "myAccount": "Accéder à mon compte"
     },
     "holders": {
-      "ariaLabel": "Informations des billets",
       "title": "INFORMATIONS DES BILLETS",
       "instruction": "Renseignez prénom et nom pour chaque billet sélectionné ({{count}} au total).",
       "firstName": "Prénom*",

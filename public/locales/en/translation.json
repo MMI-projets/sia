@@ -285,8 +285,7 @@
     "nav": {
       "back": "Back",
       "next": "Next",
-      "cancel": "Cancel",
-      "continue": "Continue"
+      "cancel": "Cancel"
     },
     "promo": {
       "importedBanner": "Promo code applied automatically:"
@@ -317,6 +316,11 @@
     "step": {
       "progressAria": "Booking progress",
       "booking": "Your Booking",
+      "date": "Date",
+      "time": "Time",
+      "timeTitle": "Choose a time slot",
+      "tickets": "Tickets",
+      "holders": "Names",
       "addons": "ADD-ONS",
       "addonsTitle": "ENHANCE YOUR EXPERIENCE",
       "summary": "Summary",
@@ -346,7 +350,6 @@
     },
     "tickets": {
       "selectTitle": "SELECT YOUR TICKETS",
-      "addHolders": "Add ticket holders",
       "count": "{{count}} ticket(s)",
       "capacityHint": "Remaining on this slot — Classic: {{classic}} / 10, VR: {{vr}} / 10",
       "decreaseAria": "Decrease quantity — {{title}}",
@@ -410,7 +413,6 @@
       "myAccount": "Go to my account"
     },
     "holders": {
-      "ariaLabel": "Ticket information",
       "title": "TICKET INFORMATION",
       "instruction": "Enter first and last name for each ticket ({{count}} in total).",
       "firstName": "First name*",
