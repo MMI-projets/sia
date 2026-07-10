@@ -1278,22 +1278,14 @@ header.imx-navbar::before {
         background: rgba(201, 168, 76, 0.12);
     }
 
+    /* Barre d'onglets numérotée, sans libellé : le nom reste porté par
+       l'aria-label du lien pour les lecteurs d'écran. */
     .imx-side-num {
-        font-size: 0.72rem;
-        opacity: 0.7;
-    }
-
-    .imx-side-label {
-        display: block;
         font-family: 'RousseauDeco', serif;
-        font-size: 0.62rem;
-        letter-spacing: 0.04em;
-        line-height: 1.15;
-        text-align: center;
-        text-transform: uppercase;
+        font-size: 1rem;
     }
 
-    /* L'infobulle de survol n'a plus de sens : le libellé est écrit sous l'icône. */
+    /* L'infobulle de survol ne se déclenche pas au toucher : inutile ici. */
     .imx-side-link::after {
         content: none;
     }
