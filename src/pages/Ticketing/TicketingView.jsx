@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from "react";
 import {Link} from "react-router";
 import {useTranslation} from "react-i18next";
 import pharaonImage from "../../assets/image/pharaon.webp";
+import vrHeadsetImage from "../../assets/image/apple-vision-pro.webp";
 import BeamOverlay from "../Auth/BeamOverlay";
 import AuthTextField from "../../components/auth/AuthTextField";
 import AuthPasswordField from "../../components/auth/AuthPasswordField";
@@ -160,15 +161,26 @@ export default function TicketingView({
                         {displayedOffers.map((offer) => (
                             <article key={offer.key}
                                      className={`offer-card${isOfferPage ? " offer-card--selected" : ""}`}>
-                                <div className={`offer-visual offer-visual--${offer.key}`}/>
+                                <div
+                                    className={`offer-visual offer-visual--${offer.key}`}
+                                    style={{backgroundImage: `url(${offer.image})`}}
+                                    role="img"
+                                    aria-label={t(offer.nameKey)}
+                                />
                                 <div className="offer-card-body">
                                     <h2>{t(offer.nameKey)}</h2>
                                     <p>{t(offer.introKey)}</p>
                                     <h3>{t("ticketing.offer.included")}</h3>
-                                    <ul>
-                                        {offer.pointKeys.map((pointKey) => (
-                                            <li key={pointKey}>{t(pointKey)}</li>
-                                        ))}
+                                    <ul className="offer-included-grid">
+                                        {offer.pointKeys.map((pointKey, index) => {
+                                            const PointIcon = offer.pointIcons[index];
+                                            return (
+                                                <li key={pointKey}>
+                                                    <PointIcon aria-hidden="true" weight="duotone"/>
+                                                    <span>{t(pointKey)}</span>
+                                                </li>
+                                            );
+                                        })}
                                     </ul>
                                     <p className="offer-profile">{t("ticketing.offer.bestFor")} {t(offer.profileKey)}</p>
                                     <button
@@ -418,7 +430,11 @@ export default function TicketingView({
 
                     <div className="premium-layout">
                         <article className="premium-option-card">
-                            <div className="premium-option-media" aria-hidden="true"/>
+                            <div
+                                className="premium-option-media"
+                                style={{backgroundImage: `url(${vrHeadsetImage})`}}
+                                aria-hidden="true"
+                            />
 
                             <div className="premium-option-content">
                                 <h3>{t("ticketing.premium.title")}</h3>
