@@ -145,7 +145,6 @@ const App = () => {
                         <h1>{t('experience.intro.title')}</h1>
 
                         <div className="mini-preview-card">
-                            <div className="mini-preview-visual" />
                             <div className="mini-preview-overlay">
                                 <button
                                     onClick={() => {
@@ -292,7 +291,13 @@ const App = () => {
                                 <div className="end-overlay-card">
                                     <h2>{t('experience.messages.victory')}</h2>
                                     <p>{t('experience.hud.finalTime')} {uiState.finalTimeLabel}</p>
-                                    <p>{t('experience.hud.stars')} {'★'.repeat(uiState.stars)}</p>
+                                    {/* Répétées telles quelles, les étoiles se lisent
+                                        « étoile étoile étoile » : on donne le score en clair. */}
+                                    <p>
+                                        {t('experience.hud.stars')}{' '}
+                                        <span aria-hidden="true">{'★'.repeat(uiState.stars)}</span>
+                                        <span className="sr-only">{uiState.stars} / 3</span>
+                                    </p>
                                     <p>{t('experience.hud.promoLabel')} <strong>{uiState.promoCode}</strong></p>
                                     <button
                                         className="instructions-btn"
