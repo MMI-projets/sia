@@ -9,6 +9,9 @@ import { useDialogA11y } from "../../utils/useDialogA11y";
 const NAV_LINKS = [
     { to: "/", labelKey: "nav.accueil", end: true },
     { to: "/experience", labelKey: "nav.minijeu" },
+    // Doublonne le bouton « Réserver » des actions, à dessein : la billetterie
+    // doit être atteignable depuis le sommaire comme depuis l'appel à l'action.
+    { to: "/billetterie", labelKey: "nav.billetterie" },
 ];
 
 const WORKS_LINKS = [
@@ -46,6 +49,9 @@ export default function SiteNavbar({
     /** "light" | "dark"  — ou surcharge manuelle via les autres props */
     theme = "light",
     className = "",
+    /** Barre resserrée : logo réduit et hauteur moindre. Pensée pour le tunnel
+     *  de billetterie, où chaque pixel vertical compte. */
+    compact = false,
     /* surcharges manuelles (optionnelles) */
     backgroundColor,
     linkColor,
@@ -85,15 +91,32 @@ export default function SiteNavbar({
         return () => mql.removeEventListener("change", sync);
     }, []);
 
-    // Sur la home la barre est transparente pour laisser voir le hero 3D. Dès que
-    // la page défile, le contenu passe dessous et les liens deviennent illisibles :
-    // on lui pose alors un fond opaque.
+    // Sur la home la barre reste transparente tant que le hero 3D est derrière elle :
+    // le dégradé suffit à détacher les liens. Elle ne se remplit qu'une fois le hero
+    // entièrement passé, c'est-à-dire après la fin de son ScrollTrigger.
+    // GSAP enveloppe l'élément épinglé dans un .pin-spacer qui porte toute la hauteur
+    // de défilement de l'animation ; c'est son bord bas qui donne le seuil. Le spacer
+    // n'existe pas tant que le hero, chargé en différé, n'est pas monté : on retombe
+    // alors sur un simple seuil, comme sur les autres pages.
     useEffect(() => {
-        const sync = () => setIsScrolled(window.scrollY > 24);
+        const sync = () => {
+            const pin = isHomepage ? document.querySelector(".hp-scene-pin") : null;
+            if (pin) {
+                const spacer = pin.closest(".pin-spacer") ?? pin;
+                setIsScrolled(spacer.getBoundingClientRect().bottom <= 0);
+                return;
+            }
+            setIsScrolled(window.scrollY > 24);
+        };
+
         sync();
         window.addEventListener("scroll", sync, { passive: true });
-        return () => window.removeEventListener("scroll", sync);
-    }, []);
+        window.addEventListener("resize", sync);
+        return () => {
+            window.removeEventListener("scroll", sync);
+            window.removeEventListener("resize", sync);
+        };
+    }, [isHomepage]);
 
     // Vérifier si l'utilisateur est connecté
     useEffect(() => {
@@ -194,6 +217,7 @@ export default function SiteNavbar({
     // module : homepage.css et section.css doivent pouvoir la cibler.
     const navClassName = [
         NavStyles.siteNav,
+        compact ? NavStyles.siteNavCompact : "",
         homepageClass,
         isScrolled ? "is-scrolled" : "",
         ...extraClasses.filter((c) => c !== "homepage"),

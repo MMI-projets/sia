@@ -627,5 +627,6 @@
   "homepage.podcastEpisode": "Between the Lines",
   "homepage.podcastPlay": "Play the podcast",
   "homepage.podcastPause": "Pause the podcast",
-  "homepage.podcastSeek": "Podcast position"
+  "homepage.podcastSeek": "Podcast position",
+  "nav.billetterie": "Tickets"
 }
