@@ -628,5 +628,15 @@
   "homepage.podcastPlay": "Play the podcast",
   "homepage.podcastPause": "Pause the podcast",
   "homepage.podcastSeek": "Podcast position",
-  "nav.billetterie": "Tickets"
+  "nav.billetterie": "Tickets",
+  "agency.name": "Kaleido",
+  "agency.hero.kicker": "The agency behind the exhibition",
+  "agency.hero.tagline": "Sia: Between Two Shores is an original creation by the Kaleido agency.",
+  "agency.hero.scroll": "Discover",
+  "agency.concept.label": "The idea",
+  "agency.concept.text": "Like a kaleidoscope that multiplies points of view, Kaleido designs cultural journeys that invite you to shift your perspective.",
+  "agency.mission.label": "Our mission",
+  "agency.mission.text": "Through accessible, nuanced storytelling, the agency questions how art represents the world, to reveal that it is far larger than the stories we tell about it.",
+  "agency.cta.label": "Want to go further?",
+  "agency.cta.button": "Visit the agency"
 }

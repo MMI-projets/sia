@@ -628,5 +628,15 @@
   "homepage.podcastPlay": "Lire le podcast",
   "homepage.podcastPause": "Mettre le podcast en pause",
   "homepage.podcastSeek": "Position dans le podcast",
-  "nav.billetterie": "Billetterie"
+  "nav.billetterie": "Billetterie",
+  "agency.name": "Kaleido",
+  "agency.hero.kicker": "L'agence derrière l'exposition",
+  "agency.hero.tagline": "Sia : Entre Deux Rives est une création originale de l'agence Kaleido.",
+  "agency.hero.scroll": "Découvrir",
+  "agency.concept.label": "Le principe",
+  "agency.concept.text": "À l'image d'un kaléidoscope qui multiplie les points de vue, Kaleido conçoit des parcours culturels qui invitent à décaler le regard.",
+  "agency.mission.label": "Notre mission",
+  "agency.mission.text": "À travers une médiation accessible et nuancée, l'agence interroge les représentations dans l'art pour révéler que le monde est plus vaste que son récit.",
+  "agency.cta.label": "Envie d'aller plus loin ?",
+  "agency.cta.button": "Voir l'agence"
 }
