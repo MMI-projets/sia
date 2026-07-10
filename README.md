@@ -1,78 +1,100 @@
-# Guide de Restauration / Déploiement React (Vite) sur Apache
+# SIA — site de l'exposition
 
-Ce document détaille la procédure pour compiler votre projet en local et le transférer sur un serveur via FTP/SFTP.
+Application React 19 + Vite, servie en statique par Apache. Le backend est un
+service séparé, atteint via un proxy Apache (voir plus bas).
 
-## 1. Préparation du Build (Local)
+## Développement
 
-Avant le transfert, vous devez générer les fichiers statiques optimisés que le serveur Apache pourra lire.
+```bash
+nvm use            # Node 20.19+ ou 22.12+ (cf. .nvmrc)
+npm ci             # installe exactement package-lock.json
+npm run dev        # http://localhost:5173
+npm run dev -- --host   # expose sur le réseau local (test mobile)
+npm run lint
+npm run build      # génère dist/
+npm run preview    # sert dist/ tel qu'il sera en prod
+```
 
-1.  Ouvrez votre terminal dans le dossier racine du projet.
-2.  Assurez-vous que vos variables d'environnement (si utilisées) sont correctes dans votre fichier `.env.production`.
-3.  Lancez la commande :
-    ```bash
-    npm run build
-    ```
-4.  Un dossier nommé **`dist/`** sera créé. C'est le contenu de ce dossier (et non le projet entier) qu'il faudra transférer.
+Copier `.env.example` en `.env.local` si tu as besoin de surcharger la cible du
+proxy de dev. Aucune variable n'est obligatoire.
 
----
+En développement, c'est Vite qui proxifie `/api` (voir `vite.config.js`). En
+production ce proxy n'existe plus : **Apache doit prendre le relais**, sinon
+tous les appels API tombent sur le front et remontent du HTML.
 
-## 2. Configuration du Proxy API (Apache)
+## Déploiement (pré-prod et prod)
 
-Puisque vous utilisez un proxy en développement (`vite.config.js`), celui-ci ne fonctionne plus en production. Apache doit prendre le relais pour rediriger les appels API vers votre backend.
+Le serveur récupère la branche et construit lui-même :
 
-### Création du fichier `.htaccess`
-À la racine de votre dossier **`dist/`** (avant le transfert) ou directement sur le serveur, créez un fichier nommé `.htaccess` et collez-y ceci :
+```bash
+git fetch origin
+git checkout preprod        # ou main pour la prod
+git reset --hard origin/preprod
+npm ci
+npm run build
+```
+
+Puis publier le contenu de `dist/` dans la racine web (`rsync -a --delete
+dist/ /var/www/html/` par exemple).
+
+### Points d'attention
+
+* **`npm ci`, pas `npm install`.** `package-lock.json` est versionné ; `npm ci`
+  garantit que la pré-prod installe les mêmes versions que le poste de dev.
+* **Ne pas créer `.htaccess` à la main sur le serveur.** Il vit dans
+  `public/.htaccess` et Vite le recopie dans `dist/` à chaque build : un
+  fichier posé manuellement serait écrasé au déploiement suivant.
+* **`rsync --delete`** : les noms de fichiers de `dist/assets/` sont hashés,
+  sans purge les anciens bundles s'accumulent indéfiniment.
+
+### Configuration Apache
+
+`public/.htaccess` couvre le routing React, les types MIME (`.wasm` pour le
+décodeur Draco du hero, `.glb` pour les modèles du jeu), le cache et le proxy
+API. Il suppose sur le vhost :
 
 ```apache
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-
-  # --- CONFIGURATION DU PROXY API ---
-  # Remplacez /api par votre préfixe et l'URL par celle de votre backend
-  SSLProxyEngine On
-  ProxyPass /api http://votre-api-backend.com/api
-  ProxyPassReverse /api http://votre-api-backend.com/api
-
-  # --- GESTION DU ROUTING REACT ---
-  # Redirige toutes les requêtes vers index.html pour éviter les erreurs 404 au rafraîchissement
-  RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
-</IfModule>
+<Directory /var/www/html>
+    AllowOverride FileInfo Indexes
+    Require all granted
+</Directory>
 ```
 
-> **Note :** L'utilisation de `ProxyPass` nécessite que les modules `mod_proxy` et `mod_proxy_http` soient activés sur votre serveur Apache.
+Modules requis : `mod_rewrite`, `mod_proxy`, `mod_proxy_http`, `mod_headers`,
+`mod_expires`, `mod_deflate`.
 
----
+> **Attention :** `ProxyPass` **n'est pas autorisé dans un `.htaccess`** — sa
+> documentation ne l'accepte qu'en `server config`, `virtual host` et
+> `directory`. L'y placer renvoie une erreur 500. `public/.htaccess` utilise
+> donc le drapeau `[P]` de `mod_rewrite`, qui fonctionne en per-directory.
 
-## 3. Transfert via FileZilla
+Si tu as la main sur le vhost, le proxy y est mieux placé — c'est plus rapide
+et ça permet `ProxyPassReverse`. Dans ce cas, supprime le bloc `mod_proxy` de
+`public/.htaccess` et ajoute :
 
-1.  **Connexion :** Lancez FileZilla et connectez-vous à votre serveur (Hôte, Identifiant, Mot de passe).
-2.  **Navigation :**
-    * À gauche (**Site local**) : Allez dans le dossier `dist/` de votre projet.
-    * À droite (**Site distant**) : Allez dans le répertoire web de votre serveur (généralement `/var/www/html/` ou `public_html/`).
-3.  **Nettoyage :** Si vous effectuez une restauration, supprimez les anciens fichiers sur le serveur distant (gardez une sauvegarde si nécessaire).
-4.  **Transfert :** Sélectionnez tout le contenu du dossier **`dist/`** (incluant le `.htaccess` et le dossier `assets/`) et glissez-le vers la fenêtre de droite.
-
----
-
-## 4. Vérifications finales
-
-* **Permissions :** Assurez-vous que les fichiers transférés ont des droits de lecture suffisants (généralement `644` pour les fichiers et `755` pour les dossiers).
-* **Cache :** Videz le cache de votre navigateur ou testez en mode navigation privée.
-* **Logs :** Si vous obtenez une erreur 500, vérifiez les logs d'Apache (souvent dans `/var/log/apache2/error.log`).
-
----
-
-### Résumé de la structure sur le serveur
-Une fois terminé, votre répertoire distant doit ressembler à ceci :
-```text
-/var/www/html/
-├── assets/          # JS et CSS compilés
-├── index.html       # Point d'entrée
-├── .htaccess        # Config de redirection et Proxy
-└── favicon.ico      # Icône
+```apache
+SSLProxyEngine On
+ProxyPass        /api http://api.sia-exposition.fr/api
+ProxyPassReverse /api http://api.sia-exposition.fr/api
 ```
+
+### Variables d'environnement
+
+Le front appelle `/api/...` en chemin relatif et laisse Apache proxifier :
+`VITE_API_BASE_URL` reste donc **vide**, et il n'y a aucun CORS à configurer.
+Ne la renseigner que si l'API doit être appelée en cross-origin. Voir
+`.env.example` pour la liste complète.
+
+Rappel : toute variable `VITE_*` est inlinée en clair dans le bundle envoyé au
+navigateur. Aucun secret ne doit y figurer.
+
+## Vérifications après déploiement
+
+* Rafraîchir directement `/billetterie` : doit répondre 200, pas 404.
+  *(C'est le test du fallback SPA.)*
+* Onglet réseau sur la page d'accueil : `draco_decoder.wasm` doit arriver en
+  `Content-Type: application/wasm`.
+* Une connexion : `POST /api/auth/login` doit renvoyer du JSON, pas du HTML.
+  *(Du HTML = le proxy ne prend pas, la requête est tombée sur `index.html`.)*
+* `dist/assets/*.js` doit sortir avec `Cache-Control: immutable`, et
+  `index.html` avec `no-cache`.
