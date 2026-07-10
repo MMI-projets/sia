@@ -50,6 +50,16 @@ body {
     background: var(--color-bg);
 }
 
+/* Point 8 : le pied de page global (mentions légales, contact) est un
+   composant partagé hors périmètre, rendu après la page quel que soit
+   l'écran affiché. Il s'intercale sous le tunnel et forcerait un
+   défilement de page résiduel même une fois l'étape bornée à la fenêtre.
+   On le masque uniquement pendant les étapes du tunnel ; il reste normal
+   partout ailleurs, y compris sur la page de choix d'offre. */
+body:has(.ticketing-step--single) .footer {
+    display: none;
+}
+
 .ticketing-page {
     height: 100%;
     width: 100%;
@@ -224,13 +234,17 @@ body {
 
 /* ── Point 8 : une étape = un écran ── */
 /* Le topbar et le pied de page gardent leur taille naturelle, tout le mou va
-   au contenu (flex:1) pour que l'étape occupe l'écran sans le déborder. La
-   hauteur cible est une estimation prudente de ce qui reste sous la navbar :
-   volontairement ni un 100dvh strict (qui dépend d'une navbar hors périmètre),
-   ni un contenu comprimé. */
+   au contenu (flex:1) pour que l'étape occupe l'écran sans le déborder.
+   --tk-navbar-h est mesurée en JS (TicketV2/App.jsx) sur la hauteur réelle de
+   la navbar (hors périmètre, donc impossible à fixer en dur) ; le repli
+   ci-dessous ne sert qu'avant la première mesure. Sans cette hauteur bornée,
+   flex:1 n'a rien à distribuer et la page entière défile au lieu du seul
+   contenu de l'étape. */
 .ticketing-step--single {
     display: flex;
     flex-direction: column;
+    height: calc(100dvh - var(--tk-navbar-h, 140px) - var(--tk-space-10) - var(--tk-space-12));
+    min-height: 0;
 }
 
 .step-screen-content {
@@ -238,7 +252,14 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: min(480px, calc(100dvh - 300px));
+    /* min-height:0 laisse le flex distribuer tout ce qui reste sous le
+       topbar/titre/pied de page, plutôt qu'un plancher deviné en dur qui
+       entrerait en conflit avec la hauteur désormais bornée du parent. */
+    min-height: 0;
+    /* Filet de sécurité : si un contenu pourtant censé être compact (date,
+       horaire) déborde malgré tout sur un petit écran, il reste atteignable
+       au scroll plutôt que coupé net par la hauteur bornée du parent. */
+    overflow-y: auto;
     padding: var(--tk-space-4) 0;
 }
 
