@@ -56,8 +56,7 @@
     "nav": {
       "back": "Retour",
       "next": "Suivant",
-      "cancel": "Annuler",
-      "continue": "Continuer"
+      "cancel": "Annuler"
     },
     "promo": {
       "importedBanner": "Code promo importé automatiquement :"
@@ -88,6 +87,11 @@
     "step": {
       "progressAria": "Progression réservation",
       "booking": "Votre Réservation",
+      "date": "Date",
+      "time": "Horaire",
+      "timeTitle": "Choisissez un horaire",
+      "tickets": "Billets",
+      "holders": "Noms",
       "addons": "EN COMPLÉMENT",
       "addonsTitle": "ENRICHISSEZ VOTRE EXPÉRIENCE",
       "summary": "Récapitulatif",
@@ -107,7 +111,7 @@
     "timeGroup": {
       "morning": "Matin",
       "afternoon": "Après-midi",
-      "evening": "Nocturne"
+      "evening": "Soirée"
     },
     "slot": {
       "ariaLabel": "Choix horaire",
@@ -117,9 +121,10 @@
     },
     "tickets": {
       "selectTitle": "SÉLECTIONNER VOS BILLETS",
-      "addHolders": "Renseigner les noms",
       "count": "{{count}} billet(s)",
-      "capacityHint": "Restant sur ce créneau — Classique : {{classic}} / 10, VR : {{vr}} / 10"
+      "capacityHint": "Restant sur ce créneau — Classique : {{classic}} / 10, VR : {{vr}} / 10",
+      "decreaseAria": "Diminuer la quantité — {{title}}",
+      "increaseAria": "Augmenter la quantité — {{title}}"
     },
     "cart": {
       "title": "VOTRE PANIER",
@@ -137,7 +142,9 @@
       "vrSession": "Une session VR",
       "priorityAccess": "Un accès prioritaire",
       "digitalMemory": "Des souvenirs numériques",
-      "currentTicket": "Votre billet comprend actuellement :"
+      "currentTicket": "Votre billet comprend actuellement :",
+      "decreaseAria": "Diminuer le nombre de sessions VR",
+      "increaseAria": "Augmenter le nombre de sessions VR"
     },
     "recap": {
       "ticketLabel": "Billet accès {{offer}}",
@@ -146,6 +153,12 @@
       "vrOption": "Option réalité virtuelle",
       "option": "option",
       "promoCode": "Code promo ({{code}})"
+    },
+    "confirmDelete": {
+      "title": "Confirmer la suppression",
+      "close": "Fermer",
+      "mainBookingMessage": "Cette action supprime votre billet et le créneau réservé. Vous devrez recommencer votre sélection.",
+      "premiumOptionMessage": "Cette action supprime l'option réalité virtuelle de votre commande."
     },
     "identification": {
       "emailLabel": "Identifiant",
@@ -171,7 +184,6 @@
       "myAccount": "Accéder à mon compte"
     },
     "holders": {
-      "ariaLabel": "Informations des billets",
       "title": "INFORMATIONS DES BILLETS",
       "instruction": "Renseignez prénom et nom pour chaque billet sélectionné ({{count}} au total).",
       "firstName": "Prénom*",

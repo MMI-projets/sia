@@ -1,3 +1,9 @@
+import { MapTrifold, Headphones, SlidersHorizontal, Ticket, GoogleCardboardLogo, Lightning, MagicWand } from "@phosphor-icons/react";
+// Pas de banque d'images disponible : ces deux visuels sont réutilisés depuis les
+// planches et vues immersives déjà présentes dans le dépôt, à défaut de photos dédiées.
+import offerStandardImage from "../../assets/image/miroir.webp";
+import offerPremiumImage from "../../assets/image/avec-vr.webp";
+
 export const TIME_GROUPS = [
   {
     labelKey: "ticketing.timeGroup.morning",
@@ -39,23 +45,28 @@ export const TICKET_OFFERS = [
     key: "standard",
     nameKey: "ticketing.offer.standard.name",
     introKey: "ticketing.offer.standard.intro",
+    image: offerStandardImage,
     pointKeys: [
       "ticketing.offer.standard.point1",
       "ticketing.offer.standard.point2",
       "ticketing.offer.standard.point3",
     ],
+    // Une icône par point « inclus », dans le même ordre que pointKeys.
+    pointIcons: [MapTrifold, Headphones, SlidersHorizontal],
     profileKey: "ticketing.offer.standard.profile",
   },
   {
     key: "premium",
     nameKey: "ticketing.offer.premium.name",
     introKey: "ticketing.offer.premium.intro",
+    image: offerPremiumImage,
     pointKeys: [
       "ticketing.offer.premium.point1",
       "ticketing.offer.premium.point2",
       "ticketing.offer.premium.point3",
       "ticketing.offer.premium.point4",
     ],
+    pointIcons: [Ticket, GoogleCardboardLogo, Lightning, MagicWand],
     profileKey: "ticketing.offer.premium.profile",
   },
 ];
