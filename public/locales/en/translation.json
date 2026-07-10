@@ -348,7 +348,9 @@
       "selectTitle": "SELECT YOUR TICKETS",
       "addHolders": "Add ticket holders",
       "count": "{{count}} ticket(s)",
-      "capacityHint": "Remaining on this slot — Classic: {{classic}} / 10, VR: {{vr}} / 10"
+      "capacityHint": "Remaining on this slot — Classic: {{classic}} / 10, VR: {{vr}} / 10",
+      "decreaseAria": "Decrease quantity — {{title}}",
+      "increaseAria": "Increase quantity — {{title}}"
     },
     "cart": {
       "title": "YOUR CART",
@@ -366,7 +368,9 @@
       "vrSession": "A VR session",
       "priorityAccess": "Priority access",
       "digitalMemory": "Digital memories",
-      "currentTicket": "Your ticket currently includes:"
+      "currentTicket": "Your ticket currently includes:",
+      "decreaseAria": "Decrease the number of VR sessions",
+      "increaseAria": "Increase the number of VR sessions"
     },
     "recap": {
       "ticketLabel": "{{offer}} access ticket",
@@ -375,6 +379,12 @@
       "vrOption": "VR option",
       "option": "option",
       "promoCode": "Promo code ({{code}})"
+    },
+    "confirmDelete": {
+      "title": "Confirm removal",
+      "close": "Close",
+      "mainBookingMessage": "This removes your ticket and the booked slot. You will have to redo your selection.",
+      "premiumOptionMessage": "This removes the virtual reality option from your order."
     },
     "identification": {
       "emailLabel": "Email",

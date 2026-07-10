@@ -368,9 +368,13 @@ body {
 }
 
 .step-block-icon {
-    font-size: 1.4rem;
+    display: inline-flex;
     color: var(--color-primary);
-    line-height: 1;
+}
+
+.step-block-icon svg {
+    width: 22px;
+    height: 22px;
 }
 
 .step-block-content {
@@ -422,8 +426,13 @@ body {
     border: none;
     background: transparent;
     color: #777;
-    font-size: 1.25rem;
     padding: 0;
+    display: inline-flex;
+}
+
+.calendar-nav svg {
+    width: 20px;
+    height: 20px;
 }
 
 .calendar-weekdays,
@@ -590,6 +599,13 @@ body {
     background: #e8e8ea;
     color: #3a3a3a;
     padding: 0;
+    display: inline-grid;
+    place-items: center;
+}
+
+.tariff-control button svg {
+    width: 16px;
+    height: 16px;
 }
 
 .tariff-control strong {
@@ -737,6 +753,113 @@ body {
     color: var(--btn-gold-text);
 }
 
+/* ── Modale de confirmation (suppression) ── */
+/* Toujours montée : on anime opacity + pointer-events, jamais visibility,
+   sinon la transition n'a pas le temps de démarrer à la fermeture. */
+.confirm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    background: rgba(16, 11, 16, 0.72);
+    display: grid;
+    place-items: center;
+    padding: var(--tk-space-5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.confirm-modal-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.confirm-modal {
+    width: min(420px, 100%);
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 24px 62px rgba(0, 0, 0, 0.28);
+    padding: var(--tk-space-6);
+    transform: scale(0.94);
+    transition: transform 0.2s ease;
+}
+
+.confirm-modal-overlay.is-open .confirm-modal {
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confirm-modal-overlay,
+    .confirm-modal {
+        transition: none;
+    }
+}
+
+.confirm-modal-head {
+    display: flex;
+    align-items: center;
+    gap: var(--tk-space-3);
+    margin-bottom: var(--tk-space-3);
+}
+
+.confirm-modal-head svg {
+    width: 26px;
+    height: 26px;
+    color: #a33a32;
+    flex-shrink: 0;
+}
+
+.confirm-modal-head h3 {
+    margin: 0;
+    flex: 1;
+    font-size: 1.2rem;
+    letter-spacing: 0.03em;
+}
+
+.confirm-modal-close {
+    border: none;
+    background: transparent;
+    color: #5a5a5f;
+    padding: var(--tk-space-1);
+    display: inline-flex;
+}
+
+.confirm-modal-close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.confirm-modal > p {
+    margin: 0 0 var(--tk-space-5);
+    color: var(--color-text-soft);
+    font-family: var(--font-copy);
+    line-height: 1.4;
+}
+
+.confirm-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--tk-space-3);
+}
+
+.confirm-modal-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tk-space-2);
+    border: none;
+    border-radius: 50em;
+    min-height: 42px;
+    padding: 0 var(--tk-space-5);
+    background: #a33a32;
+    color: #fff;
+    font-weight: 700;
+}
+
+.confirm-modal-danger svg {
+    width: 18px;
+    height: 18px;
+}
+
 .step-footer {
     margin-top: var(--tk-space-5);
     display: flex;
@@ -865,7 +988,13 @@ body {
     border-radius: 50em;
     background: #e0e1e4;
     color: #3a3e42;
-    font-size: 1.2rem;
+    display: inline-grid;
+    place-items: center;
+}
+
+.premium-option-controls button svg {
+    width: 16px;
+    height: 16px;
 }
 
 .premium-option-controls strong {
@@ -960,10 +1089,14 @@ body {
     border: none;
     background: transparent;
     color: #5a5a5f;
-    font-size: 1.1rem;
     padding: 0 var(--tk-space-1);
     cursor: pointer;
-    line-height: 1;
+    display: inline-flex;
+}
+
+.recap-icon-btn svg {
+    width: 18px;
+    height: 18px;
 }
 
 .recap-line small {

@@ -119,7 +119,9 @@
       "selectTitle": "SÉLECTIONNER VOS BILLETS",
       "addHolders": "Renseigner les noms",
       "count": "{{count}} billet(s)",
-      "capacityHint": "Restant sur ce créneau — Classique : {{classic}} / 10, VR : {{vr}} / 10"
+      "capacityHint": "Restant sur ce créneau — Classique : {{classic}} / 10, VR : {{vr}} / 10",
+      "decreaseAria": "Diminuer la quantité — {{title}}",
+      "increaseAria": "Augmenter la quantité — {{title}}"
     },
     "cart": {
       "title": "VOTRE PANIER",
@@ -137,7 +139,9 @@
       "vrSession": "Une session VR",
       "priorityAccess": "Un accès prioritaire",
       "digitalMemory": "Des souvenirs numériques",
-      "currentTicket": "Votre billet comprend actuellement :"
+      "currentTicket": "Votre billet comprend actuellement :",
+      "decreaseAria": "Diminuer le nombre de sessions VR",
+      "increaseAria": "Augmenter le nombre de sessions VR"
     },
     "recap": {
       "ticketLabel": "Billet accès {{offer}}",
@@ -146,6 +150,12 @@
       "vrOption": "Option réalité virtuelle",
       "option": "option",
       "promoCode": "Code promo ({{code}})"
+    },
+    "confirmDelete": {
+      "title": "Confirmer la suppression",
+      "close": "Fermer",
+      "mainBookingMessage": "Cette action supprime votre billet et le créneau réservé. Vous devrez recommencer votre sélection.",
+      "premiumOptionMessage": "Cette action supprime l'option réalité virtuelle de votre commande."
     },
     "identification": {
       "emailLabel": "Identifiant",

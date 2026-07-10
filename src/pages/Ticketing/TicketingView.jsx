@@ -10,6 +10,16 @@ import StepIndicator from "../../components/ticketing/StepIndicator";
 import BasketCard from "../../components/ticketing/BasketCard";
 import {useDialogA11y} from "../../utils/useDialogA11y";
 import {
+    CaretLeft,
+    CaretRight,
+    Minus,
+    Plus,
+    PencilSimple,
+    Trash,
+    Warning,
+    X,
+} from "@phosphor-icons/react";
+import {
     TIME_GROUPS,
     TARIFFS,
     PREMIUM_OPTION_PRICE,
@@ -105,6 +115,24 @@ export default function TicketingView({
     const formatFullDate = (date) => fullDateFormatter.format(date);
 
     const holderDialogRef = useDialogA11y(isHolderPopupOpen, closeHolderPopup);
+
+    // Modale de confirmation pour les actions critiques (suppression du billet
+    // principal ou de l'option VR). La cible reste renseignée après la fermeture
+    // pour que le texte ne se vide pas pendant l'animation de sortie.
+    const [confirmDeleteTarget, setConfirmDeleteTarget] = useState(null);
+    const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
+    const closeConfirmDelete = () => setIsConfirmDeleteOpen(false);
+    const confirmDeleteDialogRef = useDialogA11y(isConfirmDeleteOpen, closeConfirmDelete);
+
+    function requestDelete(messageKey, onConfirm) {
+        setConfirmDeleteTarget({messageKey, onConfirm});
+        setIsConfirmDeleteOpen(true);
+    }
+
+    function confirmDelete() {
+        confirmDeleteTarget?.onConfirm();
+        closeConfirmDelete();
+    }
 
     const [showIdentificationPassword, setShowIdentificationPassword] = useState(false);
     const [beamOrigin, setBeamOrigin] = useState({x: 0, y: 0});
@@ -230,7 +258,9 @@ export default function TicketingView({
                             aria-expanded={openSections.date}
                         >
                             <h3>{t("ticketing.calendar.question")}</h3>
-                            <span className="step-block-icon">{openSections.date ? "-" : "+"}</span>
+                            <span className="step-block-icon">
+                                {openSections.date ? <Minus aria-hidden="true"/> : <Plus aria-hidden="true"/>}
+                            </span>
                         </button>
                         <div className={"step-container"}>
                             <div className="step-block-content" hidden={!openSections.date}>
@@ -240,13 +270,13 @@ export default function TicketingView({
                                                 aria-label={t("ticketing.calendar.previousMonth")}
                                                 disabled={!canGoToPreviousMonth}
                                                 onClick={() => setMonthOffset((prev) => Math.max(0, prev - 1))}>
-                                            <span aria-hidden="true">&#8249;</span>
+                                            <CaretLeft aria-hidden="true"/>
                                         </button>
                                         <strong>{`${MONTH_NAMES[monthBase.getMonth()]} ${monthBase.getFullYear()}`}</strong>
                                         <button type="button" className="calendar-nav"
                                                 aria-label={t("ticketing.calendar.nextMonth")}
                                                 onClick={() => setMonthOffset((prev) => prev + 1)}>
-                                            <span aria-hidden="true">&#8250;</span>
+                                            <CaretRight aria-hidden="true"/>
                                         </button>
                                     </div>
 
@@ -344,7 +374,9 @@ export default function TicketingView({
                             aria-expanded={openSections.tickets}
                         >
                             <h3 className="step-block-icon-h3">{t("ticketing.tickets.selectTitle")}</h3>
-                            <span className="step-block-icon">{openSections.tickets ? "-" : "+"}</span>
+                            <span className="step-block-icon">
+                                {openSections.tickets ? <Minus aria-hidden="true"/> : <Plus aria-hidden="true"/>}
+                            </span>
                         </button>
 
                         <div className="step-block-content" hidden={!openSections.tickets}>
@@ -359,13 +391,21 @@ export default function TicketingView({
 
                                             <div className="tariff-control">
                                                 <span>{tariff.price}&#8364;</span>
-                                                <button type="button" onClick={() => updateQty(tariff.key, "minus")}>
-                                                    -
+                                                <button
+                                                    type="button"
+                                                    onClick={() => updateQty(tariff.key, "minus")}
+                                                    aria-label={t("ticketing.tickets.decreaseAria", {title: t(tariff.titleKey)})}
+                                                >
+                                                    <Minus aria-hidden="true"/>
                                                 </button>
                                                 <strong>{quantities[tariff.key]}</strong>
-                                                <button type="button" onClick={() => updateQty(tariff.key, "plus")}
-                                                        disabled={totalTickets >= classicRemainingSeats}>
-                                                    +
+                                                <button
+                                                    type="button"
+                                                    onClick={() => updateQty(tariff.key, "plus")}
+                                                    disabled={totalTickets >= classicRemainingSeats}
+                                                    aria-label={t("ticketing.tickets.increaseAria", {title: t(tariff.titleKey)})}
+                                                >
+                                                    <Plus aria-hidden="true"/>
                                                 </button>
                                             </div>
                                         </article>
@@ -462,16 +502,18 @@ export default function TicketingView({
                                     <button
                                         type="button"
                                         onClick={() => setPremiumOptionQty((prev) => Math.max(0, prev - 1))}
+                                        aria-label={t("ticketing.premium.decreaseAria")}
                                     >
-                                        -
+                                        <Minus aria-hidden="true"/>
                                     </button>
                                     <strong>{premiumOptionQty}</strong>
                                     <button
                                         type="button"
                                         onClick={() => setPremiumOptionQty((prev) => prev + 1)}
                                         disabled={premiumOptionQty >= maxVrSelectable}
+                                        aria-label={t("ticketing.premium.increaseAria")}
                                     >
-                                        +
+                                        <Plus aria-hidden="true"/>
                                     </button>
                                 </div>
                                 <p className="step-hint">{t("ticketing.tickets.capacityHint", {classic: classicRemainingSeats, vr: vrRemainingSeats})}</p>
@@ -548,9 +590,9 @@ export default function TicketingView({
                                             type="button"
                                             className="recap-icon-btn"
                                             aria-label={t("ticketing.recap.deleteAria")}
-                                            onClick={handleDeleteMainBooking}
+                                            onClick={() => requestDelete("ticketing.confirmDelete.mainBookingMessage", handleDeleteMainBooking)}
                                         >
-                                            &#128465;
+                                            <Trash aria-hidden="true"/>
                                         </button>
                                     </div>
                                     <small>
@@ -565,7 +607,7 @@ export default function TicketingView({
                                             aria-label={t("ticketing.recap.editAria")}
                                             onClick={handleEditMainBooking}
                                         >
-                                            &#9998;
+                                            <PencilSimple aria-hidden="true"/>
                                         </button>
                                     </div>
                                 </div>
@@ -582,9 +624,9 @@ export default function TicketingView({
                                                     type="button"
                                                     className="recap-icon-btn"
                                                     aria-label={t("ticketing.recap.deleteAria")}
-                                                    onClick={handleDeletePremiumOption}
+                                                    onClick={() => requestDelete("ticketing.confirmDelete.premiumOptionMessage", handleDeletePremiumOption)}
                                                 >
-                                                    &#128465;
+                                                    <Trash aria-hidden="true"/>
                                                 </button>
                                             </div>
                                             <small>{premiumOptionQty} {t("ticketing.recap.option")}</small>
@@ -596,7 +638,7 @@ export default function TicketingView({
                                                     aria-label={t("ticketing.recap.editAria")}
                                                     onClick={handleEditPremiumOption}
                                                 >
-                                                    &#9998;
+                                                    <PencilSimple aria-hidden="true"/>
                                                 </button>
                                             </div>
                                         </div>
@@ -788,7 +830,13 @@ export default function TicketingView({
                                 <div className="recap-line-main">
                                     <div className="recap-line-top">
                                         <span className="recap-label">{t("ticketing.recap.ticketLabel", {offer: selectedOffer})}</span>
-                                        <button type="button" className="recap-icon-btn" aria-label={t("ticketing.recap.deleteAria")}>🗑
+                                        <button
+                                            type="button"
+                                            className="recap-icon-btn"
+                                            aria-label={t("ticketing.recap.deleteAria")}
+                                            onClick={() => requestDelete("ticketing.confirmDelete.mainBookingMessage", handleDeleteMainBooking)}
+                                        >
+                                            <Trash aria-hidden="true"/>
                                         </button>
                                     </div>
                                     <small>
@@ -798,7 +846,13 @@ export default function TicketingView({
                                     </small>
                                     <div className="recap-line-bottom">
                                         <strong>{totalPrice}&#8364;</strong>
-                                        <button type="button" className="recap-icon-btn" aria-label={t("ticketing.recap.editAria")}>✎
+                                        <button
+                                            type="button"
+                                            className="recap-icon-btn"
+                                            aria-label={t("ticketing.recap.editAria")}
+                                            onClick={handleEditMainBooking}
+                                        >
+                                            <PencilSimple aria-hidden="true"/>
                                         </button>
                                     </div>
                                 </div>
@@ -811,13 +865,25 @@ export default function TicketingView({
                                     <div className="recap-line-main">
                                         <div className="recap-line-top">
                                             <span className="recap-label">{t("ticketing.recap.vrOption")}</span>
-                                            <button type="button" className="recap-icon-btn" aria-label={t("ticketing.recap.deleteAria")}>🗑
+                                            <button
+                                                type="button"
+                                                className="recap-icon-btn"
+                                                aria-label={t("ticketing.recap.deleteAria")}
+                                                onClick={() => requestDelete("ticketing.confirmDelete.premiumOptionMessage", handleDeletePremiumOption)}
+                                            >
+                                                <Trash aria-hidden="true"/>
                                             </button>
                                         </div>
                                         <small>{premiumOptionQty} {t("ticketing.recap.option")}</small>
                                         <div className="recap-line-bottom">
                                             <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
-                                            <button type="button" className="recap-icon-btn" aria-label={t("ticketing.recap.editAria")}>✎
+                                            <button
+                                                type="button"
+                                                className="recap-icon-btn"
+                                                aria-label={t("ticketing.recap.editAria")}
+                                                onClick={handleEditPremiumOption}
+                                            >
+                                                <PencilSimple aria-hidden="true"/>
                                             </button>
                                         </div>
                                     </div>
@@ -970,6 +1036,49 @@ export default function TicketingView({
                     </section>
                 </div>
             )}
+
+            {/* Toujours montée : transition sur opacity/pointer-events (pas visibility)
+                pour que l'animation de fermeture ait le temps de jouer, contenu neutralisé
+                par inert quand replié. */}
+            <div
+                className={`confirm-modal-overlay${isConfirmDeleteOpen ? " is-open" : ""}`}
+                onClick={closeConfirmDelete}
+            >
+                <section
+                    className="confirm-modal"
+                    ref={confirmDeleteDialogRef}
+                    role="alertdialog"
+                    aria-modal="true"
+                    aria-labelledby="confirm-delete-title"
+                    aria-describedby="confirm-delete-desc"
+                    tabIndex={-1}
+                    inert={!isConfirmDeleteOpen ? true : undefined}
+                    onClick={(event) => event.stopPropagation()}
+                >
+                    <header className="confirm-modal-head">
+                        <Warning aria-hidden="true" weight="fill"/>
+                        <h3 id="confirm-delete-title">{t("ticketing.confirmDelete.title")}</h3>
+                        <button type="button" className="confirm-modal-close" onClick={closeConfirmDelete}
+                                aria-label={t("ticketing.confirmDelete.close")}>
+                            <X aria-hidden="true"/>
+                        </button>
+                    </header>
+
+                    <p id="confirm-delete-desc">
+                        {confirmDeleteTarget ? t(confirmDeleteTarget.messageKey) : ""}
+                    </p>
+
+                    <footer className="confirm-modal-actions">
+                        <button type="button" className="holder-btn holder-btn--ghost" onClick={closeConfirmDelete}>
+                            {t("ticketing.nav.cancel")}
+                        </button>
+                        <button type="button" className="confirm-modal-danger" onClick={confirmDelete}>
+                            <Trash aria-hidden="true"/>
+                            {t("ticketing.recap.deleteAria")}
+                        </button>
+                    </footer>
+                </section>
+            </div>
         </div>
     );
 }
