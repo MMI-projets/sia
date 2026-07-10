@@ -107,7 +107,7 @@
     "timeGroup": {
       "morning": "Matin",
       "afternoon": "Après-midi",
-      "evening": "Nocturne"
+      "evening": "Soirée"
     },
     "slot": {
       "ariaLabel": "Choix horaire",
