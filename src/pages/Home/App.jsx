@@ -181,26 +181,34 @@ const Home = () => {
                             ))}
                         </figure>
 
-                        <ol className="hp-theme-list">
-                            {themeItems.map((item, index) => {
-                                const isCurrent = activeItem.label === item.label;
-                                const isOtherHovered = hoveredItem && hoveredItem.label !== item.label;
+                        <div className="hp-theme-col">
+                            <p className="hp-theme-kicker">{t("homepage.themesLabel")}</p>
+                            <ol className="hp-theme-list">
+                                {themeItems.map((item, index) => {
+                                    const isCurrent = activeItem.label === item.label;
+                                    const isOtherHovered = hoveredItem && hoveredItem.label !== item.label;
 
-                                return (
-                                    <li key={item.label}>
-                                        <Link
-                                            to={item.to}
-                                            className={`hp-theme-item ${isOtherHovered ? 'is-dimmed' : ''} ${isCurrent ? 'is-active' : ''}`}
-                                            onMouseEnter={() => setHoveredItem(item)}
-                                            onMouseLeave={() => setHoveredItem(null)}
-                                        >
-                                            <span className="hp-theme-index">{index + 1}</span>
-                                            <span>{t(`homepage.${item.label}`)}</span>
-                                        </Link>
-                                    </li>
-                                );
-                            })}
-                        </ol>
+                                    return (
+                                        <li key={item.label}>
+                                            <Link
+                                                to={item.to}
+                                                className={`hp-theme-item ${isOtherHovered ? 'is-dimmed' : ''} ${isCurrent ? 'is-active' : ''}`}
+                                                onMouseEnter={() => setHoveredItem(item)}
+                                                onMouseLeave={() => setHoveredItem(null)}
+                                            >
+                                                <span className="hp-theme-index">{index + 1}</span>
+                                                <span className="hp-theme-name">{t(`homepage.${item.label}`)}</span>
+                                                {/* Le texte du lien porte le sens ; la flèche n'est qu'un
+                                                    indice d'action, invisible aux technologies d'assistance. */}
+                                                <svg className="hp-theme-arrow" width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                                    <path d="M1 6h23M19 1l5 5-5 5" />
+                                                </svg>
+                                            </Link>
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                        </div>
                     </div>
 
                     <div className="hp-extended-row hp-extended-row--trailer">

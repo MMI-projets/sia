@@ -391,17 +391,55 @@
     perspective: 1000px;
 }
 
+.hp-theme-col {
+    width: min(100%, 420px);
+    justify-self: end;
+}
+
+/* Intitulé qui annonce la liste comme une navigation, pas comme une énumération
+   décorative. */
+.hp-theme-kicker {
+    margin: 0 0 18px;
+    font-family: 'RousseauDeco', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(232, 222, 196, 0.72);
+}
+
 .hp-theme-list {
     margin: 0;
     padding: 0;
     list-style: none;
     display: grid;
-    width: min(100%, 420px);
-    justify-self: end;
 }
 
 .hp-theme-list li {
     display: block;
+}
+
+/* La flèche est poussée à droite et n'apparaît franchement qu'au survol :
+   au repos elle reste un indice discret que la ligne mène quelque part. */
+.hp-theme-arrow {
+    margin-left: auto;
+    flex-shrink: 0;
+    opacity: 0.3;
+    transform: translateX(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.hp-theme-item:hover .hp-theme-arrow,
+.hp-theme-item:focus-visible .hp-theme-arrow,
+.hp-theme-item.is-active .hp-theme-arrow {
+    opacity: 1;
+    transform: translateX(0);
+    color: #f5d78e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hp-theme-arrow {
+        transition: none;
+    }
 }
 
 .hp-theme-item {
