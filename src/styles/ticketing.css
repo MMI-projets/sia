@@ -22,6 +22,23 @@
     #78a4be 50%,
     #4e8798 66%,
     #2f6f77 100%);
+
+    /* Échelle d'espacements : les marges posées au jugé (2, 6, 10, 14, 18, 22, 26,
+       30, 58px…) sont ramenées au multiple de 4 le plus proche pour retrouver un
+       rythme régulier. Les grands décalages qui calent l'illustration du pharaon
+       (identification-*) restent en dur : ce sont des coordonnées, pas un rythme. */
+    --tk-space-1: 4px;
+    --tk-space-2: 8px;
+    --tk-space-3: 12px;
+    --tk-space-4: 16px;
+    --tk-space-5: 20px;
+    --tk-space-6: 24px;
+    --tk-space-7: 28px;
+    --tk-space-8: 32px;
+    --tk-space-9: 36px;
+    --tk-space-10: 44px;
+    --tk-space-11: 52px;
+    --tk-space-12: 56px;
 }
 
 * {
@@ -37,19 +54,19 @@ body {
     height: 100%;
     width: 100%;
     color: var(--color-text);
-    padding: 44px 24px 56px;
+    padding: var(--tk-space-10) var(--tk-space-6) var(--tk-space-12);
     box-sizing: border-box;
     font-family: var(--font-title), serif;
 }
 
 .promo-import-banner {
     width: min(1220px, 100%);
-    margin: 0 auto 18px;
+    margin: 0 auto var(--tk-space-5);
     border: 1px solid rgba(61, 126, 132, 0.36);
     border-radius: 50em;
     background: rgba(61, 126, 132, 0.08);
     color: #225c62;
-    padding: 10px 16px;
+    padding: var(--tk-space-3) var(--tk-space-4);
     font-family: var(--font-copy), serif;
     font-size: 1rem;
     text-align: center;
@@ -61,7 +78,7 @@ body {
 
 .ticketing-hero {
     width: min(1100px, 100%);
-    margin: 0 auto 52px;
+    margin: 0 auto var(--tk-space-11);
 }
 
 .ticketing-hero h1 {
@@ -79,7 +96,7 @@ body {
 }
 
 .ticketing-hero > p {
-    margin: 26px 0 32px;
+    margin: var(--tk-space-7) 0 var(--tk-space-8);
     max-width: 520px;
     font-size: clamp(1.05rem, 2.5vw, 1.85rem);
     line-height: 1.25;
@@ -90,14 +107,14 @@ body {
 .offer-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(260px, 1fr));
-    gap: 30px;
+    gap: var(--tk-space-8);
 }
 
 .offer-card {
     background: var(--color-surface);
     border-radius: 16px;
     border: 1px solid var(--color-border);
-    padding: 18px;
+    padding: var(--tk-space-5);
     box-shadow: 0 10px 32px rgba(24, 56, 74, 0.08);
     display: flex;
     flex-direction: column;
@@ -117,7 +134,7 @@ body {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    gap: 22px;
+    gap: var(--tk-space-6);
 }
 
 .offer-card--selected .offer-visual {
@@ -132,7 +149,7 @@ body {
     border-radius: 10px;
     background-size: cover;
     background-position: center;
-    margin-bottom: 16px;
+    margin-bottom: var(--tk-space-4);
 }
 
 .offer-visual--standard {
@@ -146,7 +163,7 @@ body {
 .offer-card h2 {
     font-family: 'RousseauDeco', sans-serif;
     font-weight: 300;
-    margin: 0 0 10px;
+    margin: 0 0 var(--tk-space-3);
     font-size: 1.7rem;
     color: var(--ticketing-title-fallback);
     background-image: var(--ticketing-title-gradient);
@@ -157,7 +174,7 @@ body {
 }
 
 .offer-card h3 {
-    margin: 18px 0 8px;
+    margin: var(--tk-space-5) 0 var(--tk-space-2);
     font-size: 1.25rem;
     font-weight: 500;
     font-family: 'ITC Benguiat Std', serif;
@@ -173,11 +190,11 @@ body {
 
 .offer-card ul {
     margin: 0;
-    padding-left: 22px;
+    padding-left: var(--tk-space-6);
 }
 
 .offer-profile {
-    margin-top: 12px;
+    margin-top: var(--tk-space-3);
 }
 
 .ticket-cta {
@@ -189,7 +206,7 @@ body {
     background: var(--color-primary);
     /* #f8fbfe ne donnait que 4.47:1 sur le teal. Le blanc pur atteint 4.65:1. */
     color: #ffffff;
-    padding: 12px 22px;
+    padding: var(--tk-space-3) var(--tk-space-6);
     letter-spacing: 0.04em;
     font-weight: 700;
 }
@@ -202,14 +219,14 @@ body {
 .ticketing-step {
     width: min(1220px, 100%);
     margin: 0 auto;
-    padding: 18px 36px;
+    padding: var(--tk-space-5) var(--tk-space-9);
 }
 
 .step-topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: var(--tk-space-3);
 }
 
 .back-btn {
@@ -236,7 +253,7 @@ body {
 .btn-name {
     border: none;
     border-radius: 50em;
-    padding: 12px 18px;
+    padding: var(--tk-space-3) var(--tk-space-5);
     background: var(--btn-gold-gradient);
     color: var(--btn-gold-text);
 
@@ -255,7 +272,7 @@ body {
 
 .step-indicator {
     display: flex;
-    gap: 12px;
+    gap: var(--tk-space-3);
 }
 
 .step-badge {
@@ -276,7 +293,7 @@ body {
 }
 
 .step-title {
-    margin: 28px 0 8px;
+    margin: var(--tk-space-7) 0 var(--tk-space-2);
     display: inline-block;
     color: var(--ticketing-title-fallback);
     background-image: var(--ticketing-title-gradient);
@@ -288,7 +305,7 @@ body {
 }
 
 .step-reference {
-    margin: 0 0 22px;
+    margin: 0 0 var(--tk-space-6);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(1rem, 2.1vw, 2.4rem);
     color: #323232;
@@ -297,7 +314,7 @@ body {
 
 .step-block {
     border-top: 2px solid var(--color-border-strong);
-    padding: 20px 0 26px;
+    padding: var(--tk-space-5) 0 var(--tk-space-7);
 }
 
 .step-block-trigger {
@@ -325,7 +342,7 @@ body {
     font-size: 1.15rem;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--tk-space-2);
 }
 
 .step-block-icon {
@@ -335,7 +352,7 @@ body {
 }
 
 .step-block-content {
-    margin-top: 8px;
+    margin-top: var(--tk-space-2);
 }
 
 .step-block-content[hidden] {
@@ -357,7 +374,7 @@ body {
 }
 
 .step-block h3 {
-    margin: 0 0 8px;
+    margin: 0 0 var(--tk-space-2);
     font-size: clamp(1.2rem, 2.2vw, 2rem);
     font-weight: 500;
     color: var(--color-text);
@@ -374,9 +391,9 @@ body {
     display: grid;
     grid-template-columns: 26px 1fr 26px;
     align-items: center;
-    gap: 12px;
+    gap: var(--tk-space-3);
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: var(--tk-space-3);
 }
 
 .calendar-nav {
@@ -397,7 +414,7 @@ body {
     text-align: center;
     font-size: 0.73rem;
     color: #616161;
-    margin-bottom: 6px;
+    margin-bottom: var(--tk-space-2);
 }
 
 .calendar-cell {
@@ -441,18 +458,18 @@ body {
     width: min(600px, 100%);
     margin: 0 auto;
     display: grid;
-    gap: 12px;
+    gap: var(--tk-space-3);
 }
 
 .slot-group {
     display: grid;
     grid-template-columns: 92px 1fr;
     align-items: start;
-    gap: 14px;
+    gap: var(--tk-space-4);
 }
 
 .slot-group p {
-    margin: 8px 0 0;
+    margin: var(--tk-space-2) 0 0;
     font-size: 1rem;
     color: #313131;
 }
@@ -460,13 +477,13 @@ body {
 .slot-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(64px, 1fr));
-    gap: 6px;
+    gap: var(--tk-space-2);
 }
 
 .slot-btn {
     border: 1px solid #e5e5e8;
     border-radius: 3px;
-    padding: 8px 10px;
+    padding: var(--tk-space-2) var(--tk-space-3);
     background: #efeff1;
     color: #2a2d35;
     min-width: 0;
@@ -491,7 +508,7 @@ body {
 }
 
 .step-hint {
-    margin: 10px 0 0;
+    margin: var(--tk-space-3) 0 0;
     font-family: var(--font-copy);
     font-size: 0.95rem;
     color: var(--color-text-soft);
@@ -500,26 +517,26 @@ body {
 .tickets-layout {
     display: grid;
     grid-template-columns: 1fr 220px;
-    gap: 24px;
+    gap: var(--tk-space-6);
     align-items: start;
 }
 
 .tariff-list {
     display: grid;
-    gap: 12px;
+    gap: var(--tk-space-3);
 }
 
 .tariff-row {
     border-bottom: 1px solid #d9d9dd;
-    padding: 12px 0 18px;
+    padding: var(--tk-space-3) 0 var(--tk-space-5);
     display: grid;
     grid-template-columns: 1fr 190px;
     align-items: end;
-    gap: 14px;
+    gap: var(--tk-space-4);
 }
 
 .tariff-copy h4 {
-    margin: 0 0 4px;
+    margin: 0 0 var(--tk-space-1);
     font-size: 1.35rem;
     letter-spacing: 0.02em;
 }
@@ -535,7 +552,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 8px;
+    gap: var(--tk-space-2);
 }
 
 .tariff-control span {
@@ -567,9 +584,9 @@ body {
     border: 1px solid var(--color-border);
     border-radius: 18px;
     background: var(--color-surface-soft);
-    padding: 14px;
+    padding: var(--tk-space-4);
     display: grid;
-    gap: 10px;
+    gap: var(--tk-space-3);
 }
 
 .basket-card h4 {
@@ -592,7 +609,7 @@ body {
     background: rgba(16, 11, 16, 0.72);
     display: grid;
     place-items: center;
-    padding: 22px;
+    padding: var(--tk-space-6);
 }
 
 .holder-popup {
@@ -602,15 +619,15 @@ body {
     background: #ececee;
     border: 1px solid #d7d7da;
     box-shadow: 0 24px 62px rgba(0, 0, 0, 0.28);
-    padding: 28px;
+    padding: var(--tk-space-7);
 }
 
 .holder-popup-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 8px;
+    gap: var(--tk-space-4);
+    margin-bottom: var(--tk-space-2);
 }
 
 .holder-popup-head h3 {
@@ -629,23 +646,23 @@ body {
 }
 
 .holder-popup > p {
-    margin: 0 0 18px;
+    margin: 0 0 var(--tk-space-5);
     color: var(--color-text-soft);
 }
 
 .holder-popup-list {
     display: grid;
-    gap: 14px;
+    gap: var(--tk-space-4);
 }
 
 .holder-ticket-card {
     background: #e5e5e7;
     border: 1px solid #dddddf;
-    padding: 16px;
+    padding: var(--tk-space-4);
 }
 
 .holder-ticket-card h4 {
-    margin: 0 0 10px;
+    margin: 0 0 var(--tk-space-3);
     font-size: 1.35rem;
     letter-spacing: 0.03em;
 }
@@ -653,12 +670,12 @@ body {
 .holder-fields {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: var(--tk-space-4);
 }
 
 .holder-fields label {
     display: grid;
-    gap: 6px;
+    gap: var(--tk-space-2);
     color: #2a2b2f;
     font-weight: 600;
 }
@@ -668,22 +685,22 @@ body {
     border: 1px solid #9a9da3;
     background: #f6f6f7;
     border-radius: 6px;
-    padding: 10px 12px;
+    padding: var(--tk-space-3) var(--tk-space-3);
     font-size: 1rem;
 }
 
 .holder-popup-actions {
-    margin-top: 20px;
+    margin-top: var(--tk-space-5);
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
+    gap: var(--tk-space-3);
 }
 
 .holder-btn {
     border: none;
     border-radius: 50em;
     min-height: 42px;
-    padding: 0 18px;
+    padding: 0 var(--tk-space-5);
 
     font-weight: 700;
 }
@@ -699,11 +716,11 @@ body {
 }
 
 .step-footer {
-    margin-top: 20px;
+    margin-top: var(--tk-space-5);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: var(--tk-space-3);
 }
 
 .step-footer p {
@@ -748,10 +765,10 @@ body {
 }
 
 .premium-layout {
-    margin-top: 18px;
+    margin-top: var(--tk-space-5);
     display: grid;
     grid-template-columns: minmax(0, 1fr) 240px;
-    gap: 24px;
+    gap: var(--tk-space-6);
     align-items: start;
 }
 
@@ -771,25 +788,25 @@ body {
 }
 
 .premium-option-content {
-    padding: 28px 22px 18px;
+    padding: var(--tk-space-7) var(--tk-space-6) var(--tk-space-5);
 }
 
 .premium-option-content h3 {
-    margin: 0 0 10px;
+    margin: 0 0 var(--tk-space-3);
     color: var(--color-primary);
     font-family: var(--font-title);
     font-size: clamp(1.5rem, 2.2vw, 2.15rem);
 }
 
 .premium-option-content p {
-    margin: 0 0 14px;
+    margin: 0 0 var(--tk-space-4);
     font-family: var(--font-copy);
     color: #33373b;
 }
 
 .premium-option-content ul {
-    margin: 0 0 16px;
-    padding-left: 22px;
+    margin: 0 0 var(--tk-space-4);
+    padding-left: var(--tk-space-6);
     font-family: var(--font-copy);
 }
 
@@ -797,12 +814,12 @@ body {
     border: 2px solid var(--color-primary);
     background: var(--color-surface-soft);
     width: min(420px, 100%);
-    padding: 12px 14px;
-    margin-bottom: 16px;
+    padding: var(--tk-space-3) var(--tk-space-4);
+    margin-bottom: var(--tk-space-4);
 }
 
 .premium-box p {
-    margin: 0 0 10px;
+    margin: 0 0 var(--tk-space-3);
 }
 
 .premium-box ul {
@@ -810,11 +827,11 @@ body {
 }
 
 .premium-option-controls {
-    margin-top: 10px;
+    margin-top: var(--tk-space-3);
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
+    gap: var(--tk-space-3);
 }
 
 .premium-option-controls button {
@@ -838,7 +855,7 @@ body {
 
 .premium-baskets {
     display: grid;
-    gap: 14px;
+    gap: var(--tk-space-4);
 }
 
 .basket-card--compact {
@@ -857,7 +874,7 @@ body {
     border: none;
     border-top: 1px solid #d2d2d6;
     width: 100%;
-    margin: 4px 0;
+    margin: var(--tk-space-1) 0;
 }
 
 .basket-total {
@@ -875,7 +892,7 @@ body {
 .recap-wrapper {
     display: flex;
     justify-content: center;
-    padding: 12px 0 28px;
+    padding: var(--tk-space-3) 0 var(--tk-space-7);
 }
 
 .recap-card {
@@ -883,11 +900,11 @@ body {
     background: #fff;
     border-radius: 18px;
     box-shadow: 0 8px 36px rgba(18, 38, 52, 0.13);
-    padding: 28px 36px 24px;
+    padding: var(--tk-space-7) var(--tk-space-9) var(--tk-space-6);
 }
 
 .recap-card h3 {
-    margin: 0 0 20px;
+    margin: 0 0 var(--tk-space-5);
     font-family: var(--font-title);
     font-size: clamp(1.2rem, 2vw, 1.75rem);
     color: var(--color-primary);
@@ -895,12 +912,12 @@ body {
 }
 
 .recap-line {
-    padding: 10px 0;
+    padding: var(--tk-space-3) 0;
 }
 
 .recap-line-main {
     display: grid;
-    gap: 4px;
+    gap: var(--tk-space-1);
 }
 
 .recap-line-top {
@@ -920,7 +937,7 @@ body {
     background: transparent;
     color: #5a5a5f;
     font-size: 1.1rem;
-    padding: 0 2px;
+    padding: 0 var(--tk-space-1);
     cursor: pointer;
     line-height: 1;
 }
@@ -935,7 +952,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 4px;
+    margin-top: var(--tk-space-1);
 }
 
 .recap-line-bottom strong {
@@ -945,12 +962,12 @@ body {
 .recap-separator {
     border: none;
     border-top: 1px solid #e2e2e6;
-    margin: 4px 0;
+    margin: var(--tk-space-1) 0;
 }
 
 .recap-total {
     text-align: right;
-    margin-top: 14px;
+    margin-top: var(--tk-space-4);
     font-family: var(--font-title);
     font-size: clamp(1.2rem, 2.2vw, 1.8rem);
     color: var(--color-info);
@@ -968,10 +985,10 @@ body {
 }
 
 .identification-layout {
-    margin-top: 18px;
+    margin-top: var(--tk-space-5);
     display: grid;
     grid-template-columns: minmax(0, 1fr) 190px;
-    gap: 58px;
+    gap: var(--tk-space-12);
     align-items: start;
 }
 
@@ -1106,7 +1123,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
+    gap: var(--tk-space-5);
     width: min(460px, 100%);
 }
 
@@ -1117,7 +1134,7 @@ body {
     border-radius: 50em;
     border: 1px solid #2b2c30;
     background: transparent;
-    padding: 0 18px;
+    padding: 0 var(--tk-space-5);
     font-family: var(--font-copy);
     font-size: 1.08rem;
     line-height: 1;
@@ -1172,7 +1189,7 @@ body {
 }
 
 .identification-form .next-btn {
-    margin-top: 20px;
+    margin-top: var(--tk-space-5);
     min-width: 200px;
     min-height: 48px;
     letter-spacing: 0.04em;
@@ -1186,12 +1203,12 @@ body {
     border-radius: 16px;
     background: #efefef;
     margin-top: 90px;
-    padding: 10px;
-    gap: 8px;
+    padding: var(--tk-space-3);
+    gap: var(--tk-space-2);
 }
 
 .basket-card--id h4 {
-    margin-bottom: 8px;
+    margin-bottom: var(--tk-space-2);
     font-size: 0.98rem;
 }
 
@@ -1217,7 +1234,7 @@ body {
     border: none;
     border-top: 1px solid #d3d4d8;
     width: 100%;
-    margin: 2px 0;
+    margin: var(--tk-space-1) 0;
 }
 
 .payment-wrapper {
@@ -1232,8 +1249,8 @@ body {
 }
 
 .payment-line {
-    padding-top: 18px;
-    padding-bottom: 18px;
+    padding-top: var(--tk-space-5);
+    padding-bottom: var(--tk-space-5);
 }
 
 .step-footer--pay {
@@ -1246,7 +1263,7 @@ body {
     align-content: center;
     justify-items: center;
     text-align: center;
-    gap: 18px;
+    gap: var(--tk-space-5);
 }
 
 .ticketing-step--success .step-title {
@@ -1254,7 +1271,7 @@ body {
 }
 
 .success-copy {
-    margin: 12px 0 8px;
+    margin: var(--tk-space-3) 0 var(--tk-space-2);
     font-family: var(--font-copy);
     font-size: clamp(1.75rem, 2vw, 2.2rem);
     line-height: 1.25;
@@ -1276,7 +1293,7 @@ body {
 
 .success-actions {
     display: grid;
-    gap: 14px;
+    gap: var(--tk-space-4);
     justify-items: center;
 }
 
@@ -1296,23 +1313,23 @@ body {
 }
 
 .bookings-panel {
-    margin-top: 26px;
+    margin-top: var(--tk-space-7);
     border: 1px solid var(--color-border);
     border-radius: 12px;
-    padding: 16px;
+    padding: var(--tk-space-4);
     background: var(--color-surface);
 }
 
 .bookings-panel h3 {
-    margin: 0 0 12px;
+    margin: 0 0 var(--tk-space-3);
 }
 
 .booking-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding: 12px 0;
+    gap: var(--tk-space-3);
+    padding: var(--tk-space-3) 0;
     border-top: 1px solid var(--color-border);
 }
 
@@ -1323,20 +1340,20 @@ body {
 
 .booking-row-main {
     display: grid;
-    gap: 4px;
+    gap: var(--tk-space-1);
 }
 
 .booking-row-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--tk-space-2);
     flex-wrap: wrap;
     justify-content: flex-end;
 }
 
 .booking-status {
     border-radius: 50em;
-    padding: 4px 10px;
+    padding: var(--tk-space-1) var(--tk-space-3);
     font-size: 0.8rem;
 
     letter-spacing: 0.03em;
@@ -1345,7 +1362,7 @@ body {
 
 .success-secondary-actions {
     display: flex;
-    gap: 14px;
+    gap: var(--tk-space-4);
     justify-content: center;
     flex-wrap: wrap;
 }
@@ -1362,7 +1379,7 @@ body {
 
     .offer-card--selected .offer-visual {
         width: 100%;
-        margin-bottom: 16px;
+        margin-bottom: var(--tk-space-4);
     }
 
     .step-topbar {
@@ -1390,7 +1407,7 @@ body {
 
     .identification-layout {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: var(--tk-space-5);
     }
 
     .identification-card {
@@ -1470,7 +1487,7 @@ body {
     }
 
     .holder-popup {
-        padding: 18px;
+        padding: var(--tk-space-5);
     }
 
     .holder-fields {
