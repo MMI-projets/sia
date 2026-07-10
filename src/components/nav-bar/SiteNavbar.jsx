@@ -54,15 +54,7 @@ export default function SiteNavbar({
     logoOnDark,
 }) {
     const preset = THEMES[theme] ?? THEMES.light;
-
-    /* Les props manuelles écrasent le preset si fournies */
-    const resolved = {
-        backgroundColor: backgroundColor ?? preset.backgroundColor,
-        linkColor: linkColor ?? preset.linkColor,
-        activeColor: activeColor ?? preset.activeColor,
-        langColor: langColor ?? preset.langColor,
-        logoOnDark: logoOnDark ?? preset.logoOnDark,
-    };
+    const isHomepage = className.split(" ").includes("homepage");
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isWorksOpen, setIsWorksOpen] = useState(false);
@@ -172,6 +164,22 @@ export default function SiteNavbar({
     }, [isDrawerOpen]);
 
 
+    // Sur la home, la barre est transparente et habillée pour le hero sombre :
+    // texte clair, socles sombres sous les boutons. Une fois défilée, elle prend
+    // un fond clair — le logo est un chat noir, il disparaîtrait sur du sombre.
+    // Les surcharges manuelles de la home ne valent donc que tant qu'on est en haut.
+    const useLightBar = isHomepage && isScrolled;
+
+    const resolved = useLightBar
+        ? { ...THEMES.light, backgroundColor: "#f5f5f5" }
+        : {
+            backgroundColor: backgroundColor ?? preset.backgroundColor,
+            linkColor: linkColor ?? preset.linkColor,
+            activeColor: activeColor ?? preset.activeColor,
+            langColor: langColor ?? preset.langColor,
+            logoOnDark: logoOnDark ?? preset.logoOnDark,
+        };
+
     const cssVars = {
         "--site-nav-page-bg": resolved.backgroundColor,
         "--site-nav-link-color": resolved.linkColor,
@@ -181,7 +189,7 @@ export default function SiteNavbar({
 
     // Ensure 'homepage' class is present on the nav DOM node if passed in className
     const extraClasses = className.split(" ").filter(Boolean);
-    const homepageClass = extraClasses.includes("homepage") ? "homepage" : "";
+    const homepageClass = isHomepage ? "homepage" : "";
     // `is-scrolled` est volontairement une classe globale et non une classe de
     // module : homepage.css et section.css doivent pouvoir la cibler.
     const navClassName = [

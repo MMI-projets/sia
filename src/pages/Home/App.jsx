@@ -16,7 +16,7 @@ const PODCAST_SRC = "/podcast/between-the-lines.mp3";
 const PODCAST_ARTWORK = "/trailer/teaser_poster.webp";
 
 function formatTime(seconds) {
-    if (!Number.isFinite(seconds)) return "0:00";
+    if (!Number.isFinite(seconds) || seconds <= 0) return "--:--";
     const total = Math.floor(seconds);
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
@@ -66,6 +66,7 @@ const Home = () => {
     const audioRef = useRef(null);
 
     const activeItem = hoveredItem || themeItems[0];
+    const hasAudioDuration = Number.isFinite(audioDuration) && audioDuration > 0;
 
     const handleVideoPlay = () => {
         if (videoRef.current) {
@@ -245,23 +246,27 @@ const Home = () => {
                             </figcaption>
 
                             <div className="hp-podcast-controls">
-                                <span className="hp-podcast-time">{formatTime(audioTime)}</span>
+                                <span className="hp-podcast-time">{hasAudioDuration ? formatTime(audioTime) : "--:--"}</span>
 
                                 {/* Le lecteur natif est masqué : sans cette glissière on
-                                    perdrait toute navigation dans une piste de 40 minutes. */}
+                                    perdrait toute navigation dans une piste de 40 minutes.
+                                    Tant que les métadonnées ne sont pas arrivées, la durée
+                                    est inconnue : un max à 0 en ferait un contrôle mort. */}
                                 <input
                                     type="range"
                                     className="hp-podcast-seek"
                                     min={0}
-                                    max={audioDuration || 0}
+                                    max={hasAudioDuration ? audioDuration : 1}
                                     step={1}
                                     value={audioTime}
                                     onChange={seekAudio}
+                                    disabled={!hasAudioDuration}
                                     aria-label={t("homepage.podcastSeek")}
                                     aria-valuetext={`${formatTime(audioTime)} / ${formatTime(audioDuration)}`}
                                 />
 
                                 <span className="hp-podcast-time">{formatTime(audioDuration)}</span>
+
 
                                 <button
                                     type="button"

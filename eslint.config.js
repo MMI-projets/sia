@@ -6,7 +6,8 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   // public/draco : décodeur WASM généré, copié depuis three. Rien à y linter.
-  globalIgnores(['dist', 'public/draco']),
+  // .claude : worktrees des sous-agents, avec leur propre dist/ et node_modules.
+  globalIgnores(['dist', 'public/draco', '.claude']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
