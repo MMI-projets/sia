@@ -39,6 +39,28 @@
     z-index: 1;
 }
 
+/* Le titre est blanc. Il ne posait pas de problème tant qu'il n'apparaissait
+   qu'au crépuscule ; visible dès l'arrivée, il retombe sur le sable (2,11:1) ou
+   le ciel (1,52:1), sous les 3:1 exigés même pour du grand texte.
+   Ce voile couvre tout le hero et s'éteint sur les bords, plutôt que de dessiner
+   un halo autour du seul bloc de texte. Il est porté par .hp-scene-pin et non
+   par .hp-hero-overlay, que GSAP translate au scroll : le voile doit rester fixe.
+   z-index 5 : au-dessus du canvas (0), sous le contenu de l'overlay (10). */
+.hp-scene-pin::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse 78% 62% at 50% 46%,
+        rgba(0, 0, 0, 0.62) 0%,
+        rgba(0, 0, 0, 0.5) 34%,
+        rgba(0, 0, 0, 0.24) 68%,
+        rgba(0, 0, 0, 0) 100%
+    );
+}
+
 .hp-scene-placeholder {
     position: absolute;
     inset: 0;
@@ -254,25 +276,6 @@
     text-align: center;
 }
 
-/* Le titre est blanc. Il ne posait pas de problème tant qu'il n'apparaissait
-   qu'au crépuscule ; visible dès l'arrivée, il retombe sur le sable (2,11:1) ou
-   le ciel (1,52:1), sous les 3:1 exigés même pour du grand texte. Ce halo, calé
-   sur le bloc de texte plutôt que sur tout le hero, porte le pire cas — le ciel —
-   au-delà des 4,5:1 que réclame le sous-titre. Il s'efface avant ses bords. */
-.hp-hero-copy::before {
-    content: '';
-    position: absolute;
-    inset: -48px -110px;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(0, 0, 0, 0.55) 0%,
-        rgba(0, 0, 0, 0.5) 42%,
-        rgba(0, 0, 0, 0) 74%
-    );
-}
-
 .hp-hero-title {
     margin: 0 0 8px;
     font-family: 'RousseauDeco', sans-serif;
@@ -346,9 +349,8 @@
 .hp-comic-spotlight {
     position: relative;
     margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: grid;
+    place-items: center;
     perspective: 1000px;
 }
 
@@ -566,34 +568,34 @@
     z-index: 5;
 }
 
-.hp-comic-spotlight img {
+/* Les quatre planches occupent la même cellule de grille : la figure se
+   dimensionne sur la plus haute et rien ne bouge quand on change de thème.
+   Chaque image porte sa propre inclinaison et sa propre ombre, posées en
+   variables par le JSX. */
+.hp-comic-image {
+    grid-area: 1 / 1;
     width: 100%;
     max-width: 430px;
     height: auto;
     border-radius: 4px;
-    transform: rotate(var(--theme-rotate, 0deg)) scale(1);
-    filter: drop-shadow(0 15px 30px var(--theme-shadow, rgba(0,0,0,0.5)));
+    transform: rotate(var(--theme-rotate, 0deg)) scale(0.985);
+    filter: drop-shadow(0 15px 30px var(--theme-shadow, rgba(0, 0, 0, 0.5)));
+    opacity: 0;
     transition:
-            transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
-            filter 0.6s ease,
-            opacity 0.4s ease;
-    will-change: transform, filter;
-    animation: image-pop 0.5s ease-out;
+            opacity 0.5s ease,
+            transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@keyframes image-pop {
-    from { opacity: 0.6; transform: scale(0.98) rotate(0deg); }
-    to { opacity: 1; transform: rotate(var(--theme-rotate)) scale(1); }
+.hp-comic-image.is-visible {
+    opacity: 1;
+    transform: rotate(var(--theme-rotate, 0deg)) scale(1);
 }
 
-.hp-comic-spotlight.theme-immersion img {
-    transform: scale(1.02);
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
-}
-
-.hp-comic-spotlight.theme-planches img {
-    filter: drop-shadow(0 0 15px rgba(199, 153, 74, 0.4));
-    transform: scale(1.02) rotate(1deg);
+@media (prefers-reduced-motion: reduce) {
+    .hp-comic-image {
+        transition: opacity 0.01ms;
+        transform: rotate(var(--theme-rotate, 0deg));
+    }
 }
 
 .hp-dot-container {
@@ -658,88 +660,165 @@
     max-width: 520px;
 }
 
-.hp-podcast-player-container {
+/* Carte podcast : la jaquette occupe toute la surface, le titre se pose dessus
+   en haut, les contrôles en bas. Un voile dégradé assure la lisibilité des deux
+   par-dessus n'importe quelle image. */
+.hp-podcast-card {
     position: relative;
+    margin: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: 18px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #101012;
+}
+
+.hp-podcast-artwork {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hp-podcast-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.62) 0%,
+            rgba(0, 0, 0, 0.18) 34%,
+            rgba(0, 0, 0, 0.28) 58%,
+            rgba(0, 0, 0, 0.86) 100%
+    );
+}
+
+.hp-podcast-meta {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: grid;
+    gap: 6px;
+    padding: 22px 22px 0;
+    text-align: left;
+}
+
+.hp-podcast-kicker {
+    font-family: 'RousseauDeco', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245, 215, 142, 0.92);
+}
+
+.hp-podcast-title {
+    font-family: 'ITC Benguiat Std', serif;
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    line-height: 1.15;
+    color: #fff;
+}
+
+.hp-podcast-controls {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    padding: 34px 26px;
-    border-radius: 26px;
-    background:
-            linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow:
-            0 10px 40px rgba(0, 0, 0, 0.25),
-            inset 0 0 20px rgba(255,255,255,0.03);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    gap: 10px;
+    padding: 18px 18px 18px 22px;
+}
+
+.hp-podcast-time {
+    font-family: 'RousseauDeco', sans-serif;
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.78);
+    flex: none;
+}
+
+.hp-podcast-seek {
+    flex: 1;
+    min-width: 0;
+    height: 4px;
+    appearance: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+}
+
+.hp-podcast-seek::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+}
+
+.hp-podcast-seek::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+}
+
+.hp-podcast-seek:focus-visible {
+    outline: 2px solid #f5d78e;
+    outline-offset: 4px;
 }
 
 .hp-podcast-play {
-    position: relative;
-    width: 82px;
-    height: 82px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
     border-radius: 999px;
-    background: linear-gradient(145deg, #ffffff, #e8e8e8);
     border: none;
-    box-shadow:
-            0 6px 18px rgba(0, 0, 0, 0.25),
-            inset 0 2px 4px rgba(255,255,255,0.4);
-    transition: transform 0.25s ease;
+    cursor: pointer;
+    background: #fff;
+    color: #101012;
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.hp-podcast-play:hover {
-    transform: scale(1.08);
+.hp-podcast-play svg {
+    width: 24px;
+    height: 24px;
+    /* Le triangle de lecture paraît décentré s'il est calé sur son propre
+       centre géométrique. */
+    margin-left: 2px;
 }
 
-.hp-podcast-play::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-35%, -50%);
-    border-top: 15px solid transparent;
-    border-bottom: 15px solid transparent;
-    border-left: 26px solid rgba(20, 24, 30, 0.9);
+.hp-podcast-play.is-playing svg {
+    margin-left: 0;
+}
+
+.hp-podcast-play:hover,
+.hp-podcast-play:focus-visible {
+    transform: scale(1.06);
 }
 
 .hp-podcast-play.is-playing {
-    background: linear-gradient(145deg, #d4af37, #f1d27a);
+    background: #f5d78e;
 }
 
-.hp-podcast-play.is-playing::before {
-    width: 16px;
-    height: 20px;
-    border: none;
-    background: rgba(20, 24, 30, 0.9);
-    clip-path: polygon(
-            0 0, 35% 0, 35% 100%, 0 100%,
-            65% 0, 100% 0, 100% 100%, 65% 100%
-    );
-    transform: translate(-50%, -50%);
-}
-
-.hp-audio-element {
-    margin-top: 26px;
-    width: 100%;
-    height: 42px;
-    filter: brightness(0.9) contrast(1.1);
-    opacity: 0.85;
-    transition: opacity 0.2s ease;
-}
-
-.hp-audio-element:hover {
-    opacity: 1;
-}
-
-.hp-podcast-label {
-    margin-top: 18px;
-    font-family: 'RousseauDeco', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(232, 222, 196, 0.75);
+@media (prefers-reduced-motion: reduce) {
+    .hp-podcast-play {
+        transition: none;
+    }
+    .hp-podcast-play:hover,
+    .hp-podcast-play:focus-visible {
+        transform: none;
+    }
 }
 /* =========================================
    LOCATION / PRACTICAL INFO CARD
@@ -900,8 +979,22 @@
         max-width: 100%;
     }
 
-    .hp-podcast-player-container {
-        padding: 26px 18px;
+    /* Le texte de la section est centré en mobile ; la carte, elle, garde son
+       titre et ses contrôles alignés à gauche. */
+    .hp-podcast-card {
+        justify-self: center;
+        width: min(360px, 100%);
+        text-align: left;
+    }
+
+    .hp-podcast-controls {
+        padding: 14px 14px 14px 18px;
+        gap: 8px;
+    }
+
+    .hp-podcast-play {
+        width: 46px;
+        height: 46px;
     }
 }
 

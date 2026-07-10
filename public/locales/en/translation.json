@@ -619,5 +619,13 @@
   },
   "nav.closeMenu": "Close the menu",
   "nav.openMenu": "Open the menu",
-  "nav.close": "Close"
+  "nav.close": "Close",
+  "nav.language": "Language",
+  "nav.languageFr": "Français",
+  "nav.languageEn": "English",
+  "homepage.podcastKicker": "Podcast",
+  "homepage.podcastEpisode": "Between the Lines",
+  "homepage.podcastPlay": "Play the podcast",
+  "homepage.podcastPause": "Pause the podcast",
+  "homepage.podcastSeek": "Podcast position"
 }

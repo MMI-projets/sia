@@ -16,6 +16,11 @@ const WORKS_LINKS = [
     { to: "/a-propos", labelKey: "nav.about" },
 ];
 
+const LANGUAGES = [
+    { code: "fr", labelKey: "nav.languageFr" },
+    { code: "en", labelKey: "nav.languageEn" },
+];
+
 // Doit rester aligné sur la media query de siteNavbar.module.css.
 const COLLAPSED_NAV_QUERY = "(max-width: 1024px)";
 
@@ -61,13 +66,18 @@ export default function SiteNavbar({
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isWorksOpen, setIsWorksOpen] = useState(false);
+    const [isLangOpen, setIsLangOpen] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     // Sous 1024px le menu est repliable ; au-dessus il est toujours déployé.
     const [isCollapsible, setIsCollapsible] = useState(
         () => typeof window !== "undefined" && window.matchMedia(COLLAPSED_NAV_QUERY).matches
     );
     const worksRef = useRef(null);
+    const langRef = useRef(null);
     const { t, i18n } = useTranslation();
+
+    // i18n.language peut valoir "fr-FR" ; resolvedLanguage retombe sur "fr".
+    const currentLang = i18n.resolvedLanguage ?? "fr";
 
     useEffect(() => {
         const mql = window.matchMedia(COLLAPSED_NAV_QUERY);
@@ -96,9 +106,17 @@ export default function SiteNavbar({
     useEffect(() => {
         const onOutside = (e) => {
             if (!worksRef.current?.contains(e.target)) setIsWorksOpen(false);
+            if (!langRef.current?.contains(e.target)) setIsLangOpen(false);
         };
         const onEscape = (e) => {
-            if (e.key === "Escape") setIsWorksOpen(false);
+            if (e.key !== "Escape") return;
+            setIsWorksOpen(false);
+            // Échap referme le sélecteur : le focus doit revenir à son
+            // déclencheur, sinon il retombe sur <body> (WCAG 2.4.3).
+            setIsLangOpen((open) => {
+                if (open) langRef.current?.querySelector("button")?.focus();
+                return false;
+            });
         };
         document.addEventListener("mousedown", onOutside);
         document.addEventListener("keydown", onEscape);
@@ -110,13 +128,21 @@ export default function SiteNavbar({
 
     const closeAll = () => {
         setIsWorksOpen(false);
+        setIsLangOpen(false);
         setIsMenuOpen(false);
     };
 
     const closeMenu = useCallback(() => {
         setIsWorksOpen(false);
+        setIsLangOpen(false);
         setIsMenuOpen(false);
     }, []);
+
+    const selectLanguage = (code) => {
+        i18n.changeLanguage(code);
+        setIsLangOpen(false);
+        langRef.current?.querySelector("button")?.focus();
+    };
 
     // Échap, focus déplacé dans le tiroir, piégé dedans, puis rendu au burger.
     // Inactif au-dessus de 1024px, où le menu n'est pas un dialogue.
@@ -302,13 +328,59 @@ export default function SiteNavbar({
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                 </Link>
-                <button
-                    type="button"
-                    className={NavStyles.siteLangBtn}
-                    onClick={() => i18n.changeLanguage(i18n.language === "fr" ? "en" : "fr")}
-                >
-                    {i18n.language === "fr" ? "EN" : "FR"}
-                </button>
+                <div className={NavStyles.siteLangSelect} ref={langRef}>
+                    <button
+                        type="button"
+                        className={NavStyles.siteLangBtn}
+                        aria-haspopup="true"
+                        aria-expanded={isLangOpen}
+                        aria-controls="site-lang-menu"
+                        // Le bouton n'affiche qu'un code à deux lettres : sans nom
+                        // accessible explicite, il s'annonce « FR bouton ».
+                        aria-label={t("nav.language")}
+                        onClick={() => setIsLangOpen((o) => !o)}
+                    >
+                        <span aria-hidden="true">{currentLang.toUpperCase()}</span>
+                        <svg
+                            className={NavStyles.siteLangChevron}
+                            width="10"
+                            height="6"
+                            viewBox="0 0 10 6"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M1 1 5 5l4-4" />
+                        </svg>
+                    </button>
+
+                    <div
+                        id="site-lang-menu"
+                        className={`${NavStyles.siteLangMenu}${isLangOpen ? ` ${NavStyles.siteLangMenuOpen}` : ""}`}
+                        role="menu"
+                        aria-label={t("nav.language")}
+                        // Replié, le menu reste dans le DOM pour pouvoir s'animer :
+                        // inert le retire du parcours clavier et des lecteurs d'écran.
+                        inert={!isLangOpen}
+                    >
+                        {LANGUAGES.map((language) => (
+                            <button
+                                key={language.code}
+                                type="button"
+                                role="menuitemradio"
+                                aria-checked={language.code === currentLang}
+                                lang={language.code}
+                                className={`${NavStyles.siteLangOption}${language.code === currentLang ? ` ${NavStyles.siteLangOptionActive}` : ""}`}
+                                onClick={() => selectLanguage(language.code)}
+                            >
+                                {t(language.labelKey)}
+                            </button>
+                        ))}
+                    </div>
+                </div>
             </div>
         </header>
     );

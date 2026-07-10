@@ -86,7 +86,10 @@
   letter-spacing: 0.13em;
   text-decoration: none;
   color: var(--site-nav-link-color, rgba(0, 0, 0, 0.76));
-  padding-bottom: 5px;
+  /* text-box: trim-both rogne la boîte à la hauteur de capitale : le bas du lien
+     tombe donc sur la ligne de base. C'est ce padding qui creuse l'écart entre
+     le texte et la pastille active, pas une marge sur la pastille. */
+  padding-bottom: 12px;
   position: relative;
   transition: color 0.28s cubic-bezier(.4,0,.2,1), background 0.28s cubic-bezier(.4,0,.2,1), box-shadow 0.28s cubic-bezier(.4,0,.2,1), transform 0.22s cubic-bezier(.4,0,.2,1);
 }
@@ -304,7 +307,14 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
+.siteLangSelect {
+  position: relative;
+}
+
 .siteLangBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: transparent;
   border: none;
   justify-self: end;
@@ -320,6 +330,77 @@
 
 .siteLangBtn:hover {
   color: var(--site-nav-active-color, #000);
+}
+
+.siteLangChevron {
+  transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+}
+
+.siteLangBtn[aria-expanded="true"] .siteLangChevron {
+  transform: rotate(180deg);
+}
+
+/* Le sélecteur est en bout de barre : un menu centré déborderait à droite.
+   Il s'aligne donc sur le bord droit du bouton. */
+.siteLangMenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  transform: translateY(12px);
+  min-width: 160px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--site-nav-active-color, #000000) 35%, transparent);
+  background: color-mix(in srgb, var(--site-nav-page-bg, #f5f5f5) 95%, #000 5%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+  display: grid;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(.4,0,.2,1), transform 0.32s cubic-bezier(.4,0,.2,1);
+}
+
+.siteLangMenuOpen {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.siteLangOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: "RousseauDeco", "Times New Roman", serif;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--site-nav-link-color, rgba(0, 0, 0, 0.76));
+  text-box: trim-both cap alphabetic;
+}
+
+.siteLangOption:hover,
+.siteLangOption:focus-visible,
+.siteLangOptionActive {
+  background: color-mix(in srgb, var(--site-nav-active-color, #000000) 10%, transparent);
+  color: var(--site-nav-active-color, #000000);
+}
+
+/* La coche double l'état aria-checked pour qui ne lit pas l'ARIA. */
+.siteLangOptionActive::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
 }
 
 .siteLoginBtn {
@@ -360,6 +441,16 @@
 :global(.homepage) .siteLangBtn {
   border-radius: 999px;
   padding: 8px 14px;
+}
+
+/* Sur la home, --site-nav-page-bg vaut "transparent" : le color-mix qui sert de
+   fond aux panneaux déroulants rendait un voile quasi invisible, et les options
+   se lisaient par-dessus le hero 3D. On leur pose le même fond opaque que le
+   tiroir mobile. */
+:global(.homepage) .siteSelectMenu,
+:global(.homepage) .siteLangMenu {
+  background: #101012;
+  border-color: rgba(245, 215, 142, 0.28);
 }
 
 :global(.homepage) .siteLoginBtn:hover,
