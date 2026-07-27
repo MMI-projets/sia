@@ -385,7 +385,6 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }, t = (key) => ke
 
         if (playerInput[currentIndex] !== correctSequence[currentIndex]) {
             playerInput = [];
-            console.log("Les portes du tombeau risquent de se refermer, recommencez !");
             onProgress({
                 type: 'error',
                 found: 0,
@@ -420,7 +419,6 @@ export const creatRoom1 = (scene, onWin, onProgress = () => { }, t = (key) => ke
 
         if (playerInput.length === correctSequence.length) {
             isSolved = true;
-            console.log("Séquence correcte ! Foncez vers la prochaine salle pour survivre.");
             gsap.to(eyeGem.material, {
                 emissiveIntensity: 1.1,
                 duration: 0.35,

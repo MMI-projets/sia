@@ -6,7 +6,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-package-lock.json
+# package-lock.json est versionné : le serveur de pré-prod fait npm ci.
 
 node_modules
 dist
@@ -29,8 +29,10 @@ dist-ssr
 .env.test.local
 .env.production.local
 .env.production
-.gitignore
 .env.development
 .npm
 public/assets/img/pfp-default-old.webp
 public/assets/img/pfp-default.jpg
+
+# Worktrees des sous-agents
+.claude/worktrees/

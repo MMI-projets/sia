@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useDialogA11y } from "../../utils/useDialogA11y";
 import "../../styles/section.css";
 import SiteNavbar from "../../components/nav-bar/SiteNavbar";
@@ -19,9 +21,12 @@ import TintinPharaon from "../../assets/image/tintin-pharaon.webp";
 import Miroir from "../../assets/image/miroir.webp";
 import CasqueVr from "../../assets/image/apple-vision-pro.webp";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Immersion() {
   const { t } = useTranslation();
   const location = useLocation();
+  const pageRef = useRef(null);
   const [selectedPlanche, setSelectedPlanche] = useState(null);
 
   const closeLightbox = useCallback(() => setSelectedPlanche(null), []);
@@ -95,13 +100,82 @@ export default function Immersion() {
     return () => revealObserver.disconnect();
   }, []);
 
+  // Les quatre panneaux se lisent comme des chapitres : chacun monte en entrant
+  // dans la fenêtre et s'efface en la quittant. Le dernier ne s'efface pas, sinon
+  // le bas de page finirait sur du vide.
+  // Rien n'est posé en CSS : sans JavaScript, tout reste visible.
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return undefined;
+
+    const context = gsap.context(() => {
+      const media = gsap.matchMedia();
+
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const panels = gsap.utils.toArray(".imx-panel");
+
+        panels.forEach((panel, index) => {
+          const shell = panel.querySelector(".imx-shell");
+          if (!shell) return;
+
+          gsap.fromTo(
+              shell,
+              { autoAlpha: 0, y: 56 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                ease: "none",
+                scrollTrigger: { trigger: panel, start: "top 85%", end: "top 30%", scrub: 0.4 },
+              }
+          );
+
+          if (index === panels.length - 1) return;
+
+          gsap.to(shell, {
+            autoAlpha: 0,
+            y: -40,
+            ease: "none",
+            // Sans ça, la position finale serait appliquée au montage et
+            // écraserait l'état initial du fromTo ci-dessus.
+            immediateRender: false,
+            scrollTrigger: { trigger: panel, start: "bottom 70%", end: "bottom 15%", scrub: 0.4 },
+          });
+        });
+
+        gsap.set(".planche-thumb-btn", { autoAlpha: 0, y: 36 });
+        ScrollTrigger.batch(".planche-thumb-btn", {
+          start: "top 88%",
+          onEnter: (batch) =>
+              gsap.to(batch, {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.07,
+                ease: "power2.out",
+                overwrite: true,
+              }),
+        });
+      });
+    }, root);
+
+    // Les images de la page n'ont pas de dimensions déclarées : les bornes des
+    // déclencheurs ne sont fiables qu'une fois la mise en page stabilisée.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+
+    return () => {
+      window.removeEventListener("load", refresh);
+      context.revert();
+    };
+  }, []);
+
   const handleNavClick = (event, id) => {
     event.preventDefault();
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-      <main className="imx-page" aria-label="Parcours immersion">
+      <main className="imx-page" aria-label="Parcours immersion" ref={pageRef}>
         <SiteNavbar
             className="imx-navbar"
             backgroundColor="transparent"
@@ -123,11 +197,14 @@ export default function Immersion() {
                       href={`#${section.id}`}
                       className={`imx-side-link${activeId === section.id ? " is-active" : ""}`}
                       onClick={(event) => handleNavClick(event, section.id)}
+                      aria-current={activeId === section.id ? "true" : undefined}
                       aria-label={section.label}
                       data-label={section.label}
-                      title={section.label}
                   >
-                    {index + 1}
+                    <span className="imx-side-num" aria-hidden="true">{index + 1}</span>
+                    {/* Visible seulement dans la barre basse mobile, où un simple
+                        numéro ne dirait rien. L'infobulle desktop reste sur data-label. */}
+                    <span className="imx-side-label" aria-hidden="true">{section.label}</span>
                   </a>
                 </li>
             ))}
@@ -193,14 +270,14 @@ export default function Immersion() {
           <div className="imx-shell">
             <h2 className="imx-panel-title imx-reveal">{t("immersion.planches.title")}</h2>
             <div className="planches-gallery">
-              {planchesData.map((planche, index) => (
+              {planchesData.map((planche) => (
                   <button
                       key={planche.id}
-                      className="planche-thumb-btn imx-reveal"
-                      style={{ transitionDelay: `${index * 0.1}s` }}
+                      type="button"
+                      className="planche-thumb-btn"
                       onClick={() => setSelectedPlanche(planche)}
                   >
-                    <img src={planche.src} alt={planche.title} />
+                    <img src={planche.src} alt={planche.title} loading="lazy" decoding="async" />
                   </button>
               ))}
             </div>
@@ -209,7 +286,7 @@ export default function Immersion() {
 
         {/* SECTION MIROIR */}
         <section className="imx-panel imx-panel--miroir" id="imx-s3">
-          <div className="imx-shell imx-reveal">
+          <div className="imx-shell">
             <h2 className="imx-panel-title">{t("immersion.mirror.title")}</h2>
             <img src={Miroir} alt="Fiction vs Reality" className="imx-miroir-image" />
             <div className="imx-text-columns">
@@ -227,7 +304,7 @@ export default function Immersion() {
 
         {/* SECTION DECODAGE */}
         <section className="imx-panel imx-panel--decodage" id="imx-s4">
-          <div className="imx-shell imx-reveal">
+          <div className="imx-shell">
             <h2 className="imx-panel-title">{t("immersion.decoding.title")}</h2>
 
             <div className="imx-decodage-row">

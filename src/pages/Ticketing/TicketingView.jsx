@@ -2,12 +2,23 @@ import {useEffect, useRef, useState} from "react";
 import {Link} from "react-router";
 import {useTranslation} from "react-i18next";
 import pharaonImage from "../../assets/image/pharaon.webp";
+import vrHeadsetImage from "../../assets/image/apple-vision-pro.webp";
 import BeamOverlay from "../Auth/BeamOverlay";
 import AuthTextField from "../../components/auth/AuthTextField";
 import AuthPasswordField from "../../components/auth/AuthPasswordField";
 import StepIndicator from "../../components/ticketing/StepIndicator";
 import BasketCard from "../../components/ticketing/BasketCard";
 import {useDialogA11y} from "../../utils/useDialogA11y";
+import {
+    CaretLeft,
+    CaretRight,
+    Minus,
+    Plus,
+    PencilSimple,
+    Trash,
+    Warning,
+    X,
+} from "@phosphor-icons/react";
 import {
     TIME_GROUPS,
     TARIFFS,
@@ -17,24 +28,27 @@ import {
 export default function TicketingView({
                                           basePath = "/billetterie",
                                           savedPromoCode,
+                                          isDateStage,
+                                          isTimeStage,
+                                          isTicketsStage,
+                                          isHoldersStage,
                                           isPremiumComplement,
                                           isRecapPage,
                                           isIdentificationPage,
                                           isPaymentPage,
                                           isSuccessPage,
                                           isOfferPage,
+                                          activeStep,
+                                          totalSteps,
                                           selectedOffer,
                                           displayedOffers,
                                           navigate,
-                                          openSections,
-                                          toggleSection,
                                           setMonthOffset,
                                           monthBase,
                                           monthGrid,
                                           canGoToPreviousMonth = false,
                                           selectedDate,
                                           setSelectedDate,
-                                          setOpenSections,
                                           selectedTime,
                                           setSelectedTime,
                                           updateQty,
@@ -49,17 +63,25 @@ export default function TicketingView({
                                           totalTickets,
                                           formatDate,
                                           totalPrice,
-                                          openHolderPopup,
-                                          setShowPremiumComplement,
                                           premiumOptionQty,
                                           setPremiumOptionQty,
                                           hasPromoDiscount,
                                           formatPrice,
                                           promoDiscountAmount,
                                           finalTotalPrice,
-                                          setShowRecap,
-                                          setCheckoutStage,
                                           handleProceedToIdentification,
+                                          handleDateContinue,
+                                          handleTimeContinue,
+                                          handleTimeBack,
+                                          handleTicketsContinue,
+                                          handleTicketsBack,
+                                          handleHoldersContinue,
+                                          handleHoldersBack,
+                                          handleAddonsContinue,
+                                          handleAddonsBack,
+                                          handleRecapBack,
+                                          handleIdentificationBack,
+                                          handlePaymentBack,
                                           identificationEmail,
                                           setIdentificationEmail,
                                           identificationPassword,
@@ -73,13 +95,10 @@ export default function TicketingView({
                                           isGeneratingPdf,
                                           pdfDownloadError,
                                           downloadTicketsPdf,
-                                          isHolderPopupOpen,
-                                          closeHolderPopup,
                                           selectedTickets,
                                           ticketHolders,
                                           updateHolder,
-                                          handleHolderContinue,
-                                          handleSelectionContinue,
+                                          holdersComplete,
                                           handleEditMainBooking,
                                           handleDeleteMainBooking,
                                           handleEditPremiumOption,
@@ -103,7 +122,27 @@ export default function TicketingView({
     });
     const formatFullDate = (date) => fullDateFormatter.format(date);
 
-    const holderDialogRef = useDialogA11y(isHolderPopupOpen, closeHolderPopup);
+    // Badges du fil d'Ariane : la longueur dépend de l'offre (l'étape « addons »
+    // n'existe que pour le premium), donc calculée depuis totalSteps du contrôleur.
+    const stepBadges = Array.from({length: totalSteps}, (_, i) => i + 1);
+
+    // Modale de confirmation pour les actions critiques (suppression du billet
+    // principal ou de l'option VR). La cible reste renseignée après la fermeture
+    // pour que le texte ne se vide pas pendant l'animation de sortie.
+    const [confirmDeleteTarget, setConfirmDeleteTarget] = useState(null);
+    const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
+    const closeConfirmDelete = () => setIsConfirmDeleteOpen(false);
+    const confirmDeleteDialogRef = useDialogA11y(isConfirmDeleteOpen, closeConfirmDelete);
+
+    function requestDelete(messageKey, onConfirm) {
+        setConfirmDeleteTarget({messageKey, onConfirm});
+        setIsConfirmDeleteOpen(true);
+    }
+
+    function confirmDelete() {
+        confirmDeleteTarget?.onConfirm();
+        closeConfirmDelete();
+    }
 
     const [showIdentificationPassword, setShowIdentificationPassword] = useState(false);
     const [beamOrigin, setBeamOrigin] = useState({x: 0, y: 0});
@@ -147,41 +186,45 @@ export default function TicketingView({
                 </p>
             )}
 
-            {!isPremiumComplement && !isRecapPage && !isIdentificationPage && !isPaymentPage && !isSuccessPage && (
+            {/* La vitrine des offres ne s'affiche que sur la page d'entrée : une fois
+                le tunnel commencé, chaque étape reste concentrée sur son action
+                (point 8), sans reproposer toute la fiche marketing de l'offre. */}
+            {!isOfferPage && (
                 <section className="ticketing-hero">
                     <h1>{t("ticketing.page.title")}</h1>
-                    <p>
-                        {isOfferPage
-                            ? t("ticketing.page.offerSelected", {offer: selectedOffer.toUpperCase()})
-                            : t("ticketing.page.subtitle")}
-                    </p>
+                    <p>{t("ticketing.page.subtitle")}</p>
 
-                    <div className={`offer-grid${isOfferPage ? " offer-grid--selected" : ""}`}>
+                    <div className="offer-grid">
                         {displayedOffers.map((offer) => (
-                            <article key={offer.key}
-                                     className={`offer-card${isOfferPage ? " offer-card--selected" : ""}`}>
-                                <div className={`offer-visual offer-visual--${offer.key}`}/>
+                            <article key={offer.key} className="offer-card">
+                                <div
+                                    className={`offer-visual offer-visual--${offer.key}`}
+                                    style={{backgroundImage: `url(${offer.image})`}}
+                                    role="img"
+                                    aria-label={t(offer.nameKey)}
+                                />
                                 <div className="offer-card-body">
                                     <h2>{t(offer.nameKey)}</h2>
                                     <p>{t(offer.introKey)}</p>
                                     <h3>{t("ticketing.offer.included")}</h3>
-                                    <ul>
-                                        {offer.pointKeys.map((pointKey) => (
-                                            <li key={pointKey}>{t(pointKey)}</li>
-                                        ))}
+                                    <ul className="offer-included-grid">
+                                        {offer.pointKeys.map((pointKey, index) => {
+                                            const PointIcon = offer.pointIcons[index];
+                                            return (
+                                                <li key={pointKey}>
+                                                    <PointIcon aria-hidden="true" weight="duotone"/>
+                                                    <span>{t(pointKey)}</span>
+                                                </li>
+                                            );
+                                        })}
                                     </ul>
                                     <p className="offer-profile">{t("ticketing.offer.bestFor")} {t(offer.profileKey)}</p>
                                     <button
                                         type="button"
                                         className="ticket-cta"
-                                        onClick={() => {
-                                            if (!isOfferPage) {
-                                                navigate(`${basePath}/${offer.key}`);
-                                            }
-                                        }}
-                                        disabled={isOfferPage}
+                                        onClick={() => navigate(`${basePath}/${offer.key}`)}
                                     >
-                                        {isOfferPage ? t("ticketing.offer.selected") : t("ticketing.offer.select")}
+                                        {t("ticketing.offer.select")}
                                     </button>
                                 </div>
                             </article>
@@ -190,14 +233,14 @@ export default function TicketingView({
                 </section>
             )}
 
-            {!isOfferPage && !isPremiumComplement && !isRecapPage && !isIdentificationPage && !isPaymentPage && !isSuccessPage && (
+            {!isOfferPage && (
                 <section className="ticketing-step">
                     <p className="step-reference">{t("ticketing.page.chooseOffer")}</p>
                 </section>
             )}
 
-            {isOfferPage && !isPremiumComplement && !isRecapPage && !isIdentificationPage && !isPaymentPage && !isSuccessPage && (
-                <section className="ticketing-step">
+            {isDateStage && (
+                <section className="ticketing-step ticketing-step--single">
                     <nav className="step-topbar">
                         <Link to="/" className="back-btn">
                             <p>
@@ -205,196 +248,297 @@ export default function TicketingView({
                             </p>
                         </Link>
 
-                        <StepIndicator steps={[1, 2, 3, 4, 5]} activeStep={1}/>
+                        <StepIndicator steps={stepBadges} activeStep={activeStep} label={t("ticketing.step.date")}
+                                        showInactiveAfterLabel/>
                     </nav>
 
                     <h2 className="step-title">{t("ticketing.step.booking")}</h2>
+                    <p className="step-reference">{t("ticketing.calendar.question")}</p>
 
-                    <div className={`step-block${openSections.date ? " is-open" : ""}`}>
+                    <div className="step-screen-content">
+                        <div className="calendar">
+                            <div className="calendar-head">
+                                <button type="button" className="calendar-nav"
+                                        aria-label={t("ticketing.calendar.previousMonth")}
+                                        disabled={!canGoToPreviousMonth}
+                                        onClick={() => setMonthOffset((prev) => Math.max(0, prev - 1))}>
+                                    <CaretLeft aria-hidden="true"/>
+                                </button>
+                                <strong>{`${MONTH_NAMES[monthBase.getMonth()]} ${monthBase.getFullYear()}`}</strong>
+                                <button type="button" className="calendar-nav"
+                                        aria-label={t("ticketing.calendar.nextMonth")}
+                                        onClick={() => setMonthOffset((prev) => prev + 1)}>
+                                    <CaretRight aria-hidden="true"/>
+                                </button>
+                            </div>
+
+                            <div className="calendar-weekdays">
+                                {WEEKDAYS.map((day) => (
+                                    <span key={day}>{day}</span>
+                                ))}
+                            </div>
+
+                            <div className="calendar-grid">
+                                {monthGrid.map((cell, index) => {
+                                    // Les cellules de remplissage en début et fin de mois n'ont pas de
+                                    // date : en faire des <button> vides crée autant de contrôles sans
+                                    // nom accessible.
+                                    if (!cell.value) {
+                                        return (
+                                            <div
+                                                key={`empty-${index}`}
+                                                className="calendar-cell calendar-cell--empty"
+                                                aria-hidden="true"
+                                            />
+                                        );
+                                    }
+
+                                    const isSelected =
+                                        Boolean(selectedDate) &&
+                                        cell.value.toDateString() === selectedDate.toDateString();
+
+                                    return (
+                                        <button
+                                            key={cell.value.toISOString()}
+                                            type="button"
+                                            className={`calendar-cell${isSelected ? " selected" : ""}`}
+                                            disabled={cell.disabled}
+                                            aria-pressed={isSelected}
+                                            // « 12 » seul ne dit rien à un lecteur d'écran.
+                                            aria-label={formatFullDate(cell.value)}
+                                            onClick={() => setSelectedDate(cell.value)}
+                                        >
+                                            {cell.label}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer className="step-footer">
+                        <span/>
                         <button
                             type="button"
-                            className="step-block-trigger"
-                            onClick={() => toggleSection("date")}
-                            aria-expanded={openSections.date}
+                            className="next-btn"
+                            onClick={handleDateContinue}
+                            disabled={!selectedDate}
                         >
-                            <h3>{t("ticketing.calendar.question")}</h3>
-                            <span className="step-block-icon">{openSections.date ? "-" : "+"}</span>
+                            {t("ticketing.nav.next")}
                         </button>
-                        <div className={"step-container"}>
-                            <div className="step-block-content" hidden={!openSections.date}>
-                                <div className="calendar">
-                                    <div className="calendar-head">
-                                        <button type="button" className="calendar-nav"
-                                                aria-label={t("ticketing.calendar.previousMonth")}
-                                                disabled={!canGoToPreviousMonth}
-                                                onClick={() => setMonthOffset((prev) => Math.max(0, prev - 1))}>
-                                            <span aria-hidden="true">&#8249;</span>
-                                        </button>
-                                        <strong>{`${MONTH_NAMES[monthBase.getMonth()]} ${monthBase.getFullYear()}`}</strong>
-                                        <button type="button" className="calendar-nav"
-                                                aria-label={t("ticketing.calendar.nextMonth")}
-                                                onClick={() => setMonthOffset((prev) => prev + 1)}>
-                                            <span aria-hidden="true">&#8250;</span>
-                                        </button>
-                                    </div>
+                    </footer>
+                </section>
+            )}
 
-                                    <div className="calendar-weekdays">
-                                        {WEEKDAYS.map((day) => (
-                                            <span key={day}>{day}</span>
-                                        ))}
-                                    </div>
+            {isTimeStage && (
+                <section className="ticketing-step ticketing-step--single">
+                    <nav className="step-topbar">
+                        <button type="button" className="back-btn" onClick={handleTimeBack}>
+                            <p>
+                                {t("ticketing.nav.back")}
+                            </p>
+                        </button>
 
-                                    <div className="calendar-grid">
-                                        {monthGrid.map((cell, index) => {
-                                            // Les cellules de remplissage en début et fin de mois n'ont pas de
-                                            // date : en faire des <button> vides crée autant de contrôles sans
-                                            // nom accessible.
-                                            if (!cell.value) {
-                                                return (
-                                                    <div
-                                                        key={`empty-${index}`}
-                                                        className="calendar-cell calendar-cell--empty"
-                                                        aria-hidden="true"
-                                                    />
-                                                );
-                                            }
+                        <StepIndicator steps={stepBadges} activeStep={activeStep} label={t("ticketing.step.time")}
+                                        showInactiveAfterLabel/>
+                    </nav>
 
-                                            const isSelected =
-                                                Boolean(selectedDate) &&
-                                                cell.value.toDateString() === selectedDate.toDateString();
+                    <h2 className="step-title">{t("ticketing.step.timeTitle")}</h2>
+                    <p className="step-reference">{selectedDate ? formatFullDate(selectedDate) : ""}</p>
+
+                    <div className="step-screen-content">
+                        <div className="slot-groups" role="radiogroup" aria-label={t("ticketing.slot.ariaLabel")}>
+                            {TIME_GROUPS.map((group) => (
+                                <div key={group.labelKey} className="slot-group">
+                                    <p>{t(group.labelKey)}</p>
+                                    <div className="slot-grid">
+                                        {group.slots.map((slot) => {
+                                            const slotAvailability = slotAvailabilityByTime[slot] || {
+                                                classicRemaining: 10,
+                                                vrRemaining: 10,
+                                            };
+                                            const isSlotFull =
+                                                slotAvailability.classicRemaining <= 0 && slotAvailability.vrRemaining <= 0;
 
                                             return (
                                                 <button
-                                                    key={cell.value.toISOString()}
+                                                    key={slot}
                                                     type="button"
-                                                    className={`calendar-cell${isSelected ? " selected" : ""}`}
-                                                    disabled={cell.disabled}
-                                                    aria-pressed={isSelected}
-                                                    // « 12 » seul ne dit rien à un lecteur d'écran.
-                                                    aria-label={formatFullDate(cell.value)}
-                                                    onClick={() => {
-                                                        setSelectedDate(cell.value);
-                                                        setOpenSections((prev) => ({...prev, time: true}));
-                                                    }}
+                                                    className={`slot-btn${selectedTime === slot ? " active" : ""}`}
+                                                    onClick={() => setSelectedTime(slot)}
+                                                    disabled={!selectedDate || isSlotFull}
+                                                    title={isSlotFull ? t("ticketing.slot.full") : t("ticketing.slot.spotsLeft", {count: slotAvailability.classicRemaining})}
                                                 >
-                                                    {cell.label}
+                                                    {slot}
                                                 </button>
                                             );
                                         })}
                                     </div>
                                 </div>
-                            </div>
-                            <div className="step-block-content" hidden={!openSections.time}>
-                                <div className="slot-groups" role="radiogroup" aria-label={t("ticketing.slot.ariaLabel")}>
-                                    {TIME_GROUPS.map((group) => (
-                                        <div key={group.labelKey} className="slot-group">
-                                            <p>{t(group.labelKey)}</p>
-                                            <div className="slot-grid">
-                                                {group.slots.map((slot) => {
-                                                    const slotAvailability = slotAvailabilityByTime[slot] || {
-                                                        classicRemaining: 10,
-                                                        vrRemaining: 10,
-                                                    };
-                                                    const isSlotFull =
-                                                        slotAvailability.classicRemaining <= 0 && slotAvailability.vrRemaining <= 0;
-
-                                                    return (
-                                                        <button
-                                                            key={slot}
-                                                            type="button"
-                                                            className={`slot-btn${selectedTime === slot ? " active" : ""}`}
-                                                            onClick={() => {
-                                                                setSelectedTime(slot);
-                                                                setOpenSections((prev) => ({...prev, tickets: true}));
-                                                            }}
-                                                            disabled={!selectedDate || isSlotFull}
-                                                            title={isSlotFull ? t("ticketing.slot.full") : t("ticketing.slot.spotsLeft", {count: slotAvailability.classicRemaining})}
-                                                        >
-                                                            {slot}
-                                                        </button>
-                                                    );
-                                                })}
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                                {isLoadingAvailability ?
-                                    <p className="step-hint">{t("ticketing.slot.checkingAvailability")}</p> : null}
-                            </div>
+                            ))}
                         </div>
+                        {isLoadingAvailability ?
+                            <p className="step-hint">{t("ticketing.slot.checkingAvailability")}</p> : null}
                     </div>
 
-                    <div className={`step-block${openSections.tickets ? " is-open" : ""}`}>
+                    <footer className="step-footer">
+                        <span/>
                         <button
                             type="button"
-                            className="step-block-trigger"
-                            onClick={() => toggleSection("tickets")}
-                            aria-expanded={openSections.tickets}
+                            className="next-btn"
+                            onClick={handleTimeContinue}
+                            disabled={!selectedTime}
                         >
-                            <h3 className="step-block-icon-h3">{t("ticketing.tickets.selectTitle")}</h3>
-                            <span className="step-block-icon">{openSections.tickets ? "-" : "+"}</span>
+                            {t("ticketing.nav.next")}
+                        </button>
+                    </footer>
+                </section>
+            )}
+
+            {isTicketsStage && (
+                <section className="ticketing-step ticketing-step--single">
+                    <nav className="step-topbar">
+                        <button type="button" className="back-btn" onClick={handleTicketsBack}>
+                            <p>
+                                {t("ticketing.nav.back")}
+                            </p>
                         </button>
 
-                        <div className="step-block-content" hidden={!openSections.tickets}>
-                            <div className="tickets-layout">
-                                <div className="tariff-list">
-                                    {TARIFFS.map((tariff) => (
-                                        <article key={tariff.key} className="tariff-row">
-                                            <div className="tariff-copy">
-                                                <h4>{t(tariff.titleKey)}</h4>
-                                                <p>{t(tariff.descriptionKey)}</p>
-                                            </div>
+                        <StepIndicator steps={stepBadges} activeStep={activeStep} label={t("ticketing.step.tickets")}
+                                        showInactiveAfterLabel/>
+                    </nav>
 
-                                            <div className="tariff-control">
-                                                <span>{tariff.price}&#8364;</span>
-                                                <button type="button" onClick={() => updateQty(tariff.key, "minus")}>
-                                                    -
-                                                </button>
-                                                <strong>{quantities[tariff.key]}</strong>
-                                                <button type="button" onClick={() => updateQty(tariff.key, "plus")}
-                                                        disabled={totalTickets >= classicRemainingSeats}>
-                                                    +
-                                                </button>
-                                            </div>
-                                        </article>
-                                    ))}
-                                </div>
+                    <h2 className="step-title">{t("ticketing.tickets.selectTitle")}</h2>
 
-                                <BasketCard>
-                                    <p>{firstSelectedTariff}</p>
-                                    <small>
-                                        {t("ticketing.tickets.count", {count: totalTickets})}
-                                        <br/>
-                                        {selectedDate ? formatDate(selectedDate) : "--/--/----"} {selectedTime || "--h--"}
-                                    </small>
-                                    <strong>{totalPrice}&#8364;</strong>
-                                    <button type="button" onClick={openHolderPopup} className={"btn-name"}
-                                            disabled={!selectedDate || !selectedTime || totalTickets === 0}>
-                                        <p>
-                                            {t("ticketing.tickets.addHolders")}
-                                        </p>
-                                    </button>
-                                </BasketCard>
+                    <div className="step-screen-content step-screen-content--scrollable">
+                        <div className="tickets-layout">
+                            <div className="tariff-list">
+                                {TARIFFS.map((tariff) => (
+                                    <article key={tariff.key} className="tariff-row">
+                                        <div className="tariff-copy">
+                                            <h4>{t(tariff.titleKey)}</h4>
+                                            <p>{t(tariff.descriptionKey)}</p>
+                                        </div>
+
+                                        <div className="tariff-control">
+                                            <span>{tariff.price}&#8364;</span>
+                                            <button
+                                                type="button"
+                                                onClick={() => updateQty(tariff.key, "minus")}
+                                                aria-label={t("ticketing.tickets.decreaseAria", {title: t(tariff.titleKey)})}
+                                            >
+                                                <Minus aria-hidden="true"/>
+                                            </button>
+                                            <strong>{quantities[tariff.key]}</strong>
+                                            <button
+                                                type="button"
+                                                onClick={() => updateQty(tariff.key, "plus")}
+                                                disabled={totalTickets >= classicRemainingSeats}
+                                                aria-label={t("ticketing.tickets.increaseAria", {title: t(tariff.titleKey)})}
+                                            >
+                                                <Plus aria-hidden="true"/>
+                                            </button>
+                                        </div>
+                                    </article>
+                                ))}
                             </div>
-                            {selectedDate && selectedTime ? (
-                                <p className="step-hint">
-                                    {t("ticketing.tickets.capacityHint", {classic: classicRemainingSeats, vr: vrRemainingSeats})}
-                                </p>
-                            ) : null}
-                            {capacityError ? <p className="success-error">{capacityError}</p> : null}
+
+                            <BasketCard>
+                                <p>{firstSelectedTariff}</p>
+                                <small>
+                                    {t("ticketing.tickets.count", {count: totalTickets})}
+                                    <br/>
+                                    {selectedDate ? formatDate(selectedDate) : "--/--/----"} {selectedTime || "--h--"}
+                                </small>
+                                <strong>{totalPrice}&#8364;</strong>
+                            </BasketCard>
+                        </div>
+                        {selectedDate && selectedTime ? (
+                            <p className="step-hint">
+                                {t("ticketing.tickets.capacityHint", {classic: classicRemainingSeats, vr: vrRemainingSeats})}
+                            </p>
+                        ) : null}
+                        {capacityError ? <p className="success-error">{capacityError}</p> : null}
+                    </div>
+
+                    <footer className="step-footer">
+                        <span/>
+                        <button
+                            type="button"
+                            className="next-btn"
+                            onClick={handleTicketsContinue}
+                            disabled={totalTickets === 0}
+                        >
+                            {t("ticketing.nav.next")}
+                        </button>
+                    </footer>
+                </section>
+            )}
+
+            {isHoldersStage && (
+                <section className="ticketing-step ticketing-step--single">
+                    <nav className="step-topbar">
+                        <button type="button" className="back-btn" onClick={handleHoldersBack}>
+                            <p>
+                                {t("ticketing.nav.back")}
+                            </p>
+                        </button>
+
+                        <StepIndicator steps={stepBadges} activeStep={activeStep} label={t("ticketing.step.holders")}
+                                        showInactiveAfterLabel/>
+                    </nav>
+
+                    <h2 className="step-title">{t("ticketing.holders.title")}</h2>
+                    <p className="step-reference">{t("ticketing.holders.instruction", {count: totalTickets})}</p>
+
+                    {/* Point 3 : ex-modale, désormais une étape obligatoire du tunnel.
+                        Liste potentiellement longue (jusqu'à 10 billets) : scroll interne
+                        dédié à cette étape plutôt que de comprimer les champs. */}
+                    <div className="step-screen-content step-screen-content--scrollable">
+                        <div className="holder-list">
+                            {selectedTickets.map((ticket) => {
+                                const holder =
+                                    ticketHolders.find((item) => item.ticketId === ticket.id) ||
+                                    {firstName: "", lastName: ""};
+
+                                return (
+                                    <article key={ticket.id} className="holder-ticket-card">
+                                        <h4>{`${ticket.tariffTitle} ${ticket.index}`}</h4>
+
+                                        <div className="holder-fields">
+                                            <label>
+                                                {t("ticketing.holders.firstName")}
+                                                <input
+                                                    type="text"
+                                                    value={holder.firstName}
+                                                    onChange={(event) => updateHolder(ticket.id, "firstName", event.target.value)}
+                                                    required
+                                                />
+                                            </label>
+
+                                            <label>
+                                                {t("ticketing.holders.lastName")}
+                                                <input
+                                                    type="text"
+                                                    value={holder.lastName}
+                                                    onChange={(event) => updateHolder(ticket.id, "lastName", event.target.value)}
+                                                    required
+                                                />
+                                            </label>
+                                        </div>
+                                    </article>
+                                );
+                            })}
                         </div>
                     </div>
 
                     <footer className="step-footer">
-                        <p>
-                            {t("ticketing.cart.selection")} {selectedOffer.toUpperCase()} {selectedDate ? `| ${formatDate(selectedDate)}` : ""}
-                            {selectedTime ? ` | ${selectedTime}` : ""}
-                        </p>
+                        <span/>
                         <button
                             type="button"
                             className="next-btn"
-                            onClick={handleSelectionContinue}
-                            disabled={!selectedDate || !selectedTime || totalTickets === 0}
+                            onClick={handleHoldersContinue}
+                            disabled={!holdersComplete}
                         >
                             {t("ticketing.nav.next")}
                         </button>
@@ -403,22 +547,27 @@ export default function TicketingView({
             )}
 
             {isPremiumComplement && (
-                <section className="ticketing-step ticketing-step--premium">
+                <section className="ticketing-step ticketing-step--premium ticketing-step--single">
                     <nav className="step-topbar">
-                        <button type="button" className="back-btn" onClick={() => setShowPremiumComplement(false)}>
+                        <button type="button" className="back-btn" onClick={handleAddonsBack}>
                             <p>
                                 {t("ticketing.nav.back")}
                             </p>
                         </button>
 
-                        <StepIndicator steps={[1, 2, 3, 4, 5]} activeStep={2} label={t("ticketing.step.addons")}/>
+                        <StepIndicator steps={stepBadges} activeStep={activeStep} label={t("ticketing.step.addons")}
+                                        showInactiveAfterLabel/>
                     </nav>
 
                     <h2 className="step-title">{t("ticketing.step.addonsTitle")}</h2>
 
                     <div className="premium-layout">
                         <article className="premium-option-card">
-                            <div className="premium-option-media" aria-hidden="true"/>
+                            <div
+                                className="premium-option-media"
+                                style={{backgroundImage: `url(${vrHeadsetImage})`}}
+                                aria-hidden="true"
+                            />
 
                             <div className="premium-option-content">
                                 <h3>{t("ticketing.premium.title")}</h3>
@@ -446,16 +595,18 @@ export default function TicketingView({
                                     <button
                                         type="button"
                                         onClick={() => setPremiumOptionQty((prev) => Math.max(0, prev - 1))}
+                                        aria-label={t("ticketing.premium.decreaseAria")}
                                     >
-                                        -
+                                        <Minus aria-hidden="true"/>
                                     </button>
                                     <strong>{premiumOptionQty}</strong>
                                     <button
                                         type="button"
                                         onClick={() => setPremiumOptionQty((prev) => prev + 1)}
                                         disabled={premiumOptionQty >= maxVrSelectable}
+                                        aria-label={t("ticketing.premium.increaseAria")}
                                     >
-                                        +
+                                        <Plus aria-hidden="true"/>
                                     </button>
                                 </div>
                                 <p className="step-hint">{t("ticketing.tickets.capacityHint", {classic: classicRemainingSeats, vr: vrRemainingSeats})}</p>
@@ -471,7 +622,6 @@ export default function TicketingView({
                                     {selectedDate ? formatDate(selectedDate) : "--/--/----"} {selectedTime || "--h--"}
                                 </small>
                                 <strong>{totalPrice}&#8364;</strong>
-                                <button type="button">{t("ticketing.nav.next")}</button>
                             </BasketCard>
 
                             <BasketCard className="basket-card--compact">
@@ -485,34 +635,31 @@ export default function TicketingView({
                                 )}
                                 <hr/>
                                 <strong className="basket-total">{t("ticketing.cart.total")} {formatPrice(finalTotalPrice)}&#8364;</strong>
-                                <button type="button" onClick={() => setShowRecap(true)}>{t("ticketing.nav.next")}</button>
                             </BasketCard>
                         </aside>
                     </div>
+
+                    <footer className="step-footer">
+                        <span/>
+                        <button type="button" className="next-btn" onClick={handleAddonsContinue}>
+                            {t("ticketing.nav.next")}
+                        </button>
+                    </footer>
                 </section>
             )}
 
             {isRecapPage && (
-                <section className="ticketing-step ticketing-step--recap">
+                <section className="ticketing-step ticketing-step--recap ticketing-step--single">
                     <nav className="step-topbar">
-                        <button
-                            type="button"
-                            className="back-btn"
-                            onClick={() => {
-                                setShowRecap(false);
-                                if (selectedOffer === "premium") {
-                                    setShowPremiumComplement(true);
-                                }
-                            }}
-                        >
+                        <button type="button" className="back-btn" onClick={handleRecapBack}>
                             <p>
                                 {t("ticketing.nav.back")}
                             </p>
                         </button>
 
                         <StepIndicator
-                            steps={[1, 2, 3, 4, 5]}
-                            activeStep={3}
+                            steps={stepBadges}
+                            activeStep={activeStep}
                             label={t("ticketing.step.summary")}
                             showInactiveAfterLabel
                         />
@@ -532,9 +679,9 @@ export default function TicketingView({
                                             type="button"
                                             className="recap-icon-btn"
                                             aria-label={t("ticketing.recap.deleteAria")}
-                                            onClick={handleDeleteMainBooking}
+                                            onClick={() => requestDelete("ticketing.confirmDelete.mainBookingMessage", handleDeleteMainBooking)}
                                         >
-                                            &#128465;
+                                            <Trash aria-hidden="true"/>
                                         </button>
                                     </div>
                                     <small>
@@ -549,7 +696,7 @@ export default function TicketingView({
                                             aria-label={t("ticketing.recap.editAria")}
                                             onClick={handleEditMainBooking}
                                         >
-                                            &#9998;
+                                            <PencilSimple aria-hidden="true"/>
                                         </button>
                                     </div>
                                 </div>
@@ -566,9 +713,9 @@ export default function TicketingView({
                                                     type="button"
                                                     className="recap-icon-btn"
                                                     aria-label={t("ticketing.recap.deleteAria")}
-                                                    onClick={handleDeletePremiumOption}
+                                                    onClick={() => requestDelete("ticketing.confirmDelete.premiumOptionMessage", handleDeletePremiumOption)}
                                                 >
-                                                    &#128465;
+                                                    <Trash aria-hidden="true"/>
                                                 </button>
                                             </div>
                                             <small>{premiumOptionQty} {t("ticketing.recap.option")}</small>
@@ -580,7 +727,7 @@ export default function TicketingView({
                                                     aria-label={t("ticketing.recap.editAria")}
                                                     onClick={handleEditPremiumOption}
                                                 >
-                                                    &#9998;
+                                                    <PencilSimple aria-hidden="true"/>
                                                 </button>
                                             </div>
                                         </div>
@@ -615,13 +762,7 @@ export default function TicketingView({
                         <button
                             type="button"
                             className="next-btn"
-                            onClick={() => {
-                                if (handleProceedToIdentification) {
-                                    handleProceedToIdentification();
-                                    return;
-                                }
-                                setCheckoutStage("identification");
-                            }}
+                            onClick={handleProceedToIdentification}
                         >
                             {t("ticketing.nav.next")}
                         </button>
@@ -630,15 +771,16 @@ export default function TicketingView({
             )}
 
             {isIdentificationPage && (
-                <section className="ticketing-step ticketing-step--identification">
+                <section className="ticketing-step ticketing-step--identification ticketing-step--single">
                     <nav className="step-topbar">
-                        <button type="button" className="back-btn" onClick={() => setCheckoutStage("selection")}>
+                        <button type="button" className="back-btn" onClick={handleIdentificationBack}>
                             <p>
                                 {t("ticketing.nav.back")}
                             </p>
                         </button>
 
-                        <StepIndicator steps={[1, 2, 3, 4, 5]} activeStep={4} label={t("ticketing.step.signin")}/>
+                        <StepIndicator steps={stepBadges} activeStep={activeStep} label={t("ticketing.step.signin")}
+                                        showInactiveAfterLabel/>
                     </nav>
 
                     <h2 className="step-title">{t("ticketing.step.signin")}</h2>
@@ -667,11 +809,7 @@ export default function TicketingView({
                                 className="identification-form"
                                 onSubmit={(event) => {
                                     event.preventDefault();
-                                    if (handleIdentificationSubmit) {
-                                        void handleIdentificationSubmit();
-                                        return;
-                                    }
-                                    setCheckoutStage("payment");
+                                    void handleIdentificationSubmit();
                                 }}
                             >
                                 <AuthTextField
@@ -751,15 +889,16 @@ export default function TicketingView({
             )}
 
             {isPaymentPage && (
-                <section className="ticketing-step ticketing-step--payment">
+                <section className="ticketing-step ticketing-step--payment ticketing-step--single">
                     <nav className="step-topbar">
-                        <button type="button" className="back-btn" onClick={() => setCheckoutStage("identification")}>
+                        <button type="button" className="back-btn" onClick={handlePaymentBack}>
                             <p>
                                 {t("ticketing.nav.back")}
                             </p>
                         </button>
 
-                        <StepIndicator steps={[1, 2, 3, 4, 5]} activeStep={5} label={t("ticketing.step.payment")}/>
+                        <StepIndicator steps={stepBadges} activeStep={activeStep} label={t("ticketing.step.payment")}
+                                        showInactiveAfterLabel/>
                     </nav>
 
                     <h2 className="step-title">{t("ticketing.step.paymentTitle")}</h2>
@@ -772,7 +911,13 @@ export default function TicketingView({
                                 <div className="recap-line-main">
                                     <div className="recap-line-top">
                                         <span className="recap-label">{t("ticketing.recap.ticketLabel", {offer: selectedOffer})}</span>
-                                        <button type="button" className="recap-icon-btn" aria-label={t("ticketing.recap.deleteAria")}>🗑
+                                        <button
+                                            type="button"
+                                            className="recap-icon-btn"
+                                            aria-label={t("ticketing.recap.deleteAria")}
+                                            onClick={() => requestDelete("ticketing.confirmDelete.mainBookingMessage", handleDeleteMainBooking)}
+                                        >
+                                            <Trash aria-hidden="true"/>
                                         </button>
                                     </div>
                                     <small>
@@ -782,7 +927,13 @@ export default function TicketingView({
                                     </small>
                                     <div className="recap-line-bottom">
                                         <strong>{totalPrice}&#8364;</strong>
-                                        <button type="button" className="recap-icon-btn" aria-label={t("ticketing.recap.editAria")}>✎
+                                        <button
+                                            type="button"
+                                            className="recap-icon-btn"
+                                            aria-label={t("ticketing.recap.editAria")}
+                                            onClick={handleEditMainBooking}
+                                        >
+                                            <PencilSimple aria-hidden="true"/>
                                         </button>
                                     </div>
                                 </div>
@@ -795,13 +946,25 @@ export default function TicketingView({
                                     <div className="recap-line-main">
                                         <div className="recap-line-top">
                                             <span className="recap-label">{t("ticketing.recap.vrOption")}</span>
-                                            <button type="button" className="recap-icon-btn" aria-label={t("ticketing.recap.deleteAria")}>🗑
+                                            <button
+                                                type="button"
+                                                className="recap-icon-btn"
+                                                aria-label={t("ticketing.recap.deleteAria")}
+                                                onClick={() => requestDelete("ticketing.confirmDelete.premiumOptionMessage", handleDeletePremiumOption)}
+                                            >
+                                                <Trash aria-hidden="true"/>
                                             </button>
                                         </div>
                                         <small>{premiumOptionQty} {t("ticketing.recap.option")}</small>
                                         <div className="recap-line-bottom">
                                             <strong>{premiumOptionQty * PREMIUM_OPTION_PRICE}&#8364;</strong>
-                                            <button type="button" className="recap-icon-btn" aria-label={t("ticketing.recap.editAria")}>✎
+                                            <button
+                                                type="button"
+                                                className="recap-icon-btn"
+                                                aria-label={t("ticketing.recap.editAria")}
+                                                onClick={handleEditPremiumOption}
+                                            >
+                                                <PencilSimple aria-hidden="true"/>
                                             </button>
                                         </div>
                                     </div>
@@ -884,76 +1047,48 @@ export default function TicketingView({
                 </section>
             )}
 
-            {isHolderPopupOpen && (
-                <div className="holder-popup-overlay" onClick={closeHolderPopup}>
-                    <section
-                        className="holder-popup"
-                        ref={holderDialogRef}
-                        role="dialog"
-                        aria-modal="true"
-                        aria-label={t("ticketing.holders.ariaLabel")}
-                        tabIndex={-1}
-                        onClick={(event) => event.stopPropagation()}
-                    >
-                        <header className="holder-popup-head">
-                            <h3>{t("ticketing.holders.title")}</h3>
-                            <button type="button" onClick={closeHolderPopup} aria-label="×">
-                                ×
-                            </button>
-                        </header>
+            {/* Toujours montée : transition sur opacity/pointer-events (pas visibility)
+                pour que l'animation de fermeture ait le temps de jouer, contenu neutralisé
+                par inert quand replié. */}
+            <div
+                className={`confirm-modal-overlay${isConfirmDeleteOpen ? " is-open" : ""}`}
+                onClick={closeConfirmDelete}
+            >
+                <section
+                    className="confirm-modal"
+                    ref={confirmDeleteDialogRef}
+                    role="alertdialog"
+                    aria-modal="true"
+                    aria-labelledby="confirm-delete-title"
+                    aria-describedby="confirm-delete-desc"
+                    tabIndex={-1}
+                    inert={!isConfirmDeleteOpen ? true : undefined}
+                    onClick={(event) => event.stopPropagation()}
+                >
+                    <header className="confirm-modal-head">
+                        <Warning aria-hidden="true" weight="fill"/>
+                        <h3 id="confirm-delete-title">{t("ticketing.confirmDelete.title")}</h3>
+                        <button type="button" className="confirm-modal-close" onClick={closeConfirmDelete}
+                                aria-label={t("ticketing.confirmDelete.close")}>
+                            <X aria-hidden="true"/>
+                        </button>
+                    </header>
 
-                        <p>
-                            {t("ticketing.holders.instruction", {count: totalTickets})}
-                        </p>
+                    <p id="confirm-delete-desc">
+                        {confirmDeleteTarget ? t(confirmDeleteTarget.messageKey) : ""}
+                    </p>
 
-                        <div className="holder-popup-list">
-                            {selectedTickets.map((ticket) => {
-                                const holder =
-                                    ticketHolders.find((item) => item.ticketId === ticket.id) ||
-                                    {firstName: "", lastName: ""};
-
-                                return (
-                                    <article key={ticket.id} className="holder-ticket-card">
-                                        <h4>{`${ticket.tariffTitle} ${ticket.index}`}</h4>
-
-                                        <div className="holder-fields">
-                                            <label>
-                                                {t("ticketing.holders.firstName")}
-                                                <input
-                                                    type="text"
-                                                    value={holder.firstName}
-                                                    onChange={(event) => updateHolder(ticket.id, "firstName", event.target.value)}
-                                                    required
-                                                />
-                                            </label>
-
-                                            <label>
-                                                {t("ticketing.holders.lastName")}
-                                                <input
-                                                    type="text"
-                                                    value={holder.lastName}
-                                                    onChange={(event) => updateHolder(ticket.id, "lastName", event.target.value)}
-                                                    required
-                                                />
-                                            </label>
-                                        </div>
-                                    </article>
-                                );
-                            })}
-                        </div>
-
-                        <footer className="holder-popup-actions">
-                            <button type="button" className="holder-btn holder-btn--ghost" onClick={closeHolderPopup}>
-                                {t("ticketing.nav.cancel")}
-                            </button>
-                            <button type="button" className="holder-btn holder-btn--primary"
-                                    onClick={handleHolderContinue}>
-                                {t("ticketing.nav.continue")}
-                            </button>
-                        </footer>
-                    </section>
-                </div>
-            )}
+                    <footer className="confirm-modal-actions">
+                        <button type="button" className="holder-btn holder-btn--ghost" onClick={closeConfirmDelete}>
+                            {t("ticketing.nav.cancel")}
+                        </button>
+                        <button type="button" className="confirm-modal-danger" onClick={confirmDelete}>
+                            <Trash aria-hidden="true"/>
+                            {t("ticketing.recap.deleteAria")}
+                        </button>
+                    </footer>
+                </section>
+            </div>
         </div>
     );
 }

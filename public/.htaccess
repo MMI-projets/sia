@@ -1,0 +1,68 @@
+# Ce fichier vit dans public/ : Vite le recopie tel quel à la racine de dist/
+# à chaque build. Ne pas le créer à la main sur le serveur, il serait écrasé.
+#
+# Prérequis Apache : mod_rewrite, mod_proxy, mod_proxy_http, mod_headers,
+# mod_expires, mod_deflate. Et sur le vhost : AllowOverride FileInfo Indexes.
+
+# --- Types MIME absents des vieilles tables mime.types --------------------
+# draco_decoder.wasm doit être servi en application/wasm, sinon le décodeur
+# du hero refuse de s'instancier. Idem pour les modèles .glb du jeu.
+AddType application/wasm .wasm
+AddType model/gltf-binary .glb
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # --- Proxy API --------------------------------------------------------
+  # ProxyPass est interdit en .htaccess (contexte : server config, vhost,
+  # directory). On passe donc par le drapeau [P] de mod_rewrite.
+  # Si tu as la main sur le vhost, préfère un vrai ProxyPass là-bas et
+  # supprime ce bloc : c'est plus rapide et ça gère ProxyPassReverse.
+  <IfModule mod_proxy.c>
+    RewriteRule ^api/(.*)$ http://api.sia-exposition.fr/api/$1 [P,QSA,L]
+  </IfModule>
+
+  # --- Routing React ----------------------------------------------------
+  # Tout ce qui n'est pas un fichier ou un dossier réel retombe sur
+  # index.html, pour que /billetterie réponde à un rafraîchissement.
+  # /api est exclu : sans ça, une API injoignable renverrait du HTML.
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# --- Cache ----------------------------------------------------------------
+# Les fichiers de dist/assets/ portent un hash dans leur nom : leur contenu
+# ne change jamais, on peut les figer un an. index.html, lui, doit être
+# revalidé à chaque visite sinon le navigateur sert un vieux index qui
+# pointe vers des bundles supprimés.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|wasm)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Les locales sont chargées à l'exécution par i18next-http-backend et ne
+  # portent pas de hash : les figer casserait toute correction de traduction.
+  <FilesMatch "\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml application/wasm
+</IfModule>

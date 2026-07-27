@@ -285,8 +285,7 @@
     "nav": {
       "back": "Back",
       "next": "Next",
-      "cancel": "Cancel",
-      "continue": "Continue"
+      "cancel": "Cancel"
     },
     "promo": {
       "importedBanner": "Promo code applied automatically:"
@@ -317,6 +316,11 @@
     "step": {
       "progressAria": "Booking progress",
       "booking": "Your Booking",
+      "date": "Date",
+      "time": "Time",
+      "timeTitle": "Choose a time slot",
+      "tickets": "Tickets",
+      "holders": "Names",
       "addons": "ADD-ONS",
       "addonsTitle": "ENHANCE YOUR EXPERIENCE",
       "summary": "Summary",
@@ -346,9 +350,10 @@
     },
     "tickets": {
       "selectTitle": "SELECT YOUR TICKETS",
-      "addHolders": "Add ticket holders",
       "count": "{{count}} ticket(s)",
-      "capacityHint": "Remaining on this slot — Classic: {{classic}} / 10, VR: {{vr}} / 10"
+      "capacityHint": "Remaining on this slot — Classic: {{classic}} / 10, VR: {{vr}} / 10",
+      "decreaseAria": "Decrease quantity — {{title}}",
+      "increaseAria": "Increase quantity — {{title}}"
     },
     "cart": {
       "title": "YOUR CART",
@@ -366,7 +371,9 @@
       "vrSession": "A VR session",
       "priorityAccess": "Priority access",
       "digitalMemory": "Digital memories",
-      "currentTicket": "Your ticket currently includes:"
+      "currentTicket": "Your ticket currently includes:",
+      "decreaseAria": "Decrease the number of VR sessions",
+      "increaseAria": "Increase the number of VR sessions"
     },
     "recap": {
       "ticketLabel": "{{offer}} access ticket",
@@ -375,6 +382,12 @@
       "vrOption": "VR option",
       "option": "option",
       "promoCode": "Promo code ({{code}})"
+    },
+    "confirmDelete": {
+      "title": "Confirm removal",
+      "close": "Close",
+      "mainBookingMessage": "This removes your ticket and the booked slot. You will have to redo your selection.",
+      "premiumOptionMessage": "This removes the virtual reality option from your order."
     },
     "identification": {
       "emailLabel": "Email",
@@ -400,7 +413,6 @@
       "myAccount": "Go to my account"
     },
     "holders": {
-      "ariaLabel": "Ticket information",
       "title": "TICKET INFORMATION",
       "instruction": "Enter first and last name for each ticket ({{count}} in total).",
       "firstName": "First name*",
@@ -616,5 +628,28 @@
   },
   "common": {
     "loading": "Loading…"
-  }
+  },
+  "nav.closeMenu": "Close the menu",
+  "nav.openMenu": "Open the menu",
+  "nav.close": "Close",
+  "nav.language": "Language",
+  "nav.languageFr": "Français",
+  "nav.languageEn": "English",
+  "homepage.podcastKicker": "Podcast",
+  "homepage.podcastEpisode": "Between the Lines",
+  "homepage.podcastPlay": "Play the podcast",
+  "homepage.podcastPause": "Pause the podcast",
+  "homepage.podcastSeek": "Podcast position",
+  "nav.billetterie": "Tickets",
+  "agency.name": "Kaleido",
+  "agency.hero.kicker": "The agency behind the exhibition",
+  "agency.hero.tagline": "Sia: Between Two Shores is an original creation by the Kaleido agency.",
+  "agency.hero.scroll": "Discover",
+  "agency.concept.label": "The idea",
+  "agency.concept.text": "Like a kaleidoscope that multiplies points of view, Kaleido designs cultural journeys that invite you to shift your perspective.",
+  "agency.mission.label": "Our mission",
+  "agency.mission.text": "Through accessible, nuanced storytelling, the agency questions how art represents the world, to reveal that it is far larger than the stories we tell about it.",
+  "agency.cta.label": "Want to go further?",
+  "agency.cta.button": "Visit the agency",
+  "homepage.themesLabel": "Explore the exhibition"
 }

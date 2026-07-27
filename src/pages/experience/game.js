@@ -105,7 +105,9 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.45;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // PCFSoftShadowMap est déprécié : Three le remplace déjà silencieusement
+    // par PCFShadowMap et prévient à chaque montage. Rien ne change au rendu.
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const composer = new EffectComposer(renderer);
     const renderPass = new RenderPass(scene, camera);
@@ -666,7 +668,10 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
 
-    const clock = new THREE.Clock();
+    // THREE.Clock est déprécié et son remplaçant, THREE.Timer, vit dans les addons.
+    // Deux compteurs sur performance.now() suffisent et n'ajoutent rien au bundle.
+    let lastFrameTime = performance.now();
+    let elapsedSeconds = 0;
 
     const updateRoom3Navigation = (deltaSeconds) => {
         if (currentRoom !== ROOMS.ROOM3 && currentRoom !== ROOMS.ROOM4) return;
@@ -742,8 +747,11 @@ export const initGame = (canvas, onUiUpdate = () => { }, options = {}) => {
     const animate = () => {
         animationFrameId = requestAnimationFrame(animate);
         frameIndex += 1;
-        const deltaSeconds = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.elapsedTime;
+        const now = performance.now();
+        const deltaSeconds = Math.min((now - lastFrameTime) / 1000, 0.05);
+        lastFrameTime = now;
+        elapsedSeconds += deltaSeconds;
+        const elapsed = elapsedSeconds;
 
         if (!gameFinished) {
             const totalSeconds = Math.floor((performance.now() - gameStartTime) / 1000);

@@ -56,8 +56,7 @@
     "nav": {
       "back": "Retour",
       "next": "Suivant",
-      "cancel": "Annuler",
-      "continue": "Continuer"
+      "cancel": "Annuler"
     },
     "promo": {
       "importedBanner": "Code promo importé automatiquement :"
@@ -88,6 +87,11 @@
     "step": {
       "progressAria": "Progression réservation",
       "booking": "Votre Réservation",
+      "date": "Date",
+      "time": "Horaire",
+      "timeTitle": "Choisissez un horaire",
+      "tickets": "Billets",
+      "holders": "Noms",
       "addons": "EN COMPLÉMENT",
       "addonsTitle": "ENRICHISSEZ VOTRE EXPÉRIENCE",
       "summary": "Récapitulatif",
@@ -107,7 +111,7 @@
     "timeGroup": {
       "morning": "Matin",
       "afternoon": "Après-midi",
-      "evening": "Nocturne"
+      "evening": "Soirée"
     },
     "slot": {
       "ariaLabel": "Choix horaire",
@@ -117,9 +121,10 @@
     },
     "tickets": {
       "selectTitle": "SÉLECTIONNER VOS BILLETS",
-      "addHolders": "Renseigner les noms",
       "count": "{{count}} billet(s)",
-      "capacityHint": "Restant sur ce créneau — Classique : {{classic}} / 10, VR : {{vr}} / 10"
+      "capacityHint": "Restant sur ce créneau — Classique : {{classic}} / 10, VR : {{vr}} / 10",
+      "decreaseAria": "Diminuer la quantité — {{title}}",
+      "increaseAria": "Augmenter la quantité — {{title}}"
     },
     "cart": {
       "title": "VOTRE PANIER",
@@ -137,7 +142,9 @@
       "vrSession": "Une session VR",
       "priorityAccess": "Un accès prioritaire",
       "digitalMemory": "Des souvenirs numériques",
-      "currentTicket": "Votre billet comprend actuellement :"
+      "currentTicket": "Votre billet comprend actuellement :",
+      "decreaseAria": "Diminuer le nombre de sessions VR",
+      "increaseAria": "Augmenter le nombre de sessions VR"
     },
     "recap": {
       "ticketLabel": "Billet accès {{offer}}",
@@ -146,6 +153,12 @@
       "vrOption": "Option réalité virtuelle",
       "option": "option",
       "promoCode": "Code promo ({{code}})"
+    },
+    "confirmDelete": {
+      "title": "Confirmer la suppression",
+      "close": "Fermer",
+      "mainBookingMessage": "Cette action supprime votre billet et le créneau réservé. Vous devrez recommencer votre sélection.",
+      "premiumOptionMessage": "Cette action supprime l'option réalité virtuelle de votre commande."
     },
     "identification": {
       "emailLabel": "Identifiant",
@@ -171,7 +184,6 @@
       "myAccount": "Accéder à mon compte"
     },
     "holders": {
-      "ariaLabel": "Informations des billets",
       "title": "INFORMATIONS DES BILLETS",
       "instruction": "Renseignez prénom et nom pour chaque billet sélectionné ({{count}} au total).",
       "firstName": "Prénom*",
@@ -616,5 +628,28 @@
   },
   "common": {
     "loading": "Chargement…"
-  }
+  },
+  "nav.closeMenu": "Fermer le menu",
+  "nav.openMenu": "Ouvrir le menu",
+  "nav.close": "Fermer",
+  "nav.language": "Langue",
+  "nav.languageFr": "Français",
+  "nav.languageEn": "English",
+  "homepage.podcastKicker": "Podcast",
+  "homepage.podcastEpisode": "Between the Lines",
+  "homepage.podcastPlay": "Lire le podcast",
+  "homepage.podcastPause": "Mettre le podcast en pause",
+  "homepage.podcastSeek": "Position dans le podcast",
+  "nav.billetterie": "Billetterie",
+  "agency.name": "Kaleido",
+  "agency.hero.kicker": "L'agence derrière l'exposition",
+  "agency.hero.tagline": "Sia : Entre Deux Rives est une création originale de l'agence Kaleido.",
+  "agency.hero.scroll": "Découvrir",
+  "agency.concept.label": "Le principe",
+  "agency.concept.text": "À l'image d'un kaléidoscope qui multiplie les points de vue, Kaleido conçoit des parcours culturels qui invitent à décaler le regard.",
+  "agency.mission.label": "Notre mission",
+  "agency.mission.text": "À travers une médiation accessible et nuancée, l'agence interroge les représentations dans l'art pour révéler que le monde est plus vaste que son récit.",
+  "agency.cta.label": "Envie d'aller plus loin ?",
+  "agency.cta.button": "Voir l'agence",
+  "homepage.themesLabel": "Parcourir l'exposition"
 }

@@ -12,37 +12,38 @@ const HomeHero = lazy(() => import("./3d/hero"));
 // Servi depuis public/ : 10 Mo n'ont rien à faire dans le graphe d'assets du bundle.
 const PODCAST_SRC = "/podcast/between-the-lines.mp3";
 
+// Provisoire : l'affiche du teaser sert de jaquette faute de visuel dédié.
+const PODCAST_ARTWORK = "/trailer/teaser_poster.webp";
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
+    const total = Math.floor(seconds);
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
 const themeItems = [
     {
         label: "immersion",
         to: "/immersion",
         image: "/assets/img/sommaire/immersion.webp",
-        themeClass: "theme-immersion",
-        shadow: "rgba(0, 180, 216, 0.6)",
         rotate: "2deg"
     },
     {
         label: "planche",
         to: "/planches",
         image: "/assets/img/sommaire/planches.webp",
-        themeClass: "theme-planches",
-        shadow: "rgba(255, 159, 28, 0.5)",
         rotate: "-1.5deg"
     },
     {
         label: "miroir",
         to: "/miroir",
         image: "/assets/img/sommaire/miroir.webp",
-        themeClass: "theme-miroir",
-        shadow: "rgba(189, 178, 255, 0.6)",
         rotate: "1deg"
     },
     {
         label: "décodage",
         to: "/decodage",
         image: "/assets/img/sommaire/decodage.webp",
-        themeClass: "theme-decodage",
-        shadow: "rgba(202, 255, 191, 0.5)",
         rotate: "-2deg"
     }
 ];
@@ -54,11 +55,14 @@ const Home = () => {
     // États distincts pour éviter les conflits
     const [isVideoPlaying, setIsVideoPlaying] = useState(false);
     const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+    const [audioTime, setAudioTime] = useState(0);
+    const [audioDuration, setAudioDuration] = useState(0);
 
     const videoRef = useRef(null);
     const audioRef = useRef(null);
 
     const activeItem = hoveredItem || themeItems[0];
+    const hasAudioDuration = Number.isFinite(audioDuration) && audioDuration > 0;
 
     const handleVideoPlay = () => {
         if (videoRef.current) {
@@ -67,14 +71,24 @@ const Home = () => {
         }
     };
 
+    // isAudioPlaying est piloté par les évènements play/pause de l'élément et non
+    // par le clic : la lecture peut échouer (autoplay refusé, réseau) et l'audio
+    // peut aussi être arrêté depuis les contrôles média du système.
     const toggleAudio = () => {
-        if (!audioRef.current) return;
-        if (isAudioPlaying) {
-            audioRef.current.pause();
+        const audio = audioRef.current;
+        if (!audio) return;
+        if (audio.paused) {
+            audio.play().catch(() => setIsAudioPlaying(false));
         } else {
-            audioRef.current.play();
+            audio.pause();
         }
-        setIsAudioPlaying(!isAudioPlaying);
+    };
+
+    const seekAudio = (event) => {
+        const audio = audioRef.current;
+        if (!audio) return;
+        audio.currentTime = Number(event.target.value);
+        setAudioTime(audio.currentTime);
     };
 
     const getStatusKey = () => {
@@ -143,36 +157,66 @@ const Home = () => {
                     <p className="hp-extended-intro">{t("homepage.description")}</p>
 
                     <div className="hp-extended-row hp-extended-row--themes">
-                        <figure
-                            className={`hp-comic-spotlight ${activeItem.themeClass}`}
-                            style={{
-                                "--theme-shadow": activeItem.shadow,
-                                "--theme-rotate": activeItem.rotate
-                            }}
-                        >
-                            <img src={activeItem.image} alt="" key={activeItem.image} />
+                        {/* Les quatre planches sont empilées dans la même cellule de
+                            grille et ne varient que par leur opacité : monter une seule
+                            image et la remplacer coupait le fondu net à chaque survol. */}
+                        <figure className="hp-comic-spotlight">
+                            {themeItems.map((item) => (
+                                <div
+                                    key={item.label}
+                                    className={`hp-comic-slide${item.label === activeItem.label ? " is-visible" : ""}`}
+                                    style={{ "--theme-rotate": item.rotate }}
+                                >
+                                    {/* Ambilight : une copie floutée de la planche, sous la
+                                        nette. Le flou étale ses propres couleurs en halo, qui
+                                        s'adapte donc à chaque image sans extraction. Décorative. */}
+                                    <img
+                                        src={item.image}
+                                        alt=""
+                                        aria-hidden="true"
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="hp-comic-glow"
+                                    />
+                                    <img
+                                        src={item.image}
+                                        alt=""
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="hp-comic-image"
+                                    />
+                                </div>
+                            ))}
                         </figure>
 
-                        <ol className="hp-theme-list">
-                            {themeItems.map((item, index) => {
-                                const isCurrent = activeItem.label === item.label;
-                                const isOtherHovered = hoveredItem && hoveredItem.label !== item.label;
+                        <div className="hp-theme-col">
+                            <p className="hp-theme-kicker">{t("homepage.themesLabel")}</p>
+                            <ol className="hp-theme-list">
+                                {themeItems.map((item, index) => {
+                                    const isCurrent = activeItem.label === item.label;
+                                    const isOtherHovered = hoveredItem && hoveredItem.label !== item.label;
 
-                                return (
-                                    <li key={item.label}>
-                                        <Link
-                                            to={item.to}
-                                            className={`hp-theme-item ${isOtherHovered ? 'is-dimmed' : ''} ${isCurrent ? 'is-active' : ''}`}
-                                            onMouseEnter={() => setHoveredItem(item)}
-                                            onMouseLeave={() => setHoveredItem(null)}
-                                        >
-                                            <span className="hp-theme-index">{index + 1}</span>
-                                            <span>{t(`homepage.${item.label}`)}</span>
-                                        </Link>
-                                    </li>
-                                );
-                            })}
-                        </ol>
+                                    return (
+                                        <li key={item.label}>
+                                            <Link
+                                                to={item.to}
+                                                className={`hp-theme-item ${isOtherHovered ? 'is-dimmed' : ''} ${isCurrent ? 'is-active' : ''}`}
+                                                onMouseEnter={() => setHoveredItem(item)}
+                                                onMouseLeave={() => setHoveredItem(null)}
+                                            >
+                                                <span className="hp-theme-index">{index + 1}</span>
+                                                <span className="hp-theme-name">{t(`homepage.${item.label}`)}</span>
+                                                {/* Le texte du lien porte le sens ; la flèche n'est qu'un
+                                                    indice d'action, invisible aux technologies d'assistance. */}
+                                                <svg className="hp-theme-arrow" width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                                    <path d="M1 6h23M19 1l5 5-5 5" />
+                                                </svg>
+                                            </Link>
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                        </div>
                     </div>
 
                     <div className="hp-extended-row hp-extended-row--trailer">
@@ -203,23 +247,71 @@ const Home = () => {
                     </div>
 
                     <div className="hp-extended-row hp-extended-row--podcast">
-                        <div className="hp-podcast-player-container">
-                            <button
-                                className={`hp-podcast-play ${isAudioPlaying ? "is-playing" : ""}`}
-                                onClick={toggleAudio}
-                                aria-label={isAudioPlaying ? "Pause podcast" : "Play podcast"}
+                        <figure className="hp-podcast-card">
+                            <img
+                                className="hp-podcast-artwork"
+                                src={PODCAST_ARTWORK}
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
                             />
+
+                            <figcaption className="hp-podcast-meta">
+                                <span className="hp-podcast-kicker">{t("homepage.podcastKicker")}</span>
+                                <span className="hp-podcast-title">{t("homepage.podcastEpisode")}</span>
+                            </figcaption>
+
+                            <div className="hp-podcast-controls">
+                                <span className="hp-podcast-time">{hasAudioDuration ? formatTime(audioTime) : "--:--"}</span>
+
+                                {/* Le lecteur natif est masqué : sans cette glissière on
+                                    perdrait toute navigation dans une piste de 40 minutes.
+                                    Tant que les métadonnées ne sont pas arrivées, la durée
+                                    est inconnue : un max à 0 en ferait un contrôle mort. */}
+                                <input
+                                    type="range"
+                                    className="hp-podcast-seek"
+                                    min={0}
+                                    max={hasAudioDuration ? audioDuration : 1}
+                                    step={1}
+                                    value={audioTime}
+                                    onChange={seekAudio}
+                                    disabled={!hasAudioDuration}
+                                    aria-label={t("homepage.podcastSeek")}
+                                    aria-valuetext={`${formatTime(audioTime)} / ${formatTime(audioDuration)}`}
+                                />
+
+                                <span className="hp-podcast-time">{formatTime(audioDuration)}</span>
+
+
+                                <button
+                                    type="button"
+                                    className={`hp-podcast-play ${isAudioPlaying ? "is-playing" : ""}`}
+                                    onClick={toggleAudio}
+                                    aria-label={isAudioPlaying ? t("homepage.podcastPause") : t("homepage.podcastPlay")}
+                                >
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        {isAudioPlaying ? (
+                                            <path d="M8 5h3v14H8zm5 0h3v14h-3z" fill="currentColor" />
+                                        ) : (
+                                            <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+                                        )}
+                                    </svg>
+                                </button>
+                            </div>
+
                             <audio
                                 ref={audioRef}
                                 src={PODCAST_SRC}
-                                preload="none"
-                                className="hp-audio-element"
+                                preload="metadata"
                                 onPlay={() => setIsAudioPlaying(true)}
                                 onPause={() => setIsAudioPlaying(false)}
                                 onEnded={() => setIsAudioPlaying(false)}
+                                onTimeUpdate={(e) => setAudioTime(e.currentTarget.currentTime)}
+                                onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration)}
                             />
-                            <span className="hp-podcast-label">Between the Lines</span>
-                        </div>
+                        </figure>
+
                         <div className="hp-extended-podcast">
                             <p>{t("homepage.podcast")}</p>
                         </div>

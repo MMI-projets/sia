@@ -43,6 +43,13 @@ const REGISTER_ENDPOINTS = buildApiEndpoints([
   "/api/register",
 ]);
 
+// Le tunnel est une machine à états linéaire : chaque étape occupe tout l'écran
+// (point 8) et « holders » (renseigner les noms) est désormais une étape à part
+// entière et obligatoire (point 3), plus une simple modale optionnelle.
+// L'étape « addons » n'existe que pour l'offre premium.
+const STAGE_SEQUENCE_STANDARD = ["date", "time", "tickets", "holders", "recap", "identification", "payment"];
+const STAGE_SEQUENCE_PREMIUM = ["date", "time", "tickets", "holders", "addons", "recap", "identification", "payment"];
+
 function normalizeLoginError(status, data, t) {
   if (status === 400) return data?.error || data?.message || t("ticketing.error.invalidRequest");
   if (status === 401) return data?.error || data?.message || t("ticketing.error.wrongCredentials");
@@ -93,18 +100,10 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     insideEee: 0,
     under18: 0,
   });
-  const [openSections, setOpenSections] = useState({
-    date: true,
-    time: true,
-    tickets: true,
-  });
-  const [isHolderPopupOpen, setIsHolderPopupOpen] = useState(false);
   const [ticketHolders, setTicketHolders] = useState([]);
-  const [showPremiumComplement, setShowPremiumComplement] = useState(false);
   const [premiumOptionQty, setPremiumOptionQtyState] = useState(0);
-  const [showRecap, setShowRecap] = useState(false);
-  const [checkoutStage, setCheckoutStage] = useState("selection");
-  
+  const [checkoutStage, setCheckoutStage] = useState("date");
+
   // NOUVEAU : États pour gérer l'identification (Connexion vs Inscription)
   const [isLoginMode, setIsLoginMode] = useState(true);
   const [identificationFirstName, setIdentificationFirstName] = useState("");
@@ -149,12 +148,23 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     const tariff = TARIFFS.find((item) => quantities[item.key] > 0);
     return tariff ? t(tariff.titleKey) : t("ticketing.pdf.offerStandard");
   })();
-  const isPremiumComplement =
-    isOfferPage && selectedOffer === "premium" && showPremiumComplement && !showRecap;
-  const isRecapPage = isOfferPage && showRecap && checkoutStage === "selection";
+
+  const stageSequence = selectedOffer === "premium" ? STAGE_SEQUENCE_PREMIUM : STAGE_SEQUENCE_STANDARD;
+  const stageIndex = stageSequence.indexOf(checkoutStage);
+  const totalSteps = stageSequence.length;
+  // +1 : la numérotation affichée par StepIndicator démarre à 1, pas 0.
+  const activeStep = stageIndex + 1;
+
+  const isDateStage = isOfferPage && checkoutStage === "date";
+  const isTimeStage = isOfferPage && checkoutStage === "time";
+  const isTicketsStage = isOfferPage && checkoutStage === "tickets";
+  const isHoldersStage = isOfferPage && checkoutStage === "holders";
+  const isPremiumComplement = isOfferPage && checkoutStage === "addons";
+  const isRecapPage = isOfferPage && checkoutStage === "recap";
   const isIdentificationPage = isOfferPage && checkoutStage === "identification";
   const isPaymentPage = isOfferPage && checkoutStage === "payment";
   const isSuccessPage = isOfferPage && checkoutStage === "success";
+
   const premiumTotalPrice = totalPrice + premiumOptionQty * PREMIUM_OPTION_PRICE;
   const hasPromoDiscount = Boolean(savedPromoCode);
   const promoDiscountAmount = hasPromoDiscount
@@ -208,6 +218,15 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
 
     return list;
   }, [quantities, t]);
+
+  // Point 3 : impossible de passer l'étape « noms » tant qu'un billet n'a pas de
+  // prénom et de nom renseignés.
+  const holdersComplete =
+    selectedTickets.length > 0 &&
+    selectedTickets.every((ticket) => {
+      const holder = ticketHolders.find((item) => item.ticketId === ticket.id);
+      return Boolean(holder?.firstName?.trim() && holder?.lastName?.trim());
+    });
 
   const ticketDownloadData = useMemo(
     () =>
@@ -620,13 +639,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     }
   }, [refreshAvailability, refreshReservations, selectedDate, t]);
 
-  const toggleSection = useCallback((section) => {
-    setOpenSections((prev) => ({
-      ...prev,
-      [section]: !prev[section],
-    }));
-  }, []);
-
   const updateQty = useCallback((key, direction) => {
     setQuantities((prev) => {
       const maxClassicTickets = selectedDate
@@ -670,16 +682,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     [maxPremiumOptions, t]
   );
 
-  const openHolderPopup = useCallback(() => {
-    if (!selectedDate || !selectedTime || totalTickets === 0) {
-      return;
-    }
-
-    setIsHolderPopupOpen(true);
-  }, [selectedDate, selectedTime, totalTickets]);
-
-  const closeHolderPopup = useCallback(() => setIsHolderPopupOpen(false), []);
-
   const updateHolder = useCallback((ticketId, field, value) => {
     setTicketHolders((prev) =>
       prev.map((holder) =>
@@ -688,26 +690,50 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     );
   }, []);
 
-  const handleHolderContinue = useCallback(() => setIsHolderPopupOpen(false), []);
+  // Navigation du tunnel : chaque étape n'avance que si sa condition est
+  // remplie (point 3 pour « holders »), et sait revenir à l'étape précédente
+  // (point 8 : bouton Retour partout, pas de saut en arrière vers /).
+  const handleDateContinue = useCallback(() => {
+    if (!selectedDate) return;
+    setCheckoutStage("time");
+  }, [selectedDate]);
 
-  const handleSelectionContinue = useCallback(() => {
-    if (selectedOffer === "premium") {
-      setShowPremiumComplement(true);
-      return;
-    }
+  const handleTimeContinue = useCallback(() => {
+    if (!selectedTime) return;
+    setCheckoutStage("tickets");
+  }, [selectedTime]);
 
-    setShowRecap(true);
+  const handleTimeBack = useCallback(() => setCheckoutStage("date"), []);
+
+  const handleTicketsContinue = useCallback(() => {
+    if (!selectedDate || !selectedTime || totalTickets === 0) return;
+    setCheckoutStage("holders");
+  }, [selectedDate, selectedTime, totalTickets]);
+
+  const handleTicketsBack = useCallback(() => setCheckoutStage("time"), []);
+
+  const handleHoldersContinue = useCallback(() => {
+    if (!holdersComplete) return;
+    setCheckoutStage(selectedOffer === "premium" ? "addons" : "recap");
+  }, [holdersComplete, selectedOffer]);
+
+  const handleHoldersBack = useCallback(() => setCheckoutStage("tickets"), []);
+
+  const handleAddonsContinue = useCallback(() => setCheckoutStage("recap"), []);
+
+  const handleAddonsBack = useCallback(() => setCheckoutStage("holders"), []);
+
+  const handleRecapBack = useCallback(() => {
+    setCheckoutStage(selectedOffer === "premium" ? "addons" : "holders");
   }, [selectedOffer]);
 
+  const handleIdentificationBack = useCallback(() => setCheckoutStage("recap"), []);
+
+  const handlePaymentBack = useCallback(() => setCheckoutStage("identification"), []);
+
   const handleEditMainBooking = useCallback(() => {
-    setShowRecap(false);
-    setShowPremiumComplement(false);
-    setOpenSections({
-      date: true,
-      time: true,
-      tickets: true,
-    });
-   }, []);
+    setCheckoutStage("date");
+  }, []);
 
   const handleDeleteMainBooking = useCallback(() => {
     setQuantities({
@@ -718,19 +744,12 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     setSelectedDate(null);
     setSelectedTime("");
     setPremiumOptionQty(0);
-    setShowPremiumComplement(false);
-    setShowRecap(false);
-    setOpenSections({
-      date: true,
-      time: true,
-      tickets: true,
-    });
     setCapacityError("");
+    setCheckoutStage("date");
   }, [setPremiumOptionQty]);
 
   const handleEditPremiumOption = useCallback(() => {
-    setShowRecap(false);
-    setShowPremiumComplement(true);
+    setCheckoutStage("addons");
   }, []);
 
   const handleDeletePremiumOption = useCallback(() => setPremiumOptionQtyState(0), []);
@@ -834,7 +853,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
   useEffect(() => {
     if (isOfferPage) {
       setSelectedOffer(offerType);
-      setCheckoutStage("selection");
+      setCheckoutStage("date");
     }
   }, [isOfferPage, offerType]);
 
@@ -857,22 +876,25 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
 
   return {
     savedPromoCode,
+    isDateStage,
+    isTimeStage,
+    isTicketsStage,
+    isHoldersStage,
     isPremiumComplement,
     isRecapPage,
     isIdentificationPage,
     isPaymentPage,
     isSuccessPage,
+    activeStep,
+    totalSteps,
     selectedOffer,
     displayedOffers,
-    openSections,
-    toggleSection,
     setMonthOffset,
     monthBase,
     monthGrid,
     canGoToPreviousMonth,
     selectedDate,
     setSelectedDate,
-    setOpenSections,
     selectedTime,
     setSelectedTime,
     updateQty,
@@ -893,18 +915,26 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     totalTickets,
     formatDate,
     totalPrice,
-    openHolderPopup,
-    setShowPremiumComplement,
     premiumOptionQty,
     setPremiumOptionQty,
     hasPromoDiscount,
     formatPrice,
     promoDiscountAmount,
     finalTotalPrice,
-    setShowRecap,
-    setCheckoutStage,
     handleProceedToIdentification,
-    
+    handleDateContinue,
+    handleTimeContinue,
+    handleTimeBack,
+    handleTicketsContinue,
+    handleTicketsBack,
+    handleHoldersContinue,
+    handleHoldersBack,
+    handleAddonsContinue,
+    handleAddonsBack,
+    handleRecapBack,
+    handleIdentificationBack,
+    handlePaymentBack,
+
     // NOUVEAUX EXPORTS (Identification et Inscription)
     isLoginMode,
     setIsLoginMode,
@@ -920,7 +950,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     isAuthenticating,
     handleIdentificationSubmit,
     handleRegisterSubmit, // <-- Fonction d'inscription exportée ici
-    
+
     setPaymentTimestamp,
     setPdfDownloadError,
     handlePaymentSubmit,
@@ -929,13 +959,10 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     isGeneratingPdf,
     pdfDownloadError,
     downloadTicketsPdf,
-    isHolderPopupOpen,
-    closeHolderPopup,
     selectedTickets,
     ticketHolders,
     updateHolder,
-    handleHolderContinue,
-    handleSelectionContinue,
+    holdersComplete,
     handleEditMainBooking,
     handleDeleteMainBooking,
     handleEditPremiumOption,
