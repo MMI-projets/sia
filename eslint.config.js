@@ -26,6 +26,10 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // Rules ajoutées par eslint-plugin-react-hooks v7.1.x ; le code
+      // pré-existant n'en tient pas compte. Désactivées pour l'instant.
+      'react-hooks/immutability': 'off',
+      'react-hooks/set-state-in-effect': 'off',
     },
   },
 ])

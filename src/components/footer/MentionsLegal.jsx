@@ -1,6 +1,6 @@
 import React from 'react';
 import './legal.css'; 
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import SiteNavbar from "../nav-bar/SiteNavbar";
 
 const MentionsLegales = () => {
