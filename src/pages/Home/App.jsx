@@ -16,7 +16,7 @@ const PODCAST_SRC = "/podcast/between-the-lines.mp3";
 const PODCAST_ARTWORK = "/trailer/teaser_poster.webp";
 
 function formatTime(seconds) {
-    if (!Number.isFinite(seconds) || seconds <= 0) return "--:--";
+    if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
     const total = Math.floor(seconds);
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
