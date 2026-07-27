@@ -49,8 +49,8 @@ est joignable à `http://sia-exposition:80`.
 ### TLS (Cloudflare Tunnel)
 
 Le chiffrement est terminé par Cloudflare. Le trafic arrive via le tunnel
-jusqu'au serveur, puis en HTTP local jusqu'au conteneur. Zéro certificat à
-gérer.
+jusqu'au serveur, puis en HTTP local jusqu'au conteneur. Aucun certificat
+à gérer.
 
 **Si cloudflared tourne sur l'hôte** (service systemd) — l'ingress du
 `config.yml` cible `http://localhost:8080`.
@@ -64,8 +64,8 @@ Test rapide sans config (depuis le serveur) :
 cloudflared tunnel --url http://localhost:8080
 ```
 
-Tu obtiens une URL `https://hash.trycloudflare.com` valide le temps du
-process.
+Renvoie une URL `https://hash.trycloudflare.com` valide tant que le
+process tourne.
 
 ### Structure des fichiers Docker
 

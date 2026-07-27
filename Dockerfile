@@ -13,8 +13,8 @@ COPY . .
 RUN npm run build
 
 # --- Runtime -----------------------------------------------------------------
-# Apache, comme en prod : le .htaccess de public/ (recopié dans dist/ par Vite)
-# garde la main sur le fallback SPA, le proxy /api, le cache et les MIME types.
+# Apache sert le build avec le même .htaccess qu'en prod (fallback SPA,
+# proxy /api, cache, MIME types).
 FROM httpd:2.4-alpine
 
 # Modules requis par public/.htaccess (commentés par défaut dans httpd.conf).
