@@ -24,9 +24,9 @@ tous les appels API tombent sur le front et remontent du HTML.
 
 ## Déploiement Docker (préféré)
 
-L'image construit le front (`node:22.12.0-alpine`, cf. `.nvmrc`) puis le sert
-avec Apache (`httpd:2.4-alpine`) et le même `.htaccess` qu'en production.
-**0 vulnérabilités** (npm audit — dernières dépendances).
+L'image build Node 22.12 + sert le résultat avec Apache 2.4 et le même
+`.htaccess` qu'en production.
+npm audit : 0 vulnérabilité.
 
 ```bash
 git fetch origin
@@ -52,10 +52,10 @@ Le chiffrement est terminé par Cloudflare. Le trafic arrive via le tunnel
 jusqu'au serveur, puis en HTTP local jusqu'au conteneur. Aucun certificat
 à gérer.
 
-**Si cloudflared tourne sur l'hôte** (service systemd) — l'ingress du
-`config.yml` cible `http://localhost:8080`.
+**cloudflared sur l'hôte** (service systemd) : ingress du `config.yml` vers
+`http://localhost:8080`.
 
-**Si cloudflared tourne en conteneur** sur `heartbeat-net` — l'ingress cible
+**cloudflared en conteneur** sur `heartbeat-net` : ingress vers
 `http://sia-exposition:80`.
 
 Test rapide sans config (depuis le serveur) :
