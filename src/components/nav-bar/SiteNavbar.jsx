@@ -410,7 +410,6 @@ export default function SiteNavbar({
                     <div
                         id="site-lang-menu"
                         className={`${NavStyles.siteLangMenu}${isLangOpen ? ` ${NavStyles.siteLangMenuOpen}` : ""}`}
-                        role="menu"
                         aria-label={t("nav.language")}
                         // Replié, le menu reste dans le DOM pour pouvoir s'animer :
                         // inert le retire du parcours clavier et des lecteurs d'écran.
@@ -420,8 +419,7 @@ export default function SiteNavbar({
                             <button
                                 key={language.code}
                                 type="button"
-                                role="menuitemradio"
-                                aria-checked={language.code === currentLang}
+                                aria-pressed={language.code === currentLang}
                                 lang={language.code}
                                 className={`${NavStyles.siteLangOption}${language.code === currentLang ? ` ${NavStyles.siteLangOptionActive}` : ""}`}
                                 onClick={() => selectLanguage(language.code)}
