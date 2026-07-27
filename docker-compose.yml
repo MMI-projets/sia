@@ -1,9 +1,10 @@
 # Déploiement du front SIA (React + Vite, servi par Apache).
 #   docker compose up -d --build   → http://localhost:8080
 services:
-  web:
+  sia-exposition:
     build: .
     image: sia-exposition
+    container_name: sia-exposition
     ports:
       - "8080:80"
     networks:
