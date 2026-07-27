@@ -1,15 +1,17 @@
 # Déploiement du front SIA (React + Vite, servi par Apache).
 #   docker compose up -d --build   → http://localhost:8080
-# Le TLS est terminé par le cloudflared de l'hôte : ingress vers
-# http://localhost:8080 dans son config.yml global.
 services:
   web:
     build: .
     image: sia-web
     ports:
       - "8080:80"
+    networks:
+      - heartbeat-net
     environment:
-      # Cible du proxy /api. Identique au .htaccess par défaut ; à changer
-      # pour pointer vers un backend de preprod ou local.
       API_PROXY_TARGET: http://api.sia-exposition.fr
     restart: unless-stopped
+
+networks:
+  heartbeat-net:
+    external: true
