@@ -88,6 +88,34 @@ Ne la renseigner que si l'API doit être appelée en cross-origin. Voir
 Rappel : toute variable `VITE_*` est inlinée en clair dans le bundle envoyé au
 navigateur. Aucun secret ne doit y figurer.
 
+## Docker
+
+Alternative au déploiement Apache classique : une image autonome qui build le
+front (`node:22.12.0-alpine`, cf. `.nvmrc`) puis sert `dist/` avec le même
+Apache et le même `.htaccess` qu'en prod (`httpd:2.4-alpine`).
+
+```bash
+docker compose up -d --build   # http://localhost:8080
+```
+
+Sans compose :
+
+```bash
+docker build -t sia-web .
+docker run -d -p 8080:80 sia-web
+```
+
+* **Cible du proxy /api** : variable `API_PROXY_TARGET` (déjà renseignée dans
+  `docker-compose.yml`). L'entrypoint réécrit la règle du `.htaccess` au
+  démarrage du conteneur ; sans elle, la valeur par défaut du `.htaccess`
+  s'applique.
+* **TLS** : assuré par le **tunnel Cloudflare** de l'hôte — le conteneur
+  reste en HTTP, l'ingress du `config.yml` global cible
+  `http://localhost:8080`.
+* Les fichiers de config vivent dans `docker/` (`apache/sia.conf`,
+  `docker-entrypoint.sh`). Le `Dockerfile` active les modules Apache requis
+  par `public/.htaccess` ; si tu modifies l'un, pense à l'autre.
+
 ## Vérifications après déploiement
 
 * Rafraîchir directement `/billetterie` : doit répondre 200, pas 404.

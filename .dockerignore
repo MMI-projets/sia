@@ -1,0 +1,17 @@
+# Tout ce qui ne doit ni entrer dans le contexte de build ni dans l'image.
+node_modules
+dist
+.git
+.claude
+
+# Secrets et surcharges locales : jamais dans une image.
+.env
+.env.*
+
+*.log
+.DS_Store
+
+# Inutile au build (le dossier docker/, lui, est copié dans l'image).
+docker-compose.yml
+rapport.md
+README.md
