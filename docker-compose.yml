@@ -3,7 +3,7 @@
 services:
   web:
     build: .
-    image: sia-web
+    image: sia-exposition
     ports:
       - "8080:80"
     networks:
