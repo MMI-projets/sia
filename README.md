@@ -22,14 +22,90 @@ En développement, c'est Vite qui proxifie `/api` (voir `vite.config.js`). En
 production ce proxy n'existe plus : **Apache doit prendre le relais**, sinon
 tous les appels API tombent sur le front et remontent du HTML.
 
-## Déploiement (pré-prod et prod)
+## Déploiement Docker (préféré)
+
+L'image construit le front (`node:22.12.0-alpine`, cf. `.nvmrc`) puis le sert
+avec Apache (`httpd:2.4-alpine`) et le même `.htaccess` qu'en production.
+**0 vulnérabilités** (npm audit — dernières dépendances).
+
+```bash
+git fetch origin
+git reset --hard origin/prod  # ou le tag de la release : v1.1.2
+docker compose up -d --build
+```
+
+Le site répond sur `http://localhost:8080`. Pour le HTTPS, voir plus bas.
+
+### Configuration
+
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `API_PROXY_TARGET` | Cible du proxy `/api` réécrite dans le `.htaccess` au démarrage | `http://api.sia-exposition.fr` |
+
+Le service est connecté au réseau externe **`heartbeat-net`** (créé par
+cloudflared sur le serveur). Depuis un autre conteneur de ce réseau, le site
+est joignable à `http://sia-exposition:80`.
+
+### TLS (Cloudflare Tunnel)
+
+Le chiffrement est terminé par Cloudflare. Le trafic arrive via le tunnel
+jusqu'au serveur, puis en HTTP local jusqu'au conteneur. Zéro certificat à
+gérer.
+
+**Si cloudflared tourne sur l'hôte** (service systemd) — l'ingress du
+`config.yml` cible `http://localhost:8080`.
+
+**Si cloudflared tourne en conteneur** sur `heartbeat-net` — l'ingress cible
+`http://sia-exposition:80`.
+
+Test rapide sans config (depuis le serveur) :
+
+```bash
+cloudflared tunnel --url http://localhost:8080
+```
+
+Tu obtiens une URL `https://hash.trycloudflare.com` valide le temps du
+process.
+
+### Structure des fichiers Docker
+
+```
+docker/
+├── apache/
+│   └── sia.conf               # AllowOverride FileInfo Indexes
+├── docker-entrypoint.sh        # réécrit API_PROXY_TARGET dans .htaccess
+├── Dockerfile                  # multi-stage : build → httpd
+└── docker-compose.yml          # orchestration
+```
+
+### Mise à jour
+
+```bash
+git fetch origin
+git reset --hard origin/main
+docker compose down --remove-orphans
+docker compose up -d --build
+```
+
+### Vérifications
+
+```bash
+curl -o /dev/null -w '%{http_code}' http://localhost:8080/           # → 200
+curl -o /dev/null -w '%{http_code}' http://localhost:8080/billetterie # → 200
+curl -sI http://localhost:8080/assets/main-*.js | grep immutable      # → public, immutable
+curl -sI http://localhost:8080/draco/draco_decoder.wasm | grep wasm   # → application/wasm
+```
+
+---
+
+## Déploiement legacy (Apache direct, sans Docker)
 
 Le serveur récupère la branche et construit lui-même :
 
 ```bash
 git fetch origin
-git checkout preprod        # ou main pour la prod
-git reset --hard origin/preprod
+git checkout main
+git reset --hard origin/main
 npm ci
 npm run build
 ```
@@ -87,34 +163,6 @@ Ne la renseigner que si l'API doit être appelée en cross-origin. Voir
 
 Rappel : toute variable `VITE_*` est inlinée en clair dans le bundle envoyé au
 navigateur. Aucun secret ne doit y figurer.
-
-## Docker
-
-Alternative au déploiement Apache classique : une image autonome qui build le
-front (`node:22.12.0-alpine`, cf. `.nvmrc`) puis sert `dist/` avec le même
-Apache et le même `.htaccess` qu'en prod (`httpd:2.4-alpine`).
-
-```bash
-docker compose up -d --build   # http://localhost:8080
-```
-
-Sans compose :
-
-```bash
-docker build -t sia-web .
-docker run -d -p 8080:80 sia-web
-```
-
-* **Cible du proxy /api** : variable `API_PROXY_TARGET` (déjà renseignée dans
-  `docker-compose.yml`). L'entrypoint réécrit la règle du `.htaccess` au
-  démarrage du conteneur ; sans elle, la valeur par défaut du `.htaccess`
-  s'applique.
-* **TLS** : assuré par le **tunnel Cloudflare** de l'hôte — le conteneur
-  reste en HTTP, l'ingress du `config.yml` global cible
-  `http://localhost:8080`.
-* Les fichiers de config vivent dans `docker/` (`apache/sia.conf`,
-  `docker-entrypoint.sh`). Le `Dockerfile` active les modules Apache requis
-  par `public/.htaccess` ; si tu modifies l'un, pense à l'autre.
 
 ## Vérifications après déploiement
 

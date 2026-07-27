@@ -1,5 +1,6 @@
 # Déploiement du front SIA (React + Vite, servi par Apache).
 #   docker compose up -d --build   → http://localhost:8080
+# Connecté au réseau heartbeat-net pour cloudflared (ingress http://sia-exposition:80).
 services:
   sia-exposition:
     build: .
