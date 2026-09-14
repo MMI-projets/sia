@@ -6,6 +6,12 @@ services:
     build: .
     image: sia-exposition
     container_name: sia-exposition
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "8080:80"
     networks:
