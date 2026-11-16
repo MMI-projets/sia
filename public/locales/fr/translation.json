@@ -50,8 +50,7 @@
     "page": {
       "title": "La Billetterie",
       "subtitle": "Prêt à franchir le cadre ? Sélectionnez votre porte d'entrée.",
-      "offerSelected": "Offre {{offer}} sélectionnée.",
-      "chooseOffer": "Choisissez une offre pour accéder à sa page dédiée de réservation."
+      "offerSelected": "Offre {{offer}} sélectionnée."
     },
     "nav": {
       "back": "Retour",
@@ -66,20 +65,28 @@
       "bestFor": "Profil recommandé :",
       "select": "Réserver un billet",
       "selected": "Offre sélectionnée",
+      "moreInfoAria": "En savoir plus sur : {{label}}",
       "standard": {
         "name": "ACCÈS STANDARD",
         "intro": "Une immersion visuelle au cœur de la bande dessinée franco-belge. Traversez les planches, de l'Afrique d'Hergé à l'Orient de Jacobs, et confrontez-les aux archives historiques de l'Agence.",
+        "point1Label": "5 zones d'exposition",
         "point1": "Accès complet aux 5 zones d'exposition (de la Genèse à l'Héritage).",
+        "point2Label": "Audioguide « Le Décodeur »",
         "point2": "Audioguide interactif \"Le Décodeur\" sur smartphone (analyses d'historiens et de bédéastes).",
+        "point3Label": "Galerie des Comparaisons",
         "point3": "Accès à la Galerie des Comparaisons (dispositifs de sliders numériques Réel/Fiction).",
         "profile": "Pour ceux qui veulent comprendre l'envers du décor et l'évolution du regard occidental."
       },
       "premium": {
         "name": "ACCÈS PREMIUM",
         "intro": "Ne vous contentez pas d'analyser l'image, brisez le cadre. Ce billet vous ouvre les portes de notre laboratoire technologique pour une expérience de réalité virtuelle unique au monde.",
+        "point1Label": "Contenu Standard inclus",
         "point1": "Tout le contenu du billet \"L'Observateur\".",
+        "point2Label": "Session VR « La Case Totale »",
         "point2": "Session VR \"La Case Totale\" (20 min) : Un voyage à 360° où vous passez instantanément du dessin à la photogrammétrie réelle des sites archéologiques.",
+        "point3Label": "Accès prioritaire",
         "point3": "Accès Prioritaire : Évitez les files d'attente pour les dispositifs interactifs.",
+        "point4Label": "Souvenir numérique",
         "point4": "Souvenir Numérique : Votre portrait \"pixellisé\" dans le style de votre auteur préféré, envoyé par mail.",
         "profile": "Pour les explorateurs de demain qui veulent vivre la collision entre le papier et le pixel."
       }
@@ -87,11 +94,8 @@
     "step": {
       "progressAria": "Progression réservation",
       "booking": "Votre Réservation",
-      "date": "Date",
-      "time": "Horaire",
-      "timeTitle": "Choisissez un horaire",
+      "dateTime": "Date & horaire",
       "tickets": "Billets",
-      "holders": "Noms",
       "addons": "EN COMPLÉMENT",
       "addonsTitle": "ENRICHISSEZ VOTRE EXPÉRIENCE",
       "summary": "Récapitulatif",
@@ -117,7 +121,8 @@
       "ariaLabel": "Choix horaire",
       "full": "Complet",
       "spotsLeft": "{{count}} place(s) restante(s)",
-      "checkingAvailability": "Vérification des disponibilités..."
+      "checkingAvailability": "Vérification des disponibilités...",
+      "pickDateFirst": "Choisissez d'abord une date"
     },
     "tickets": {
       "selectTitle": "SÉLECTIONNER VOS BILLETS",
@@ -133,7 +138,10 @@
       "vrOption": "OPTION RÉALITÉ VIRTUELLE",
       "promoDiscount": "Remise promo (-10%) :",
       "total": "TOTAL :",
-      "selection": "Sélection :"
+      "selection": "Sélection :",
+      "dateTbd": "Date à choisir",
+      "timeTbd": "Horaire à choisir",
+      "noTickets": "Aucun billet pour l'instant"
     },
     "premium": {
       "title": "ACCÈS PREMIUM : OPTION RÉALITÉ VIRTUELLE",
@@ -167,7 +175,13 @@
       "showPassword": "Afficher le mot de passe",
       "hidePassword": "Masquer le mot de passe",
       "signingIn": "Connexion...",
-      "submit": "Se connecter"
+      "submit": "Se connecter",
+      "registerTitle": "Créer un compte",
+      "registerSubtitle": "Renseignez vos informations pour finaliser votre commande.",
+      "registering": "Création du compte...",
+      "registerSubmit": "Créer mon compte",
+      "switchToRegister": "Pas encore de compte ? Créer un compte",
+      "switchToLogin": "Déjà un compte ? Se connecter"
     },
     "payment": {
       "processing": "Paiement en cours...",
@@ -182,12 +196,6 @@
       "downloadBtn": "Télécharger mes billets en PDF",
       "backHome": "Retour à l'accueil",
       "myAccount": "Accéder à mon compte"
-    },
-    "holders": {
-      "title": "INFORMATIONS DES BILLETS",
-      "instruction": "Renseignez prénom et nom pour chaque billet sélectionné ({{count}} au total).",
-      "firstName": "Prénom*",
-      "lastName": "Nom*"
     },
     "tariff": {
       "outsideEee": {

@@ -51,6 +51,12 @@ export const TICKET_OFFERS = [
       "ticketing.offer.standard.point2",
       "ticketing.offer.standard.point3",
     ],
+    // Libellé court affiché sous l'icône ; pointKeys reste le texte complet, montré en tooltip.
+    pointLabelKeys: [
+      "ticketing.offer.standard.point1Label",
+      "ticketing.offer.standard.point2Label",
+      "ticketing.offer.standard.point3Label",
+    ],
     // Une icône par point « inclus », dans le même ordre que pointKeys.
     pointIcons: [MapTrifold, Headphones, SlidersHorizontal],
     profileKey: "ticketing.offer.standard.profile",
@@ -65,6 +71,12 @@ export const TICKET_OFFERS = [
       "ticketing.offer.premium.point2",
       "ticketing.offer.premium.point3",
       "ticketing.offer.premium.point4",
+    ],
+    pointLabelKeys: [
+      "ticketing.offer.premium.point1Label",
+      "ticketing.offer.premium.point2Label",
+      "ticketing.offer.premium.point3Label",
+      "ticketing.offer.premium.point4Label",
     ],
     pointIcons: [Ticket, GoogleCardboardLogo, Lightning, MagicWand],
     profileKey: "ticketing.offer.premium.profile",

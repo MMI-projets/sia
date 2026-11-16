@@ -177,7 +177,7 @@ export default function Immersion() {
   return (
       <main className="imx-page" aria-label="Parcours immersion" ref={pageRef}>
         <SiteNavbar
-            className="imx-navbar"
+            floatOverDark
             backgroundColor="transparent"
             linkColor="rgba(232, 220, 200, 0.9)"
             activeColor="#f5d78e"
@@ -278,6 +278,23 @@ export default function Immersion() {
                       onClick={() => setSelectedPlanche(planche)}
                   >
                     <img src={planche.src} alt={planche.title} loading="lazy" decoding="async" />
+                    <span className="planche-thumb-overlay" aria-hidden="true">
+                      <span className="planche-thumb-overlay-title">{planche.title}</span>
+                      <svg
+                          className="planche-thumb-overlay-arrow"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                      >
+                        <path d="M7 17 17 7" />
+                        <path d="M9 7h8v8" />
+                      </svg>
+                    </span>
                   </button>
               ))}
             </div>

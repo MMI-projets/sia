@@ -1,0 +1,111 @@
+.tunnel-recap-detail {
+    /* Aligne le sommet de la carte sur celui du titre d'étape (.step-title a
+       le même margin-top) : sans ça la sidebar colle au fil d'Ariane pendant
+       que la colonne principale respire, et les deux colonnes démarrent à
+       des hauteurs visiblement différentes. */
+    margin-top: var(--tk-space-7);
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: var(--tk-space-5);
+    display: grid;
+    gap: var(--tk-space-3);
+    font-family: var(--font-copy), serif;
+}
+
+.tunnel-recap-detail h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    font-family: var(--font-title);
+    color: var(--color-primary);
+}
+
+.tunnel-recap-offer {
+    margin: 0;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.tunnel-recap-datetime {
+    margin: 0;
+    color: var(--color-text-soft);
+    font-size: 0.92rem;
+}
+
+.tunnel-recap-lines {
+    display: grid;
+    gap: var(--tk-space-2);
+    padding-top: var(--tk-space-2);
+    border-top: 1px solid var(--color-border);
+}
+
+.tunnel-recap-empty {
+    margin: 0;
+    color: var(--color-text-soft);
+    font-size: 0.88rem;
+    font-style: italic;
+}
+
+.tunnel-recap-line {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--tk-space-2);
+    font-size: 0.9rem;
+}
+
+.tunnel-recap-line--discount {
+    color: #1f6d73;
+}
+
+.tunnel-recap-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--tk-space-1);
+    padding-top: var(--tk-space-3);
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-title);
+}
+
+.tunnel-recap-total strong {
+    font-size: 1.3rem;
+    color: var(--color-info);
+}
+
+.tunnel-recap-compact {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .tunnel-recap-detail {
+        display: none;
+    }
+
+    .tunnel-recap-compact {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        min-height: 60px;
+        background: #fff;
+        border-top: 1px solid var(--color-border);
+        box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.08);
+        padding: var(--tk-space-3) var(--tk-space-5);
+        font-family: var(--font-copy), serif;
+    }
+
+    .tunnel-recap-compact-count {
+        color: var(--color-text-soft);
+        font-size: 0.9rem;
+    }
+
+    .tunnel-recap-compact strong {
+        font-size: 1.2rem;
+        color: var(--color-info);
+    }
+}

@@ -129,13 +129,15 @@ const Home = () => {
     return (
         <div className="hp-root">
             <SiteNavbar
-                className="hp-nav homepage"
+                floatOverDark
+                pinnedHeroSelector=".hp-scene-pin"
                 backgroundColor="transparent"
                 linkColor="#eee"
                 // Sans cette prop, le lien actif retombait sur le noir par défaut,
                 // illisible sur les zones sombres du hero.
                 activeColor="#f5d78e"
                 langColor="#eee"
+                logoOnDark
             />
 
             {/* Le fallback reprend la structure du hero sans le canvas : le titre et

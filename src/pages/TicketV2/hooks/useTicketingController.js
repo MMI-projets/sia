@@ -44,11 +44,12 @@ const REGISTER_ENDPOINTS = buildApiEndpoints([
 ]);
 
 // Le tunnel est une machine à états linéaire : chaque étape occupe tout l'écran
-// (point 8) et « holders » (renseigner les noms) est désormais une étape à part
-// entière et obligatoire (point 3), plus une simple modale optionnelle.
-// L'étape « addons » n'existe que pour l'offre premium.
-const STAGE_SEQUENCE_STANDARD = ["date", "time", "tickets", "holders", "recap", "identification", "payment"];
-const STAGE_SEQUENCE_PREMIUM = ["date", "time", "tickets", "holders", "addons", "recap", "identification", "payment"];
+// (point 8). « datetime » réunit date et horaire sur le même écran (l'un ne va
+// pas sans l'autre pour vérifier une disponibilité, autant les choisir ensemble).
+// Les billets sont émis au nom de l'acheteur (compte connecté) : pas d'étape
+// de saisie des titulaires. L'étape « addons » n'existe que pour le premium.
+const STAGE_SEQUENCE_STANDARD = ["datetime", "tickets", "recap", "identification", "payment"];
+const STAGE_SEQUENCE_PREMIUM = ["datetime", "tickets", "addons", "recap", "identification", "payment"];
 
 function normalizeLoginError(status, data, t) {
   if (status === 400) return data?.error || data?.message || t("ticketing.error.invalidRequest");
@@ -100,9 +101,8 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     insideEee: 0,
     under18: 0,
   });
-  const [ticketHolders, setTicketHolders] = useState([]);
   const [premiumOptionQty, setPremiumOptionQtyState] = useState(0);
-  const [checkoutStage, setCheckoutStage] = useState("date");
+  const [checkoutStage, setCheckoutStage] = useState("datetime");
 
   // NOUVEAU : États pour gérer l'identification (Connexion vs Inscription)
   const [isLoginMode, setIsLoginMode] = useState(true);
@@ -155,10 +155,8 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
   // +1 : la numérotation affichée par StepIndicator démarre à 1, pas 0.
   const activeStep = stageIndex + 1;
 
-  const isDateStage = isOfferPage && checkoutStage === "date";
-  const isTimeStage = isOfferPage && checkoutStage === "time";
+  const isDateTimeStage = isOfferPage && checkoutStage === "datetime";
   const isTicketsStage = isOfferPage && checkoutStage === "tickets";
-  const isHoldersStage = isOfferPage && checkoutStage === "holders";
   const isPremiumComplement = isOfferPage && checkoutStage === "addons";
   const isRecapPage = isOfferPage && checkoutStage === "recap";
   const isIdentificationPage = isOfferPage && checkoutStage === "identification";
@@ -219,31 +217,24 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     return list;
   }, [quantities, t]);
 
-  // Point 3 : impossible de passer l'étape « noms » tant qu'un billet n'a pas de
-  // prénom et de nom renseignés.
-  const holdersComplete =
-    selectedTickets.length > 0 &&
-    selectedTickets.every((ticket) => {
-      const holder = ticketHolders.find((item) => item.ticketId === ticket.id);
-      return Boolean(holder?.firstName?.trim() && holder?.lastName?.trim());
+  // Les billets sont émis au nom de l'acheteur : on lit le compte au moment
+  // de générer le PDF (pas dans un useMemo, dont la valeur serait figée avant
+  // la connexion à l'étape identification).
+  const buildTicketDownloadData = useCallback(() => {
+    const account = readStoredAccount();
+    const firstName = account?.name?.trim() || "Visiteur";
+    const lastName = account?.surname?.trim() || "";
+
+    return selectedTickets.map((ticket) => {
+      const resolvedLastName = lastName || `#${ticket.index}`;
+      return {
+        ...ticket,
+        firstName,
+        lastName: resolvedLastName,
+        fullName: `${firstName} ${resolvedLastName}`,
+      };
     });
-
-  const ticketDownloadData = useMemo(
-    () =>
-      selectedTickets.map((ticket) => {
-        const holder = ticketHolders.find((item) => item.ticketId === ticket.id);
-        const firstName = holder?.firstName?.trim() || "Visiteur";
-        const lastName = holder?.lastName?.trim() || `#${ticket.index}`;
-
-        return {
-          ...ticket,
-          firstName,
-          lastName,
-          fullName: `${firstName} ${lastName}`,
-        };
-      }),
-    [selectedTickets, ticketHolders]
-  );
+  }, [selectedTickets]);
 
   const formatPrice = useCallback((amount) => amount.toFixed(2).replace(".", ","), []);
 
@@ -274,7 +265,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
         savedPromoCode,
         promoDiscountAmount,
         identificationEmail,
-        ticketDownloadData,
+        ticketDownloadData: buildTicketDownloadData(),
         orderReference,
         finalTotalPrice,
         formatDate,
@@ -298,7 +289,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     savedPromoCode,
     promoDiscountAmount,
     identificationEmail,
-    ticketDownloadData,
+    buildTicketDownloadData,
     orderReference,
     finalTotalPrice,
     formatDate,
@@ -682,49 +673,27 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     [maxPremiumOptions, t]
   );
 
-  const updateHolder = useCallback((ticketId, field, value) => {
-    setTicketHolders((prev) =>
-      prev.map((holder) =>
-        holder.ticketId === ticketId ? { ...holder, [field]: value } : holder
-      )
-    );
-  }, []);
-
   // Navigation du tunnel : chaque étape n'avance que si sa condition est
-  // remplie (point 3 pour « holders »), et sait revenir à l'étape précédente
-  // (point 8 : bouton Retour partout, pas de saut en arrière vers /).
-  const handleDateContinue = useCallback(() => {
-    if (!selectedDate) return;
-    setCheckoutStage("time");
-  }, [selectedDate]);
-
-  const handleTimeContinue = useCallback(() => {
-    if (!selectedTime) return;
+  // remplie, et sait revenir à l'étape précédente (point 8 : bouton Retour
+  // partout, pas de saut en arrière vers /).
+  const handleDateTimeContinue = useCallback(() => {
+    if (!selectedDate || !selectedTime) return;
     setCheckoutStage("tickets");
-  }, [selectedTime]);
-
-  const handleTimeBack = useCallback(() => setCheckoutStage("date"), []);
+  }, [selectedDate, selectedTime]);
 
   const handleTicketsContinue = useCallback(() => {
     if (!selectedDate || !selectedTime || totalTickets === 0) return;
-    setCheckoutStage("holders");
-  }, [selectedDate, selectedTime, totalTickets]);
-
-  const handleTicketsBack = useCallback(() => setCheckoutStage("time"), []);
-
-  const handleHoldersContinue = useCallback(() => {
-    if (!holdersComplete) return;
     setCheckoutStage(selectedOffer === "premium" ? "addons" : "recap");
-  }, [holdersComplete, selectedOffer]);
+  }, [selectedDate, selectedTime, totalTickets, selectedOffer]);
 
-  const handleHoldersBack = useCallback(() => setCheckoutStage("tickets"), []);
+  const handleTicketsBack = useCallback(() => setCheckoutStage("datetime"), []);
 
   const handleAddonsContinue = useCallback(() => setCheckoutStage("recap"), []);
 
-  const handleAddonsBack = useCallback(() => setCheckoutStage("holders"), []);
+  const handleAddonsBack = useCallback(() => setCheckoutStage("tickets"), []);
 
   const handleRecapBack = useCallback(() => {
-    setCheckoutStage(selectedOffer === "premium" ? "addons" : "holders");
+    setCheckoutStage(selectedOffer === "premium" ? "addons" : "tickets");
   }, [selectedOffer]);
 
   const handleIdentificationBack = useCallback(() => setCheckoutStage("recap"), []);
@@ -732,7 +701,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
   const handlePaymentBack = useCallback(() => setCheckoutStage("identification"), []);
 
   const handleEditMainBooking = useCallback(() => {
-    setCheckoutStage("date");
+    setCheckoutStage("datetime");
   }, []);
 
   const handleDeleteMainBooking = useCallback(() => {
@@ -745,7 +714,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     setSelectedTime("");
     setPremiumOptionQty(0);
     setCapacityError("");
-    setCheckoutStage("date");
+    setCheckoutStage("datetime");
   }, [setPremiumOptionQty]);
 
   const handleEditPremiumOption = useCallback(() => {
@@ -797,22 +766,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
   }, [maxPremiumOptions]);
 
   useEffect(() => {
-    setTicketHolders((prev) =>
-      selectedTickets.map((ticket) => {
-        const existingHolder = prev.find((holder) => holder.ticketId === ticket.id);
-
-        return (
-          existingHolder || {
-            ticketId: ticket.id,
-            firstName: "",
-            lastName: "",
-          }
-        );
-      })
-    );
-  }, [selectedTickets]);
-
-  useEffect(() => {
     const queryPromo = new URLSearchParams(locationSearch).get("promo")?.trim().toUpperCase() || "";
     let storedPromo;
     let hasPromoUnlock;
@@ -853,7 +806,7 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
   useEffect(() => {
     if (isOfferPage) {
       setSelectedOffer(offerType);
-      setCheckoutStage("date");
+      setCheckoutStage("datetime");
     }
   }, [isOfferPage, offerType]);
 
@@ -876,10 +829,9 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
 
   return {
     savedPromoCode,
-    isDateStage,
-    isTimeStage,
+    checkoutStage,
+    isDateTimeStage,
     isTicketsStage,
-    isHoldersStage,
     isPremiumComplement,
     isRecapPage,
     isIdentificationPage,
@@ -922,13 +874,9 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     promoDiscountAmount,
     finalTotalPrice,
     handleProceedToIdentification,
-    handleDateContinue,
-    handleTimeContinue,
-    handleTimeBack,
+    handleDateTimeContinue,
     handleTicketsContinue,
     handleTicketsBack,
-    handleHoldersContinue,
-    handleHoldersBack,
     handleAddonsContinue,
     handleAddonsBack,
     handleRecapBack,
@@ -960,9 +908,6 @@ export function useTicketingController({ offerType, isOfferPage, locationSearch,
     pdfDownloadError,
     downloadTicketsPdf,
     selectedTickets,
-    ticketHolders,
-    updateHolder,
-    holdersComplete,
     handleEditMainBooking,
     handleDeleteMainBooking,
     handleEditPremiumOption,

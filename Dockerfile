@@ -2,7 +2,7 @@
 
 # --- Build -------------------------------------------------------------------
 # Version alignée sur .nvmrc et sur le champ engines de package.json.
-FROM node:22.12.0-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 
 # Dépendances d'abord : cette couche n'est refaite que si le lockfile change.

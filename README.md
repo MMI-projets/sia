@@ -6,7 +6,7 @@ service séparé, atteint via un proxy Apache (voir plus bas).
 ## Développement
 
 ```bash
-nvm use            # Node 20.19+ ou 22.12+ (cf. .nvmrc)
+nvm use            # Node 26 (cf. .nvmrc)
 npm ci             # installe exactement package-lock.json
 npm run dev        # http://localhost:5173
 npm run dev -- --host   # expose sur le réseau local (test mobile)
@@ -24,7 +24,7 @@ tous les appels API tombent sur le front et remontent du HTML.
 
 ## Déploiement Docker (préféré)
 
-L'image build Node 22.12 + sert le résultat avec Apache 2.4 et le même
+L'image build Node 26 + sert le résultat avec Apache 2.4 et le même
 `.htaccess` qu'en production.
 npm audit : 0 vulnérabilité.
 
