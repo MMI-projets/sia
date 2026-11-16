@@ -279,8 +279,7 @@
     "page": {
       "title": "Ticketing",
       "subtitle": "Ready to step in? Choose your entry pass.",
-      "offerSelected": "{{offer}} pass selected.",
-      "chooseOffer": "Choose a pass to access its dedicated booking page."
+      "offerSelected": "{{offer}} pass selected."
     },
     "nav": {
       "back": "Back",
@@ -295,20 +294,28 @@
       "bestFor": "Best for:",
       "select": "Book a ticket",
       "selected": "Pass selected",
+      "moreInfoAria": "More information about: {{label}}",
       "standard": {
         "name": "STANDARD PASS",
         "intro": "A visual journey through Franco-Belgian comics. Walk through the pages, from Hergé's Africa to Jacobs' Orient, and compare them with the Agency's historical archives.",
+        "point1Label": "5 exhibition zones",
         "point1": "Full access to all 5 exhibition zones (from Origins to Heritage).",
+        "point2Label": "\"The Decoder\" audio guide",
         "point2": "Interactive audio guide \"The Decoder\" on your smartphone (analysis by historians and comic artists).",
+        "point3Label": "Comparison Gallery",
         "point3": "Access to the Comparison Gallery (digital Real/Fiction slider displays).",
         "profile": "For those who want to understand the bigger picture and how the Western perspective has evolved."
       },
       "premium": {
         "name": "PREMIUM PASS",
         "intro": "Don't just analyse the image — break the frame. This ticket opens the doors to our technology lab for a one-of-a-kind virtual reality experience.",
+        "point1Label": "Everything in Standard",
         "point1": "Everything included in the Standard Pass.",
+        "point2Label": "\"The Full Panel\" VR session",
         "point2": "VR session \"The Full Panel\" (20 min): a 360° journey where you instantly move from the drawing to real photogrammetry of archaeological sites.",
+        "point3Label": "Priority access",
         "point3": "Priority access: skip the queue for interactive displays.",
+        "point4Label": "Digital memory",
         "point4": "Digital memory: your portrait in the style of your favourite author, sent by email.",
         "profile": "For tomorrow's explorers who want to experience the collision between paper and pixel."
       }
@@ -316,11 +323,8 @@
     "step": {
       "progressAria": "Booking progress",
       "booking": "Your Booking",
-      "date": "Date",
-      "time": "Time",
-      "timeTitle": "Choose a time slot",
+      "dateTime": "Date & time",
       "tickets": "Tickets",
-      "holders": "Names",
       "addons": "ADD-ONS",
       "addonsTitle": "ENHANCE YOUR EXPERIENCE",
       "summary": "Summary",
@@ -346,7 +350,8 @@
       "ariaLabel": "Time slot selection",
       "full": "Full",
       "spotsLeft": "{{count}} spot(s) left",
-      "checkingAvailability": "Checking availability..."
+      "checkingAvailability": "Checking availability...",
+      "pickDateFirst": "Pick a date first"
     },
     "tickets": {
       "selectTitle": "SELECT YOUR TICKETS",
@@ -362,7 +367,10 @@
       "vrOption": "VR OPTION",
       "promoDiscount": "Promo discount (-10%):",
       "total": "TOTAL:",
-      "selection": "Selection:"
+      "selection": "Selection:",
+      "dateTbd": "Date to choose",
+      "timeTbd": "Time to choose",
+      "noTickets": "No tickets yet"
     },
     "premium": {
       "title": "PREMIUM PASS: VIRTUAL REALITY OPTION",
@@ -396,7 +404,13 @@
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "signingIn": "Signing in...",
-      "submit": "Sign in"
+      "submit": "Sign in",
+      "registerTitle": "Create an account",
+      "registerSubtitle": "Fill in your details to complete your order.",
+      "registering": "Creating account...",
+      "registerSubmit": "Create my account",
+      "switchToRegister": "No account yet? Create one",
+      "switchToLogin": "Already have an account? Sign in"
     },
     "payment": {
       "processing": "Processing payment...",
@@ -411,12 +425,6 @@
       "downloadBtn": "Download tickets as PDF",
       "backHome": "Back to home",
       "myAccount": "Go to my account"
-    },
-    "holders": {
-      "title": "TICKET INFORMATION",
-      "instruction": "Enter first and last name for each ticket ({{count}} in total).",
-      "firstName": "First name*",
-      "lastName": "Last name*"
     },
     "tariff": {
       "outsideEee": {

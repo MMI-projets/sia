@@ -5,7 +5,11 @@ import SiteNavbar from "../../components/nav-bar/SiteNavbar";
 import TicketingView from "../Ticketing/TicketingView";
 import { useTicketingController } from "./hooks/useTicketingController";
 
-const V2_BASE_PATH = "/v2/billeterie";
+// Le nav principal et le CTA « Réserver » pointent tous les deux vers
+// /billetterie (SiteNavbar.jsx) : la navigation interne du tunnel doit
+// utiliser la même URL, sinon le fil d'Ariane saute vers une route legacy
+// mal orthographiée à chaque clic sur Retour.
+const V2_BASE_PATH = "/billetterie";
 
 export default function TicketingV2() {
   const navigate = useNavigate();

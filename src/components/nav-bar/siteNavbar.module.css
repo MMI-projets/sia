@@ -1,7 +1,4 @@
 .siteNav {
-  /* La barre reste visible au défilement et repose sur le fond de page, que
-     App.css force à #F5F5F5. Les deux contextes qui la superposent à un visuel
-     (la home et le parcours immersion) redéfinissent position et background. */
   position: sticky;
   top: 0;
   z-index: 50;
@@ -15,6 +12,46 @@
   margin-bottom: 20px;
   background: #f5f5f5;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.navFloatDark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  margin-bottom: 0;
+  border-bottom: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, transparent 100%);
+}
+
+.navFloatDark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.18) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transition: opacity 0.3s ease;
+}
+
+.navFloatDarkScrolled::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navFloatDark::before {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .siteNav.navFloatDark {
+    padding: 16px 22px;
+    column-gap: 10px;
+  }
 }
 
 /* Variante resserrée : le tunnel de billetterie tient à l'écran sans défilement,
@@ -174,6 +211,8 @@
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--site-nav-active-color, #000000) 35%, transparent);
   background: color-mix(in srgb, var(--site-nav-page-bg, #f5f5f5) 95%, #000 5%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
   display: grid;
   gap: 6px;
@@ -233,19 +272,15 @@
 
 }
 
-/* Contraste amélioré : bouton blanc, texte noir sur la nav homepage.
-   Ces règles existaient depuis l'origine mais ne s'appliquaient pas : CSS Modules
-   hashe `.homepage`, alors que le JSX pose la chaîne littérale. D'où le contour
-   doré à peine lisible sur le sable du hero. */
-:global(.homepage:not(.is-scrolled)) .siteCta {
+.navFloatDark .siteCta {
   background: #fff;
   color: #111 !important;
   border-color: #fff;
   box-shadow: 0 2px 8px 0 rgba(0,0,0,0.10);
 }
 
-:global(.homepage:not(.is-scrolled)) .siteCta:hover,
-:global(.homepage:not(.is-scrolled)) .siteCta:focus-visible {
+.navFloatDark .siteCta:hover,
+.navFloatDark .siteCta:focus-visible {
   background: #f5d78e;
   color: #111 !important;
   border-color: #f5d78e;
@@ -368,6 +403,8 @@
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--site-nav-active-color, #000000) 35%, transparent);
   background: color-mix(in srgb, var(--site-nav-page-bg, #f5f5f5) 95%, #000 5%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
   display: grid;
   gap: 4px;
@@ -442,37 +479,31 @@
   box-shadow: 0 4px 12px 0 rgba(0,0,0,0.08);
 }
 
-/* Sur la home, la barre flotte au-dessus du hero 3D : le disque solaire et le
-   sable clair passent derrière les contrôles. Les boutons sans fond plein
-   reçoivent un socle sombre translucide, constant quelle que soit la scène. */
-:global(.homepage:not(.is-scrolled)) .siteLoginBtn,
-:global(.homepage:not(.is-scrolled)) .siteLangBtn,
-:global(.homepage:not(.is-scrolled)) .siteMenuBtn {
+.navFloatDark .siteLoginBtn,
+.navFloatDark .siteLangBtn,
+.navFloatDark .siteMenuBtn {
   background: rgba(12, 12, 14, 0.58);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(245, 215, 142, 0.5);
   color: #f0e6cf;
 }
 
-:global(.homepage:not(.is-scrolled)) .siteLangBtn {
+.navFloatDark .siteLangBtn {
   border-radius: 999px;
   padding: 8px 14px;
 }
 
-/* Sur la home, --site-nav-page-bg vaut "transparent" : le color-mix qui sert de
-   fond aux panneaux déroulants rendait un voile quasi invisible, et les options
-   se lisaient par-dessus le hero 3D. On leur pose le même fond opaque que le
-   tiroir mobile. */
-:global(.homepage:not(.is-scrolled)) .siteSelectMenu,
-:global(.homepage:not(.is-scrolled)) .siteLangMenu {
+.navFloatDark .siteSelectMenu,
+.navFloatDark .siteLangMenu {
   background: #101012;
   border-color: rgba(245, 215, 142, 0.28);
 }
 
-:global(.homepage:not(.is-scrolled)) .siteLoginBtn:hover,
-:global(.homepage:not(.is-scrolled)) .siteLoginBtn:focus-visible,
-:global(.homepage:not(.is-scrolled)) .siteMenuBtn:hover,
-:global(.homepage:not(.is-scrolled)) .siteMenuBtn:focus-visible {
+.navFloatDark .siteLoginBtn:hover,
+.navFloatDark .siteLoginBtn:focus-visible,
+.navFloatDark .siteMenuBtn:hover,
+.navFloatDark .siteMenuBtn:focus-visible {
   background: #f5d78e;
   color: #111;
 }
@@ -548,12 +579,7 @@
     transform: translateX(0);
   }
 
-  /* Le tiroir se superpose au hero 3D sur la home, à la scène sombre sur le
-     parcours immersion : les liens y sont clairs, il lui faut un fond sombre.
-     :global est nécessaire — ces deux classes sont posées en littéral par le
-     JSX, elles ne sont donc pas hashées par CSS Modules. */
-  :global(.homepage:not(.is-scrolled)) .siteNavInner,
-  :global(.imx-navbar) .siteNavInner {
+  .navFloatDark .siteNavInner {
     background: #101012;
     border-left-color: rgba(245, 215, 142, 0.22);
   }
@@ -721,7 +747,7 @@
     font-size: 0.72rem;
   }
 
-  :global(.homepage:not(.is-scrolled)) .siteLangBtn {
+  .navFloatDark .siteLangBtn {
     padding: 8px;
   }
 }

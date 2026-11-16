@@ -42,7 +42,7 @@ export default function AboutPage() {
 
     return (
         <>
-            <SiteNavbar className="about-nav" backgroundColor="transparent" linkColor="#f5f5f5" activeColor="#FFB8E7" langColor="#f5f5f5" logoOnDark />
+            <SiteNavbar floatOverDark backgroundColor="transparent" linkColor="#f5f5f5" activeColor="#FFB8E7" langColor="#f5f5f5" logoOnDark />
 
             <main className={styles["about-page"]} aria-label={t("agency.hero.kicker")} ref={rootRef}>
 

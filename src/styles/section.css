@@ -446,34 +446,6 @@ html {
     overflow-x: clip;
 }
 
-/* header.imx-navbar : la spécificité doit dépasser celle de .siteNav (module),
-   qui est collante et opaque par défaut. Ici la barre se superpose au hero sombre. */
-header.imx-navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    /* Au-dessus de .imx-side-nav (40), sinon la navigation latérale passerait
-       devant le tiroir du menu mobile, qui vit dans la barre. */
-    z-index: 50;
-    margin-bottom: 0;
-    border-bottom: none;
-    background: transparent;
-}
-
-/* Le dégradé et le flou vivent sur un pseudo-élément, pas sur la barre :
-   un backdrop-filter crée un bloc conteneur pour les descendants position:fixed,
-   ce qui enfermait le tiroir du menu mobile dans la hauteur de la barre. */
-header.imx-navbar::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    backdrop-filter: blur(4px);
-    background: linear-gradient(180deg, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.18) 100%);
-}
-
 .imx-page::before {
     content: '';
     position: fixed;
@@ -528,7 +500,7 @@ header.imx-navbar::before {
     position: fixed;
     top: 50%;
     right: clamp(12px, 2.7vw, 34px);
-    transform: translateY(-50%);
+    transform: translateY(calc(-50% + 28px));
     z-index: 40;
     opacity: 0;
     pointer-events: none;
@@ -1394,12 +1366,17 @@ header.imx-navbar::before {
 /* L'apparition est pilotée par GSAP (voir Immersion.jsx). Rien n'est masqué en
    CSS : sans JavaScript, les huit planches restent visibles et cliquables. */
 .planche-thumb-btn {
+    position: relative;
     background: none;
     border: none;
     padding: 0;
     cursor: pointer;
     display: block;
     width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: box-shadow 0.3s ease;
 }
 
 .planche-thumb-btn img {
@@ -1411,18 +1388,74 @@ header.imx-navbar::before {
     aspect-ratio: 18 / 25;
     object-fit: cover;
     object-position: top center;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
     border: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.planche-thumb-btn:hover,
+.planche-thumb-btn:focus-visible {
+    box-shadow: 0 12px 24px rgba(201, 168, 76, 0.25);
+    outline: none;
 }
 
 .planche-thumb-btn:hover img,
 .planche-thumb-btn:focus-visible img {
     transform: scale(1.05) translateY(-5px);
-    box-shadow: 0 12px 24px rgba(201, 168, 76, 0.25);
     border-color: rgba(201, 168, 76, 0.8);
-    outline: none;
+}
+
+.planche-thumb-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, transparent 0%, rgba(8, 8, 8, 0.15) 12%, rgba(8, 8, 8, 0.78) 60%, rgba(8, 8, 8, 0.96) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.planche-thumb-btn:hover .planche-thumb-overlay,
+.planche-thumb-btn:focus-visible .planche-thumb-overlay {
+    opacity: 1;
+}
+
+.planche-thumb-overlay-title {
+    font-family: 'RousseauDeco', serif;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    color: #f5f0e2;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.planche-thumb-overlay-arrow {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    color: #14120c;
+    background: #f5d78e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    transform: translateY(2px);
+    transition: transform 0.3s ease;
+}
+
+.planche-thumb-btn:hover .planche-thumb-overlay-arrow,
+.planche-thumb-btn:focus-visible .planche-thumb-overlay-arrow {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .planche-thumb-overlay,
+    .planche-thumb-overlay-arrow {
+        transition: none;
+    }
 }
 
 @media (max-width: 900px) {

@@ -52,6 +52,8 @@ export default function SiteNavbar({
     /** Barre resserrée : logo réduit et hauteur moindre. Pensée pour le tunnel
      *  de billetterie, où chaque pixel vertical compte. */
     compact = false,
+    floatOverDark = false,
+    pinnedHeroSelector,
     /* surcharges manuelles (optionnelles) */
     backgroundColor,
     linkColor,
@@ -60,7 +62,6 @@ export default function SiteNavbar({
     logoOnDark,
 }) {
     const preset = THEMES[theme] ?? THEMES.light;
-    const isHomepage = className.split(" ").includes("homepage");
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isWorksOpen, setIsWorksOpen] = useState(false);
@@ -91,16 +92,9 @@ export default function SiteNavbar({
         return () => mql.removeEventListener("change", sync);
     }, []);
 
-    // Sur la home la barre reste transparente tant que le hero 3D est derrière elle :
-    // le dégradé suffit à détacher les liens. Elle ne se remplit qu'une fois le hero
-    // entièrement passé, c'est-à-dire après la fin de son ScrollTrigger.
-    // GSAP enveloppe l'élément épinglé dans un .pin-spacer qui porte toute la hauteur
-    // de défilement de l'animation ; c'est son bord bas qui donne le seuil. Le spacer
-    // n'existe pas tant que le hero, chargé en différé, n'est pas monté : on retombe
-    // alors sur un simple seuil, comme sur les autres pages.
     useEffect(() => {
         const sync = () => {
-            const pin = isHomepage ? document.querySelector(".hp-scene-pin") : null;
+            const pin = pinnedHeroSelector ? document.querySelector(pinnedHeroSelector) : null;
             if (pin) {
                 const spacer = pin.closest(".pin-spacer") ?? pin;
                 setIsScrolled(spacer.getBoundingClientRect().bottom <= 0);
@@ -116,7 +110,7 @@ export default function SiteNavbar({
             window.removeEventListener("scroll", sync);
             window.removeEventListener("resize", sync);
         };
-    }, [isHomepage]);
+    }, [pinnedHeroSelector]);
 
     // Vérifier si l'utilisateur est connecté
     useEffect(() => {
@@ -187,21 +181,13 @@ export default function SiteNavbar({
     }, [isDrawerOpen]);
 
 
-    // Sur la home, la barre est transparente et habillée pour le hero sombre :
-    // texte clair, socles sombres sous les boutons. Une fois défilée, elle prend
-    // un fond clair — le logo est un chat noir, il disparaîtrait sur du sombre.
-    // Les surcharges manuelles de la home ne valent donc que tant qu'on est en haut.
-    const useLightBar = isHomepage && isScrolled;
-
-    const resolved = useLightBar
-        ? { ...THEMES.light, backgroundColor: "#f5f5f5" }
-        : {
-            backgroundColor: backgroundColor ?? preset.backgroundColor,
-            linkColor: linkColor ?? preset.linkColor,
-            activeColor: activeColor ?? preset.activeColor,
-            langColor: langColor ?? preset.langColor,
-            logoOnDark: logoOnDark ?? preset.logoOnDark,
-        };
+    const resolved = {
+        backgroundColor: backgroundColor ?? preset.backgroundColor,
+        linkColor: linkColor ?? preset.linkColor,
+        activeColor: activeColor ?? preset.activeColor,
+        langColor: langColor ?? preset.langColor,
+        logoOnDark: logoOnDark ?? preset.logoOnDark,
+    };
 
     const cssVars = {
         "--site-nav-page-bg": resolved.backgroundColor,
@@ -210,17 +196,13 @@ export default function SiteNavbar({
         "--site-nav-lang-color": resolved.langColor,
     };
 
-    // Ensure 'homepage' class is present on the nav DOM node if passed in className
     const extraClasses = className.split(" ").filter(Boolean);
-    const homepageClass = isHomepage ? "homepage" : "";
-    // `is-scrolled` est volontairement une classe globale et non une classe de
-    // module : homepage.css et section.css doivent pouvoir la cibler.
     const navClassName = [
         NavStyles.siteNav,
         compact ? NavStyles.siteNavCompact : "",
-        homepageClass,
-        isScrolled ? "is-scrolled" : "",
-        ...extraClasses.filter((c) => c !== "homepage"),
+        floatOverDark ? NavStyles.navFloatDark : "",
+        floatOverDark && isScrolled ? NavStyles.navFloatDarkScrolled : "",
+        ...extraClasses,
     ].filter(Boolean).join(" ");
 
     return (
