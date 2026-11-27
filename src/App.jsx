@@ -22,6 +22,7 @@ const ForgotPassword = lazy(() => import("./pages/Auth/ForgotPassword"));
 const Profile = lazy(() => import("./pages/Auth/Profile/Profile"));
 
 const MentionsLegales = lazy(() => import("./components/footer/MentionsLegal"));
+const Confidentialite = lazy(() => import("./components/footer/Confidentialite"));
 const ConditionsGenerales = lazy(() => import("./components/footer/ConditionsGenerales"));
 
 const BackOfficeLayout = lazy(() => import("./components/backoffice/BackOfficeLayout.jsx"));
@@ -74,6 +75,7 @@ function App() {
 
                         {/* --- NOUVELLES ROUTES LÉGALES --- */}
                         <Route path="/mentions-legales" element={<MentionsLegales />} />
+                        <Route path="/confidentialite" element={<Confidentialite />} />
                         <Route path="/conditions-generales" element={<ConditionsGenerales />} />
                         {/* --------------------------------- */}
 
