@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import './footer.css';
 
-const CONTACT_EMAIL = 'leo.lesimple@edu.univ-eiffel.fr';
+const CONTACT_EMAIL = 'leo@leolesimple.fr';
 
 const Footer = () => {
     const { t } = useTranslation();
@@ -15,6 +15,7 @@ const Footer = () => {
 
                     <nav className="footer-links" aria-label={t('footer.nav')}>
                         <Link to="/mentions-legales">{t('footer.legal')}</Link>
+                        <Link to="/confidentialite">{t('footer.privacy')}</Link>
                         <Link to="/conditions-generales">{t('footer.terms')}</Link>
 
                         <a href={`mailto:${CONTACT_EMAIL}`}>{t('footer.contact')}</a>

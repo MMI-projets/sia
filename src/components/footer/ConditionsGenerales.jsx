@@ -48,7 +48,7 @@ const ConditionsGenerales = () => {
               Ces données sont destinées uniquement à l'équipe de développement et d'administration du site (Léo Lesimple) à des fins de gestion des réservations et de bon fonctionnement du service. Elles ne seront en aucun cas vendues ou cédées à des tiers.
             </p>
             <p>
-              Conformément à la réglementation en vigueur (RGPD), l'utilisateur dispose d'un droit d'accès, de rectification, de suppression et d'opposition sur ses données personnelles. Pour exercer ce droit, l'utilisateur peut formuler sa demande par e-mail à l'adresse suivante : <strong>leo.lesimple@edu.univ-eiffel.fr</strong>.
+              Conformément à la réglementation en vigueur (RGPD), l'utilisateur dispose d'un droit d'accès, de rectification, de suppression et d'opposition sur ses données personnelles. Pour exercer ce droit, l'utilisateur peut formuler sa demande par e-mail à l'adresse suivante : <strong>leo@leolesimple.fr</strong>.
             </p>
           </section>
 

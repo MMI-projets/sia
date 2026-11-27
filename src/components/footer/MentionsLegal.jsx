@@ -7,9 +7,10 @@ const MentionsLegales = () => {
   return (
     <>
       <SiteNavbar backgroundColor="transparent"/>
-      <main className="legal-page">
+      <main className="legal-page" lang="fr">
         <div className="legal-container">
           <h1 className="legal-title">Mentions Légales</h1>
+          <p>Dernière mise à jour : 27 novembre 2026.</p>
 
           {/* J'ai laissé un encart visible pour l'équipe étudiante concernant les droits */}
           <div className="legal-warning">
@@ -20,21 +21,28 @@ const MentionsLegales = () => {
           </div>
 
           <section className="legal-section">
-            <h2>1. Éditeur du site</h2>
+            <h2>1. Éditeur et hébergeur</h2>
             <p>
-              Le site internet <strong>SIA</strong> (accessible à l'adresse https://sia-exposition.fr/) est édité dans le cadre d'un projet de création et de développement web.
+              Le site <strong>SIA</strong> (accessible à l'adresse https://sia-exposition.fr) est édité à titre non professionnel par Léo Lesimple, qui l'héberge lui-même sur un serveur personnel.
             </p>
-            <p>
-              <strong>Contact principal :</strong> Léo LESIMPLE<br />
-              <strong>Email de contact :</strong> leo.lesimple@edu.univ-eiffel.fr
-            </p>
+            <address>
+              <p>
+                Léo Lesimple<br />
+                53, rue Ledru-Rollin<br />
+                78800 Houilles<br />
+                France
+              </p>
+            </address>
+            <p>Directeur de la publication : Léo Lesimple.</p>
           </section>
 
           <section className="legal-section">
-            <h2>2. Hébergement</h2>
+            <h2>2. Acheminement du trafic et contact</h2>
             <p>
-              Le site https://sia-exposition.fr/ est hébergé sur un serveur personnel administré par :<br />
-              <strong>Léo LESIMPLE</strong>
+              Le trafic du site transite par Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, États-Unis), qui assure la diffusion, la mise en cache et la protection du site. Cloudflare n'héberge pas le site.
+            </p>
+            <p>
+              Pour toute question, demande ou exercice du droit de réponse : <a href="mailto:leo@leolesimple.fr">leo@leolesimple.fr</a>.
             </p>
           </section>
 
@@ -57,7 +65,7 @@ const MentionsLegales = () => {
               La structure générale du site, ainsi que les textes et le code source, sont la propriété de l'équipe éditrice. Toutefois, ce site utilise des éléments soumis à des droits d'auteur tiers, crédités ci-dessous :
             </p>
             <ul>
-              <li><strong>Polices d'écriture :</strong> L'affichage du site utilise les typographies <em>Rousseaudeco</em> et <em>ITC Benguiat</em>.</li>
+              <li><strong>Polices d'écriture :</strong> L'affichage du site utilise les typographies <em>Rousseau Deco</em>, <em>ITC Benguiat</em> et <em>DX Rigraf</em>, hébergées avec le site.</li>
               <li><strong>Œuvres graphiques et illustrations :</strong> Ce site intègre des images tirées des œuvres littéraires et graphiques suivantes, utilisées à des fins strictement pédagogiques dans le cadre d'un projet universitaire :
                 <ul>
                   <li><em>Les Cigares du Pharaon</em> (Les Aventures de Tintin) - © Hergé / Tintinimaginatio</li>
@@ -67,6 +75,13 @@ const MentionsLegales = () => {
             </ul>
             <p>
               Toute reproduction de ces œuvres sans l'accord de leurs ayants droit respectifs est interdite.
+            </p>
+          </section>
+
+          <section className="legal-section">
+            <h2>5. Données personnelles</h2>
+            <p>
+              Les traitements de données réalisés sur ce site sont décrits dans la <Link to="/confidentialite">politique de confidentialité</Link>.
             </p>
           </section>
         </div>
